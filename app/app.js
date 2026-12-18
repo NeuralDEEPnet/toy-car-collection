@@ -1,6 +1,6 @@
 // Pocket Garage viewer. Plain script: three.js r128 (global THREE) + OrbitControls, data in window.GARAGE.
 {
-const CARS = window.GARAGE;
+const CARS = window.GARAGE, ADDONS = window.ADDONS || [];
 const $ = id => document.getElementById(id);
 const SLOTS = [['paint', 'Paint'], ['top', 'Roof'], ['accent', 'Trim'], ['glass', 'Glass'], ['hub', 'Hubs']];
 const SWATCH = {
@@ -14,7 +14,7 @@ const FINISH = { gloss: [0.22, 0.05, 1], satin: [0.45, 0.0, 0.5], metal: [0.3, 0
 const KEY = 'pocket-garage-v2';
 
 // ---- state (remembered per viewer; survives a republish through claude.hot) ----
-let state = { car: CARS[0].id, colors: {}, finish: 'satin', scale: 100, explode: false, roll: false, spin: false };
+let state = { car: CARS[0].id, colors: {}, addon: {}, finish: 'satin', scale: 100, explode: false, roll: false, spin: false };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const hot = window.claude && window.claude.hot;
@@ -23,6 +23,7 @@ if (!CARS.some(c => c.id === state.car)) state.car = CARS[0].id;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 if (hot && hot.snapshot) hot.snapshot(() => state);
 const car = () => CARS.find(c => c.id === state.car);
+const addon = () => ADDONS.find(a => a.id === (state.addon || {})[state.car]);
 const col = slot => (state.colors[state.car] || {})[slot] || car().colors[slot];
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
@@ -31,6 +32,8 @@ $('cars').innerHTML = CARS.map(c => `<button data-car="${c.id}"><b>${esc(c.name)
 $('slots').innerHTML = SLOTS.map(([k, label]) => `<div class="slot" style="margin-bottom:8px"><span>${label}</span><div class="sw" data-slot="${k}">` +
   SWATCH[k].map(h => `<button data-c="${h}" style="background:${h}" aria-label="${label} ${h}"></button>`).join('') +
   `<input type="color" id="c-${k}" aria-label="${label} custom colour"></div></div>`).join('');
+
+$('addons').innerHTML = `<button class="pill" data-addon="">None</button>` + ADDONS.map(a => `<button class="pill" data-addon="${esc(a.id)}">${esc(a.name)}</button>`).join('');
 
 function renderPage() {
   const c = car(), s = state.scale / 100;
@@ -43,6 +46,9 @@ function renderPage() {
     $('c-' + k).value = v;
   });
   document.querySelectorAll('[data-finish]').forEach(b => b.setAttribute('aria-pressed', b.dataset.finish === state.finish));
+  const ad = addon();
+  document.querySelectorAll('[data-addon]').forEach(b => b.setAttribute('aria-pressed', b.dataset.addon === (ad ? ad.id : '')));
+  $('addnote').textContent = ad ? '· ' + ad.summary : '· pushes onto the roof post';
   [['explode', 'b-explode'], ['roll', 'b-roll'], ['spin', 'b-spin']].forEach(([k, id]) => $(id).setAttribute('aria-pressed', !!state[k]));
   $('scale').value = state.scale;
   $('scalev').textContent = state.scale + '%';
@@ -61,7 +67,9 @@ function renderPage() {
   const label = f => f.includes('body') ? 'Body' : f.includes('base') ? 'Baseplate' : 'Wheelset' + (/_r(\d+)/.test(f) ? ' ' + 2 * RegExp.$1 + ' mm' : '');
   $('parts').tBodies[0].innerHTML = c.parts.map(p => `<tr><td><b>${label(p.file)}</b></td><td class="n">× ${p.qty}</td><td class="n">${p.dims.map(d => d.toFixed(1)).join(' × ')}</td>` +
     `<td class="n">${p.wall.toFixed(2)} mm</td><td class="n">${p.overhang.toFixed(2)}%</td><td><span class="ok">${p.verdict === 'pass' ? 'Pass' : esc(p.verdict)}</span></td>` +
-    `<td><button class="dl" data-file="${esc(p.file)}">STL, ${(p.bytes / 1024).toFixed(0)} KB</button></td></tr>`).join('');
+    `<td><button class="dl" data-file="${esc(p.file)}">STL, ${(p.bytes / 1024).toFixed(0)} KB</button></td></tr>`).join('') +
+    `<tr><td><b>All parts on one plate</b></td><td class="n">× 1</td><td colspan="4">Body, baseplate and wheelsets arranged for one print</td><td><button class="dl" data-file="${esc(c.plate.file)}">STL, ${(c.plate.bytes / 1024).toFixed(0)} KB</button></td></tr>` +
+    (ad ? `<tr><td><b>Add-on: ${esc(ad.name)}</b></td><td class="n">× 1</td><td class="n">${ad.size_mm.map(d => d.toFixed(1)).join(' × ')}</td><td class="n">${ad.wall_min_mm.toFixed(2)} mm</td><td class="n">${ad.overhang_pct.toFixed(2)}%</td><td><span class="ok">${ad.print_check === 'pass' ? 'Pass' : esc(ad.print_check)}</span></td><td><button class="dl" data-addon-file="addon_${esc(ad.id)}.stl">STL, ${(ad.bytes / 1024).toFixed(0)} KB</button></td></tr>` : '');
 }
 
 // ---- 3D ----
@@ -127,6 +135,22 @@ function stl(b64) {                            // binary STL -> Float32Array of 
   for (let i = 0, o = 96; i < n; i++, o += 50) for (let k = 0; k < 9; k++) pos[i * 9 + k] = dv.getFloat32(o + k * 4, true);
   return pos;
 }
+function plateStl(P, layout) {                 // join the part STLs into one, each moved to its place on the bed
+  const parts = layout.map(([f, dx, dy]) => ({ u: bytes(P['stl/' + f]), dx, dy }));
+  const n = parts.reduce((s, p) => s + new DataView(p.u.buffer).getUint32(80, true), 0);
+  const out = new Uint8Array(84 + 50 * n), dv = new DataView(out.buffer);
+  dv.setUint32(80, n, true);
+  let o = 84;
+  for (const p of parts) {
+    const src = new DataView(p.u.buffer), m = src.getUint32(80, true);
+    out.set(p.u.subarray(84, 84 + 50 * m), o);
+    for (let i = 0; i < m; i++, o += 50) for (let k = 0; k < 3; k++) {
+      dv.setFloat32(o + 12 + k * 12, src.getFloat32(84 + i * 50 + 12 + k * 12, true) + p.dx, true);
+      dv.setFloat32(o + 16 + k * 12, src.getFloat32(84 + i * 50 + 16 + k * 12, true) + p.dy, true);
+    }
+  }
+  return out;
+}
 function geo(pos) {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -164,7 +188,25 @@ async function loadCar(c) {
     piv.add(inner); wheels.push(piv); g.add(piv);
   });
   g.add(body, pl);
-  return (T.cache[c.id] = { g, body, pl, wheels });
+  const add = new THREE.Group(); add.position.set(c.mount[0], 0, c.mount[1]); g.add(add);
+  return (T.cache[c.id] = { g, body, pl, wheels, add });
+}
+
+async function showAddon() {
+  const T = three; if (!T || !T.cur) return;
+  const m = T.cur, ad = addon(), id = state.car;
+  while (m.add.children.length) m.add.remove(m.add.children[0]);
+  if (ad) {
+    try {
+      const P = await pack({ id: 'addons' });
+      if (id !== state.car || addon() !== ad) return;
+      T.addGeo = T.addGeo || {};
+      const pos = T.addGeo[ad.id] || (T.addGeo[ad.id] = stl(P[`addon_${ad.id}_view.stl`]));
+      while (m.add.children.length) m.add.remove(m.add.children[0]);
+      m.add.add(mesh(pos, 'addon'));
+    } catch (e) { $('load').textContent = 'Could not load the add-on.'; }
+  }
+  paint(); pose();
 }
 
 function paint() {
@@ -173,7 +215,7 @@ function paint() {
   three.cur.g.traverse(o => {
     if (!o.isMesh) return;
     const s = o.userData.slot, m = o.material;
-    m.color.set(col(s) || c.colors[s]).convertSRGBToLinear();
+    m.color.set(s === 'addon' ? col('accent') : col(s) || c.colors[s]).convertSRGBToLinear();
     const shell = s === 'paint' || s === 'top';
     m.roughness = shell ? rough : s === 'glass' ? 0.08 : s === 'tire' ? 0.9 : s === 'accent' ? 0.3 : 0.45;
     m.metalness = shell ? metal : s === 'hub' ? 0.6 : s === 'glass' ? 0.4 : 0;
@@ -194,7 +236,7 @@ async function showCar() {
     T.cur = m; T.root.add(m.g);
     T.ctl.target.set(0, c.H * 0.45, 0);
     $('load').textContent = '';
-    paint(); pose();
+    paint(); pose(); showAddon();
   } catch (e) { $('load').textContent = 'Could not load the 3D files for ' + c.name + '.'; }
 }
 
@@ -203,6 +245,7 @@ function pose() {
   const m = T.cur, e = T.ex, s = state.scale / 100;
   m.g.scale.setScalar(s);
   m.body.position.z = 30 * e;
+  m.add.position.z = car().mount[1] + 37 * e;
   m.wheels.forEach(w => { w.position.z = w.userData.R + 11 * e; w.rotation.y = T.roll / w.userData.R; });
   m.g.position.x = state.roll ? T.roll * s : 0;
   T.dirty = true;
@@ -226,23 +269,24 @@ const setColor = (slot, v) => { (state.colors[state.car] = state.colors[state.ca
 $('cars').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.car = b.dataset.car; save(); renderPage(); showCar(); });
 $('slots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setColor(b.parentNode.dataset.slot, b.dataset.c); });
 $('slots').addEventListener('input', e => { if (e.target.type === 'color') setColor(e.target.parentNode.dataset.slot, e.target.value); });
+$('addons').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; (state.addon = state.addon || {})[state.car] = b.dataset.addon; save(); renderPage(); showAddon(); });
 document.querySelectorAll('[data-finish]').forEach(b => b.addEventListener('click', () => { state.finish = b.dataset.finish; save(); renderPage(); paint(); }));
 [['explode', 'b-explode'], ['roll', 'b-roll'], ['spin', 'b-spin']].forEach(([k, id]) => $(id).addEventListener('click', () => { state[k] = !state[k]; if (three && k === 'roll') three.t = 0; save(); renderPage(); if (three) three.dirty = true; }));
 $('scale').addEventListener('input', e => { state.scale = +e.target.value; save(); renderPage(); pose(); });
 $('b-reset').addEventListener('click', () => { delete state.colors[state.car]; state.finish = 'satin'; save(); renderPage(); paint(); });
 $('b-copy').addEventListener('click', async () => {
-  const txt = `${car().name} at ${state.scale}%, ${state.finish}: ` + SLOTS.map(([k, l]) => `${l} ${col(k)}`).join(', ');
+  const txt = `${car().name} at ${state.scale}%, ${state.finish}: ` + SLOTS.map(([k, l]) => `${l} ${col(k)}`).join(', ') + (addon() ? ', add-on ' + addon().name : '');
   try { await navigator.clipboard.writeText(txt); $('b-copy').textContent = 'Copied'; } catch (e) { $('b-copy').textContent = 'Copy blocked'; }
   setTimeout(() => { $('b-copy').textContent = 'Copy colour recipe'; }, 1600);
 });
 $('parts').addEventListener('click', async e => {
   const b = e.target.closest('.dl'); if (!b) return;
-  const file = b.dataset.file, msg = $('dlmsg');
+  const isAddon = !b.dataset.file, file = b.dataset.file || b.dataset.addonFile, msg = $('dlmsg');
   b.disabled = true; msg.textContent = 'Preparing ' + file;
   try {
     const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
     if (!dl) { msg.textContent = 'Downloads are not available in this view. Open the page signed in to your organisation, or ask the owner for the STL files.'; return; }
-    const data = new Blob([bytes((await pack(car()))['stl/' + file])], { type: 'model/stl' });
+    const data = new Blob([isAddon ? bytes((await pack({ id: 'addons' }))[file]) : file.endsWith('_printplate.stl') ? plateStl(await pack(car()), car().plate.layout) : bytes((await pack(car()))['stl/' + file])], { type: 'model/stl' });
     await dl.save({ filename: file, data });
     msg.textContent = 'Saved ' + file;
   } catch (err) { msg.textContent = 'Download of ' + file + ' did not complete.'; }

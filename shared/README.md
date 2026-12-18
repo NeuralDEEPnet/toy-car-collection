@@ -9,7 +9,8 @@ Everything the cars have in common lives here, defined once. A car never carries
 | Family constants | Scale, wheel diameters and widths, axle diameter, ground clearance, and the clearance values, as one parametric file every car includes |
 | Wheel module | The wheel shapes the collection uses, in retro and cyber flavours, all on the same hub |
 | Axle module | The captive one-piece wheelset and its bearing channel, so a wheel cannot be pulled off by hand |
-| [`test-prints/`](test-prints/) | Small coupons that prove a clearance on a real printer before any car depends on it |
+| [`test-prints/`](test-prints/) | `bearing-coupon.stl`: one block with three bearing channels at 0.25, 0.35 and 0.45 mm, marked with one, two or three notches. Print it with any wheelset before a batch |
+| [`addons/`](addons/) | Push-on roof parts and the one roof mount they share |
 
 ## The system: captive one-piece wheelsets
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pocket Garage</title>
-<meta name="claude:search" content="Pocket Garage is an interactive showcase of four 3D-printable low-poly toy cars, two retro and two cyber, built like die-cast toys with captive free-spinning wheels. Pick a car, orbit it in a 3D viewer, recolour the paint, roof, trim, glass and wheels, explode the parts, roll the wheels and change print scale. It lists sizes, print-check results, print settings, assembly steps and STL downloads. A toy car configurator and print catalogue on a quiet warm-paper page.">
+<meta name="claude:search" content="Pocket Garage is an interactive showcase of seven 3D-printable low-poly toy cars, retro and cyber, built like die-cast toys with captive free-spinning wheels. Pick a car, orbit it in a 3D viewer, recolour the paint, roof, trim, glass and wheels, push on roof add-ons such as a cargo box or surfboard, explode the parts, roll the wheels and change print scale. It lists sizes, print-check results, print settings, assembly steps and STL downloads. A toy car configurator and print catalogue on a quiet warm-paper page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
 <style>
 :root{color-scheme:light;--y:#eeeae1;--ink:#1d2024;--paper:#faf8f3;--red:#8e2f2c;--mute:#6a665c}
@@ -21,14 +21,14 @@ header p{margin-top:8px;font-size:17px}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-#cars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 12px}
+#cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin:18px 0 12px}
 #cars button{min-height:56px;border:1px solid #1d202455;background:transparent;border-radius:10px;padding:8px 10px;text-align:left;line-height:1.15}
 #cars b{display:block;font-weight:700;font-size:17px}
 #cars span{font-size:13px}
 #cars button[aria-pressed=true]{background:var(--ink);color:var(--y)}
 .work{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:14px;align-items:stretch}
-#stage{position:relative;background:var(--paper);border:1px solid #1d202455;border-radius:14px;overflow:hidden;min-height:340px;aspect-ratio:16/11}
-#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#stage{position:relative;background:var(--paper);border:1px solid #1d202455;border-radius:14px;overflow:hidden;min-height:380px}
+#stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
 #load{position:absolute;inset:auto 0 12px 0;text-align:center;font-size:14px;pointer-events:none}
 #tag{position:absolute;left:14px;top:12px;pointer-events:none}
 #tag b{display:block;font:700 22px/1.1 Archivo,system-ui,sans-serif}
@@ -72,14 +72,14 @@ li{margin-bottom:8px;max-width:64ch}
 .note{font-size:14px;color:var(--mute)}
 .ink .note{color:#cfc9b4}
 .scroll{overflow-x:auto}
-@media(max-width:860px){.work,.two{grid-template-columns:minmax(0,1fr)}#cars{grid-template-columns:repeat(2,minmax(0,1fr))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}#stage{aspect-ratio:4/3}}
+@media(max-width:860px){.work,.two{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}#stage{aspect-ratio:4/3}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #16181d22}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}}
 </style>
 </head>
 <body>
 <header class="band" style="padding-bottom:0"><div class="in">
   <h1>Pocket Garage</h1>
-  <p>Four printable toy cars built like die-cast: a body, a baseplate, and two one-piece wheelsets that spin freely and cannot come off. Pick one, paint it, pull it apart.</p>
+  <p>Seven printable toy cars built like die-cast: a body, a baseplate, and two one-piece wheelsets that spin freely and cannot come off. Pick one, paint it, add a roof part, pull it apart.</p>
 </div></header>
 
 <section class="band" style="padding-top:0"><div class="in">
@@ -98,6 +98,10 @@ li{margin-bottom:8px;max-width:64ch}
     <div id="panel">
       <h2>Paint shop</h2>
       <div id="slots"></div>
+      <div>
+        <label>Add-on <span id="addnote" style="font-weight:400"></span></label>
+        <div class="row" id="addons" role="group" aria-label="Roof add-on" style="margin-top:6px"></div>
+      </div>
       <div class="row" role="group" aria-label="Finish">
         <button class="pill" data-finish="gloss">Gloss</button>
         <button class="pill" data-finish="satin">Satin</button>
@@ -160,6 +164,7 @@ li{margin-bottom:8px;max-width:64ch}
       <li><b>Body:</b> flat on its underside, 0.2 mm layers, 3 walls, 15 to 20% infill. No supports.</li>
       <li><b>Wheelsets:</b> standing on one wheel, 4 walls and 40% infill so the axle is nearly solid. PETG rolls quieter and wears longer than PLA.</li>
       <li><b>Baseplate:</b> flat side down, pegs up.</li>
+      <li><b>Add-ons:</b> socket side down, except the surfboard, which prints flat side down. No supports.</li>
       <li>Windows, lights and stripes are 0.7 mm recesses with sloped edges: fill them with paint, or swap filament for the last layers.</li>
     </ol>
   </div>
@@ -170,6 +175,7 @@ li{margin-bottom:8px;max-width:64ch}
       <li>Put a drop of glue on the four pegs and press the baseplate home.</li>
       <li>Drive one M3 × 8 self-tapping screw through the centre hole. The wheelsets are now captive.</li>
       <li>Flick a wheel: it should coast. If it drags, your printer over-extrudes; print the wheelsets at 98% across the axle.</li>
+      <li>Add-ons push straight down onto the roof post and pull straight off. They are sized for hands of five and up.</li>
     </ol>
     <p class="note">Loose wheelsets and baseplates are small parts. An adult should assemble the car and check the baseplate is fixed before a child plays with it.</p>
   </div>

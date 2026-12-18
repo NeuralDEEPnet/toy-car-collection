@@ -5,7 +5,7 @@ Raked stance on staggered wheels, canopy cabin, light blades and twin fins. A cy
 | | |
 | --- | --- |
 | Style | cyber |
-| Size | 100 × 50 × 37.0 mm |
+| Size | 100 × 50 × 39.7 mm |
 | Wheels | 18 mm / 22 mm hex-dish, captive one-piece wheelsets from [`shared/`](../../shared/) |
 | Parts | 4 printed pieces (body, baseplate, two wheelsets), plus one M3 × 8 screw. Nothing prints in place |
 | Status | print-checked |
@@ -19,13 +19,15 @@ Raked stance on staggered wheels, canopy cabin, light blades and twin fins. A cy
 
 Assembly: drop both wheelsets into the body's channels, glue the four pegs, press the baseplate on, and drive the screw through the centre hole.
 
+`exports/vektor-printplate.stl` has every part of this car arranged on one bed. The roof carries a low post for the push-on parts in [`shared/addons/`](../../shared/addons/).
+
 ## Print check
 
 Verdict **pass** on 2026-12-18, every part. Evidence is in [`print-check/`](print-check/).
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 100.0 × 47.6 × 30.8 | 1.80 mm | 0.86% | pass |
+| body | 1 | 100.0 × 47.6 × 34.3 | 1.80 mm | 0.86% | pass |
 | wheelset-r11 | 1 | 22.0 × 22.0 × 50.0 | 1.98 mm | 0.00% | pass |
 | wheelset-r9 | 1 | 18.0 × 18.0 × 50.0 | 1.62 mm | 0.00% | pass |
 | baseplate | 1 | 95.0 × 40.0 × 6.9 | 1.90 mm | 0.00% | pass |

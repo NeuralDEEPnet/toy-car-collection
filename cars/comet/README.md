@@ -5,7 +5,7 @@ Long hood, hood scoop, twin stripes and a fastback roof. Five-spoke wheels. A re
 | | |
 | --- | --- |
 | Style | retro |
-| Size | 98 × 48 × 38.6 mm |
+| Size | 98 × 48 × 42.1 mm |
 | Wheels | 20 mm five-spoke, captive one-piece wheelsets from [`shared/`](../../shared/) |
 | Parts | 4 printed pieces (body, baseplate, two wheelsets), plus one M3 × 8 screw. Nothing prints in place |
 | Status | print-checked |
@@ -19,13 +19,15 @@ Long hood, hood scoop, twin stripes and a fastback roof. Five-spoke wheels. A re
 
 Assembly: drop both wheelsets into the body's channels, glue the four pegs, press the baseplate on, and drive the screw through the centre hole.
 
+`exports/comet-printplate.stl` has every part of this car arranged on one bed. The roof carries a low post for the push-on parts in [`shared/addons/`](../../shared/addons/).
+
 ## Print check
 
 Verdict **pass** on 2026-12-18, every part. Evidence is in [`print-check/`](print-check/).
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 98.0 × 45.6 × 33.2 | 1.80 mm | 0.86% | pass |
+| body | 1 | 98.0 × 45.6 × 36.7 | 1.80 mm | 0.86% | pass |
 | wheelset | 2 | 20.0 × 20.0 × 48.0 | 2.40 mm | 0.00% | pass |
 | baseplate | 1 | 93.0 × 38.0 × 6.9 | 1.90 mm | 0.00% | pass |
 

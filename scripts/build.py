@@ -30,7 +30,7 @@ def main():
     for name in CARS:
         c = load(name).build()
         n, zb = c.name, c.zb
-        r = dict(L=c.L, W=c.W, zb=zb, axles=[], parts={}, files={})
+        r = dict(L=c.L, W=c.W, zb=zb, mount=c.mount, axles=[], parts={}, files={})
         # print-orientation STLs
         save(c.body.translate([0, 0, -zb]), f'{OUT}/stl/{n}_body.stl')
         save(c.plate.translate([0, 0, -(zb - PLATE_T)]), f'{OUT}/stl/{n}_baseplate.stl')
@@ -42,6 +42,15 @@ def main():
                 uniq[key] = tag
                 save(ws['mesh'].translate([0, 0, ws['len'] / 2]), f'{OUT}/stl/{n}_{tag}.stl')
             r['axles'].append(dict(x=ws['x'], R=ws['R'], len=round(ws['len'], 2), file=f'{n}_{uniq[key]}.stl'))
+        # everything for one car arranged on one bed, 6 mm apart
+        layout = [(f'{n}_body.stl', 0, 0), (f'{n}_baseplate.stl', 0, c.W + 6)]
+        plate_all = c.body.translate([0, 0, -zb]) + c.plate.translate([0, c.W + 6, -(zb - PLATE_T)])
+        for i, ws in enumerate(c.sets):
+            dx, dy = -c.L / 2 + ws['R'] + i * (2 * ws['R'] + 16), -c.W / 2 - 6 - ws['R']
+            plate_all += ws['mesh'].translate([dx, dy, ws['len'] / 2])
+            layout.append((r['axles'][i]['file'], dx, dy))
+        r['layout'] = layout
+        save(plate_all, f'{OUT}/stl/{n}_printplate.stl')
         # viewer pieces (assembled coordinates)
         paint = c.body ^ c.base
         for a in c.adds:

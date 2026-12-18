@@ -21,4 +21,5 @@ def build():
     c.engrave('accent', 'x', [rect(-18, 18, 22, 24)], -1)
     c.engrave('accent', 'z', ext_z([(42, 0), (26, 1.1), (12, 1.1), (12, -1.1), (26, -1.1)], 10, 60), d=0.6)  # hood spear
     c.engrave('accent', 'y', [rect(-13, 13, 13.8, 15.8)])                                      # side circuit line
+    c.mount = (-10, 36.2)
     return c.build('hex')

@@ -2,14 +2,14 @@
 
 3D-printable toy cars in low-poly retro and cyber styles, built to play like die-cast toys. Wheels spin freely, bodies survive being dropped, and nothing small can come off.
 
-The first four cars are modelled and pass the digital print check. None has been test-printed yet, so wheel clearances are still CAD values.
+Seven cars and four push-on add-on parts are modelled and pass the digital print check. Nothing has been test-printed yet, so wheel clearances are still CAD values.
 
 ## What is in here
 
 | Path | What lives there |
 | --- | --- |
 | [`cars/`](cars/) | One folder per car: parametric source, STL/3MF exports, renders, print check |
-| [`shared/`](shared/) | The wheel and axle system and the family constants every car uses |
+| [`shared/`](shared/) | The wheel and axle system, the family constants every car uses, and the [add-on parts](shared/addons/) |
 | [`app/`](app/) | The showcase app for the collection |
 | [`docs/`](docs/) | Design rules, print settings, and the print check every car must pass |
 
@@ -29,8 +29,11 @@ Every car in the collection follows the same rules, so they look and play like o
 | --- | --- | --- |
 | [Comet](cars/comet/) | retro fastback coupe | `print-checked` |
 | [Pebble](cars/pebble/) | retro microbus | `print-checked` |
+| [Mesa](cars/mesa/) | retro pickup | `print-checked` |
+| [Dart](cars/dart/) | retro wedge sports car | `print-checked` |
 | [Vektor](cars/vektor/) | cyber wedge racer | `print-checked` |
 | [Hexa](cars/hexa/) | cyber rover | `print-checked` |
+| [Pod](cars/pod/) | cyber shuttle | `print-checked` |
 
 Status is one of `concept`, `modelled`, `print-checked`, or `printed`. The meaning of each is in [`docs/print-check.md`](docs/print-check.md).
 

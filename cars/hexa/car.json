@@ -7,7 +7,7 @@
   "dimensions_mm": {
     "length": 96.0,
     "width": 52.0,
-    "height": 48.2
+    "height": 51.7
   },
   "wheels": {
     "wheel": "26 mm hex-dish",
@@ -100,5 +100,12 @@
       "part": "plate",
       "hex": "#2a2a2d"
     }
-  ]
+  ],
+  "kind": "Rover",
+  "print_plate": "exports/hexa-printplate.stl",
+  "addon_mount": {
+    "x_mm": -11,
+    "roof_z_mm": 48.2,
+    "note": "Roof post for shared/addons. Fit is untested."
+  }
 }

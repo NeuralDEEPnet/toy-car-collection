@@ -9,6 +9,7 @@ The showcase is a plain static page: `index.html`, `app.js`, and generated data.
 | `index.html`, `app.js` | The page and viewer, three.js r128 from a CDN, no build step |
 | `data.js` | Generated from each `cars/<name>/car.json` and its print-check evidence |
 | `models/<car>.json` | Generated: every mesh of a car as base64 binary STL |
+| `models/addons.json` | Generated: the add-on parts, kept in their own pack and their own `window.ADDONS` list so they can be gated separately later |
 
 Regenerate the data after changing a car:
 

@@ -1,0 +1,77 @@
+{
+  "note": "Add-on catalogue, kept apart from the cars so it can be offered separately. price is null until pricing exists. Every add-on fits every car through the shared roof post.",
+  "addons": [
+    {
+      "id": "cargo",
+      "name": "Cargo box",
+      "summary": "Aero roof box for long trips.",
+      "file": "exports/addon-cargo.stl",
+      "size_mm": [
+        50.0,
+        34.0,
+        11.5
+      ],
+      "prints": "socket down",
+      "print_check": "pass",
+      "wall_min_mm": 1.0,
+      "overhang_pct": 0.77,
+      "tier": "add-on",
+      "price": null,
+      "fit_tested": false
+    },
+    {
+      "id": "rack",
+      "name": "Roof deck",
+      "summary": "Slatted roof deck.",
+      "file": "exports/addon-rack.stl",
+      "size_mm": [
+        46.0,
+        34.0,
+        9.6
+      ],
+      "prints": "socket down",
+      "print_check": "pass",
+      "wall_min_mm": 1.0,
+      "overhang_pct": 0.71,
+      "tier": "add-on",
+      "price": null,
+      "fit_tested": false
+    },
+    {
+      "id": "lights",
+      "name": "Rally lights",
+      "summary": "Four-lamp light pod for night stages.",
+      "file": "exports/addon-lights.stl",
+      "size_mm": [
+        34.0,
+        44.0,
+        13.0
+      ],
+      "prints": "socket down",
+      "print_check": "pass",
+      "wall_min_mm": 1.0,
+      "overhang_pct": 0.9,
+      "tier": "add-on",
+      "price": null,
+      "fit_tested": false
+    },
+    {
+      "id": "surf",
+      "name": "Surfboard",
+      "summary": "A longboard for the beach run.",
+      "file": "exports/addon-surf.stl",
+      "size_mm": [
+        71.0,
+        20.0,
+        8.2
+      ],
+      "prints": "upside down",
+      "print_check": "pass",
+      "wall_min_mm": 1.0,
+      "overhang_pct": 0.0,
+      "tier": "add-on",
+      "price": null,
+      "fit_tested": false
+    }
+  ]
+}

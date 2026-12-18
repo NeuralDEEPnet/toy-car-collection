@@ -18,6 +18,6 @@ def build():
     c.engrave('glass', 'x', [symq((15.5, 37), (14, 44))], -1)
     c.engrave('accent', 'x', [rect(y, y + 3.4, 25.4, 28.2) for y in (-14.2, -8.6, 5.2, 10.8)], 1)    # quad lamps
     c.engrave('accent', 'x', [rect(-17, 17, 26.2, 28.2)], -1)
-    c.engrave('accent', 'z', box(-15.5, -6.5, -6, 6, 40, 60), d=0.6)                         # roof panel
     c.engrave('accent', 'y', [[(-9, 27.6), (9, 27.6), (7.4, 29.8), (-7.4, 29.8)]])
+    c.mount = (-11, 48.2)
     return c.build('hex')

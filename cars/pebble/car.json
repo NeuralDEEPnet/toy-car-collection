@@ -7,7 +7,7 @@
   "dimensions_mm": {
     "length": 92.0,
     "width": 48.0,
-    "height": 47.5
+    "height": 51.0
   },
   "wheels": {
     "wheel": "20 mm five-spoke",
@@ -100,5 +100,12 @@
       "part": "plate",
       "hex": "#2a2a2d"
     }
-  ]
+  ],
+  "kind": "Microbus",
+  "print_plate": "exports/pebble-printplate.stl",
+  "addon_mount": {
+    "x_mm": -4,
+    "roof_z_mm": 47.5,
+    "note": "Roof post for shared/addons. Fit is untested."
+  }
 }

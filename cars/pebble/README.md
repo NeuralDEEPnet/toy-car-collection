@@ -5,7 +5,7 @@ One-box bus with a split windscreen, V nose panel and a two-tone roof. A retro m
 | | |
 | --- | --- |
 | Style | retro |
-| Size | 92 × 48 × 47.5 mm |
+| Size | 92 × 48 × 51.0 mm |
 | Wheels | 20 mm five-spoke, captive one-piece wheelsets from [`shared/`](../../shared/) |
 | Parts | 4 printed pieces (body, baseplate, two wheelsets), plus one M3 × 8 screw. Nothing prints in place |
 | Status | print-checked |
@@ -19,13 +19,15 @@ One-box bus with a split windscreen, V nose panel and a two-tone roof. A retro m
 
 Assembly: drop both wheelsets into the body's channels, glue the four pegs, press the baseplate on, and drive the screw through the centre hole.
 
+`exports/pebble-printplate.stl` has every part of this car arranged on one bed. The roof carries a low post for the push-on parts in [`shared/addons/`](../../shared/addons/).
+
 ## Print check
 
 Verdict **pass** on 2026-12-18, every part. Evidence is in [`print-check/`](print-check/).
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 92.0 × 45.6 × 42.1 | 1.80 mm | 0.75% | pass |
+| body | 1 | 92.0 × 45.6 × 45.6 | 1.80 mm | 0.75% | pass |
 | wheelset | 2 | 20.0 × 20.0 × 48.0 | 2.40 mm | 0.00% | pass |
 | baseplate | 1 | 87.0 × 38.0 × 6.9 | 1.90 mm | 0.00% | pass |
 

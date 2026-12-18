@@ -7,7 +7,7 @@
   "dimensions_mm": {
     "length": 98.0,
     "width": 48.0,
-    "height": 38.6
+    "height": 42.1
   },
   "wheels": {
     "wheel": "20 mm five-spoke",
@@ -100,5 +100,12 @@
       "part": "plate",
       "hex": "#2a2a2d"
     }
-  ]
+  ],
+  "kind": "Fastback coupe",
+  "print_plate": "exports/comet-printplate.stl",
+  "addon_mount": {
+    "x_mm": -11.5,
+    "roof_z_mm": 38.6,
+    "note": "Roof post for shared/addons. Fit is untested."
+  }
 }

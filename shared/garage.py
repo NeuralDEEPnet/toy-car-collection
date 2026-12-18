@@ -72,6 +72,37 @@ def arch(rc):                    # wheel arch outline around (0,0): true arc, 42
     return right + [(-x, z) for x, z in reversed(right)]
 
 
+# roof mount for add-on parts: one low post on every roof, one socket in every add-on
+POST_L, POST_W, POST_H = 12.0, 7.0, 3.5     # post footprint and height
+SOCKET_GAP = 0.2                             # clearance per side, post <-> socket (untested)
+SOCKET_RIB = 0.3                             # crush ribs stand this far into the socket, so the fit is a light press
+SOCKET_DEPTH = 3.9
+
+
+def mount_post(x, z):
+    a, b, t = POST_L / 2, POST_W / 2, 0.8
+    return M.hull_points([(x + sx * a, sy * b, z - 1) for sx in (1, -1) for sy in (1, -1)] +
+                         [(x + sx * a, sy * b, z + POST_H - t) for sx in (1, -1) for sy in (1, -1)] +
+                         [(x + sx * (a - t), sy * (b - t), z + POST_H) for sx in (1, -1) for sy in (1, -1)])
+
+
+def mount_socket(open_up=False):
+    """Negative of the post, centred on the origin, floor at z=0. Subtract it from an add-on.
+
+    open_up=False: the add-on prints socket-down, so the ceiling is chamfered to bridge cleanly.
+    open_up=True: the add-on prints upside down and the socket is a plain open pocket.
+    """
+    a, b, h = POST_L / 2 + SOCKET_GAP, POST_W / 2 + SOCKET_GAP, SOCKET_DEPTH
+    if open_up:
+        cav = box(-a, a, -b, b, -0.01, h)
+    else:
+        cav = ext_x([(-b, -0.01), (b, -0.01), (b, h), (b - 2.2, h + 2.6), (-b + 2.2, h + 2.6), (-b, h)], -a, a)
+    for sx in (-3.2, 3.2):
+        for sy in (1, -1):
+            cav -= box(sx - 0.5, sx + 0.5, sy * b - (SOCKET_RIB if sy > 0 else 0), sy * b + (SOCKET_RIB if sy < 0 else 0), -1, h + 3)
+    return cav
+
+
 LIP_W, LIP_H = 1.8, 0.8          # fender lip: width round the arch, height proud of the body side
 
 
@@ -190,6 +221,8 @@ class Car:
         s.base = s.top = None
         s.glass, s.accent = [], []
         s.adds = []
+        s.mount = None               # (x, roof z) of the add-on post
+        s.cuts = []                  # solids removed from the body before details (a pickup bed, a vent)
 
     def engrave(s, group, axis, shapes, sign=0, d=0.7):
         getattr(s, group).append((axis, shapes, sign, d))
@@ -198,6 +231,12 @@ class Car:
         solid = s.base + s.top if s.top is not None else s.base
         for a in s.adds:
             solid += a
+        for cut in s.cuts:
+            solid -= cut
+        if s.mount:
+            post = mount_post(*s.mount)
+            solid += post
+            s.adds.append(post)
         W, zb = s.W, s.zb
         # fender lips: a low rim round each arch that follows the body silhouette
         reach = solid + solid.translate([0, LIP_H, 0]) + solid.translate([0, -LIP_H, 0])
@@ -226,6 +265,9 @@ class Car:
             for axis, shapes, sign, d in getattr(s, g):
                 if axis == 'z':
                     pieces = [band(solid, 'z', d) ^ shapes]
+                    if s.mount:                       # keep roof graphics clear of the add-on post
+                        mx = s.mount[0]
+                        pieces = [p - box(mx - POST_L / 2 - 1.2, mx + POST_L / 2 + 1.2, -POST_W / 2 - 1.2, POST_W / 2 + 1.2, -300, 300) for p in pieces]
                 else:
                     pieces = [pocket(solid, axis, sg, pts, d) for pts in shapes for sg in ((1, -1) if sign == 0 else (sign,))]
                 for piece in pieces:

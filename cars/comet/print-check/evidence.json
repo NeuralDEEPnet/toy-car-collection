@@ -9,15 +9,15 @@
   "comet-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-18T22:59:54+00:00",
+   "generatedAt": "2026-12-18T23:10:40+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
     {
      "name": "comet-body.stl",
      "format": "STL",
-     "bytes": 129184,
-     "sha256": "a1ba799276a4f7455ba7c7749ab1be538657168971b95f872f9e4a1ee629c3a3",
+     "bytes": 131984,
+     "sha256": "26a42198221d620b3beeaff094bb701ced39ce384747b5cde79ac20b4e28e66f",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -62,7 +62,7 @@
      "dims_mm": [
       98.0,
       45.6,
-      33.2
+      36.7
      ],
      "fits_as_placed": true,
      "fits_with_up_axis": "+X"
@@ -72,25 +72,25 @@
     "bbox_mm": [
      98.0,
      45.6,
-     33.2
+     36.7
     ],
-    "volume_mm3": 89089.0,
-    "surface_mm2": 16952.7,
-    "mass_g": 113.1,
+    "volume_mm3": 89399.2,
+    "surface_mm2": 17036.1,
+    "mass_g": 113.5,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
    "parts": [
     {
      "name": "comet-body.stl",
-     "triangles": 2582,
+     "triangles": 2638,
      "bbox_mm": [
       98.0,
       45.6,
-      33.2
+      36.7
      ],
-     "volume_mm3": 89089.0,
-     "area_mm2": 16952.7,
+     "volume_mm3": 89399.2,
+     "area_mm2": 17036.1,
      "shells": 1,
      "open_edges": 0,
      "nonmanifold_edges": 0,
@@ -107,7 +107,7 @@
   "comet-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-18T22:59:54+00:00",
+   "generatedAt": "2026-12-18T23:10:41+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
@@ -205,7 +205,7 @@
   "comet-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-18T22:59:54+00:00",
+   "generatedAt": "2026-12-18T23:10:39+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [

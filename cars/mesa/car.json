@@ -1,0 +1,111 @@
+{
+  "name": "Mesa",
+  "slug": "mesa",
+  "style": "retro",
+  "status": "print-checked",
+  "summary": "Square-shouldered pickup with an open load bed that carries small cargo. Five-spoke wheels.",
+  "dimensions_mm": {
+    "length": 98.0,
+    "width": 48.0,
+    "height": 44.5
+  },
+  "wheels": {
+    "wheel": "20 mm five-spoke",
+    "axle": "captive one-piece wheelset, 6 mm axle (shared/garage.py)"
+  },
+  "axles": [
+    {
+      "x_mm": 29,
+      "wheel_radius_mm": 10,
+      "wheelset_length_mm": 48.0
+    },
+    {
+      "x_mm": -29,
+      "wheel_radius_mm": 10,
+      "wheelset_length_mm": 48.0
+    }
+  ],
+  "parts": [
+    {
+      "name": "body",
+      "file": "exports/mesa-body.stl",
+      "file_3mf": "exports/mesa-body.3mf",
+      "print_in_place": false,
+      "quantity": 1
+    },
+    {
+      "name": "wheelset",
+      "file": "exports/mesa-wheelset.stl",
+      "file_3mf": "exports/mesa-wheelset.3mf",
+      "print_in_place": false,
+      "quantity": 2
+    },
+    {
+      "name": "baseplate",
+      "file": "exports/mesa-baseplate.stl",
+      "file_3mf": "exports/mesa-baseplate.3mf",
+      "print_in_place": false,
+      "quantity": 1
+    }
+  ],
+  "hardware": [
+    "1 x M3 x 8 self-tapping screw",
+    "glue for the four baseplate pegs"
+  ],
+  "print_settings": {
+    "material": "PETG or PLA",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "infill_percent": 15,
+    "supports": false,
+    "notes": "Body flat on its underside. Wheelsets stand on one wheel with 4 walls and 40% infill. Baseplate flat side down."
+  },
+  "print_check": {
+    "verdict": "pass",
+    "date": "2026-12-18",
+    "evidence": "print-check/evidence.json"
+  },
+  "physical_test": {
+    "printed": false,
+    "wheels_spin": null,
+    "notes": "Not printed yet. The 0.35 mm axle clearance is an untested CAD value."
+  },
+  "colours": [
+    {
+      "part": "paint",
+      "hex": "#b5763f"
+    },
+    {
+      "part": "top",
+      "hex": "#b5763f"
+    },
+    {
+      "part": "accent",
+      "hex": "#ece5d6"
+    },
+    {
+      "part": "glass",
+      "hex": "#1b242b"
+    },
+    {
+      "part": "hub",
+      "hex": "#c9c7c1"
+    },
+    {
+      "part": "tire",
+      "hex": "#1f1f21"
+    },
+    {
+      "part": "plate",
+      "hex": "#2a2a2d"
+    }
+  ],
+  "kind": "Pickup",
+  "print_plate": "exports/mesa-printplate.stl",
+  "addon_mount": {
+    "x_mm": -1.5,
+    "roof_z_mm": 41,
+    "note": "Roof post for shared/addons. Fit is untested."
+  }
+}

@@ -1,0 +1,304 @@
+{
+ "spec": "3DJ Design Evidence Pack v1",
+ "note": "One evidence pack per part, inspected in print orientation. Assembly clearance was measured on the CAD assembly by scripts/build.py.",
+ "assembly": {
+  "min_gap_wheelset_to_body_mm": 0.35,
+  "interference_mm3": 0.0
+ },
+ "parts": {
+  "mesa-body": {
+   "spec": "3DJ Design Evidence Pack v1",
+   "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
+   "generatedAt": "2026-12-18T23:10:44+00:00",
+   "provenance": "asset-inspection",
+   "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
+   "files": [
+    {
+     "name": "mesa-body.stl",
+     "format": "STL",
+     "bytes": 116284,
+     "sha256": "a3232ac821899025c9a04d36fb1bc53cd3f7bba7f2fce66bd174a5e10856a431",
+     "source": "file",
+     "read_as": {
+      "units": "mm",
+      "up": "z"
+     }
+    }
+   ],
+   "units": "mm",
+   "orientation": "Z-up, as placed in the file (after up-axis conversion)",
+   "scope": "whole model",
+   "gates": {
+    "watertight": {
+     "status": "ok",
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "inconsistent_edges": 0,
+     "failing_parts": [],
+     "rule": "every edge shared by exactly 2 triangles"
+    },
+    "wall": {
+     "status": "ok",
+     "min_mm": 1.108,
+     "p5_mm": 3.316,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.14,
+     "nozzle_safe_mm": 0.8,
+     "recommended_mm": 1.2
+    },
+    "overhang": {
+     "status": "ok",
+     "area_pct": 0.83,
+     "limit_deg": 45,
+     "suggested_up_axis": null
+    },
+    "bed": {
+     "status": "ok",
+     "envelope_mm": [
+      220,
+      220,
+      250
+     ],
+     "dims_mm": [
+      98.0,
+      45.6,
+      39.1
+     ],
+     "fits_as_placed": true,
+     "fits_with_up_axis": "+X"
+    }
+   },
+   "totals": {
+    "bbox_mm": [
+     98.0,
+     45.6,
+     39.1
+    ],
+    "volume_mm3": 87552.8,
+    "surface_mm2": 18025.9,
+    "mass_g": 111.2,
+    "mass_material": "PETG",
+    "density_g_cm3": 1.27
+   },
+   "parts": [
+    {
+     "name": "mesa-body.stl",
+     "triangles": 2324,
+     "bbox_mm": [
+      98.0,
+      45.6,
+      39.1
+     ],
+     "volume_mm3": 87552.8,
+     "area_mm2": 18025.9,
+     "shells": 1,
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "inverted_normals": false,
+     "overhang_pct": 0.83,
+     "wall_min_mm": 1.108,
+     "wall_p5_mm": 3.316,
+     "cmf": null
+    }
+   ],
+   "warnings": [],
+   "verdict": "pass"
+  },
+  "mesa-wheelset": {
+   "spec": "3DJ Design Evidence Pack v1",
+   "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
+   "generatedAt": "2026-12-18T23:10:45+00:00",
+   "provenance": "asset-inspection",
+   "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
+   "files": [
+    {
+     "name": "mesa-wheelset.stl",
+     "format": "STL",
+     "bytes": 72284,
+     "sha256": "b47599ebe47469edb53f8036f65948f45752568ba14983ca5850c6dc9da332f5",
+     "source": "file",
+     "read_as": {
+      "units": "mm",
+      "up": "z"
+     }
+    }
+   ],
+   "units": "mm",
+   "orientation": "Z-up, as placed in the file (after up-axis conversion)",
+   "scope": "whole model",
+   "gates": {
+    "watertight": {
+     "status": "ok",
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "inconsistent_edges": 0,
+     "failing_parts": [],
+     "rule": "every edge shared by exactly 2 triangles"
+    },
+    "wall": {
+     "status": "ok",
+     "min_mm": 2.4,
+     "p5_mm": 4.603,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.0,
+     "nozzle_safe_mm": 0.8,
+     "recommended_mm": 1.2
+    },
+    "overhang": {
+     "status": "ok",
+     "area_pct": 0.0,
+     "limit_deg": 45,
+     "suggested_up_axis": null
+    },
+    "bed": {
+     "status": "ok",
+     "envelope_mm": [
+      220,
+      220,
+      250
+     ],
+     "dims_mm": [
+      20.0,
+      20.0,
+      48.0
+     ],
+     "fits_as_placed": true,
+     "fits_with_up_axis": "+X"
+    }
+   },
+   "totals": {
+    "bbox_mm": [
+     20.0,
+     20.0,
+     48.0
+    ],
+    "volume_mm3": 7303.0,
+    "surface_mm2": 2843.1,
+    "mass_g": 9.3,
+    "mass_material": "PETG",
+    "density_g_cm3": 1.27
+   },
+   "parts": [
+    {
+     "name": "mesa-wheelset.stl",
+     "triangles": 1444,
+     "bbox_mm": [
+      20.0,
+      20.0,
+      48.0
+     ],
+     "volume_mm3": 7303.0,
+     "area_mm2": 2843.1,
+     "shells": 1,
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "inverted_normals": false,
+     "overhang_pct": 0.0,
+     "wall_min_mm": 2.4,
+     "wall_p5_mm": 4.603,
+     "cmf": null
+    }
+   ],
+   "warnings": [],
+   "verdict": "pass"
+  },
+  "mesa-baseplate": {
+   "spec": "3DJ Design Evidence Pack v1",
+   "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
+   "generatedAt": "2026-12-18T23:10:44+00:00",
+   "provenance": "asset-inspection",
+   "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
+   "files": [
+    {
+     "name": "mesa-baseplate.stl",
+     "format": "STL",
+     "bytes": 40084,
+     "sha256": "a3d4eedcfdb3fce13a1f6459d208e217a2ba243d56c0ee781818b13a9bdf6ea7",
+     "source": "file",
+     "read_as": {
+      "units": "mm",
+      "up": "z"
+     }
+    }
+   ],
+   "units": "mm",
+   "orientation": "Z-up, as placed in the file (after up-axis conversion)",
+   "scope": "whole model",
+   "gates": {
+    "watertight": {
+     "status": "ok",
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "inconsistent_edges": 0,
+     "failing_parts": [],
+     "rule": "every edge shared by exactly 2 triangles"
+    },
+    "wall": {
+     "status": "ok",
+     "min_mm": 1.903,
+     "p5_mm": 2.4,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.0,
+     "nozzle_safe_mm": 0.8,
+     "recommended_mm": 1.2
+    },
+    "overhang": {
+     "status": "ok",
+     "area_pct": 0.0,
+     "limit_deg": 45,
+     "suggested_up_axis": null
+    },
+    "bed": {
+     "status": "ok",
+     "envelope_mm": [
+      220,
+      220,
+      250
+     ],
+     "dims_mm": [
+      93.0,
+      38.0,
+      6.9
+     ],
+     "fits_as_placed": true,
+     "fits_with_up_axis": "+X"
+    }
+   },
+   "totals": {
+    "bbox_mm": [
+     93.0,
+     38.0,
+     6.9
+    ],
+    "volume_mm3": 5327.3,
+    "surface_mm2": 5066.7,
+    "mass_g": 6.8,
+    "mass_material": "PETG",
+    "density_g_cm3": 1.27
+   },
+   "parts": [
+    {
+     "name": "mesa-baseplate.stl",
+     "triangles": 800,
+     "bbox_mm": [
+      93.0,
+      38.0,
+      6.9
+     ],
+     "volume_mm3": 5327.3,
+     "area_mm2": 5066.7,
+     "shells": 1,
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "inverted_normals": false,
+     "overhang_pct": 0.0,
+     "wall_min_mm": 1.903,
+     "wall_p5_mm": 2.4,
+     "cmf": null
+    }
+   ],
+   "warnings": [],
+   "verdict": "pass"
+  }
+ }
+}

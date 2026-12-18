@@ -7,7 +7,7 @@
   "dimensions_mm": {
     "length": 100.0,
     "width": 50.0,
-    "height": 36.2
+    "height": 39.7
   },
   "wheels": {
     "wheel": "18 mm / 22 mm hex-dish",
@@ -107,5 +107,12 @@
       "part": "plate",
       "hex": "#202024"
     }
-  ]
+  ],
+  "kind": "Wedge racer",
+  "print_plate": "exports/vektor-printplate.stl",
+  "addon_mount": {
+    "x_mm": -10,
+    "roof_z_mm": 36.2,
+    "note": "Roof post for shared/addons. Fit is untested."
+  }
 }

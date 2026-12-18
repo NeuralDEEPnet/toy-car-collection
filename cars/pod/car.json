@@ -1,0 +1,111 @@
+{
+  "name": "Pod",
+  "slug": "pod",
+  "style": "cyber",
+  "status": "print-checked",
+  "summary": "One-box city shuttle with wraparound glass, a two-tone waist and hex-dish wheels.",
+  "dimensions_mm": {
+    "length": 94.0,
+    "width": 50.0,
+    "height": 47.5
+  },
+  "wheels": {
+    "wheel": "20 mm hex-dish",
+    "axle": "captive one-piece wheelset, 6 mm axle (shared/garage.py)"
+  },
+  "axles": [
+    {
+      "x_mm": 28,
+      "wheel_radius_mm": 10,
+      "wheelset_length_mm": 50.0
+    },
+    {
+      "x_mm": -28,
+      "wheel_radius_mm": 10,
+      "wheelset_length_mm": 50.0
+    }
+  ],
+  "parts": [
+    {
+      "name": "body",
+      "file": "exports/pod-body.stl",
+      "file_3mf": "exports/pod-body.3mf",
+      "print_in_place": false,
+      "quantity": 1
+    },
+    {
+      "name": "wheelset",
+      "file": "exports/pod-wheelset.stl",
+      "file_3mf": "exports/pod-wheelset.3mf",
+      "print_in_place": false,
+      "quantity": 2
+    },
+    {
+      "name": "baseplate",
+      "file": "exports/pod-baseplate.stl",
+      "file_3mf": "exports/pod-baseplate.3mf",
+      "print_in_place": false,
+      "quantity": 1
+    }
+  ],
+  "hardware": [
+    "1 x M3 x 8 self-tapping screw",
+    "glue for the four baseplate pegs"
+  ],
+  "print_settings": {
+    "material": "PETG or PLA",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "infill_percent": 15,
+    "supports": false,
+    "notes": "Body flat on its underside. Wheelsets stand on one wheel with 4 walls and 40% infill. Baseplate flat side down."
+  },
+  "print_check": {
+    "verdict": "pass",
+    "date": "2026-12-18",
+    "evidence": "print-check/evidence.json"
+  },
+  "physical_test": {
+    "printed": false,
+    "wheels_spin": null,
+    "notes": "Not printed yet. The 0.35 mm axle clearance is an untested CAD value."
+  },
+  "colours": [
+    {
+      "part": "paint",
+      "hex": "#3f5f7a"
+    },
+    {
+      "part": "top",
+      "hex": "#dedad1"
+    },
+    {
+      "part": "accent",
+      "hex": "#a9d6dc"
+    },
+    {
+      "part": "glass",
+      "hex": "#11181c"
+    },
+    {
+      "part": "hub",
+      "hex": "#8d939c"
+    },
+    {
+      "part": "tire",
+      "hex": "#19191c"
+    },
+    {
+      "part": "plate",
+      "hex": "#202024"
+    }
+  ],
+  "kind": "Shuttle",
+  "print_plate": "exports/pod-printplate.stl",
+  "addon_mount": {
+    "x_mm": -6,
+    "roof_z_mm": 44,
+    "note": "Roof post for shared/addons. Fit is untested."
+  }
+}

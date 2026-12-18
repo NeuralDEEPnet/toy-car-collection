@@ -5,7 +5,7 @@ Tall angular rover on 26 mm hex-dish wheels with a roof pod and quad lamps. A cy
 | | |
 | --- | --- |
 | Style | cyber |
-| Size | 96 × 52 × 48.2 mm |
+| Size | 96 × 52 × 51.7 mm |
 | Wheels | 26 mm hex-dish, captive one-piece wheelsets from [`shared/`](../../shared/) |
 | Parts | 4 printed pieces (body, baseplate, two wheelsets), plus one M3 × 8 screw. Nothing prints in place |
 | Status | print-checked |
@@ -19,13 +19,15 @@ Tall angular rover on 26 mm hex-dish wheels with a roof pod and quad lamps. A cy
 
 Assembly: drop both wheelsets into the body's channels, glue the four pegs, press the baseplate on, and drive the screw through the centre hole.
 
+`exports/hexa-printplate.stl` has every part of this car arranged on one bed. The roof carries a low post for the push-on parts in [`shared/addons/`](../../shared/addons/).
+
 ## Print check
 
 Verdict **pass** on 2026-12-18, every part. Evidence is in [`print-check/`](print-check/).
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 96.0 × 49.6 × 39.8 | 1.67 mm | 0.90% | pass |
+| body | 1 | 96.0 × 49.6 × 43.3 | 1.67 mm | 0.90% | pass |
 | wheelset | 2 | 26.0 × 26.0 × 52.0 | 2.34 mm | 0.00% | pass |
 | baseplate | 1 | 89.1 × 42.0 × 6.9 | 1.90 mm | 0.00% | pass |
 

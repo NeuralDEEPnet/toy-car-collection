@@ -20,7 +20,7 @@ M, CS = m3.Manifold, m3.CrossSection
 # ---- fit constants (FDM, 0.4 mm nozzle) ----
 AXLE_R = 3.0          # 6 mm printed axle
 BEARING_GAP = 0.35    # radial clearance axle <-> channel
-ARCH_GAP = 1.5        # radial clearance tyre <-> arch
+ARCH_GAP = 1.1        # radial clearance tyre <-> arch
 SIDE_GAP = 1.2        # axial clearance wheel <-> body
 PLATE_T = 2.4
 PEG_D, PEG_HOLE_D, PEG_H = 4.0, 4.15, 4.5
@@ -62,9 +62,17 @@ def box(x0, x1, y0, y1, z0, z1):
     return M.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, y0, z0])
 
 
-def arch(rc):                    # low-poly wheel arch outline around (0,0): 45 deg shoulders, short flat roof
-    top, s = rc * 1.30, rc * math.sqrt(2)
-    return [(-rc, -60), (rc, -60), (rc, rc * 0.4142), (s - top, top), (-(s - top), top), (-rc, rc * 0.4142)]
+def arch(rc):                    # wheel arch outline around (0,0): true arc, 42 deg tangent shoulders, short flat roof
+    th, f = math.radians(42), 0.16 * rc
+    top = (rc - f * math.cos(th)) / math.sin(th)
+    n = 7
+    k = rc / math.cos(th / (2 * n))          # circumscribed, so the chords never eat into the clearance
+    arc = [(rc, 0)] + [(k * math.cos(a), k * math.sin(a)) for a in np.linspace(th / (2 * n), th - th / (2 * n), n)]
+    right = [(rc, -60)] + arc + [(f, top)]
+    return right + [(-x, z) for x, z in reversed(right)]
+
+
+LIP_W, LIP_H = 1.8, 0.8          # fender lip: width round the arch, height proud of the body side
 
 
 def shift(pts, dx, dz):
@@ -144,7 +152,7 @@ def pocket(solid, axis, sg, pts, d):
     """Chamfered recess: walls lean ~51 deg so no face overhangs and no lip is thinner than the skin."""
     outer = poly(pts)
     while True:
-        inner = outer.offset(-1.25 * d, m3.JoinType.Miter)
+        inner = outer.offset(-1.25 * (d + 0.4), m3.JoinType.Miter)
         if not inner.is_empty():
             break
         d *= 0.7
@@ -191,6 +199,17 @@ class Car:
         for a in s.adds:
             solid += a
         W, zb = s.W, s.zb
+        # fender lips: a low rim round each arch that follows the body silhouette
+        reach = solid + solid.translate([0, LIP_H, 0]) + solid.translate([0, -LIP_H, 0])
+        lips = None
+        for xa, R in s.axles:
+            rc = R + ARCH_GAP
+            ring = poly(shift(arch(rc + LIP_W), xa, R)) - poly(shift(arch(rc), xa, R))
+            for y0, y1 in ((W / 2 - 1.5, W / 2 + LIP_H), (-W / 2 - LIP_H, -W / 2 + 1.5)):
+                lip = ring.extrude(y1 - y0).rotate([90, 0, 0]).translate([0, y1, 0]) ^ reach ^ box(-300, 300, -300, 300, zb, 300)
+                lips = lip if lips is None else lips + lip
+        solid += lips
+        s.adds.append(lips)
         # wheels
         sets, cav, ymin = [], None, 99
         for xa, R in s.axles:

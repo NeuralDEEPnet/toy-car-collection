@@ -7,13 +7,13 @@ window.GARAGE = [
   "kind": "Fastback coupe",
   "blurb": "Long hood, hood scoop, twin stripes and a fastback roof. Five-spoke wheels.",
   "colors": {
-   "paint": "#c8312b",
-   "top": "#c8312b",
-   "accent": "#f4efe2",
-   "glass": "#18222b",
-   "hub": "#d8d8d6",
-   "tire": "#1c1c1f",
-   "plate": "#2b2b30"
+   "paint": "#8e2f2c",
+   "top": "#8e2f2c",
+   "accent": "#ece5d6",
+   "glass": "#1b242b",
+   "hub": "#c9c7c1",
+   "tire": "#1f1f21",
+   "plate": "#2a2a2d"
   },
   "L": 98.0,
   "W": 48.0,
@@ -39,18 +39,18 @@ window.GARAGE = [
    {
     "file": "comet_body.stl",
     "qty": 1,
-    "bytes": 84084,
+    "bytes": 129184,
     "verdict": "pass",
     "dims": [
      98.0,
-     44.0,
+     45.6,
      33.2
     ],
-    "vol": 87.3,
-    "wall": 2.25,
+    "vol": 89.1,
+    "wall": 1.8,
     "overhang": 0.86,
     "watertight": true,
-    "sha": "5e84589814fd"
+    "sha": "a1ba799276a4"
    },
    {
     "file": "comet_wheelset.stl",
@@ -78,11 +78,11 @@ window.GARAGE = [
      38.0,
      6.9
     ],
-    "vol": 5.1,
+    "vol": 5.3,
     "wall": 1.903,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "6d2b1e01483a"
+    "sha": "a3d4eedcfdb3"
    }
   ],
   "view": [
@@ -99,13 +99,13 @@ window.GARAGE = [
   "kind": "Microbus",
   "blurb": "One-box bus with a split windscreen, V nose panel and a two-tone roof.",
   "colors": {
-   "paint": "#2f8ea3",
-   "top": "#f3ead6",
-   "accent": "#ffd76a",
-   "glass": "#18222b",
-   "hub": "#f3ead6",
-   "tire": "#1c1c1f",
-   "plate": "#2b2b30"
+   "paint": "#7fa39a",
+   "top": "#efe8d8",
+   "accent": "#e6c98a",
+   "glass": "#1b242b",
+   "hub": "#efe8d8",
+   "tire": "#1f1f21",
+   "plate": "#2a2a2d"
   },
   "L": 92.0,
   "W": 48.0,
@@ -131,18 +131,18 @@ window.GARAGE = [
    {
     "file": "pebble_body.stl",
     "qty": 1,
-    "bytes": 75184,
+    "bytes": 119284,
     "verdict": "pass",
     "dims": [
      92.0,
-     44.0,
+     45.6,
      42.1
     ],
-    "vol": 137.3,
-    "wall": 3.859,
-    "overhang": 1.18,
+    "vol": 139.3,
+    "wall": 1.8,
+    "overhang": 0.75,
     "watertight": true,
-    "sha": "c49efc07fe80"
+    "sha": "381d867e194e"
    },
    {
     "file": "pebble_wheelset.stl",
@@ -170,11 +170,11 @@ window.GARAGE = [
      38.0,
      6.9
     ],
-    "vol": 4.7,
+    "vol": 4.9,
     "wall": 1.903,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "96eda700191c"
+    "sha": "eac5a95e1d92"
    }
   ],
   "view": [
@@ -191,17 +191,17 @@ window.GARAGE = [
   "kind": "Wedge racer",
   "blurb": "Raked stance on staggered wheels, canopy cabin, light blades and twin fins.",
   "colors": {
-   "paint": "#343946",
-   "top": "#22252d",
-   "accent": "#19e3c8",
-   "glass": "#0b1216",
-   "hub": "#8b93a3",
-   "tire": "#16161a",
-   "plate": "#1d1d22"
+   "paint": "#3a3f49",
+   "top": "#2b2e35",
+   "accent": "#a9d6dc",
+   "glass": "#11181c",
+   "hub": "#8d939c",
+   "tire": "#19191c",
+   "plate": "#202024"
   },
   "L": 100.0,
   "W": 50.0,
-  "H": 37.0,
+  "H": 36.2,
   "zb": 5.4,
   "axles": [
    {
@@ -223,18 +223,18 @@ window.GARAGE = [
    {
     "file": "vektor_body.stl",
     "qty": 1,
-    "bytes": 72284,
+    "bytes": 117284,
     "verdict": "pass",
     "dims": [
      100.0,
-     46.0,
-     31.6
+     47.6,
+     30.8
     ],
-    "vol": 90.4,
-    "wall": 2.108,
-    "overhang": 1.21,
+    "vol": 91.9,
+    "wall": 1.8,
+    "overhang": 0.86,
     "watertight": true,
-    "sha": "0dcb02b72543"
+    "sha": "3eb0a5e28807"
    },
    {
     "file": "vektor_wheelset_r11.stl",
@@ -278,11 +278,11 @@ window.GARAGE = [
      40.0,
      6.9
     ],
-    "vol": 5.4,
+    "vol": 5.6,
     "wall": 1.903,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "c1ae123bdbd0"
+    "sha": "fc4d8cd8ada1"
    }
   ],
   "view": [
@@ -299,13 +299,13 @@ window.GARAGE = [
   "kind": "Rover",
   "blurb": "Tall angular rover on 26 mm hex-dish wheels with a roof pod and quad lamps.",
   "colors": {
-   "paint": "#e9e5dc",
-   "top": "#3b3e45",
-   "accent": "#ff6a2b",
-   "glass": "#10171c",
-   "hub": "#ff6a2b",
-   "tire": "#1c1c1f",
-   "plate": "#2b2b30"
+   "paint": "#dedad1",
+   "top": "#474a50",
+   "accent": "#cf7a45",
+   "glass": "#161d22",
+   "hub": "#8d939c",
+   "tire": "#1f1f21",
+   "plate": "#2a2a2d"
   },
   "L": 96.0,
   "W": 52.0,
@@ -331,18 +331,18 @@ window.GARAGE = [
    {
     "file": "hexa_body.stl",
     "qty": 1,
-    "bytes": 73084,
+    "bytes": 119684,
     "verdict": "pass",
     "dims": [
      96.0,
-     48.0,
+     49.6,
      39.8
     ],
-    "vol": 106.1,
-    "wall": 2.648,
-    "overhang": 0.93,
+    "vol": 108.1,
+    "wall": 1.667,
+    "overhang": 0.9,
     "watertight": true,
-    "sha": "965df2332f07"
+    "sha": "2696f06a6bdd"
    },
    {
     "file": "hexa_wheelset.stl",
@@ -370,11 +370,11 @@ window.GARAGE = [
      42.0,
      6.9
     ],
-    "vol": 4.3,
+    "vol": 4.5,
     "wall": 1.903,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "0364e6693358"
+    "sha": "62e15a2b7c99"
    }
   ],
   "view": [

@@ -74,31 +74,31 @@
   "colours": [
     {
       "part": "paint",
-      "hex": "#e9e5dc"
+      "hex": "#dedad1"
     },
     {
       "part": "top",
-      "hex": "#3b3e45"
+      "hex": "#474a50"
     },
     {
       "part": "accent",
-      "hex": "#ff6a2b"
+      "hex": "#cf7a45"
     },
     {
       "part": "glass",
-      "hex": "#10171c"
+      "hex": "#161d22"
     },
     {
       "part": "hub",
-      "hex": "#ff6a2b"
+      "hex": "#8d939c"
     },
     {
       "part": "tire",
-      "hex": "#1c1c1f"
+      "hex": "#1f1f21"
     },
     {
       "part": "plate",
-      "hex": "#2b2b30"
+      "hex": "#2a2a2d"
     }
   ]
 }

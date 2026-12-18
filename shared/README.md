@@ -21,7 +21,7 @@ A car is built like a die-cast toy: a **body**, a **baseplate**, and two **wheel
 | --- | --- | --- |
 | Axle diameter | 6.0 mm | CAD value |
 | Axle to channel, radial (`BEARING_GAP`) | 0.35 mm | **untested** |
-| Tyre to wheel arch, radial (`ARCH_GAP`) | 1.5 mm | **untested** |
+| Tyre to wheel arch, radial (`ARCH_GAP`) | 1.1 mm | **untested** |
 | Wheel to body, axial (`SIDE_GAP`) | 1.2 mm | **untested** |
 | Tread width (`TREAD`) | 8.0 mm | CAD value |
 | Wheel back cone (`CONE`) | 1.15 mm run per mm of radius, steeper than 45° so wheelsets print standing without supports | CAD value |
@@ -29,6 +29,8 @@ A car is built like a die-cast toy: a **body**, a **baseplate**, and two **wheel
 | Baseplate pegs | 4.0 mm peg in a 4.15 mm hole, 4.5 mm long, four per car | **untested** |
 | Fixing | one M3 × 8 self-tapping screw, 2.6 mm pilot, plus glue on the pegs | **untested** |
 | Wheel radii in use | 9, 10, 11 and 13 mm | CAD value |
+
+Wheel arches are a true arc with 42° tangent shoulders and a short flat roof, so they print without supports, and each has a fender lip 1.8 mm wide and 0.8 mm proud of the body side.
 
 Wheel flavours: `spoke` (retro five-spoke) and `hex` (cyber hex dish). Both are V-grooves so the face on the bed needs no support.
 

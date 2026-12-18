@@ -7,4 +7,4 @@
 | Overhang | PASS | 0.0% of area past 45° |
 | Build envelope | PASS | 87 × 38 × 6.9 mm in a 220 × 220 × 250 mm volume |
 
-Size 87 × 38 × 6.9 mm · volume 4.71 cm³ · ≈6.0 g of PETG (solid)
+Size 87 × 38 × 6.9 mm · volume 4.90 cm³ · ≈6.2 g of PETG (solid)

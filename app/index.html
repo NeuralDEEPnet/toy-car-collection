@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pocket Garage</title>
-<meta name="claude:search" content="Pocket Garage is an interactive showcase of four 3D-printable low-poly toy cars, two retro and two cyber, built like die-cast toys with captive free-spinning wheels. Pick a car, orbit it in a 3D viewer, recolour the paint, roof, trim, glass and wheels, explode the parts, roll the wheels and change print scale. It lists sizes, print-check results, print settings, assembly steps and STL downloads. A toy car configurator and print catalogue on a bright yellow card.">
+<meta name="claude:search" content="Pocket Garage is an interactive showcase of four 3D-printable low-poly toy cars, two retro and two cyber, built like die-cast toys with captive free-spinning wheels. Pick a car, orbit it in a 3D viewer, recolour the paint, roof, trim, glass and wheels, explode the parts, roll the wheels and change print scale. It lists sizes, print-check results, print settings, assembly steps and STL downloads. A toy car configurator and print catalogue on a quiet warm-paper page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
 <style>
-:root{color-scheme:light;--y:#ffd231;--y2:#f5c000;--ink:#16181d;--paper:#fffdf5;--red:#e0342b;--mute:#5a5440}
+:root{color-scheme:light;--y:#eeeae1;--ink:#1d2024;--paper:#faf8f3;--red:#8e2f2c;--mute:#6a665c}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--y);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 .in{max-width:1240px;margin:auto}
-h1{font:900 clamp(34px,6vw,52px)/1.02 Archivo,system-ui,sans-serif;font-stretch:118%;margin:0}
-h2{font:800 clamp(24px,3.4vw,32px)/1.1 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,44px)/1.05 Archivo,system-ui,sans-serif;font-stretch:108%;letter-spacing:-.01em;margin:0}
+h2{font:700 clamp(22px,3vw,28px)/1.15 Archivo,system-ui,sans-serif;font-stretch:104%;margin:0 0 14px}
 h3{font:800 17px/1.2 Archivo,system-ui,sans-serif;margin:0 0 8px}
 p{margin:0 0 10px;max-width:68ch}
 header p{margin-top:8px;font-size:17px}
@@ -22,19 +22,19 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #cars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 12px}
-#cars button{min-height:56px;border:2px solid var(--ink);background:transparent;border-radius:10px;padding:8px 10px;text-align:left;line-height:1.15}
-#cars b{display:block;font-weight:800;font-stretch:112%;font-size:18px}
+#cars button{min-height:56px;border:1px solid #1d202455;background:transparent;border-radius:10px;padding:8px 10px;text-align:left;line-height:1.15}
+#cars b{display:block;font-weight:700;font-size:17px}
 #cars span{font-size:13px}
 #cars button[aria-pressed=true]{background:var(--ink);color:var(--y)}
 .work{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:14px;align-items:stretch}
-#stage{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden;min-height:340px;aspect-ratio:16/11}
+#stage{position:relative;background:var(--paper);border:1px solid #1d202455;border-radius:14px;overflow:hidden;min-height:340px;aspect-ratio:16/11}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none}
 #load{position:absolute;inset:auto 0 12px 0;text-align:center;font-size:14px;pointer-events:none}
 #tag{position:absolute;left:14px;top:12px;pointer-events:none}
-#tag b{display:block;font:900 26px/1 Archivo,system-ui,sans-serif;font-stretch:118%}
+#tag b{display:block;font:700 22px/1.1 Archivo,system-ui,sans-serif}
 #tag span{font-size:14px}
 #views{position:absolute;right:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-#views button,.pill{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:22px;background:var(--paper);font-weight:700;font-size:14px}
+#views button,.pill{min-height:44px;padding:0 14px;border:1px solid #1d202455;border-radius:22px;background:var(--paper);font-weight:600;font-size:14px}
 #views button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 #panel{background:var(--ink);color:var(--paper);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
 #panel h2{font-size:22px;margin:0}
@@ -52,8 +52,8 @@ button{cursor:pointer}
 input[type=range]{width:100%;accent-color:var(--y);height:32px}
 #scaleout{font-size:14px;color:#e9e4d2}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
-.figs div{border-top:3px solid var(--ink);padding-top:6px}
-.figs b{display:block;font:900 clamp(22px,3.4vw,34px)/1 Archivo,system-ui,sans-serif;font-stretch:112%}
+.figs div{border-top:1px solid var(--ink);padding-top:8px}
+.figs b{display:block;font:600 clamp(22px,3.2vw,30px)/1.1 Archivo,system-ui,sans-serif}
 .figs span{font-size:14px}
 .paper{background:var(--paper)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
@@ -62,8 +62,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #16181d22;vertical-align:middle}
 th{font-size:13px;font-weight:700}
 td.n{font-variant-numeric:tabular-nums}
-.ok{display:inline-block;background:var(--ink);color:var(--y);font-weight:800;font-size:13px;border-radius:4px;padding:2px 8px}
-.dl{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:8px;background:var(--y);font-weight:800;font-size:14px}
+.ok{display:inline-block;background:var(--ink);color:var(--y);font-weight:600;font-size:13px;border-radius:4px;padding:2px 8px}
+.dl{min-height:44px;padding:0 14px;border:1px solid #1d202455;border-radius:8px;background:var(--paper);font-weight:600;font-size:14px}
 #dlmsg{font-size:14px;margin-top:8px;min-height:1.4em}
 ol{padding-left:22px;margin:0}
 li{margin-bottom:8px;max-width:64ch}
@@ -120,29 +120,29 @@ li{margin-bottom:8px;max-width:64ch}
 
 <section class="band paper"><div class="in two">
   <div>
-    <h2>Wheels that spin because the axle never touches a wall it can grab</h2>
+    <h2>Wheels that spin: the axle rides on two lines, with air all round</h2>
     <p>Each wheelset is one print: a 6 mm axle with a wheel fused on each end, like the steel axle in a die-cast car. It sits in a channel with a pointed roof, so the axle rides on two lines of contact with 0.35 mm of air all round. The baseplate closes the channel from below.</p>
     <p>The wheel backs are cones steeper than 45°, so the wheelset prints standing on one wheel with no supports and nothing to clean out of the bearing.</p>
     <p class="note">Clearances were measured on the CAD assembly for every car: 0.35 mm minimum gap between wheelset and body, zero interference.</p>
   </div>
   <svg viewBox="0 0 520 280" role="img" aria-label="Cross-section of the axle bearing: body with a pointed-roof channel, axle inside with a small gap, baseplate rib below.">
-    <rect x="20" y="20" width="480" height="170" fill="#e0342b"/>
-    <path d="M190 190V120l40-46h60l40 46v70z" fill="#fffdf5"/>
-    <circle cx="260" cy="128" r="50" fill="#16181d"/>
-    <circle cx="260" cy="128" r="50" fill="none" stroke="#fffdf5" stroke-width="1" stroke-dasharray="3 5" transform="scale(.7)" transform-origin="260 128"/>
-    <rect x="20" y="194" width="480" height="40" fill="#16181d"/>
-    <rect x="216" y="182" width="88" height="14" fill="#16181d"/>
-    <g font-family="Archivo,sans-serif" font-size="15" font-weight="700" fill="#16181d">
-      <text x="34" y="46" fill="#fffdf5">Body</text>
-      <text x="34" y="220" fill="#fffdf5">Baseplate with retainer rib</text>
-      <text x="260" y="134" fill="#ffd231" text-anchor="middle">6 mm axle</text>
-      <text x="34" y="84" fill="#fffdf5">Pointed roof:</text>
-      <text x="34" y="103" fill="#fffdf5" font-weight="400">two contact lines</text>
-      <text x="356" y="62" fill="#fffdf5">0.35 mm gap</text>
-      <text x="356" y="81" fill="#fffdf5" font-weight="400">all round the axle</text>
-      <text x="34" y="266" font-weight="400">Also 1.5 mm round the tyre and 1.2 mm beside each wheel.</text>
+    <rect x="20" y="20" width="480" height="170" fill="#8e2f2c"/>
+    <path d="M190 190V120l40-46h60l40 46v70z" fill="#faf8f3"/>
+    <circle cx="260" cy="128" r="50" fill="#1d2024"/>
+    <circle cx="260" cy="128" r="50" fill="none" stroke="#faf8f3" stroke-width="1" stroke-dasharray="3 5" transform="scale(.7)" transform-origin="260 128"/>
+    <rect x="20" y="194" width="480" height="40" fill="#1d2024"/>
+    <rect x="216" y="182" width="88" height="14" fill="#1d2024"/>
+    <g font-family="Archivo,sans-serif" font-size="15" font-weight="700" fill="#1d2024">
+      <text x="34" y="46" fill="#faf8f3">Body</text>
+      <text x="34" y="220" fill="#faf8f3">Baseplate with retainer rib</text>
+      <text x="260" y="134" fill="#eeeae1" text-anchor="middle">6 mm axle</text>
+      <text x="34" y="84" fill="#faf8f3">Pointed roof:</text>
+      <text x="34" y="103" fill="#faf8f3" font-weight="400">two contact lines</text>
+      <text x="356" y="62" fill="#faf8f3">0.35 mm gap</text>
+      <text x="356" y="81" fill="#faf8f3" font-weight="400">all round the axle</text>
+      <text x="34" y="266" font-weight="400">Also 1.1 mm round the tyre and 1.2 mm beside each wheel.</text>
     </g>
-    <path d="M176 88l50-8M352 70l-30 44" stroke="#fffdf5" stroke-width="2" fill="none"/>
+    <path d="M176 88l50-8M352 70l-30 44" stroke="#faf8f3" stroke-width="2" fill="none"/>
   </svg>
 </div></section>
 

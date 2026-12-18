@@ -7,7 +7,7 @@
   "dimensions_mm": {
     "length": 100.0,
     "width": 50.0,
-    "height": 37.0
+    "height": 36.2
   },
   "wheels": {
     "wheel": "18 mm / 22 mm hex-dish",
@@ -81,31 +81,31 @@
   "colours": [
     {
       "part": "paint",
-      "hex": "#343946"
+      "hex": "#3a3f49"
     },
     {
       "part": "top",
-      "hex": "#22252d"
+      "hex": "#2b2e35"
     },
     {
       "part": "accent",
-      "hex": "#19e3c8"
+      "hex": "#a9d6dc"
     },
     {
       "part": "glass",
-      "hex": "#0b1216"
+      "hex": "#11181c"
     },
     {
       "part": "hub",
-      "hex": "#8b93a3"
+      "hex": "#8d939c"
     },
     {
       "part": "tire",
-      "hex": "#16161a"
+      "hex": "#19191c"
     },
     {
       "part": "plate",
-      "hex": "#1d1d22"
+      "hex": "#202024"
     }
   ]
 }

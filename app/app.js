@@ -4,17 +4,17 @@ const CARS = window.GARAGE;
 const $ = id => document.getElementById(id);
 const SLOTS = [['paint', 'Paint'], ['top', 'Roof'], ['accent', 'Trim'], ['glass', 'Glass'], ['hub', 'Hubs']];
 const SWATCH = {
-  paint: ['#c8312b', '#ff6a2b', '#ffd231', '#2f8ea3', '#1f4fd0', '#2f7d4f', '#e9e5dc', '#343946', '#f2a7b8'],
-  top: ['#f3ead6', '#16181d', '#c8312b', '#2f8ea3', '#ffd231', '#3b3e45', '#e9e5dc'],
-  accent: ['#f4efe2', '#ffd76a', '#19e3c8', '#ff6a2b', '#ff3d7f', '#e0342b', '#16181d'],
-  glass: ['#18222b', '#0b1216', '#3d6f8a', '#7a4b1e', '#c9d6dc'],
-  hub: ['#d8d8d6', '#f3ead6', '#ffd231', '#ff6a2b', '#19e3c8', '#8b93a3', '#16181d'],
+  paint: ['#8e2f2c', '#b5653a', '#c9a24a', '#7fa39a', '#3f5f7a', '#4f6b55', '#dedad1', '#3a3f49', '#c9a3a0'],
+  top: ['#efe8d8', '#1d2024', '#8e2f2c', '#7fa39a', '#2b2e35', '#474a50', '#dedad1'],
+  accent: ['#ece5d6', '#e6c98a', '#a9d6dc', '#cf7a45', '#c9a3a0', '#8e2f2c', '#1d2024'],
+  glass: ['#1b242b', '#11181c', '#4a6878', '#5e4630', '#b9c4c8'],
+  hub: ['#c9c7c1', '#efe8d8', '#c9a24a', '#cf7a45', '#a9d6dc', '#8d939c', '#1d2024'],
 };
-const FINISH = { gloss: [0.22, 0.05, 1], satin: [0.5, 0.0, 0.3], metal: [0.3, 0.75, 1], matte: [0.85, 0, 0] };
-const KEY = 'pocket-garage-v1';
+const FINISH = { gloss: [0.22, 0.05, 1], satin: [0.45, 0.0, 0.5], metal: [0.3, 0.75, 1], matte: [0.85, 0, 0] };
+const KEY = 'pocket-garage-v2';
 
 // ---- state (remembered per viewer; survives a republish through claude.hot) ----
-let state = { car: CARS[0].id, colors: {}, finish: 'gloss', scale: 100, explode: false, roll: false, spin: false };
+let state = { car: CARS[0].id, colors: {}, finish: 'satin', scale: 100, explode: false, roll: false, spin: false };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const hot = window.claude && window.claude.hot;
@@ -79,7 +79,7 @@ function initThree() {
   // small studio for reflections
   const studio = new THREE.Scene();
   studio.add(new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), new THREE.MeshBasicMaterial({ color: 0x3c3a34, side: THREE.BackSide })));
-  [[0, 4.9, 0, 6, 0.1, 6, 0xffffff], [-4.9, 1, 0, 0.1, 3, 7, 0xfff1c0], [4.9, 0, 2, 0.1, 2, 3, 0xd8ecff], [0, -4.9, 0, 10, 0.1, 10, 0xffd231]].forEach(([x, y, z, w, h, d, c]) => {
+  [[0, 4.9, 0, 6, 0.1, 6, 0xffffff], [-4.9, 1, 0, 0.1, 3, 7, 0xfff1c0], [4.9, 0, 2, 0.1, 2, 3, 0xd8ecff], [0, -4.9, 0, 10, 0.1, 10, 0xd8d2c4]].forEach(([x, y, z, w, h, d, c]) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ color: c })); m.position.set(x, y, z); studio.add(m);
   });
   const pm = new THREE.PMREMGenerator(renderer);
@@ -94,7 +94,7 @@ function initThree() {
   sun.shadow.mapSize.set(1024, 1024);
   Object.assign(sun.shadow.camera, { left: -130, right: 130, top: 130, bottom: -130, near: 10, far: 500 });
   sun.shadow.bias = -0.0015; sun.shadow.radius = 4;
-  scene.add(sun, new THREE.HemisphereLight(0xffffff, 0xffe9a0, 0.5));
+  scene.add(sun, new THREE.HemisphereLight(0xffffff, 0xe9e4d8, 0.5));
   const floor = new THREE.Mesh(new THREE.CircleGeometry(400, 48), new THREE.ShadowMaterial({ opacity: 0.28 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);   // CAD is z-up
@@ -179,7 +179,7 @@ function paint() {
     m.metalness = shell ? metal : s === 'hub' ? 0.6 : s === 'glass' ? 0.4 : 0;
     m.envMapIntensity = shell ? env : 1;
     const glow = s === 'accent' && c.style === 'Cyber';
-    m.emissive.set(glow ? col(s) : '#000000').convertSRGBToLinear(); m.emissiveIntensity = glow ? 0.7 : 0;
+    m.emissive.set(glow ? col(s) : '#000000').convertSRGBToLinear(); m.emissiveIntensity = glow ? 0.3 : 0;
   });
   three.dirty = true;
 }
@@ -229,7 +229,7 @@ $('slots').addEventListener('input', e => { if (e.target.type === 'color') setCo
 document.querySelectorAll('[data-finish]').forEach(b => b.addEventListener('click', () => { state.finish = b.dataset.finish; save(); renderPage(); paint(); }));
 [['explode', 'b-explode'], ['roll', 'b-roll'], ['spin', 'b-spin']].forEach(([k, id]) => $(id).addEventListener('click', () => { state[k] = !state[k]; if (three && k === 'roll') three.t = 0; save(); renderPage(); if (three) three.dirty = true; }));
 $('scale').addEventListener('input', e => { state.scale = +e.target.value; save(); renderPage(); pose(); });
-$('b-reset').addEventListener('click', () => { delete state.colors[state.car]; state.finish = 'gloss'; save(); renderPage(); paint(); });
+$('b-reset').addEventListener('click', () => { delete state.colors[state.car]; state.finish = 'satin'; save(); renderPage(); paint(); });
 $('b-copy').addEventListener('click', async () => {
   const txt = `${car().name} at ${state.scale}%, ${state.finish}: ` + SLOTS.map(([k, l]) => `${l} ${col(k)}`).join(', ');
   try { await navigator.clipboard.writeText(txt); $('b-copy').textContent = 'Copied'; } catch (e) { $('b-copy').textContent = 'Copy blocked'; }

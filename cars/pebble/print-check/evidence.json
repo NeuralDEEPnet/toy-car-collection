@@ -9,15 +9,15 @@
   "pebble-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-18T21:11:45+00:00",
+   "generatedAt": "2026-12-18T22:59:56+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
     {
      "name": "pebble-body.stl",
      "format": "STL",
-     "bytes": 75184,
-     "sha256": "c49efc07fe8099ca239731a26fe385e82b8c6f9ccb7b52bb90d72cb5cfcdf872",
+     "bytes": 119284,
+     "sha256": "381d867e194ea95ceaf17b802c4056815903d7e36a2ac7950e7a5d736eb0344b",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -39,8 +39,8 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 3.859,
-     "p5_mm": 11.444,
+     "min_mm": 1.8,
+     "p5_mm": 10.26,
      "area_below_0_8mm_pct": 0.0,
      "area_below_1_2mm_pct": 0.0,
      "nozzle_safe_mm": 0.8,
@@ -48,7 +48,7 @@
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.18,
+     "area_pct": 0.75,
      "limit_deg": 45,
      "suggested_up_axis": null
     },
@@ -61,7 +61,7 @@
      ],
      "dims_mm": [
       92.0,
-      44.0,
+      45.6,
       42.1
      ],
      "fits_as_placed": true,
@@ -71,33 +71,33 @@
    "totals": {
     "bbox_mm": [
      92.0,
-     44.0,
+     45.6,
      42.1
     ],
-    "volume_mm3": 137271.8,
-    "surface_mm2": 19031.8,
-    "mass_g": 174.3,
+    "volume_mm3": 139302.8,
+    "surface_mm2": 19363.0,
+    "mass_g": 176.9,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
    "parts": [
     {
      "name": "pebble-body.stl",
-     "triangles": 1502,
+     "triangles": 2384,
      "bbox_mm": [
       92.0,
-      44.0,
+      45.6,
       42.1
      ],
-     "volume_mm3": 137271.8,
-     "area_mm2": 19031.8,
+     "volume_mm3": 139302.8,
+     "area_mm2": 19363.0,
      "shells": 1,
      "open_edges": 0,
      "nonmanifold_edges": 0,
      "inverted_normals": false,
-     "overhang_pct": 1.18,
-     "wall_min_mm": 3.859,
-     "wall_p5_mm": 11.444,
+     "overhang_pct": 0.75,
+     "wall_min_mm": 1.8,
+     "wall_p5_mm": 10.26,
      "cmf": null
     }
    ],
@@ -107,7 +107,7 @@
   "pebble-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-18T21:11:45+00:00",
+   "generatedAt": "2026-12-18T22:59:56+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
@@ -205,7 +205,7 @@
   "pebble-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-18T21:11:45+00:00",
+   "generatedAt": "2026-12-18T22:59:55+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
@@ -213,7 +213,7 @@
      "name": "pebble-baseplate.stl",
      "format": "STL",
      "bytes": 40084,
-     "sha256": "96eda700191cf9a7b2798cc1118ec34dc7c74242c1c7dbb80045e146d565884d",
+     "sha256": "eac5a95e1d928b8c4ea75a104b53dc4414d635f9d0a52c8df6158498e5647961",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -270,9 +270,9 @@
      38.0,
      6.9
     ],
-    "volume_mm3": 4710.5,
-    "surface_mm2": 4530.2,
-    "mass_g": 6.0,
+    "volume_mm3": 4898.9,
+    "surface_mm2": 4680.9,
+    "mass_g": 6.2,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -285,8 +285,8 @@
       38.0,
       6.9
      ],
-     "volume_mm3": 4710.5,
-     "area_mm2": 4530.2,
+     "volume_mm3": 4898.9,
+     "area_mm2": 4680.9,
      "shells": 1,
      "open_edges": 0,
      "nonmanifold_edges": 0,

@@ -25,7 +25,7 @@ Verdict **pass** on 2026-12-18, every part. Evidence is in [`print-check/`](prin
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 96.0 × 48.0 × 39.8 | 2.65 mm | 0.93% | pass |
+| body | 1 | 96.0 × 49.6 × 39.8 | 1.67 mm | 0.90% | pass |
 | wheelset | 2 | 26.0 × 26.0 × 52.0 | 2.34 mm | 0.00% | pass |
 | baseplate | 1 | 89.1 × 42.0 × 6.9 | 1.90 mm | 0.00% | pass |
 

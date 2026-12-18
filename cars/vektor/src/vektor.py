@@ -14,11 +14,11 @@ def build():
     c.top = three_view(cs, [(-47, 12), (-22, 15.5), (3, 15.5), (23, 11)], [(17, 24), (12.5, 36.2)], 30, 60)
     # rear fins, 45-degree-safe
     for s in (1, -1):
-        c.adds.append(M.hull_points([(-50, s * 19, 26), (-50, s * 16, 26), (-38.5, s * 19, 26), (-38.5, s * 16, 26), (-50, s * 19, 37), (-50, s * 16, 37), (-45, s * 19, 37), (-45, s * 16, 37)]))
+        c.adds.append(M.hull_points([(-50, s * 19, 26), (-50, s * 16, 26), (-38.5, s * 19, 26), (-38.5, s * 16, 26), (-50, s * 19, 34.5), (-50, s * 16, 34.5), (-44, s * 19, 34.5), (-44, s * 16, 34.5)]))
     c.engrave('glass', 'x', [symq((9.5, 27), (11.5, 34.5))], 1)                              # canopy front
     c.engrave('glass', 'y', [[(3, 31.0), (0.5, 34.4), (-20, 34.4), (-30, 32.6)]])
-    c.engrave('accent', 'x', [rect(-12.5, 12.5, 9.2, 11.8)], 1)                              # light blade
-    c.engrave('accent', 'x', [rect(-18, 18, 21.5, 24.2)], -1)
-    c.engrave('accent', 'z', ext_z([(44, 0), (26, 1.6), (9, 1.6), (9, -1.6), (26, -1.6)], 10, 60), d=0.6)  # hood spear
-    c.engrave('accent', 'y', [rect(-15, 17, 13.4, 16)])                                      # side circuit line
+    c.engrave('accent', 'x', [rect(-12.5, 12.5, 9.6, 11.6)], 1)                              # light blade
+    c.engrave('accent', 'x', [rect(-18, 18, 22, 24)], -1)
+    c.engrave('accent', 'z', ext_z([(42, 0), (26, 1.1), (12, 1.1), (12, -1.1), (26, -1.1)], 10, 60), d=0.6)  # hood spear
+    c.engrave('accent', 'y', [rect(-13, 13, 13.8, 15.8)])                                      # side circuit line
     return c.build('hex')

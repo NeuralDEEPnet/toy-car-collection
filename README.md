@@ -2,7 +2,7 @@
 
 3D-printable toy cars in low-poly retro and cyber styles, built to play like die-cast toys. Wheels spin freely, bodies survive being dropped, and nothing small can come off.
 
-The collection is just getting started. The first cars are being designed now, and this page will list them as they land.
+The first four cars are modelled and pass the digital print check. None has been test-printed yet, so wheel clearances are still CAD values.
 
 ## What is in here
 
@@ -27,7 +27,10 @@ Every car in the collection follows the same rules, so they look and play like o
 
 | Car | Style | Status |
 | --- | --- | --- |
-| _none yet_ | | |
+| [Comet](cars/comet/) | retro fastback coupe | `print-checked` |
+| [Pebble](cars/pebble/) | retro microbus | `print-checked` |
+| [Vektor](cars/vektor/) | cyber wedge racer | `print-checked` |
+| [Hexa](cars/hexa/) | cyber rover | `print-checked` |
 
 Status is one of `concept`, `modelled`, `print-checked`, or `printed`. The meaning of each is in [`docs/print-check.md`](docs/print-check.md).
 

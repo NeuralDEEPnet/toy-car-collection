@@ -1,0 +1,104 @@
+{
+  "name": "Hexa",
+  "slug": "hexa",
+  "style": "cyber",
+  "status": "print-checked",
+  "summary": "Tall angular rover on 26 mm hex-dish wheels with a roof pod and quad lamps.",
+  "dimensions_mm": {
+    "length": 96.0,
+    "width": 52.0,
+    "height": 48.2
+  },
+  "wheels": {
+    "wheel": "26 mm hex-dish",
+    "axle": "captive one-piece wheelset, 6 mm axle (shared/garage.py)"
+  },
+  "axles": [
+    {
+      "x_mm": 28,
+      "wheel_radius_mm": 13,
+      "wheelset_length_mm": 52.0
+    },
+    {
+      "x_mm": -28,
+      "wheel_radius_mm": 13,
+      "wheelset_length_mm": 52.0
+    }
+  ],
+  "parts": [
+    {
+      "name": "body",
+      "file": "exports/hexa-body.stl",
+      "file_3mf": "exports/hexa-body.3mf",
+      "print_in_place": false,
+      "quantity": 1
+    },
+    {
+      "name": "wheelset",
+      "file": "exports/hexa-wheelset.stl",
+      "file_3mf": "exports/hexa-wheelset.3mf",
+      "print_in_place": false,
+      "quantity": 2
+    },
+    {
+      "name": "baseplate",
+      "file": "exports/hexa-baseplate.stl",
+      "file_3mf": "exports/hexa-baseplate.3mf",
+      "print_in_place": false,
+      "quantity": 1
+    }
+  ],
+  "hardware": [
+    "1 x M3 x 8 self-tapping screw",
+    "glue for the four baseplate pegs"
+  ],
+  "print_settings": {
+    "material": "PETG or PLA",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "infill_percent": 15,
+    "supports": false,
+    "notes": "Body flat on its underside. Wheelsets stand on one wheel with 4 walls and 40% infill. Baseplate flat side down."
+  },
+  "print_check": {
+    "verdict": "pass",
+    "date": "2026-12-18",
+    "evidence": "print-check/evidence.json"
+  },
+  "physical_test": {
+    "printed": false,
+    "wheels_spin": null,
+    "notes": "Not printed yet. The 0.35 mm axle clearance is an untested CAD value."
+  },
+  "colours": [
+    {
+      "part": "paint",
+      "hex": "#e9e5dc"
+    },
+    {
+      "part": "top",
+      "hex": "#3b3e45"
+    },
+    {
+      "part": "accent",
+      "hex": "#ff6a2b"
+    },
+    {
+      "part": "glass",
+      "hex": "#10171c"
+    },
+    {
+      "part": "hub",
+      "hex": "#ff6a2b"
+    },
+    {
+      "part": "tire",
+      "hex": "#1c1c1f"
+    },
+    {
+      "part": "plate",
+      "hex": "#2b2b30"
+    }
+  ]
+}

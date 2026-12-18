@@ -2,7 +2,22 @@
 
 The home of the collection's showcase: a gallery of every car with a 3D viewer, specs, print settings, and downloads.
 
-Nothing has been added yet. The showcase starts life as a single self-contained page, and its source will move in here so it can grow into its own app.
+The showcase is a plain static page: `index.html`, `app.js`, and generated data. Pick a car, orbit it, recolour body, roof, trim, glass and hubs, explode the parts, roll the wheels, change print scale, and see sizes, print-check results and files.
+
+| File | What it is |
+| --- | --- |
+| `index.html`, `app.js` | The page and viewer, three.js r128 from a CDN, no build step |
+| `data.js` | Generated from each `cars/<name>/car.json` and its print-check evidence |
+| `models/<car>.json` | Generated: every mesh of a car as base64 binary STL |
+
+Regenerate the data after changing a car:
+
+```
+python3 scripts/build.py
+python3 scripts/build_app.py
+```
+
+Serve the folder with any static server, such as `python3 -m http.server` inside `app/`. The STL download buttons use a host capability and stay inactive on a plain server; the files are in `cars/<name>/exports/`.
 
 ## How it connects to the cars
 

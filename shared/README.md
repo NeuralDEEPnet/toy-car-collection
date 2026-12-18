@@ -8,10 +8,33 @@ Everything the cars have in common lives here, defined once. A car never carries
 | --- | --- |
 | Family constants | Scale, wheel diameters and widths, axle diameter, ground clearance, and the clearance values, as one parametric file every car includes |
 | Wheel module | The wheel shapes the collection uses, in retro and cyber flavours, all on the same hub |
-| Axle module | The print-in-place axle and the snap-in axle, both captive so a wheel cannot be pulled off by hand |
+| Axle module | The captive one-piece wheelset and its bearing channel, so a wheel cannot be pulled off by hand |
 | [`test-prints/`](test-prints/) | Small coupons that prove a clearance on a real printer before any car depends on it |
 
-Nothing has been added yet. The first wheel and axle design lands here together with the first cars.
+## The system: captive one-piece wheelsets
+
+[`garage.py`](garage.py) is the parametric source (Python with `manifold3d`). Every car imports it and only describes its own shape.
+
+A car is built like a die-cast toy: a **body**, a **baseplate**, and two **wheelsets**. A wheelset is one print, a 6 mm axle with a wheel fused on each end. It sits in a channel in the body with a pointed roof, so the axle rides on two contact lines, and the baseplate closes the channel from below. Once the baseplate is pegged, glued and screwed, the wheels cannot be pulled off.
+
+| Constant | Value | Status |
+| --- | --- | --- |
+| Axle diameter | 6.0 mm | CAD value |
+| Axle to channel, radial (`BEARING_GAP`) | 0.35 mm | **untested** |
+| Tyre to wheel arch, radial (`ARCH_GAP`) | 1.5 mm | **untested** |
+| Wheel to body, axial (`SIDE_GAP`) | 1.2 mm | **untested** |
+| Tread width (`TREAD`) | 8.0 mm | CAD value |
+| Wheel back cone (`CONE`) | 1.15 mm run per mm of radius, steeper than 45° so wheelsets print standing without supports | CAD value |
+| Baseplate thickness (`PLATE_T`) | 2.4 mm | CAD value |
+| Baseplate pegs | 4.0 mm peg in a 4.15 mm hole, 4.5 mm long, four per car | **untested** |
+| Fixing | one M3 × 8 self-tapping screw, 2.6 mm pilot, plus glue on the pegs | **untested** |
+| Wheel radii in use | 9, 10, 11 and 13 mm | CAD value |
+
+Wheel flavours: `spoke` (retro five-spoke) and `hex` (cyber hex dish). Both are V-grooves so the face on the bed needs no support.
+
+Engraved details use `pocket()`, which leans every recess wall about 51° so windows, lights and stripes add no overhang and no thin lip.
+
+Build everything with `python3 scripts/build.py` from the repository root.
 
 ## Rules
 

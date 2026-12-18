@@ -1,0 +1,255 @@
+// Pocket Garage viewer. Plain script: three.js r128 (global THREE) + OrbitControls, data in window.GARAGE.
+{
+const CARS = window.GARAGE;
+const $ = id => document.getElementById(id);
+const SLOTS = [['paint', 'Paint'], ['top', 'Roof'], ['accent', 'Trim'], ['glass', 'Glass'], ['hub', 'Hubs']];
+const SWATCH = {
+  paint: ['#c8312b', '#ff6a2b', '#ffd231', '#2f8ea3', '#1f4fd0', '#2f7d4f', '#e9e5dc', '#343946', '#f2a7b8'],
+  top: ['#f3ead6', '#16181d', '#c8312b', '#2f8ea3', '#ffd231', '#3b3e45', '#e9e5dc'],
+  accent: ['#f4efe2', '#ffd76a', '#19e3c8', '#ff6a2b', '#ff3d7f', '#e0342b', '#16181d'],
+  glass: ['#18222b', '#0b1216', '#3d6f8a', '#7a4b1e', '#c9d6dc'],
+  hub: ['#d8d8d6', '#f3ead6', '#ffd231', '#ff6a2b', '#19e3c8', '#8b93a3', '#16181d'],
+};
+const FINISH = { gloss: [0.22, 0.05, 1], satin: [0.5, 0.0, 0.3], metal: [0.3, 0.75, 1], matte: [0.85, 0, 0] };
+const KEY = 'pocket-garage-v1';
+
+// ---- state (remembered per viewer; survives a republish through claude.hot) ----
+let state = { car: CARS[0].id, colors: {}, finish: 'gloss', scale: 100, explode: false, roll: false, spin: false };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.data) Object.assign(state, hot.data);
+if (!CARS.some(c => c.id === state.car)) state.car = CARS[0].id;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+if (hot && hot.snapshot) hot.snapshot(() => state);
+const car = () => CARS.find(c => c.id === state.car);
+const col = slot => (state.colors[state.car] || {})[slot] || car().colors[slot];
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+// ---- page (works without WebGL) ----
+$('cars').innerHTML = CARS.map(c => `<button data-car="${c.id}"><b>${esc(c.name)}</b><span>${esc(c.style)} ${esc(c.kind.toLowerCase())}</span></button>`).join('');
+$('slots').innerHTML = SLOTS.map(([k, label]) => `<div class="slot" style="margin-bottom:8px"><span>${label}</span><div class="sw" data-slot="${k}">` +
+  SWATCH[k].map(h => `<button data-c="${h}" style="background:${h}" aria-label="${label} ${h}"></button>`).join('') +
+  `<input type="color" id="c-${k}" aria-label="${label} custom colour"></div></div>`).join('');
+
+function renderPage() {
+  const c = car(), s = state.scale / 100;
+  document.querySelectorAll('#cars button').forEach(b => b.setAttribute('aria-pressed', b.dataset.car === c.id));
+  $('tname').textContent = c.name;
+  $('tkind').textContent = c.style + ' ' + c.kind.toLowerCase();
+  SLOTS.forEach(([k]) => {
+    const v = col(k).toLowerCase();
+    document.querySelectorAll(`[data-slot=${k}] button`).forEach(b => b.setAttribute('aria-pressed', b.dataset.c === v));
+    $('c-' + k).value = v;
+  });
+  document.querySelectorAll('[data-finish]').forEach(b => b.setAttribute('aria-pressed', b.dataset.finish === state.finish));
+  [['explode', 'b-explode'], ['roll', 'b-roll'], ['spin', 'b-spin']].forEach(([k, id]) => $(id).setAttribute('aria-pressed', !!state[k]));
+  $('scale').value = state.scale;
+  $('scalev').textContent = state.scale + '%';
+  const gap = c.gap * s;
+  $('scaleout').textContent = `${(c.L * s).toFixed(0)} × ${(c.W * s).toFixed(0)} × ${(c.H * s).toFixed(0)} mm, axle gap ${gap.toFixed(2)} mm. ` +
+    (gap < 0.3 ? 'Below 0.30 mm the wheels may bind: keep the wheelsets a touch smaller than the body.' : gap > 0.5 ? 'Wheels will be looser but still captive.' : 'Wheels spin freely.');
+  const R = c.axles.map(a => a.R * 2 * s);
+  const vol = c.parts.reduce((t, p) => t + p.vol * p.qty, 0) * s ** 3;
+  $('figs').innerHTML = [
+    [(c.L * s).toFixed(0) + ' mm', 'long, ' + (c.W * s).toFixed(0) + ' wide, ' + (c.H * s).toFixed(0) + ' tall'],
+    [[...new Set(R.map(r => r.toFixed(0)))].join(' / ') + ' mm', 'wheel diameter on a ' + (6 * s).toFixed(1) + ' mm axle'],
+    [c.parts.reduce((t, p) => t + p.qty, 0) + ' parts', 'no supports, one screw'],
+    [vol.toFixed(0) + ' cm³', 'solid volume, about ' + (vol * 1.27).toFixed(0) + ' g in PETG at 100% infill'],
+  ].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  $('partsh').textContent = c.name + ': parts and print check';
+  const label = f => f.includes('body') ? 'Body' : f.includes('base') ? 'Baseplate' : 'Wheelset' + (/_r(\d+)/.test(f) ? ' ' + 2 * RegExp.$1 + ' mm' : '');
+  $('parts').tBodies[0].innerHTML = c.parts.map(p => `<tr><td><b>${label(p.file)}</b></td><td class="n">× ${p.qty}</td><td class="n">${p.dims.map(d => d.toFixed(1)).join(' × ')}</td>` +
+    `<td class="n">${p.wall.toFixed(2)} mm</td><td class="n">${p.overhang.toFixed(2)}%</td><td><span class="ok">${p.verdict === 'pass' ? 'Pass' : esc(p.verdict)}</span></td>` +
+    `<td><button class="dl" data-file="${esc(p.file)}">STL, ${(p.bytes / 1024).toFixed(0)} KB</button></td></tr>`).join('');
+}
+
+// ---- 3D ----
+let three = null;
+function initThree() {
+  if (!window.THREE) { $('load').textContent = '3D viewer could not load. Specs and files below still work.'; return; }
+  const canvas = $('view');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { $('load').textContent = 'This browser has no WebGL. Specs and files below still work.'; return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene();
+  // small studio for reflections
+  const studio = new THREE.Scene();
+  studio.add(new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), new THREE.MeshBasicMaterial({ color: 0x3c3a34, side: THREE.BackSide })));
+  [[0, 4.9, 0, 6, 0.1, 6, 0xffffff], [-4.9, 1, 0, 0.1, 3, 7, 0xfff1c0], [4.9, 0, 2, 0.1, 2, 3, 0xd8ecff], [0, -4.9, 0, 10, 0.1, 10, 0xffd231]].forEach(([x, y, z, w, h, d, c]) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ color: c })); m.position.set(x, y, z); studio.add(m);
+  });
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(studio, 0.04).texture;
+  const cam = new THREE.PerspectiveCamera(32, 1, 5, 2000);
+  cam.position.set(150, 85, 170);
+  const ctl = new THREE.OrbitControls(cam, canvas);
+  ctl.enableDamping = true; ctl.enablePan = false; ctl.minDistance = 110; ctl.maxDistance = 520; ctl.maxPolarAngle = Math.PI * 0.6; ctl.autoRotateSpeed = 1.6;
+  ctl.target.set(0, 20, 0);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.7);
+  sun.position.set(90, 190, 110); sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -130, right: 130, top: 130, bottom: -130, near: 10, far: 500 });
+  sun.shadow.bias = -0.0015; sun.shadow.radius = 4;
+  scene.add(sun, new THREE.HemisphereLight(0xffffff, 0xffe9a0, 0.5));
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(400, 48), new THREE.ShadowMaterial({ opacity: 0.28 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);   // CAD is z-up
+  three = { renderer, scene, cam, ctl, root, cache: {}, cur: null, t: 0, roll: 0, ex: 0, last: 0, dirty: true };
+  ctl.addEventListener('change', () => { three.dirty = true; });
+  const sizeWatch = new ResizeObserver(() => {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1.1 ? 40 : 32; cam.updateProjectionMatrix(); three.dirty = true;
+  });
+  sizeWatch.observe(canvas);
+  showCar();
+  requestAnimationFrame(frame);
+}
+
+const packs = {};                              // models/<car>.json: every mesh of a car as base64 binary STL
+function pack(c, onBytes) {
+  return packs[c.id] || (packs[c.id] = (async () => {
+    const r = await fetch(`models/${c.id}.json`);
+    if (!r.ok) throw new Error('models ' + r.status);
+    const reader = r.body.getReader(), chunks = [];
+    let got = 0;
+    for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; if (onBytes) onBytes(got); }
+    return JSON.parse(await new Blob(chunks).text());
+  })().catch(e => { delete packs[c.id]; throw e; }));
+}
+function bytes(b64) { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+function stl(b64) {                            // binary STL -> Float32Array of positions
+  const u = bytes(b64), dv = new DataView(u.buffer), n = dv.getUint32(80, true), pos = new Float32Array(n * 9);
+  for (let i = 0, o = 96; i < n; i++, o += 50) for (let k = 0; k < 9; k++) pos[i * 9 + k] = dv.getFloat32(o + k * 4, true);
+  return pos;
+}
+function geo(pos) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  return g;
+}
+function mesh(pos, slot) {
+  const m = new THREE.Mesh(geo(pos), new THREE.MeshStandardMaterial({ flatShading: true }));
+  m.castShadow = m.receiveShadow = true; m.userData.slot = slot;
+  return m;
+}
+
+async function loadCar(c) {
+  const T = three;
+  if (T.cache[c.id]) return T.cache[c.id];
+  const P = await pack(c, got => { $('load').textContent = `Loading ${c.name}: ${(got / 1024).toFixed(0)} KB`; });
+  const g = new THREE.Group(), body = new THREE.Group(), wheels = [];
+  const wsFiles = [...new Set(c.axles.map(a => a.file))];
+  const views = c.view.map(v => stl(P[`view/${c.id}_${v}.stl`]));
+  const plate = stl(P[`stl/${c.id}_baseplate.stl`]);
+  const ws = wsFiles.map(f => stl(P['stl/' + f]));
+  c.view.forEach((v, i) => body.add(mesh(views[i], v)));
+  const pl = mesh(plate, 'plate'); pl.position.z = c.zb - 2.4;
+  c.axles.forEach(a => {
+    const pos = ws[wsFiles.indexOf(a.file)], hub = [], tire = [], lim = (0.78 * a.R + 0.05) ** 2;
+    for (let i = 0; i < pos.length; i += 9) {         // hub faces sit inside 78% of the radius on the outer discs
+      let h = true;
+      for (let k = 0; k < 9; k += 3) if (pos[i + k] ** 2 + pos[i + k + 1] ** 2 > lim || Math.abs(pos[i + k + 2] - a.len / 2) < a.len / 2 - 3.2) h = false;
+      const dst = h ? hub : tire;
+      for (let k = 0; k < 9; k++) dst.push(pos[i + k] - (k % 3 === 2 ? a.len / 2 : 0));
+    }
+    const piv = new THREE.Group(); piv.position.set(a.x, 0, a.R); piv.userData.R = a.R;
+    const inner = new THREE.Group(); inner.rotation.x = Math.PI / 2;
+    inner.add(mesh(new Float32Array(tire), 'tire'), mesh(new Float32Array(hub), 'hub'));
+    piv.add(inner); wheels.push(piv); g.add(piv);
+  });
+  g.add(body, pl);
+  return (T.cache[c.id] = { g, body, pl, wheels });
+}
+
+function paint() {
+  if (!three || !three.cur) return;
+  const [rough, metal, env] = FINISH[state.finish], c = car();
+  three.cur.g.traverse(o => {
+    if (!o.isMesh) return;
+    const s = o.userData.slot, m = o.material;
+    m.color.set(col(s) || c.colors[s]).convertSRGBToLinear();
+    const shell = s === 'paint' || s === 'top';
+    m.roughness = shell ? rough : s === 'glass' ? 0.08 : s === 'tire' ? 0.9 : s === 'accent' ? 0.3 : 0.45;
+    m.metalness = shell ? metal : s === 'hub' ? 0.6 : s === 'glass' ? 0.4 : 0;
+    m.envMapIntensity = shell ? env : 1;
+    const glow = s === 'accent' && c.style === 'Cyber';
+    m.emissive.set(glow ? col(s) : '#000000').convertSRGBToLinear(); m.emissiveIntensity = glow ? 0.7 : 0;
+  });
+  three.dirty = true;
+}
+
+async function showCar() {
+  if (!three) return;
+  const T = three, c = car();
+  try {
+    const m = await loadCar(c);
+    if (c.id !== state.car) return;
+    if (T.cur) T.root.remove(T.cur.g);
+    T.cur = m; T.root.add(m.g);
+    T.ctl.target.set(0, c.H * 0.45, 0);
+    $('load').textContent = '';
+    paint(); pose();
+  } catch (e) { $('load').textContent = 'Could not load the 3D files for ' + c.name + '.'; }
+}
+
+function pose() {
+  const T = three; if (!T || !T.cur) return;
+  const m = T.cur, e = T.ex, s = state.scale / 100;
+  m.g.scale.setScalar(s);
+  m.body.position.z = 30 * e;
+  m.wheels.forEach(w => { w.position.z = w.userData.R + 11 * e; w.rotation.y = T.roll / w.userData.R; });
+  m.g.position.x = state.roll ? T.roll * s : 0;
+  T.dirty = true;
+}
+
+function frame(now) {
+  const T = three, dt = Math.min(0.05, (now - T.last) / 1000 || 0); T.last = now;
+  const target = state.explode ? 1 : 0;
+  let moving = false;
+  if (Math.abs(T.ex - target) > 0.002) { T.ex += (target - T.ex) * (reduce ? 1 : Math.min(1, dt * 7)); moving = true; } else T.ex = target;
+  if (state.roll) { T.t += dt; T.roll = 26 * Math.sin(T.t * 1.5); moving = true; } else if (T.roll) { T.roll = 0; moving = true; }
+  T.ctl.autoRotate = !!state.spin;
+  if (moving) pose();
+  T.ctl.update();
+  if (T.dirty || state.spin) { T.renderer.render(T.scene, T.cam); T.dirty = false; }
+  requestAnimationFrame(frame);
+}
+
+// ---- events ----
+const setColor = (slot, v) => { (state.colors[state.car] = state.colors[state.car] || {})[slot] = v; save(); renderPage(); paint(); };
+$('cars').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.car = b.dataset.car; save(); renderPage(); showCar(); });
+$('slots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setColor(b.parentNode.dataset.slot, b.dataset.c); });
+$('slots').addEventListener('input', e => { if (e.target.type === 'color') setColor(e.target.parentNode.dataset.slot, e.target.value); });
+document.querySelectorAll('[data-finish]').forEach(b => b.addEventListener('click', () => { state.finish = b.dataset.finish; save(); renderPage(); paint(); }));
+[['explode', 'b-explode'], ['roll', 'b-roll'], ['spin', 'b-spin']].forEach(([k, id]) => $(id).addEventListener('click', () => { state[k] = !state[k]; if (three && k === 'roll') three.t = 0; save(); renderPage(); if (three) three.dirty = true; }));
+$('scale').addEventListener('input', e => { state.scale = +e.target.value; save(); renderPage(); pose(); });
+$('b-reset').addEventListener('click', () => { delete state.colors[state.car]; state.finish = 'gloss'; save(); renderPage(); paint(); });
+$('b-copy').addEventListener('click', async () => {
+  const txt = `${car().name} at ${state.scale}%, ${state.finish}: ` + SLOTS.map(([k, l]) => `${l} ${col(k)}`).join(', ');
+  try { await navigator.clipboard.writeText(txt); $('b-copy').textContent = 'Copied'; } catch (e) { $('b-copy').textContent = 'Copy blocked'; }
+  setTimeout(() => { $('b-copy').textContent = 'Copy colour recipe'; }, 1600);
+});
+$('parts').addEventListener('click', async e => {
+  const b = e.target.closest('.dl'); if (!b) return;
+  const file = b.dataset.file, msg = $('dlmsg');
+  b.disabled = true; msg.textContent = 'Preparing ' + file;
+  try {
+    const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+    if (!dl) { msg.textContent = 'Downloads are not available in this view. Open the page signed in to your organisation, or ask the owner for the STL files.'; return; }
+    const data = new Blob([bytes((await pack(car()))['stl/' + file])], { type: 'model/stl' });
+    await dl.save({ filename: file, data });
+    msg.textContent = 'Saved ' + file;
+  } catch (err) { msg.textContent = 'Download of ' + file + ' did not complete.'; }
+  finally { b.disabled = false; }
+});
+
+if (reduce) { state.roll = false; state.spin = false; }
+renderPage();
+initThree();
+}

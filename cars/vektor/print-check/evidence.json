@@ -1,0 +1,402 @@
+{
+ "spec": "3DJ Design Evidence Pack v1",
+ "note": "One evidence pack per part, inspected in print orientation. Assembly clearance was measured on the CAD assembly by scripts/build.py.",
+ "assembly": {
+  "min_gap_wheelset_to_body_mm": 0.35,
+  "interference_mm3": 0.0
+ },
+ "parts": {
+  "vektor-body": {
+   "spec": "3DJ Design Evidence Pack v1",
+   "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
+   "generatedAt": "2026-12-18T21:11:46+00:00",
+   "provenance": "asset-inspection",
+   "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
+   "files": [
+    {
+     "name": "vektor-body.stl",
+     "format": "STL",
+     "bytes": 72284,
+     "sha256": "0dcb02b72543a8dd01eff2e9ad076c5f0e4b42e453c1d44a81682446b84ddc44",
+     "source": "file",
+     "read_as": {
+      "units": "mm",
+      "up": "z"
+     }
+    }
+   ],
+   "units": "mm",
+   "orientation": "Z-up, as placed in the file (after up-axis conversion)",
+   "scope": "whole model",
+   "gates": {
+    "watertight": {
+     "status": "ok",
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "inconsistent_edges": 0,
+     "failing_parts": [],
+     "rule": "every edge shared by exactly 2 triangles"
+    },
+    "wall": {
+     "status": "ok",
+     "min_mm": 2.108,
+     "p5_mm": 5.991,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.0,
+     "nozzle_safe_mm": 0.8,
+     "recommended_mm": 1.2
+    },
+    "overhang": {
+     "status": "ok",
+     "area_pct": 1.21,
+     "limit_deg": 45,
+     "suggested_up_axis": null
+    },
+    "bed": {
+     "status": "ok",
+     "envelope_mm": [
+      220,
+      220,
+      250
+     ],
+     "dims_mm": [
+      100.0,
+      46.0,
+      31.6
+     ],
+     "fits_as_placed": true,
+     "fits_with_up_axis": "+X"
+    }
+   },
+   "totals": {
+    "bbox_mm": [
+     100.0,
+     46.0,
+     31.6
+    ],
+    "volume_mm3": 90438.3,
+    "surface_mm2": 17213.5,
+    "mass_g": 114.9,
+    "mass_material": "PETG",
+    "density_g_cm3": 1.27
+   },
+   "parts": [
+    {
+     "name": "vektor-body.stl",
+     "triangles": 1444,
+     "bbox_mm": [
+      100.0,
+      46.0,
+      31.6
+     ],
+     "volume_mm3": 90438.3,
+     "area_mm2": 17213.5,
+     "shells": 1,
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "inverted_normals": false,
+     "overhang_pct": 1.21,
+     "wall_min_mm": 2.108,
+     "wall_p5_mm": 5.991,
+     "cmf": null
+    }
+   ],
+   "warnings": [],
+   "verdict": "pass"
+  },
+  "vektor-wheelset-r11": {
+   "spec": "3DJ Design Evidence Pack v1",
+   "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
+   "generatedAt": "2026-12-18T21:11:46+00:00",
+   "provenance": "asset-inspection",
+   "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
+   "files": [
+    {
+     "name": "vektor-wheelset-r11.stl",
+     "format": "STL",
+     "bytes": 62084,
+     "sha256": "72d041bc0118fcb1e600e5b50b160498fa7dac6b321f771edae6ca2437b5620c",
+     "source": "file",
+     "read_as": {
+      "units": "mm",
+      "up": "z"
+     }
+    }
+   ],
+   "units": "mm",
+   "orientation": "Z-up, as placed in the file (after up-axis conversion)",
+   "scope": "whole model",
+   "gates": {
+    "watertight": {
+     "status": "ok",
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "inconsistent_edges": 0,
+     "failing_parts": [],
+     "rule": "every edge shared by exactly 2 triangles"
+    },
+    "wall": {
+     "status": "ok",
+     "min_mm": 1.98,
+     "p5_mm": 5.578,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.0,
+     "nozzle_safe_mm": 0.8,
+     "recommended_mm": 1.2
+    },
+    "overhang": {
+     "status": "ok",
+     "area_pct": 0.0,
+     "limit_deg": 45,
+     "suggested_up_axis": null
+    },
+    "bed": {
+     "status": "ok",
+     "envelope_mm": [
+      220,
+      220,
+      250
+     ],
+     "dims_mm": [
+      22.0,
+      22.0,
+      50.0
+     ],
+     "fits_as_placed": true,
+     "fits_with_up_axis": "+X"
+    }
+   },
+   "totals": {
+    "bbox_mm": [
+     22.0,
+     22.0,
+     50.0
+    ],
+    "volume_mm3": 9016.9,
+    "surface_mm2": 3290.4,
+    "mass_g": 11.5,
+    "mass_material": "PETG",
+    "density_g_cm3": 1.27
+   },
+   "parts": [
+    {
+     "name": "vektor-wheelset-r11.stl",
+     "triangles": 1240,
+     "bbox_mm": [
+      22.0,
+      22.0,
+      50.0
+     ],
+     "volume_mm3": 9016.9,
+     "area_mm2": 3290.4,
+     "shells": 1,
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "inverted_normals": false,
+     "overhang_pct": 0.0,
+     "wall_min_mm": 1.98,
+     "wall_p5_mm": 5.578,
+     "cmf": null
+    }
+   ],
+   "warnings": [],
+   "verdict": "pass"
+  },
+  "vektor-wheelset-r9": {
+   "spec": "3DJ Design Evidence Pack v1",
+   "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
+   "generatedAt": "2026-12-18T21:11:46+00:00",
+   "provenance": "asset-inspection",
+   "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
+   "files": [
+    {
+     "name": "vektor-wheelset-r9.stl",
+     "format": "STL",
+     "bytes": 62084,
+     "sha256": "e429b265e925d195a7647904d5794c003dd2cd218c3939f7faf44c179cb5803f",
+     "source": "file",
+     "read_as": {
+      "units": "mm",
+      "up": "z"
+     }
+    }
+   ],
+   "units": "mm",
+   "orientation": "Z-up, as placed in the file (after up-axis conversion)",
+   "scope": "whole model",
+   "gates": {
+    "watertight": {
+     "status": "ok",
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "inconsistent_edges": 0,
+     "failing_parts": [],
+     "rule": "every edge shared by exactly 2 triangles"
+    },
+    "wall": {
+     "status": "ok",
+     "min_mm": 1.62,
+     "p5_mm": 4.566,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.0,
+     "nozzle_safe_mm": 0.8,
+     "recommended_mm": 1.2
+    },
+    "overhang": {
+     "status": "ok",
+     "area_pct": 0.0,
+     "limit_deg": 45,
+     "suggested_up_axis": null
+    },
+    "bed": {
+     "status": "ok",
+     "envelope_mm": [
+      220,
+      220,
+      250
+     ],
+     "dims_mm": [
+      18.0,
+      18.0,
+      50.0
+     ],
+     "fits_as_placed": true,
+     "fits_with_up_axis": "+X"
+    }
+   },
+   "totals": {
+    "bbox_mm": [
+     18.0,
+     18.0,
+     50.0
+    ],
+    "volume_mm3": 5977.4,
+    "surface_mm2": 2522.5,
+    "mass_g": 7.6,
+    "mass_material": "PETG",
+    "density_g_cm3": 1.27
+   },
+   "parts": [
+    {
+     "name": "vektor-wheelset-r9.stl",
+     "triangles": 1240,
+     "bbox_mm": [
+      18.0,
+      18.0,
+      50.0
+     ],
+     "volume_mm3": 5977.4,
+     "area_mm2": 2522.5,
+     "shells": 1,
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "inverted_normals": false,
+     "overhang_pct": 0.0,
+     "wall_min_mm": 1.62,
+     "wall_p5_mm": 4.566,
+     "cmf": null
+    }
+   ],
+   "warnings": [],
+   "verdict": "pass"
+  },
+  "vektor-baseplate": {
+   "spec": "3DJ Design Evidence Pack v1",
+   "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
+   "generatedAt": "2026-12-18T21:11:45+00:00",
+   "provenance": "asset-inspection",
+   "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
+   "files": [
+    {
+     "name": "vektor-baseplate.stl",
+     "format": "STL",
+     "bytes": 39284,
+     "sha256": "c1ae123bdbd07d318f8312b0d156220e1b341b430d3129e8ffe5e5080f362982",
+     "source": "file",
+     "read_as": {
+      "units": "mm",
+      "up": "z"
+     }
+    }
+   ],
+   "units": "mm",
+   "orientation": "Z-up, as placed in the file (after up-axis conversion)",
+   "scope": "whole model",
+   "gates": {
+    "watertight": {
+     "status": "ok",
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "inconsistent_edges": 0,
+     "failing_parts": [],
+     "rule": "every edge shared by exactly 2 triangles"
+    },
+    "wall": {
+     "status": "ok",
+     "min_mm": 1.903,
+     "p5_mm": 2.4,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.0,
+     "nozzle_safe_mm": 0.8,
+     "recommended_mm": 1.2
+    },
+    "overhang": {
+     "status": "ok",
+     "area_pct": 0.0,
+     "limit_deg": 45,
+     "suggested_up_axis": null
+    },
+    "bed": {
+     "status": "ok",
+     "envelope_mm": [
+      220,
+      220,
+      250
+     ],
+     "dims_mm": [
+      95.0,
+      40.0,
+      6.9
+     ],
+     "fits_as_placed": true,
+     "fits_with_up_axis": "+X"
+    }
+   },
+   "totals": {
+    "bbox_mm": [
+     95.0,
+     40.0,
+     6.9
+    ],
+    "volume_mm3": 5423.6,
+    "surface_mm2": 5179.0,
+    "mass_g": 6.9,
+    "mass_material": "PETG",
+    "density_g_cm3": 1.27
+   },
+   "parts": [
+    {
+     "name": "vektor-baseplate.stl",
+     "triangles": 784,
+     "bbox_mm": [
+      95.0,
+      40.0,
+      6.9
+     ],
+     "volume_mm3": 5423.6,
+     "area_mm2": 5179.0,
+     "shells": 1,
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "inverted_normals": false,
+     "overhang_pct": 0.0,
+     "wall_min_mm": 1.903,
+     "wall_p5_mm": 2.4,
+     "cmf": null
+    }
+   ],
+   "warnings": [],
+   "verdict": "pass"
+  }
+ }
+}

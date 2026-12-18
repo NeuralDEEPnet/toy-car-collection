@@ -1,0 +1,36 @@
+Toy Car Collection
+Copyright (c) 2026 Neural Deep Network Ltd.
+
+This repository uses two licenses, split by what the file is.
+
+1. Car designs: CC BY-NC-SA 4.0
+
+   Everything that is part of a car design, in any form, is licensed under
+   the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+   International license. That covers:
+
+     - cars/     parametric source, exported meshes (STL, 3MF, STEP, GLB),
+                 renders, and print check evidence
+     - shared/   the wheel and axle system and family constants
+     - docs/     design rules, print settings, and the print check
+     - README.md and the other documentation at the top level
+
+   You may print the cars, share them, and remix them, as long as you give
+   credit, do not use them commercially, and share your remixes under the
+   same license. Selling prints or files needs written permission from the
+   copyright holder.
+
+   Full text: LICENSES/CC-BY-NC-SA-4.0.txt
+   https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+2. Code: MIT
+
+   The showcase app in app/ and any tooling in scripts/ are licensed under
+   the MIT License.
+
+   Full text: LICENSES/MIT.txt
+
+If a file says something different inside it, that file's own notice wins.
+
+The printed objects are hobby prints, not certified toys. They have not been
+tested against any toy safety standard and come with no warranty of any kind.

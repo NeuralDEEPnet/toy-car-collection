@@ -1,0 +1,44 @@
+{
+  "name": "Car Name",
+  "slug": "car-name",
+  "style": "retro",
+  "status": "concept",
+  "summary": "One line about this car for the showcase.",
+  "dimensions_mm": {
+    "length": null,
+    "width": null,
+    "height": null
+  },
+  "wheels": {
+    "wheel": null,
+    "axle": "print-in-place"
+  },
+  "parts": [
+    {
+      "name": "car",
+      "file": "exports/car-name.stl",
+      "print_in_place": true,
+      "quantity": 1
+    }
+  ],
+  "print_settings": {
+    "material": "PLA",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "infill_percent": 15,
+    "supports": false,
+    "notes": ""
+  },
+  "print_check": {
+    "verdict": null,
+    "date": null,
+    "evidence": "print-check/evidence.json"
+  },
+  "physical_test": {
+    "printed": false,
+    "wheels_spin": null,
+    "notes": ""
+  },
+  "colours": []
+}

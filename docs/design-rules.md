@@ -1,0 +1,50 @@
+# Design rules
+
+The rules every car follows. They keep the collection safe for kids, reliable to print, and recognisable as one family.
+
+The numbers here are starting targets for a 0.4 mm nozzle. They are design guidance, not a safety certification. Tighten them when test prints show the need.
+
+## Kid safety
+
+### No sharp edges
+
+- Break every outside edge and corner with a chamfer or fillet of at least 0.8 mm. Low-poly facets are welcome, knife edges and points are not.
+- No spikes, fins, spoilers, or antennas thinner than 3 mm. Thin features snap and leave a sharp stub.
+- Check the underside too. The first layer can leave a hard lip, so chamfer the bottom edge.
+
+### No small detachable parts
+
+- A part is a choking hazard for children under three if it fits inside the small parts test cylinder, which is 31.7 mm across and up to 57.1 mm deep. A toy car wheel always fits, so **wheels must be captive**.
+- Print-in-place axles are preferred, because the wheel is trapped by the body itself.
+- Snap-in axles are allowed only when the snap cannot be undone by hand and survives a firm pull on the wheel.
+- No glued-on details, no loose accessories, no removable drivers or cargo.
+- The finished car must not fit inside that cylinder either, in any orientation. The simple way to guarantee it is a car at least 66 mm long, which is longer than the cylinder's longest diagonal.
+
+### Sturdy walls
+
+- Body walls are at least 1.6 mm thick, and at least 2 mm around axles and wheel arches.
+- Fill windows in as solid facets instead of leaving thin pillars. If a pillar is part of the look, make it at least 3 mm thick.
+- Prefer solid or well-filled bodies over thin shells. The car should survive a drop from table height onto a hard floor.
+
+## Wheels and axles
+
+- Use the wheel and axle system in [`../shared/`](../shared/). Do not redefine it inside a car.
+- Clearances come from the tested values there. An untested clearance is a guess and is labelled as one.
+- Leave room in the wheel arch for a wheel that wobbles a little. A wheel that rubs the arch does not spin.
+- Keep the first layer away from fusing a print-in-place wheel to the body: chamfer the bottom edge of the wheel and of the arch.
+- All four wheels touch the ground together, and the body clears the floor.
+
+## Printability
+
+- Every car prints without supports, flat side down.
+- Keep overhangs at 45° or steeper from horizontal, and keep bridges short.
+- No feature thinner than two nozzle widths.
+- The car fits a 180 × 180 mm bed with room to spare.
+
+## Family look
+
+- **Low-poly.** Flat facets and clear planes, with as few faces as still read as the car.
+- **Two style lines.** Retro cars borrow rounded, friendly silhouettes from classic eras. Cyber cars use wedges, hard creases, and light bars.
+- **Shared stance.** The same scale, the same wheel family, and the same ride height logic, so any two cars look right side by side.
+- **Original designs.** Cars are inspired by eras and genres, not copies of real production models, logos, or badges.
+- **Colour.** Each car lists suggested filament colours in its `car.json`, drawn from one collection palette.

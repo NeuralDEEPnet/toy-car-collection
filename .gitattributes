@@ -1,0 +1,17 @@
+# Text files keep LF line endings.
+* text=auto eol=lf
+
+# Meshes, CAD exchange files, and media are binary: never diff or merge them.
+*.stl  binary
+*.3mf  binary
+*.step binary
+*.stp  binary
+*.glb  binary
+*.obj  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.gif  binary
+*.mp4  binary
+*.pdf  binary

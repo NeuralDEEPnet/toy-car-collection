@@ -1,0 +1,28 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# CAD and slicer scratch files
+*.bak
+*.backup
+*.scad.bak
+*.gcode
+*.bgcode
+*.3mf.tmp
+*_autosave*
+
+# App build output and dependencies
+node_modules/
+dist/
+build/
+.cache/
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example

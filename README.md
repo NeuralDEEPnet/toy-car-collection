@@ -1,0 +1,60 @@
+# Toy Car Collection
+
+3D-printable toy cars in low-poly retro and cyber styles, built to play like die-cast toys. Wheels spin freely, bodies survive being dropped, and nothing small can come off.
+
+The collection is just getting started. The first cars are being designed now, and this page will list them as they land.
+
+## What is in here
+
+| Path | What lives there |
+| --- | --- |
+| [`cars/`](cars/) | One folder per car: parametric source, STL/3MF exports, renders, print check |
+| [`shared/`](shared/) | The wheel and axle system and the family constants every car uses |
+| [`app/`](app/) | The showcase app for the collection |
+| [`docs/`](docs/) | Design rules, print settings, and the print check every car must pass |
+
+## The family
+
+Every car in the collection follows the same rules, so they look and play like one set.
+
+- **Shared scale.** Cars share one scale, one wheel size range, and one axle system, all defined once in [`shared/`](shared/).
+- **Wheels that spin.** Axles are print-in-place or snap-in, with clearances proven on a test print before a car relies on them.
+- **Kid-safe by design.** No sharp edges, no small detachable parts, sturdy walls. See [`docs/design-rules.md`](docs/design-rules.md).
+- **Print checked.** A car is not done until it passes the print check and has STL/3MF exports and print settings. See [`docs/print-check.md`](docs/print-check.md).
+- **Style language.** Low-poly facets, retro and cyber silhouettes, and a consistent colour, material, and finish palette.
+
+## Cars
+
+| Car | Style | Status |
+| --- | --- | --- |
+| _none yet_ | | |
+
+Status is one of `concept`, `modelled`, `print-checked`, or `printed`. The meaning of each is in [`docs/print-check.md`](docs/print-check.md).
+
+## Adding a car
+
+1. Copy [`cars/_template/`](cars/_template/) to `cars/<car-name>/`, using a lowercase name with dashes, such as `cars/retro-coupe/`.
+2. Put the parametric source in `src/`, and use the wheel and axle system from `shared/` instead of redefining it.
+3. Export STL and 3MF into `exports/` and renders into `renders/`.
+4. Run the print check and save the evidence in `print-check/`.
+5. Fill in `car.json` and add the car to the table above.
+
+The full walkthrough is in [`cars/README.md`](cars/README.md).
+
+## Tools
+
+- **SketchMonkey** for concepts and colour, material, and finish direction.
+- **[3DJ](https://www.3dj.app) CAD and OpenSCAD** for the parametric models.
+- **Turntable** for 3D viewing and renders.
+- **Print confirm** for the print check on every car.
+
+## Safety
+
+These are hobby prints, not certified toys. The design rules aim for kid-safe parts, but nothing here has been tested against EN 71, ASTM F963, or any other toy safety standard. Print quality varies between printers and materials, so inspect every print before handing it to a child, check it again from time to time, and keep the cars away from children under three.
+
+## License
+
+- **Car designs** (everything in `cars/`, `shared/`, and `docs/`) are licensed under [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt). Print them, share them, and remix them with credit. Selling prints or files needs permission.
+- **Code** (`app/` and `scripts/`) is licensed under [MIT](LICENSES/MIT.txt).
+
+The details are in [`LICENSE`](LICENSE).

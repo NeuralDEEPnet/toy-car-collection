@@ -70,7 +70,7 @@
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {

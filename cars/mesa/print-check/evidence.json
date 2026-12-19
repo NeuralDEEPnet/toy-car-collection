@@ -9,15 +9,15 @@
   "mesa-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-18T23:10:44+00:00",
+   "generatedAt": "2026-12-19T00:40:44+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
     {
      "name": "mesa-body.stl",
      "format": "STL",
-     "bytes": 116284,
-     "sha256": "a3232ac821899025c9a04d36fb1bc53cd3f7bba7f2fce66bd174a5e10856a431",
+     "bytes": 109384,
+     "sha256": "02c5fdc8d80b5cce131973c29ede2ea9ae189bc49f5eaf635a58e39c9c99fa74",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -40,15 +40,15 @@
     "wall": {
      "status": "ok",
      "min_mm": 1.108,
-     "p5_mm": 3.316,
+     "p5_mm": 2.8,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.14,
+     "area_below_1_2mm_pct": 0.13,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.2
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 0.83,
+     "area_pct": 1.44,
      "limit_deg": 45,
      "suggested_up_axis": null
     },
@@ -61,7 +61,7 @@
      ],
      "dims_mm": [
       98.0,
-      45.6,
+      46.4,
       39.1
      ],
      "fits_as_placed": true,
@@ -71,33 +71,33 @@
    "totals": {
     "bbox_mm": [
      98.0,
-     45.6,
+     46.4,
      39.1
     ],
-    "volume_mm3": 87552.8,
-    "surface_mm2": 18025.9,
-    "mass_g": 111.2,
+    "volume_mm3": 87920.6,
+    "surface_mm2": 18351.9,
+    "mass_g": 111.7,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
    "parts": [
     {
      "name": "mesa-body.stl",
-     "triangles": 2324,
+     "triangles": 2186,
      "bbox_mm": [
       98.0,
-      45.6,
+      46.4,
       39.1
      ],
-     "volume_mm3": 87552.8,
-     "area_mm2": 18025.9,
+     "volume_mm3": 87920.6,
+     "area_mm2": 18351.9,
      "shells": 1,
      "open_edges": 0,
      "nonmanifold_edges": 0,
      "inverted_normals": false,
-     "overhang_pct": 0.83,
+     "overhang_pct": 1.44,
      "wall_min_mm": 1.108,
-     "wall_p5_mm": 3.316,
+     "wall_p5_mm": 2.8,
      "cmf": null
     }
    ],
@@ -107,7 +107,7 @@
   "mesa-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-18T23:10:45+00:00",
+   "generatedAt": "2026-12-19T00:40:46+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
@@ -205,7 +205,7 @@
   "mesa-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-18T23:10:44+00:00",
+   "generatedAt": "2026-12-19T00:40:44+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [

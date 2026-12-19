@@ -9,15 +9,15 @@
   "pebble-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-18T23:10:46+00:00",
+   "generatedAt": "2026-12-19T00:40:47+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
     {
      "name": "pebble-body.stl",
      "format": "STL",
-     "bytes": 121684,
-     "sha256": "76facfbb7a1853bf52688669407445fa87fd1efe1d60c4f9c89827dd828e6f6e",
+     "bytes": 193984,
+     "sha256": "1b3abd44790e023064a3a0055e4c2e9c13253eaf4fe3158769b14c4c0bb64943",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -39,8 +39,8 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.8,
-     "p5_mm": 9.975,
+     "min_mm": 1.6,
+     "p5_mm": 7.344,
      "area_below_0_8mm_pct": 0.0,
      "area_below_1_2mm_pct": 0.0,
      "nozzle_safe_mm": 0.8,
@@ -48,7 +48,7 @@
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 0.75,
+     "area_pct": 1.55,
      "limit_deg": 45,
      "suggested_up_axis": null
     },
@@ -61,7 +61,7 @@
      ],
      "dims_mm": [
       92.0,
-      45.6,
+      46.4,
       45.6
      ],
      "fits_as_placed": true,
@@ -71,33 +71,33 @@
    "totals": {
     "bbox_mm": [
      92.0,
-     45.6,
+     46.4,
      45.6
     ],
-    "volume_mm3": 139585.3,
-    "surface_mm2": 19477.1,
-    "mass_g": 177.3,
+    "volume_mm3": 140074.2,
+    "surface_mm2": 19836.0,
+    "mass_g": 177.9,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
    "parts": [
     {
      "name": "pebble-body.stl",
-     "triangles": 2432,
+     "triangles": 3878,
      "bbox_mm": [
       92.0,
-      45.6,
+      46.4,
       45.6
      ],
-     "volume_mm3": 139585.3,
-     "area_mm2": 19477.1,
+     "volume_mm3": 140074.2,
+     "area_mm2": 19836.0,
      "shells": 1,
      "open_edges": 0,
      "nonmanifold_edges": 0,
      "inverted_normals": false,
-     "overhang_pct": 0.75,
-     "wall_min_mm": 1.8,
-     "wall_p5_mm": 9.975,
+     "overhang_pct": 1.55,
+     "wall_min_mm": 1.6,
+     "wall_p5_mm": 7.344,
      "cmf": null
     }
    ],
@@ -107,7 +107,7 @@
   "pebble-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-18T23:10:47+00:00",
+   "generatedAt": "2026-12-19T00:40:48+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
@@ -205,7 +205,7 @@
   "pebble-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-18T23:10:45+00:00",
+   "generatedAt": "2026-12-19T00:40:46+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [

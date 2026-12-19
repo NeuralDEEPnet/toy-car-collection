@@ -20,4 +20,5 @@ def build():
     c.engrave('accent', 'x', [rect(-17, 17, 26.2, 28.2)], -1)
     c.engrave('accent', 'y', [[(-9, 27.6), (9, 27.6), (7.4, 29.8), (-7.4, 29.8)]])
     c.mount = (-11, 48.2)
+    c.arch = 'suv'
     return c.build('hex')

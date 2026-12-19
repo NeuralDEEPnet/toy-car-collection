@@ -103,7 +103,18 @@ def mount_socket(open_up=False):
     return cav
 
 
-LIP_W, LIP_H = 1.8, 0.8          # fender lip: width round the arch, height proud of the body side
+LIP_W, LIP_H = 2.6, 1.2          # fender flare: width round the arch, height proud of the body side
+SKIN = 1.6                       # depth of body side that carries the visible arch opening
+
+
+def opening(rc, style):
+    """Visible wheel-arch opening in the body side, around (0,0). The printable pointed cavity hides behind it."""
+    if style == 'suv':           # squared-off arch with angled corners
+        return [(rc, -60), (rc, 0.25 * rc), (0.6 * rc, 1.06 * rc), (-0.6 * rc, 1.06 * rc), (-rc, 0.25 * rc), (-rc, -60)]
+    n = 24                       # true half circle, circumscribed so the chords keep the clearance
+    k = rc / math.cos(math.pi / (2 * n))
+    return [(rc, -60), (rc, 0)] + [(k * math.cos(a), k * math.sin(a)) for a in np.linspace(math.pi / (2 * n), math.pi - math.pi / (2 * n), n)] + [(-rc, 0), (-rc, -60)]
+
 
 
 def shift(pts, dx, dz):
@@ -221,6 +232,7 @@ class Car:
         s.base = s.top = None
         s.glass, s.accent = [], []
         s.adds = []
+        s.arch = 'round'             # 'round' or 'suv'
         s.mount = None               # (x, roof z) of the add-on post
         s.cuts = []                  # solids removed from the body before details (a pickup bed, a vent)
 
@@ -240,13 +252,19 @@ class Car:
         W, zb = s.W, s.zb
         # fender lips: a low rim round each arch that follows the body silhouette
         reach = solid + solid.translate([0, LIP_H, 0]) + solid.translate([0, -LIP_H, 0])
-        lips = None
+        lips, skin_cut, skin_fill = None, None, None
         for xa, R in s.axles:
             rc = R + ARCH_GAP
-            ring = poly(shift(arch(rc + LIP_W), xa, R)) - poly(shift(arch(rc), xa, R))
-            for y0, y1 in ((W / 2 - 1.5, W / 2 + LIP_H), (-W / 2 - LIP_H, -W / 2 + 1.5)):
-                lip = ring.extrude(y1 - y0).rotate([90, 0, 0]).translate([0, y1, 0]) ^ reach ^ box(-300, 300, -300, 300, zb, 300)
+            hole = poly(shift(opening(rc, s.arch), xa, R))
+            ring = hole.offset(LIP_W, m3.JoinType.Round if s.arch == 'round' else m3.JoinType.Miter, 2.0, 32) - hole
+            fill = poly(shift(arch(rc), xa, R)) - hole            # closes the pointed cavity down to the visible opening
+            for y0, y1 in ((W / 2 - SKIN, W / 2 + LIP_H), (-W / 2 - LIP_H, -W / 2 + SKIN)):
+                ex = lambda cs: cs.extrude(y1 - y0).rotate([90, 0, 0]).translate([0, y1, 0])
+                lip = ex(ring) ^ reach ^ box(-300, 300, -300, 300, zb, 300)
                 lips = lip if lips is None else lips + lip
+                skin_cut = ex(hole) if skin_cut is None else skin_cut + ex(hole)
+                f = ex(fill) ^ reach
+                skin_fill = f if skin_fill is None else skin_fill + f
         solid += lips
         s.adds.append(lips)
         # wheels
@@ -276,7 +294,7 @@ class Car:
                 tot = tot - cav
                 body -= tot
                 inl[g] = tot
-        body -= cav
+        body = body - cav - skin_cut + (skin_fill ^ solid)
         # baseplate
         foot = (solid ^ box(-200, 200, -200, 200, zb, zb + 0.5)).project().offset(-2.5, m3.JoinType.Miter)
         strip = ymin - 0.7

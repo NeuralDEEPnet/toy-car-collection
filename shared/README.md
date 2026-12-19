@@ -31,7 +31,7 @@ A car is built like a die-cast toy: a **body**, a **baseplate**, and two **wheel
 | Fixing | one M3 × 8 self-tapping screw, 2.6 mm pilot, plus glue on the pegs | **untested** |
 | Wheel radii in use | 9, 10, 11 and 13 mm | CAD value |
 
-Wheel arches are a true arc with 42° tangent shoulders and a short flat roof, so they print without supports, and each has a fender lip 1.8 mm wide and 0.8 mm proud of the body side.
+Wheel arches: the visible opening in the body side is a true half circle (`round`) or a squared-off SUV shape (`suv`, used on Hexa and Mesa), framed by a flare 2.6 mm wide and 1.2 mm proud. Behind that 1.6 mm skin the cavity keeps a pointed roof, so the body still prints without supports.
 
 Wheel flavours: `spoke` (retro five-spoke) and `hex` (cyber hex dish). Both are V-grooves so the face on the bed needs no support.
 

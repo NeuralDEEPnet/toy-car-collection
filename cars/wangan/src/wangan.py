@@ -25,6 +25,7 @@ def build():
         (-50.0, deck_station(22.0, 22.8, 24.0, ZB + 2.6, tuck=2.2, sc=2.2, edge=17.6, crown=0.2)),
     ]
     c.base = loft(st, KY)
+    c.fine = True                   # smooth body: recesses sample the skin densely
     y = lambda v: v * KY
     # hoop wing: chamfered uprights, a 3 mm wing and a solid block under it (painted dark from behind)
     for s in (1, -1):

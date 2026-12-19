@@ -22,6 +22,7 @@ def build():
         (-49.0, deck_station(22.4, 24.2, 25.8, ZB + 1.6, tuck=2.0, sc=1.4, edge=19.4, crown=0.3)),
     ]
     c.base = loft(st, KY)
+    c.fine = True                   # smooth body: recesses sample the skin densely
     y = lambda v: v * KY
     c.engrave('glass', 'y', [[(14.5, 24.6), (4.8, 31.8), (-4.8, 31.9), (-4.8, 24.8)],
                              [(-6.6, 24.9), (-6.6, 32.0), (-17.0, 32.1), (-24.5, 29.6), (-24.5, 25.4)]])

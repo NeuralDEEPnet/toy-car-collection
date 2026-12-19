@@ -1,6 +1,6 @@
 # Wangan GT
 
-Nineties grand tourer: long nose with an oval intake, bubble cabin set back, four round tail lamps and a hoop wing. A retro nineties grand tourer in the collection's low-poly style, designed by Neural Deep Net.
+Nineties grand tourer: long nose with an oval intake, bubble cabin set back, four round tail lamps and a hoop wing. A retro nineties grand tourer with a smooth, rounded body, designed by Neural Deep Net.
 
 | | |
 | --- | --- |
@@ -25,16 +25,16 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 100.0 × 46.4 × 29.4 | 0.53 mm | 5.97% | review |
+| body | 1 | 100.0 × 46.4 × 29.4 | 0.52 mm | 6.87% | review |
 | wheelset | 2 | 20.0 × 20.0 × 48.0 | 4.48 mm | 0.12% | pass |
 | baseplate | 1 | 89.0 × 37.4 × 6.9 | 2.40 mm | 0.00% | pass |
 
-Why **review**: the bodies are low-poly lofts with crisp facets, so about 1.2–1.6% of the surface (area-weighted ray samples) measures under 0.8 mm, at facet edges, flare rims and inlay edges, against about 0.1% on the earlier cars. The low bonnet uses the `basket` arch roof, whose 9 mm flat top over each wheel is a short bridge anchored at both ends; the layer check counts those bridge layers. Both need a look on a real print before this car moves to `print-checked`.
+Why **review**: the body is a smooth loft (rounded sections joined by monotone cubic curves), but about 1.2–2.2% of the surface (area-weighted ray samples) still measures under 0.8 mm, at flare rims and the edges of the window and lamp recesses, against about 0.1% on the earlier cars. The low bonnet uses the `basket` arch roof, whose 9 mm flat top over each wheel is a short bridge anchored at both ends; the layer check counts those bridge layers. Both need a look on a real print before this car moves to `print-checked`.
 
 CAD assembly: 0.35 mm minimum gap between wheelset and body, 0.0 mm³ interference. This clearance is **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 
 ## Notes
 
-- Shape lives in [`src/wangan.py`](src/wangan.py): lofted low-poly sections, every fit value from `shared/garage.py`.
+- Shape lives in [`src/wangan.py`](src/wangan.py): smooth lofted sections (`loft()` rounds each corner and joins the stations with monotone cubic curves), every fit value from `shared/garage.py`.
 - An original design inspired by an era, not a copy of a production car, logo or badge.
 - Loose wheelsets and baseplates are small parts. An adult assembles the car and checks the baseplate is fixed.

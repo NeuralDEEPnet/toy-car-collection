@@ -27,6 +27,7 @@ def build():
         (-50.0, deck_station(21.0, 19.4, 20.0, ZB + 2.4, tuck=2.0, sc=1.6, edge=17.0, crown=0.3)),
     ]
     c.base = loft(st, KY)
+    c.fine = True                   # smooth body: recesses sample the skin densely
     y = lambda v: v * KY
     c.engrave('glass', 'y', [[(15.0, 25.2), (5.0, 33.0), (-7.0, 33.8), (-19.5, 30.4), (-22.0, 26.8), (-22.0, 25.9)]])
     c.engrave('glass', 'x', [symq((y(14.2), 24.6), (y(12.0), 34.8))], 1)                  # windscreen

@@ -25,6 +25,7 @@ def build():
         (-50.0, deck_station(23.6, 21.6, 21.4, ZB + 2.0, tuck=2.2, sc=1.6, edge=19.0, crown=0.2)),
     ]
     c.base = loft(st, KY)
+    c.fine = True                   # smooth body: recesses sample the skin densely
     y = lambda v: v * KY
     c.engrave('glass', 'y', [[(8.5, 23.6), (-2.5, 28.3), (-12.8, 28.4), (-12.8, 23.9)]])
     c.engrave('glass', 'x', [symq((y(15.4), 25.2), (y(11.0), 29.8))], 1)                  # windscreen
@@ -34,7 +35,7 @@ def build():
     c.engrave('glass', 'x', [[(y(10.0), 13.6), (y(21.0), 13.6), (y(21.0), 18.0), (y(12.0), 18.0)],
                              [(-y(10.0), 13.6), (-y(12.0), 18.0), (-y(21.0), 18.0), (-y(21.0), 13.6)]], -1)   # trapezoid tail lamps
     c.engrave('accent', 'y', [[(-3.0, 19.8), (-18.0, 20.6), (-18.0, 15.4)]])               # flank intake ducts
-    c.engrave('accent', 'x', [rect(y(16.0), y(21.4), 24.8, 27.2), rect(-y(21.4), -y(16.0), 24.8, 27.2)], 1)   # air-box mouths
+    c.engrave('accent', 'x', [rect(y(19.4), y(21.6), 24.8, 27.2), rect(-y(21.6), -y(19.4), 24.8, 27.2)], 1)   # air-box mouths, outboard of the cabin
     for i in range(7):                                                                    # engine louvres
         c.engrave('accent', 'z', box(-40.0 + i * 2.2, -39.0 + i * 2.2, -y(10.0), y(10.0), 22, 27), d=0.6)
     c.engrave('accent', 'x', [rect(-y(20.0), y(20.0), 12.2, 14.2)], 1)                      # front air slot

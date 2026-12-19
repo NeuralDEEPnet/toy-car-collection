@@ -9,15 +9,15 @@
   "origami-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T12:35:23+00:00",
+   "generatedAt": "2026-12-19T14:10:09+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "origami-body.stl",
      "format": "STL",
-     "bytes": 198484,
-     "sha256": "9d24bc5bcccb113ab174edfca2691e2f5334d7bd764a5eea741f4aa8de11961a",
+     "bytes": 785284,
+     "sha256": "d2615aac9a41821d88b705a378da9783c20aebbae0f27852e6a7642eb1373e88",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -38,17 +38,17 @@
     },
     "wall": {
      "status": "review",
-     "min_mm": 0.6,
+     "min_mm": 0.66,
      "p5_mm": 2.6,
-     "area_below_0_8mm_pct": 1.23,
-     "area_below_1_2mm_pct": 2.23,
+     "area_below_0_8mm_pct": 1.17,
+     "area_below_1_2mm_pct": 2.22,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "review",
-     "area_pct": 6.43,
+     "area_pct": 6.25,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -73,9 +73,9 @@
      48.6,
      25.3
     ],
-    "volume_mm3": 65448.7,
-    "surface_mm2": 15620.6,
-    "mass_g": 83.1,
+    "volume_mm3": 65808.9,
+    "surface_mm2": 15587.6,
+    "mass_g": 83.6,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -88,7 +88,7 @@
   "origami-wheelset-r11": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T12:35:25+00:00",
+   "generatedAt": "2026-12-19T14:10:11+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -164,7 +164,7 @@
   "origami-wheelset-r9": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T12:35:26+00:00",
+   "generatedAt": "2026-12-19T14:10:12+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -240,15 +240,15 @@
   "origami-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T12:35:26+00:00",
+   "generatedAt": "2026-12-19T14:10:13+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "origami-baseplate.stl",
      "format": "STL",
-     "bytes": 39684,
-     "sha256": "e7594a1547199afda6c7135a28fa0b174c6aad3754da1726e7deee3a86ece933",
+     "bytes": 40084,
+     "sha256": "2f06166dc01b98180f86e25a6992512db3eabd7b4322b541e4f4af3416ec8c6a",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -272,7 +272,7 @@
      "min_mm": 2.4,
      "p5_mm": 2.4,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.13,
+     "area_below_1_2mm_pct": 0.12,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"

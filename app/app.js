@@ -112,9 +112,9 @@ function initThree() {
   ctl.target.set(0, 20, 0);
   const sun = new THREE.DirectionalLight(0xffffff, 1.7);
   sun.position.set(90, 190, 110); sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
-  Object.assign(sun.shadow.camera, { left: -130, right: 130, top: 130, bottom: -130, near: 10, far: 500 });
-  sun.shadow.bias = -0.0015; sun.shadow.radius = 4;
+  sun.shadow.mapSize.set(2048, 2048);        // fine map + normal bias: clean shadow edges on curved bodies, no acne
+  Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 10, far: 500 });
+  sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.35; sun.shadow.radius = 3;
   scene.add(sun, new THREE.HemisphereLight(0xffffff, 0xe9e4d8, 0.5));
   const floor = new THREE.Mesh(new THREE.CircleGeometry(400, 48), new THREE.ShadowMaterial({ opacity: 0.28 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
@@ -164,14 +164,39 @@ function plateStl(P, layout) {                 // join the part STLs into one, e
   }
   return out;
 }
+function creaseNormals(pos, deg = 32) {        // smooth shading across gentle bends, crisp edges where faces meet sharply
+  const n = pos.length / 9, fn = new Float32Array(n * 3), cos = Math.cos(deg * Math.PI / 180), groups = new Map();
+  for (let f = 0; f < n; f++) {
+    const o = f * 9, ax = pos[o + 3] - pos[o], ay = pos[o + 4] - pos[o + 1], az = pos[o + 5] - pos[o + 2];
+    const bx = pos[o + 6] - pos[o], by = pos[o + 7] - pos[o + 1], bz = pos[o + 8] - pos[o + 2];
+    let x = ay * bz - az * by, y = az * bx - ax * bz, z = ax * by - ay * bx;
+    const l = Math.hypot(x, y, z) || 1;
+    fn[f * 3] = x / l; fn[f * 3 + 1] = y / l; fn[f * 3 + 2] = z / l;
+    for (let k = 0; k < 3; k++) {
+      const key = `${Math.round(pos[o + k * 3] * 1e3)},${Math.round(pos[o + k * 3 + 1] * 1e3)},${Math.round(pos[o + k * 3 + 2] * 1e3)}`;
+      let g = groups.get(key); if (!g) groups.set(key, g = []); g.push(f * 3 + k);
+    }
+  }
+  const nor = new Float32Array(pos.length);
+  for (const g of groups.values()) for (const vi of g) {
+    const f = (vi / 3) | 0; let x = 0, y = 0, z = 0;
+    for (const vj of g) {
+      const h = (vj / 3) | 0;
+      if (fn[f * 3] * fn[h * 3] + fn[f * 3 + 1] * fn[h * 3 + 1] + fn[f * 3 + 2] * fn[h * 3 + 2] >= cos) { x += fn[h * 3]; y += fn[h * 3 + 1]; z += fn[h * 3 + 2]; }
+    }
+    const l = Math.hypot(x, y, z) || 1;
+    nor[vi * 3] = x / l; nor[vi * 3 + 1] = y / l; nor[vi * 3 + 2] = z / l;
+  }
+  return nor;
+}
 function geo(pos) {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  g.computeVertexNormals();
+  g.setAttribute('normal', new THREE.BufferAttribute(creaseNormals(pos), 3));
   return g;
 }
 function mesh(pos, slot) {
-  const m = new THREE.Mesh(geo(pos), new THREE.MeshStandardMaterial({ flatShading: true }));
+  const m = new THREE.Mesh(geo(pos), new THREE.MeshStandardMaterial());
   m.castShadow = m.receiveShadow = true; m.userData.slot = slot;
   return m;
 }

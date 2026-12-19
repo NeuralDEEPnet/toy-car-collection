@@ -189,7 +189,7 @@ def face_pockets(style, R):
     return M.batch_boolean(cuts, m3.OpType.Add)
 
 
-# ---------------- low-poly lofted bodies (shape helper; no fit values here) ----------------
+# ---------------- smooth lofted bodies (shape helper; no fit values here) ----------------
 def section(hw, tuck, zsh, sc, gb, gt, rf, ztop, zb, lean=0.9, zmid=0.42):
     """One cross-section (y, z), symmetric: 45 deg rocker tuck-under, body side with its crease at zmid,
     upper side leaning in, shoulder chamfer, greenhouse base gb, glass top gt, roof edge rf, crown ztop."""
@@ -199,9 +199,53 @@ def section(hw, tuck, zsh, sc, gb, gt, rf, ztop, zb, lean=0.9, zmid=0.42):
     return R + [(0.0, ztop)] + [(-y, z) for y, z in reversed(R)]
 
 
-def loft(stations, ky=1.0):
+# corner radii (mm) for a 17-point section, bottom -> crown on one side: the sill corner on the bed stays sharp
+# so the 45 deg tuck still meets the bed cleanly; the rest round off like a die-cast body.
+SECTION_RADII = (0.0, 0.8, 2.2, 1.2, 1.0, 0.7, 2.2, 3.0, 4.0)
+ROUND_PTS = 4                    # points per rounded corner
+LOFT_STEP = 1.25                 # mm between interpolated stations
+
+
+def _round_ring(P, radii, k=ROUND_PTS):
+    """replace every corner with a quadratic Bezier that starts and ends r mm along its two edges (at most halfway);
+    a radius of 0 keeps the corner. Every ring of the same length gets the same point count."""
+    P = np.asarray(P, float)
+    n, out = len(P), []
+    for i in range(n):
+        p, r = P[i], radii[i]
+        a, b = P[i - 1], P[(i + 1) % n]
+        if r <= 0:                                   # sharp: same point count, laid along the two straight edges
+            p0, p2 = p + (a - p) * 0.2, p + (b - p) * 0.2
+            out += [p0 + (p - p0) * t for t in np.linspace(0, 1, k // 2 + 1)[:-1]] + [p] + \
+                   [p + (p2 - p) * t for t in np.linspace(0, 1, k - k // 2)[1:]]
+            continue
+        la, lb = np.linalg.norm(a - p), np.linalg.norm(b - p)
+        ta, tb = min(r / la, 0.45), min(r / lb, 0.45)
+        p0, p2 = p + (a - p) * ta, p + (b - p) * tb
+        for t in np.linspace(0, 1, k):
+            out.append((1 - t) ** 2 * p0 + 2 * (1 - t) * t * p + t ** 2 * p2)
+    return np.array(out)
+
+
+def _pchip_slopes(x, y):
+    """Fritsch-Carlson monotone slopes: smooth, but never overshoots a station (no bulges, no dips)"""
+    h = np.diff(x)
+    d = np.diff(y, axis=0) / h[:, None]
+    m = np.zeros_like(y)
+    m[0], m[-1] = d[0], d[-1]
+    for k in range(1, len(x) - 1):
+        w1, w2 = 2 * h[k] + h[k - 1], h[k] + 2 * h[k - 1]
+        a, b = d[k - 1], d[k]
+        same = (a * b) > 0
+        m[k] = np.where(same, (w1 + w2) / np.where(same, w1 / np.where(a == 0, 1, a) + w2 / np.where(b == 0, 1, b), 1), 0.0)
+    return m
+
+
+def loft(stations, ky=1.0, soft=1.0, step=LOFT_STEP):
     """stations: [(x, [(y,z)...])], all with the same point count, walked counter-clockwise seen from +x.
-    Straight facets between stations, flat end caps. ky scales the width."""
+    The body is smooth: each section's corners are rounded (SECTION_RADII x soft), and the stations are joined by
+    monotone cubic curves sampled every `step` mm, so it reads as one clean surface instead of flat facets.
+    The two end bays stay straight so a raised valance keeps its 45-degree chamfer. Flat end caps. ky scales the width."""
     st = [(x, [tuple(p) for p in P]) for x, P in sorted(stations, key=lambda t: t[0])]
     # an end whose underside is raised (a valance) gets a 45-degree chamfer, never a shallow ramp that prints in air
     for end, nb, sgn in ((0, 1, 1), (len(st) - 1, len(st) - 2, -1)):
@@ -214,18 +258,39 @@ def loft(stations, ky=1.0):
             P = [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for a, b in zip(Pn, Pe)]
             P = [(y, zn) if abs(a[1] - zn) < 1e-6 else (y, z) for (y, z), a in zip(P, Pn)]
             st.insert(max(end, nb) if sgn < 0 else 1, (xe + sgn * d, P))
-    n = len(st[0][1])
+    n0 = len(st[0][1])
+    half = SECTION_RADII if n0 == 2 * len(SECTION_RADII) - 1 else (0.0,) + (1.0,) * ((n0 - 1) // 2)
+    radii = [r * soft for r in half] + [r * soft for r in reversed(half[:-1])]
+    xs = np.array([x for x, _ in st])
+    Y = np.array([_round_ring(P, radii).ravel() for _, P in st])          # stations x (n*2)
+    M_ = _pchip_slopes(xs, Y)
+    rows = []
+    for k in range(len(xs) - 1):
+        x0, x1 = xs[k], xs[k + 1]
+        cnt = max(1, int(math.ceil((x1 - x0) / step)))
+        straight = k == 0 or k == len(xs) - 2
+        for j in range(cnt):
+            t = j / cnt
+            if straight:
+                v = Y[k] * (1 - t) + Y[k + 1] * t
+            else:
+                h = x1 - x0
+                h00, h10, h01, h11 = 2 * t ** 3 - 3 * t ** 2 + 1, t ** 3 - 2 * t ** 2 + t, -2 * t ** 3 + 3 * t ** 2, t ** 3 - t ** 2
+                v = h00 * Y[k] + h10 * h * M_[k] + h01 * Y[k + 1] + h11 * h * M_[k + 1]
+            rows.append((x0 + (x1 - x0) * t, v.reshape(-1, 2)))
+    rows.append((xs[-1], Y[-1].reshape(-1, 2)))
+    n = len(rows[0][1])
     V, F = [], []
-    for x, P in st:
+    for x, P in rows:
         V += [(x, y * ky, z) for y, z in P]
-    K = len(st)
+    K = len(rows)
     for k in range(K - 1):
         a, b = k * n, (k + 1) * n
         for i in range(n):
             j = (i + 1) % n
             F += [(a + i, b + j, b + i), (a + i, a + j, b + j)]
     for cap, flip in ((0, True), (K - 1, False)):
-        P = np.array([(y * ky, z) for y, z in st[cap][1]])
+        P = np.array([(y * ky, z) for y, z in rows[cap][1]])
         area = 0.5 * np.sum(P[:, 0] * np.roll(P[:, 1], -1) - np.roll(P[:, 0], -1) * P[:, 1])
         idx = np.arange(n) if area > 0 else np.arange(n)[::-1]
         tris = m3.triangulate([P[idx]])
@@ -323,6 +388,11 @@ def surface(solid, axis, sg, u, v):
     e = 0.01
     nd = box(u - e, u + e, -300, 300, v - e, v + e) if axis == 'y' else box(-300, 300, u - e, u + e, v - e, v + e)
     hit = nd ^ solid
+    if hit.is_empty():                # a corner just over a rounded edge: take the skin a little lower (<= 2 mm)
+        for dv in np.arange(0.25, 2.01, 0.25):
+            hit = (nd.translate([0, 0, -dv])) ^ solid
+            if not hit.is_empty():
+                break
     if hit.is_empty():
         raise ValueError(f'engraving vertex off the body: {axis}{sg:+d} {u},{v}')
     bb = hit.bounding_box()
@@ -330,8 +400,10 @@ def surface(solid, axis, sg, u, v):
     return bb[3 + i] if sg > 0 else bb[i]
 
 
-def pocket(solid, axis, sg, pts, d):
-    """Chamfered recess: walls lean ~51 deg so no face overhangs and no lip is thinner than the skin."""
+def pocket(solid, axis, sg, pts, d, fine=False):
+    """Chamfered recess: walls lean ~51 deg so no face overhangs and no lip is thinner than the skin.
+    fine: sample the skin densely, so the recess edge follows a curved (lofted) body cleanly."""
+    es, gs = (0.6, 1.2) if fine else (2.0, 2.4)
     outer = poly(pts)
     while True:
         inner = outer.offset(-1.25 * (d + 0.4), m3.JoinType.Miter)
@@ -343,12 +415,12 @@ def pocket(solid, axis, sg, pts, d):
         ring = np.asarray(ring, float)
         pts2 = []
         for p, q in zip(ring, np.roll(ring, -1, axis=0)):          # dense edge samples so the hull follows creases
-            n = max(1, int(np.linalg.norm(q - p) / 2.0))
+            n = max(1, int(np.linalg.norm(q - p) / es))
             pts2 += [p + (q - p) * t / n for t in range(n)]
         lo, hi = ring.min(0), ring.max(0)
         e1 = np.roll(ring, -1, axis=0) - ring
-        for gx in np.arange(lo[0] + 1.2, hi[0], 2.4):               # interior grid (convex test)
-            for gy in np.arange(lo[1] + 1.2, hi[1], 2.4):
+        for gx in np.arange(lo[0] + gs / 2, hi[0], gs):             # interior grid (convex test)
+            for gy in np.arange(lo[1] + gs / 2, hi[1], gs):
                 c = e1[:, 0] * (gy - ring[:, 1]) - e1[:, 1] * (gx - ring[:, 0])
                 if (c > 0.05).all() or (c < -0.05).all():
                     pts2.append(np.array([gx, gy]))
@@ -378,6 +450,7 @@ class Car:
         s.bumper = 0                 # bumper height above the body underside, 0 for none
         s.trim = None
         s.cuts = []                  # solids removed from the body before details (a pickup bed, a vent)
+        s.fine = False               # dense recess sampling for smooth lofted bodies
 
     def engrave(s, group, axis, shapes, sign=0, d=0.7):
         getattr(s, group).append((axis, shapes, sign, d))
@@ -433,7 +506,7 @@ class Car:
                         mx = s.mount[0]
                         pieces = [p - box(mx - POST_L / 2 - 1.2, mx + POST_L / 2 + 1.2, -POST_W / 2 - 1.2, POST_W / 2 + 1.2, -300, 300) for p in pieces]
                 else:
-                    pieces = [pocket(solid, axis, sg, pts, d) for pts in shapes for sg in ((1, -1) if sign == 0 else (sign,))]
+                    pieces = [pocket(solid, axis, sg, pts, d, s.fine) for pts in shapes for sg in ((1, -1) if sign == 0 else (sign,))]
                 for piece in pieces:
                     tot = piece if tot is None else tot + piece
             if tot is not None:

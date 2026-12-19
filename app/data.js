@@ -611,7 +611,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "boxer_printplate.stl",
-   "bytes": 414484,
+   "bytes": 1083384,
    "layout": [
     [
      "boxer_body.stl",
@@ -669,18 +669,18 @@ window.GARAGE = [
    {
     "file": "boxer_body.stl",
     "qty": 1,
-    "bytes": 228084,
+    "bytes": 886584,
     "verdict": "review",
     "dims": [
      100.8,
      46.4,
      31.4
     ],
-    "vol": 73.1,
-    "wall": 0.49,
-    "overhang": 4.81,
+    "vol": 72.3,
+    "wall": 0.37,
+    "overhang": 5.63,
     "watertight": true,
-    "sha": "6f1ad12e4059"
+    "sha": "1f95123a5f03"
    },
    {
     "file": "boxer_wheelset_r10.stl",
@@ -717,7 +717,7 @@ window.GARAGE = [
    {
     "file": "boxer_baseplate.stl",
     "qty": 1,
-    "bytes": 44084,
+    "bytes": 54484,
     "verdict": "pass",
     "dims": [
      95.8,
@@ -725,10 +725,10 @@ window.GARAGE = [
      6.9
     ],
     "vol": 5.3,
-    "wall": 2.19,
+    "wall": 2.38,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "9c04e4b3de4f"
+    "sha": "a0c78434d7ef"
    }
   ],
   "view": [
@@ -777,7 +777,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "origami_printplate.stl",
-   "bytes": 444484,
+   "bytes": 1031684,
    "layout": [
     [
      "origami_body.stl",
@@ -835,18 +835,18 @@ window.GARAGE = [
    {
     "file": "origami_body.stl",
     "qty": 1,
-    "bytes": 198484,
+    "bytes": 785284,
     "verdict": "review",
     "dims": [
      100.0,
      48.6,
      25.3
     ],
-    "vol": 65.4,
-    "wall": 0.6,
-    "overhang": 6.43,
+    "vol": 65.8,
+    "wall": 0.66,
+    "overhang": 6.25,
     "watertight": true,
-    "sha": "9d24bc5bcccb"
+    "sha": "d2615aac9a41"
    },
    {
     "file": "origami_wheelset_r11.stl",
@@ -883,7 +883,7 @@ window.GARAGE = [
    {
     "file": "origami_baseplate.stl",
     "qty": 1,
-    "bytes": 39684,
+    "bytes": 40084,
     "verdict": "pass",
     "dims": [
      89.2,
@@ -894,7 +894,7 @@ window.GARAGE = [
     "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "e7594a154719"
+    "sha": "2f06166dc01b"
    }
   ],
   "view": [
@@ -942,7 +942,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "wangan_printplate.stl",
-   "bytes": 422984,
+   "bytes": 1043184,
    "layout": [
     [
      "wangan_body.stl",
@@ -1000,18 +1000,18 @@ window.GARAGE = [
    {
     "file": "wangan_body.stl",
     "qty": 1,
-    "bytes": 210984,
+    "bytes": 821184,
     "verdict": "review",
     "dims": [
      100.0,
      46.4,
      29.4
     ],
-    "vol": 71.3,
-    "wall": 0.53,
-    "overhang": 5.97,
+    "vol": 70.9,
+    "wall": 0.52,
+    "overhang": 6.87,
     "watertight": true,
-    "sha": "e947fbc3aa03"
+    "sha": "d8528822ecef"
    },
    {
     "file": "wangan_wheelset.stl",
@@ -1032,7 +1032,7 @@ window.GARAGE = [
    {
     "file": "wangan_baseplate.stl",
     "qty": 1,
-    "bytes": 41284,
+    "bytes": 51284,
     "verdict": "pass",
     "dims": [
      89.0,
@@ -1043,7 +1043,7 @@ window.GARAGE = [
     "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "492eb7e92689"
+    "sha": "e2d2bb57451e"
    }
   ],
   "view": [
@@ -1091,7 +1091,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "touge_printplate.stl",
-   "bytes": 381484,
+   "bytes": 926884,
    "layout": [
     [
      "touge_body.stl",
@@ -1127,7 +1127,7 @@ window.GARAGE = [
   },
   "L": 98.0,
   "W": 48.0,
-  "H": 34.4,
+  "H": 34.3,
   "zb": 5.4,
   "axles": [
    {
@@ -1149,18 +1149,18 @@ window.GARAGE = [
    {
     "file": "touge_body.stl",
     "qty": 1,
-    "bytes": 190284,
+    "bytes": 726484,
     "verdict": "review",
     "dims": [
      98.0,
      46.4,
-     29.0
+     28.9
     ],
-    "vol": 74.9,
-    "wall": 0.52,
-    "overhang": 5.75,
+    "vol": 74.7,
+    "wall": 0.44,
+    "overhang": 6.67,
     "watertight": true,
-    "sha": "ed4c606b58cd"
+    "sha": "0dff75f9622b"
    },
    {
     "file": "touge_wheelset.stl",
@@ -1181,7 +1181,7 @@ window.GARAGE = [
    {
     "file": "touge_baseplate.stl",
     "qty": 1,
-    "bytes": 40884,
+    "bytes": 50084,
     "verdict": "pass",
     "dims": [
      89.8,
@@ -1192,7 +1192,7 @@ window.GARAGE = [
     "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "6bd99a2fab2e"
+    "sha": "df0567d081cc"
    }
   ],
   "view": [

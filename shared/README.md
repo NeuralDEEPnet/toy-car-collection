@@ -31,15 +31,19 @@ A car is built like a die-cast toy: a **body**, a **baseplate**, and two **wheel
 | Fixing | one M3 × 8 self-tapping screw, 2.6 mm pilot, plus glue on the pegs | **untested** |
 | Wheel radii in use | 9, 10, 11 and 13 mm | CAD value |
 
+Wheel arches: cars with a low bonnet can set `c.arch_roof = 'basket'`: the cavity roof follows the arc to 45°, then 45° shoulders and a short flat bridge at the tyre radius plus `ARCH_GAP` (about 9 mm wide on a 20 mm wheel), and the visible opening follows that same outline. The default `pointed` roof needs about 26.6 mm of body over a 20 mm wheel.
+
 Wheel arches: the visible opening in the body side is a true half circle (`round`) or a squared-off SUV shape (`suv`, used on Hexa and Mesa), framed by a flare 2.6 mm wide and 1.2 mm proud. Behind that 1.6 mm skin the cavity keeps a pointed roof, so the body still prints without supports.
 
-Wheel flavours: `spoke` (retro five-spoke) and `hex` (cyber hex dish). Both are V-grooves so the face on the bed needs no support.
+Wheel flavours: `spoke` (retro five-spoke) and `hex` (cyber hex dish) are V-grooves. `mesh`, `turbo`, `dish` and `petal` are pocketed faces whose walls lean about 50°. All six share one profile, axle and fit, print face-down with no support, and fit any car; the showcase's wheel picker swaps between them (`WHEEL_STYLES`).
 
 Engraved details use `pocket()`, which leans every recess wall about 51° so windows, lights and stripes add no overhang and no thin lip.
 
 Retro cars and the rover carry bumpers (`c.bumper`), 1.7 mm proud and grounded on the bed so they need no support; the showcase colours them like the hubs.
 
-Build everything with `python3 scripts/build.py` from the repository root.
+Lofted bodies: `loft()`, `station()` and `deck_station()` build a low-poly body from cross-sections along the car (45° rocker tuck, body-side crease, tumblehome, shoulder chamfer, glasshouse). An end with a raised valance automatically gets a 45° chamfer underneath. `drop_slivers()` removes zero-volume boolean debris. These are shape helpers only; they hold no fit values.
+
+Build everything with `python3 scripts/build.py` from the repository root. `scripts/print_check.py` writes the digital print-check evidence for named cars.
 
 ## Rules
 

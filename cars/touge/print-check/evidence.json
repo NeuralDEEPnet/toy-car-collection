@@ -1,0 +1,241 @@
+{
+ "spec": "3DJ Design Evidence Pack v1",
+ "note": "One evidence pack per part, inspected in print orientation. Assembly clearance was measured on the CAD assembly by scripts/build.py.",
+ "assembly": {
+  "min_gap_wheelset_to_body_mm": 0.35,
+  "interference_mm3": 0.0
+ },
+ "parts": {
+  "touge-body": {
+   "spec": "3DJ Design Evidence Pack v1",
+   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
+   "generatedAt": "2026-12-19T12:35:30+00:00",
+   "provenance": "asset-inspection",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
+   "files": [
+    {
+     "name": "touge-body.stl",
+     "format": "STL",
+     "bytes": 190284,
+     "sha256": "ed4c606b58cd283d119df2544d1b09762d8cf146e6f701caf93675f4f173b5fe",
+     "source": "file",
+     "read_as": {
+      "units": "mm",
+      "up": "z"
+     }
+    }
+   ],
+   "units": "mm",
+   "orientation": "Z-up, as placed in the file",
+   "scope": "whole model",
+   "gates": {
+    "watertight": {
+     "status": "ok",
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "shells": 1,
+     "rule": "every edge shared by exactly 2 triangles, one shell"
+    },
+    "wall": {
+     "status": "review",
+     "min_mm": 0.52,
+     "p5_mm": 2.6,
+     "area_below_0_8mm_pct": 1.33,
+     "area_below_1_2mm_pct": 2.1,
+     "nozzle_safe_mm": 0.8,
+     "recommended_mm": 1.6,
+     "note": "area-weighted ray samples; min_mm is the 1st percentile"
+    },
+    "overhang": {
+     "status": "review",
+     "area_pct": 5.75,
+     "limit_deg": 45,
+     "layers_starting_in_air": 0
+    },
+    "bed": {
+     "status": "ok",
+     "envelope_mm": [
+      220,
+      220,
+      250
+     ],
+     "dims_mm": [
+      98.0,
+      46.4,
+      29.0
+     ],
+     "fits_as_placed": true
+    }
+   },
+   "totals": {
+    "bbox_mm": [
+     98.0,
+     46.4,
+     29.0
+    ],
+    "volume_mm3": 74872.8,
+    "surface_mm2": 15841.7,
+    "mass_g": 95.1,
+    "mass_material": "PETG",
+    "density_g_cm3": 1.27
+   },
+   "warnings": [
+    "wall: review",
+    "overhang: review"
+   ],
+   "verdict": "review"
+  },
+  "touge-wheelset": {
+   "spec": "3DJ Design Evidence Pack v1",
+   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
+   "generatedAt": "2026-12-19T12:35:31+00:00",
+   "provenance": "asset-inspection",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
+   "files": [
+    {
+     "name": "touge-wheelset.stl",
+     "format": "STL",
+     "bytes": 75284,
+     "sha256": "21cc8677d593781cbfd56fc21720ded7263db7a874a4f4f994f7f8d9dbece560",
+     "source": "file",
+     "read_as": {
+      "units": "mm",
+      "up": "z"
+     }
+    }
+   ],
+   "units": "mm",
+   "orientation": "Z-up, as placed in the file",
+   "scope": "whole model",
+   "gates": {
+    "watertight": {
+     "status": "ok",
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "shells": 1,
+     "rule": "every edge shared by exactly 2 triangles, one shell"
+    },
+    "wall": {
+     "status": "ok",
+     "min_mm": 4.65,
+     "p5_mm": 5.99,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.0,
+     "nozzle_safe_mm": 0.8,
+     "recommended_mm": 1.6,
+     "note": "area-weighted ray samples; min_mm is the 1st percentile"
+    },
+    "overhang": {
+     "status": "ok",
+     "area_pct": 0.08,
+     "limit_deg": 45,
+     "layers_starting_in_air": 0
+    },
+    "bed": {
+     "status": "ok",
+     "envelope_mm": [
+      220,
+      220,
+      250
+     ],
+     "dims_mm": [
+      20.0,
+      20.0,
+      48.0
+     ],
+     "fits_as_placed": true
+    }
+   },
+   "totals": {
+    "bbox_mm": [
+     20.0,
+     20.0,
+     48.0
+    ],
+    "volume_mm3": 7508.9,
+    "surface_mm2": 2666.0,
+    "mass_g": 9.5,
+    "mass_material": "PETG",
+    "density_g_cm3": 1.27
+   },
+   "warnings": [],
+   "verdict": "pass"
+  },
+  "touge-baseplate": {
+   "spec": "3DJ Design Evidence Pack v1",
+   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
+   "generatedAt": "2026-12-19T12:35:31+00:00",
+   "provenance": "asset-inspection",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
+   "files": [
+    {
+     "name": "touge-baseplate.stl",
+     "format": "STL",
+     "bytes": 40884,
+     "sha256": "6bd99a2fab2e6c79ce474de3f1c0fd1debbf4056f757df2898cdd21334e62236",
+     "source": "file",
+     "read_as": {
+      "units": "mm",
+      "up": "z"
+     }
+    }
+   ],
+   "units": "mm",
+   "orientation": "Z-up, as placed in the file",
+   "scope": "whole model",
+   "gates": {
+    "watertight": {
+     "status": "ok",
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "shells": 1,
+     "rule": "every edge shared by exactly 2 triangles, one shell"
+    },
+    "wall": {
+     "status": "ok",
+     "min_mm": 2.4,
+     "p5_mm": 2.4,
+     "area_below_0_8mm_pct": 0.02,
+     "area_below_1_2mm_pct": 0.15,
+     "nozzle_safe_mm": 0.8,
+     "recommended_mm": 1.6,
+     "note": "area-weighted ray samples; min_mm is the 1st percentile"
+    },
+    "overhang": {
+     "status": "ok",
+     "area_pct": 0.0,
+     "limit_deg": 45,
+     "layers_starting_in_air": 0
+    },
+    "bed": {
+     "status": "ok",
+     "envelope_mm": [
+      220,
+      220,
+      250
+     ],
+     "dims_mm": [
+      89.8,
+      37.3,
+      6.9
+     ],
+     "fits_as_placed": true
+    }
+   },
+   "totals": {
+    "bbox_mm": [
+     89.8,
+     37.3,
+     6.9
+    ],
+    "volume_mm3": 5015.6,
+    "surface_mm2": 4788.2,
+    "mass_g": 6.4,
+    "mass_material": "PETG",
+    "density_g_cm3": 1.27
+   },
+   "warnings": [],
+   "verdict": "pass"
+  }
+ }
+}

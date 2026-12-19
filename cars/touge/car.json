@@ -1,0 +1,113 @@
+{
+  "name": "Touge",
+  "slug": "touge",
+  "style": "retro",
+  "status": "modelled",
+  "summary": "Eighties hatch coupe: flat bonnet with pop-up lamp lids, thin pillars, two-tone lower band and a full-width tail panel.",
+  "dimensions_mm": {
+    "length": 98.0,
+    "width": 48.0,
+    "height": 34.4
+  },
+  "wheels": {
+    "wheel": "20 mm cross-mesh (any face from shared/garage.py WHEEL_STYLES fits)",
+    "axle": "captive one-piece wheelset, 6 mm axle (shared/garage.py)"
+  },
+  "axles": [
+    {
+      "x_mm": 28.5,
+      "wheel_radius_mm": 10,
+      "wheelset_length_mm": 48.0
+    },
+    {
+      "x_mm": -27,
+      "wheel_radius_mm": 10,
+      "wheelset_length_mm": 48.0
+    }
+  ],
+  "parts": [
+    {
+      "name": "body",
+      "file": "exports/touge-body.stl",
+      "file_3mf": "exports/touge-body.3mf",
+      "print_in_place": false,
+      "quantity": 1
+    },
+    {
+      "name": "wheelset",
+      "file": "exports/touge-wheelset.stl",
+      "file_3mf": "exports/touge-wheelset.3mf",
+      "print_in_place": false,
+      "quantity": 2
+    },
+    {
+      "name": "baseplate",
+      "file": "exports/touge-baseplate.stl",
+      "file_3mf": "exports/touge-baseplate.3mf",
+      "print_in_place": false,
+      "quantity": 1
+    }
+  ],
+  "hardware": [
+    "1 x M3 x 8 self-tapping screw",
+    "glue for the four baseplate pegs"
+  ],
+  "print_settings": {
+    "material": "PETG or PLA",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "infill_percent": 15,
+    "supports": false,
+    "notes": "Body flat on its underside. Wheelsets stand on one wheel with 4 walls and 40% infill; add a brim on bed-slingers. Baseplate flat side down. Solid bodies print faster than hollowed ones on these shapes (sliced: 1 h 50 min solid vs 2 h 35 min hollow for the Boxer body)."
+  },
+  "print_check": {
+    "verdict": "review",
+    "date": "2026-12-19",
+    "evidence": "print-check/evidence.json"
+  },
+  "physical_test": {
+    "printed": false,
+    "wheels_spin": null,
+    "notes": "Not printed yet. The 0.35 mm axle clearance is an untested CAD value."
+  },
+  "colours": [
+    {
+      "part": "paint",
+      "hex": "#efe8d8"
+    },
+    {
+      "part": "top",
+      "hex": "#efe8d8"
+    },
+    {
+      "part": "accent",
+      "hex": "#1d2024"
+    },
+    {
+      "part": "glass",
+      "hex": "#1b242b"
+    },
+    {
+      "part": "hub",
+      "hex": "#c9c7c1"
+    },
+    {
+      "part": "tire",
+      "hex": "#1f1f21"
+    },
+    {
+      "part": "plate",
+      "hex": "#2a2a2d"
+    }
+  ],
+  "kind": "Eighties hatch coupe",
+  "print_plate": "exports/touge-printplate.stl",
+  "addon_mount": {
+    "x_mm": -7.0,
+    "roof_z_mm": 34.3,
+    "note": "Flush roof socket for shared/addons. Fit is untested."
+  },
+  "default_wheel": "mesh",
+  "design_note": "Original design inspired by an era and a genre, not a copy of any production model, logo or badge."
+}

@@ -2,7 +2,7 @@
 
 3D-printable toy cars in low-poly retro and cyber styles, built to play like die-cast toys. Wheels spin freely, bodies survive being dropped, and nothing small can come off.
 
-Seven cars and four push-on add-on parts are modelled and pass the digital print check. Nothing has been test-printed yet, so wheel clearances are still CAD values.
+Eleven cars and four push-on add-on parts are modelled. Seven pass the digital print check; four newer retro icons are modelled and waiting on a test print to clear their `review` verdict. Nothing has been logged as test-printed yet, so wheel clearances are still CAD values.
 
 ## What is in here
 
@@ -34,6 +34,10 @@ Every car in the collection follows the same rules, so they look and play like o
 | [Vektor](cars/vektor/) | cyber wedge racer | `print-checked` |
 | [Hexa](cars/hexa/) | cyber rover | `print-checked` |
 | [Pod](cars/pod/) | cyber shuttle | `print-checked` |
+| [Boxer 73](cars/boxer/) | retro rear-engined coupe | `modelled` (print check: review) |
+| [Origami](cars/origami/) | retro wedge supercar | `modelled` (print check: review) |
+| [Wangan GT](cars/wangan/) | retro nineties grand tourer | `modelled` (print check: review) |
+| [Touge](cars/touge/) | retro eighties hatch coupe | `modelled` (print check: review) |
 
 Status is one of `concept`, `modelled`, `print-checked`, or `printed`. The meaning of each is in [`docs/print-check.md`](docs/print-check.md).
 
@@ -52,7 +56,7 @@ The full walkthrough is in [`cars/README.md`](cars/README.md).
 - **SketchMonkey** for concepts and colour, material, and finish direction.
 - **[3DJ](https://www.3dj.app) CAD and OpenSCAD** for the parametric models.
 - **Turntable** for 3D viewing and renders.
-- **Print confirm** for the print check on every car.
+- **Print confirm** for the print check on every car, or `scripts/print_check.py` for the same evidence pack from the repo.
 
 ## Safety
 

@@ -121,7 +121,34 @@ window.GARAGE = [
    "glass",
    "accent",
    "trim"
-  ]
+  ],
+  "wheel_style": "spoke",
+  "wheel_files": {
+   "spoke": [
+    "comet_wheelset_spoke.stl",
+    "comet_wheelset_spoke.stl"
+   ],
+   "hex": [
+    "comet_wheelset_hex.stl",
+    "comet_wheelset_hex.stl"
+   ],
+   "mesh": [
+    "comet_wheelset_mesh.stl",
+    "comet_wheelset_mesh.stl"
+   ],
+   "turbo": [
+    "comet_wheelset_turbo.stl",
+    "comet_wheelset_turbo.stl"
+   ],
+   "dish": [
+    "comet_wheelset_dish.stl",
+    "comet_wheelset_dish.stl"
+   ],
+   "petal": [
+    "comet_wheelset_petal.stl",
+    "comet_wheelset_petal.stl"
+   ]
+  }
  },
  {
   "id": "pebble",
@@ -244,7 +271,34 @@ window.GARAGE = [
    "glass",
    "accent",
    "trim"
-  ]
+  ],
+  "wheel_style": "spoke",
+  "wheel_files": {
+   "spoke": [
+    "pebble_wheelset_spoke.stl",
+    "pebble_wheelset_spoke.stl"
+   ],
+   "hex": [
+    "pebble_wheelset_hex.stl",
+    "pebble_wheelset_hex.stl"
+   ],
+   "mesh": [
+    "pebble_wheelset_mesh.stl",
+    "pebble_wheelset_mesh.stl"
+   ],
+   "turbo": [
+    "pebble_wheelset_turbo.stl",
+    "pebble_wheelset_turbo.stl"
+   ],
+   "dish": [
+    "pebble_wheelset_dish.stl",
+    "pebble_wheelset_dish.stl"
+   ],
+   "petal": [
+    "pebble_wheelset_petal.stl",
+    "pebble_wheelset_petal.stl"
+   ]
+  }
  },
  {
   "id": "mesa",
@@ -367,7 +421,34 @@ window.GARAGE = [
    "glass",
    "accent",
    "trim"
-  ]
+  ],
+  "wheel_style": "spoke",
+  "wheel_files": {
+   "spoke": [
+    "mesa_wheelset_spoke.stl",
+    "mesa_wheelset_spoke.stl"
+   ],
+   "hex": [
+    "mesa_wheelset_hex.stl",
+    "mesa_wheelset_hex.stl"
+   ],
+   "mesh": [
+    "mesa_wheelset_mesh.stl",
+    "mesa_wheelset_mesh.stl"
+   ],
+   "turbo": [
+    "mesa_wheelset_turbo.stl",
+    "mesa_wheelset_turbo.stl"
+   ],
+   "dish": [
+    "mesa_wheelset_dish.stl",
+    "mesa_wheelset_dish.stl"
+   ],
+   "petal": [
+    "mesa_wheelset_petal.stl",
+    "mesa_wheelset_petal.stl"
+   ]
+  }
  },
  {
   "id": "dart",
@@ -490,7 +571,663 @@ window.GARAGE = [
    "glass",
    "accent",
    "trim"
-  ]
+  ],
+  "wheel_style": "spoke",
+  "wheel_files": {
+   "spoke": [
+    "dart_wheelset_spoke.stl",
+    "dart_wheelset_spoke.stl"
+   ],
+   "hex": [
+    "dart_wheelset_hex.stl",
+    "dart_wheelset_hex.stl"
+   ],
+   "mesh": [
+    "dart_wheelset_mesh.stl",
+    "dart_wheelset_mesh.stl"
+   ],
+   "turbo": [
+    "dart_wheelset_turbo.stl",
+    "dart_wheelset_turbo.stl"
+   ],
+   "dish": [
+    "dart_wheelset_dish.stl",
+    "dart_wheelset_dish.stl"
+   ],
+   "petal": [
+    "dart_wheelset_petal.stl",
+    "dart_wheelset_petal.stl"
+   ]
+  }
+ },
+ {
+  "id": "boxer",
+  "name": "Boxer 73",
+  "style": "Retro",
+  "kind": "Rear-engined coupe",
+  "mount": [
+   -6.0,
+   37.0
+  ],
+  "plate": {
+   "file": "boxer_printplate.stl",
+   "bytes": 414484,
+   "layout": [
+    [
+     "boxer_body.stl",
+     0,
+     0
+    ],
+    [
+     "boxer_baseplate.stl",
+     0,
+     50
+    ],
+    [
+     "boxer_wheelset_r10.stl",
+     -40.0,
+     -38.0
+    ],
+    [
+     "boxer_wheelset_r11.stl",
+     -1.0,
+     -39.0
+    ]
+   ]
+  },
+  "blurb": "Seventies rear-engined coupe: frog-eye lamps up on the wings, one long roof arc, flared rear arches and a ducktail.",
+  "colors": {
+   "paint": "#dedad1",
+   "top": "#dedad1",
+   "accent": "#4f6b55",
+   "glass": "#1b242b",
+   "hub": "#c9c7c1",
+   "tire": "#1f1f21",
+   "plate": "#2a2a2d"
+  },
+  "L": 100.8,
+  "W": 48.0,
+  "H": 36.8,
+  "zb": 5.4,
+  "axles": [
+   {
+    "x": 30,
+    "R": 10,
+    "len": 48.0,
+    "file": "boxer_wheelset_r10.stl"
+   },
+   {
+    "x": -25,
+    "R": 11,
+    "len": 48.0,
+    "file": "boxer_wheelset_r11.stl"
+   }
+  ],
+  "gap": 0.35,
+  "clash": 0.0,
+  "parts": [
+   {
+    "file": "boxer_body.stl",
+    "qty": 1,
+    "bytes": 228084,
+    "verdict": "review",
+    "dims": [
+     100.8,
+     46.4,
+     31.4
+    ],
+    "vol": 73.1,
+    "wall": 0.49,
+    "overhang": 4.81,
+    "watertight": true,
+    "sha": "6f1ad12e4059"
+   },
+   {
+    "file": "boxer_wheelset_r10.stl",
+    "qty": 1,
+    "bytes": 71284,
+    "verdict": "pass",
+    "dims": [
+     20.0,
+     20.0,
+     48.0
+    ],
+    "vol": 7.5,
+    "wall": 5.99,
+    "overhang": 0.07,
+    "watertight": true,
+    "sha": "52bb011242fa"
+   },
+   {
+    "file": "boxer_wheelset_r11.stl",
+    "qty": 1,
+    "bytes": 71284,
+    "verdict": "pass",
+    "dims": [
+     22.0,
+     22.0,
+     48.0
+    ],
+    "vol": 9.1,
+    "wall": 5.99,
+    "overhang": 0.02,
+    "watertight": true,
+    "sha": "8051be887b9c"
+   },
+   {
+    "file": "boxer_baseplate.stl",
+    "qty": 1,
+    "bytes": 44084,
+    "verdict": "pass",
+    "dims": [
+     95.8,
+     38.0,
+     6.9
+    ],
+    "vol": 5.3,
+    "wall": 2.19,
+    "overhang": 0.0,
+    "watertight": true,
+    "sha": "9c04e4b3de4f"
+   }
+  ],
+  "view": [
+   "paint",
+   "top",
+   "glass",
+   "accent",
+   "trim"
+  ],
+  "wheel_style": "petal",
+  "wheel_files": {
+   "spoke": [
+    "boxer_wheelset_r10_spoke.stl",
+    "boxer_wheelset_r11_spoke.stl"
+   ],
+   "hex": [
+    "boxer_wheelset_r10_hex.stl",
+    "boxer_wheelset_r11_hex.stl"
+   ],
+   "mesh": [
+    "boxer_wheelset_r10_mesh.stl",
+    "boxer_wheelset_r11_mesh.stl"
+   ],
+   "turbo": [
+    "boxer_wheelset_r10_turbo.stl",
+    "boxer_wheelset_r11_turbo.stl"
+   ],
+   "dish": [
+    "boxer_wheelset_r10_dish.stl",
+    "boxer_wheelset_r11_dish.stl"
+   ],
+   "petal": [
+    "boxer_wheelset_r10_petal.stl",
+    "boxer_wheelset_r11_petal.stl"
+   ]
+  }
+ },
+ {
+  "id": "origami",
+  "name": "Origami",
+  "style": "Retro",
+  "kind": "Wedge supercar",
+  "mount": [
+   -8.0,
+   30.7
+  ],
+  "plate": {
+   "file": "origami_printplate.stl",
+   "bytes": 444484,
+   "layout": [
+    [
+     "origami_body.stl",
+     0,
+     0
+    ],
+    [
+     "origami_baseplate.stl",
+     0,
+     52
+    ],
+    [
+     "origami_wheelset_r9.stl",
+     -41.0,
+     -38.0
+    ],
+    [
+     "origami_wheelset_r11.stl",
+     -1.0,
+     -40.0
+    ]
+   ]
+  },
+  "blurb": "Folded-paper wedge supercar: knife-edge nose, cab-forward glasshouse, flank ducts, louvred deck and big rear tyres.",
+  "colors": {
+   "paint": "#8e2f2c",
+   "top": "#8e2f2c",
+   "accent": "#1d2024",
+   "glass": "#11181c",
+   "hub": "#c9c7c1",
+   "tire": "#19191c",
+   "plate": "#202024"
+  },
+  "L": 100.0,
+  "W": 50.0,
+  "H": 30.7,
+  "zb": 5.4,
+  "axles": [
+   {
+    "x": 30,
+    "R": 9,
+    "len": 50.0,
+    "file": "origami_wheelset_r9.stl"
+   },
+   {
+    "x": -27,
+    "R": 11,
+    "len": 50.0,
+    "file": "origami_wheelset_r11.stl"
+   }
+  ],
+  "gap": 0.35,
+  "clash": 0.0,
+  "parts": [
+   {
+    "file": "origami_body.stl",
+    "qty": 1,
+    "bytes": 198484,
+    "verdict": "review",
+    "dims": [
+     100.0,
+     48.6,
+     25.3
+    ],
+    "vol": 65.4,
+    "wall": 0.6,
+    "overhang": 6.43,
+    "watertight": true,
+    "sha": "9d24bc5bcccb"
+   },
+   {
+    "file": "origami_wheelset_r11.stl",
+    "qty": 1,
+    "bytes": 103284,
+    "verdict": "pass",
+    "dims": [
+     22.0,
+     22.0,
+     50.0
+    ],
+    "vol": 9.2,
+    "wall": 4.73,
+    "overhang": 0.21,
+    "watertight": true,
+    "sha": "7d37ac797d7c"
+   },
+   {
+    "file": "origami_wheelset_r9.stl",
+    "qty": 1,
+    "bytes": 103284,
+    "verdict": "pass",
+    "dims": [
+     18.0,
+     18.0,
+     50.0
+    ],
+    "vol": 6.1,
+    "wall": 3.86,
+    "overhang": 0.2,
+    "watertight": true,
+    "sha": "cd412787b543"
+   },
+   {
+    "file": "origami_baseplate.stl",
+    "qty": 1,
+    "bytes": 39684,
+    "verdict": "pass",
+    "dims": [
+     89.2,
+     40.0,
+     6.9
+    ],
+    "vol": 5.2,
+    "wall": 2.4,
+    "overhang": 0.0,
+    "watertight": true,
+    "sha": "e7594a154719"
+   }
+  ],
+  "view": [
+   "paint",
+   "top",
+   "glass",
+   "accent"
+  ],
+  "wheel_style": "dish",
+  "wheel_files": {
+   "spoke": [
+    "origami_wheelset_r9_spoke.stl",
+    "origami_wheelset_r11_spoke.stl"
+   ],
+   "hex": [
+    "origami_wheelset_r9_hex.stl",
+    "origami_wheelset_r11_hex.stl"
+   ],
+   "mesh": [
+    "origami_wheelset_r9_mesh.stl",
+    "origami_wheelset_r11_mesh.stl"
+   ],
+   "turbo": [
+    "origami_wheelset_r9_turbo.stl",
+    "origami_wheelset_r11_turbo.stl"
+   ],
+   "dish": [
+    "origami_wheelset_r9_dish.stl",
+    "origami_wheelset_r11_dish.stl"
+   ],
+   "petal": [
+    "origami_wheelset_r9_petal.stl",
+    "origami_wheelset_r11_petal.stl"
+   ]
+  }
+ },
+ {
+  "id": "wangan",
+  "name": "Wangan GT",
+  "style": "Retro",
+  "kind": "Nineties grand tourer",
+  "mount": [
+   -9.0,
+   35.0
+  ],
+  "plate": {
+   "file": "wangan_printplate.stl",
+   "bytes": 422984,
+   "layout": [
+    [
+     "wangan_body.stl",
+     0,
+     0
+    ],
+    [
+     "wangan_baseplate.stl",
+     0,
+     50
+    ],
+    [
+     "wangan_wheelset.stl",
+     -40.0,
+     -38.0
+    ],
+    [
+     "wangan_wheelset.stl",
+     -4.0,
+     -38.0
+    ]
+   ]
+  },
+  "blurb": "Nineties grand tourer: long nose with an oval intake, bubble cabin set back, four round tail lamps and a hoop wing.",
+  "colors": {
+   "paint": "#cf7a45",
+   "top": "#cf7a45",
+   "accent": "#8e2f2c",
+   "glass": "#1b242b",
+   "hub": "#c9c7c1",
+   "tire": "#1f1f21",
+   "plate": "#2a2a2d"
+  },
+  "L": 100.0,
+  "W": 48.0,
+  "H": 34.8,
+  "zb": 5.4,
+  "axles": [
+   {
+    "x": 30,
+    "R": 10,
+    "len": 48.0,
+    "file": "wangan_wheelset.stl"
+   },
+   {
+    "x": -28,
+    "R": 10,
+    "len": 48.0,
+    "file": "wangan_wheelset.stl"
+   }
+  ],
+  "gap": 0.35,
+  "clash": 0.0,
+  "parts": [
+   {
+    "file": "wangan_body.stl",
+    "qty": 1,
+    "bytes": 210984,
+    "verdict": "review",
+    "dims": [
+     100.0,
+     46.4,
+     29.4
+    ],
+    "vol": 71.3,
+    "wall": 0.53,
+    "overhang": 5.97,
+    "watertight": true,
+    "sha": "e947fbc3aa03"
+   },
+   {
+    "file": "wangan_wheelset.stl",
+    "qty": 2,
+    "bytes": 85484,
+    "verdict": "pass",
+    "dims": [
+     20.0,
+     20.0,
+     48.0
+    ],
+    "vol": 7.5,
+    "wall": 4.48,
+    "overhang": 0.12,
+    "watertight": true,
+    "sha": "11d6eeffa88e"
+   },
+   {
+    "file": "wangan_baseplate.stl",
+    "qty": 1,
+    "bytes": 41284,
+    "verdict": "pass",
+    "dims": [
+     89.0,
+     37.4,
+     6.9
+    ],
+    "vol": 5.1,
+    "wall": 2.4,
+    "overhang": 0.0,
+    "watertight": true,
+    "sha": "492eb7e92689"
+   }
+  ],
+  "view": [
+   "paint",
+   "top",
+   "glass",
+   "accent"
+  ],
+  "wheel_style": "turbo",
+  "wheel_files": {
+   "spoke": [
+    "wangan_wheelset_spoke.stl",
+    "wangan_wheelset_spoke.stl"
+   ],
+   "hex": [
+    "wangan_wheelset_hex.stl",
+    "wangan_wheelset_hex.stl"
+   ],
+   "mesh": [
+    "wangan_wheelset_mesh.stl",
+    "wangan_wheelset_mesh.stl"
+   ],
+   "turbo": [
+    "wangan_wheelset_turbo.stl",
+    "wangan_wheelset_turbo.stl"
+   ],
+   "dish": [
+    "wangan_wheelset_dish.stl",
+    "wangan_wheelset_dish.stl"
+   ],
+   "petal": [
+    "wangan_wheelset_petal.stl",
+    "wangan_wheelset_petal.stl"
+   ]
+  }
+ },
+ {
+  "id": "touge",
+  "name": "Touge",
+  "style": "Retro",
+  "kind": "Eighties hatch coupe",
+  "mount": [
+   -7.0,
+   34.3
+  ],
+  "plate": {
+   "file": "touge_printplate.stl",
+   "bytes": 381484,
+   "layout": [
+    [
+     "touge_body.stl",
+     0,
+     0
+    ],
+    [
+     "touge_baseplate.stl",
+     0,
+     50
+    ],
+    [
+     "touge_wheelset.stl",
+     -39.0,
+     -38.0
+    ],
+    [
+     "touge_wheelset.stl",
+     -3.0,
+     -38.0
+    ]
+   ]
+  },
+  "blurb": "Eighties hatch coupe: flat bonnet with pop-up lamp lids, thin pillars, two-tone lower band and a full-width tail panel.",
+  "colors": {
+   "paint": "#efe8d8",
+   "top": "#efe8d8",
+   "accent": "#1d2024",
+   "glass": "#1b242b",
+   "hub": "#c9c7c1",
+   "tire": "#1f1f21",
+   "plate": "#2a2a2d"
+  },
+  "L": 98.0,
+  "W": 48.0,
+  "H": 34.4,
+  "zb": 5.4,
+  "axles": [
+   {
+    "x": 28.5,
+    "R": 10,
+    "len": 48.0,
+    "file": "touge_wheelset.stl"
+   },
+   {
+    "x": -27,
+    "R": 10,
+    "len": 48.0,
+    "file": "touge_wheelset.stl"
+   }
+  ],
+  "gap": 0.35,
+  "clash": 0.0,
+  "parts": [
+   {
+    "file": "touge_body.stl",
+    "qty": 1,
+    "bytes": 190284,
+    "verdict": "review",
+    "dims": [
+     98.0,
+     46.4,
+     29.0
+    ],
+    "vol": 74.9,
+    "wall": 0.52,
+    "overhang": 5.75,
+    "watertight": true,
+    "sha": "ed4c606b58cd"
+   },
+   {
+    "file": "touge_wheelset.stl",
+    "qty": 2,
+    "bytes": 75284,
+    "verdict": "pass",
+    "dims": [
+     20.0,
+     20.0,
+     48.0
+    ],
+    "vol": 7.5,
+    "wall": 4.65,
+    "overhang": 0.08,
+    "watertight": true,
+    "sha": "21cc8677d593"
+   },
+   {
+    "file": "touge_baseplate.stl",
+    "qty": 1,
+    "bytes": 40884,
+    "verdict": "pass",
+    "dims": [
+     89.8,
+     37.3,
+     6.9
+    ],
+    "vol": 5.0,
+    "wall": 2.4,
+    "overhang": 0.0,
+    "watertight": true,
+    "sha": "6bd99a2fab2e"
+   }
+  ],
+  "view": [
+   "paint",
+   "top",
+   "glass",
+   "accent"
+  ],
+  "wheel_style": "mesh",
+  "wheel_files": {
+   "spoke": [
+    "touge_wheelset_spoke.stl",
+    "touge_wheelset_spoke.stl"
+   ],
+   "hex": [
+    "touge_wheelset_hex.stl",
+    "touge_wheelset_hex.stl"
+   ],
+   "mesh": [
+    "touge_wheelset_mesh.stl",
+    "touge_wheelset_mesh.stl"
+   ],
+   "turbo": [
+    "touge_wheelset_turbo.stl",
+    "touge_wheelset_turbo.stl"
+   ],
+   "dish": [
+    "touge_wheelset_dish.stl",
+    "touge_wheelset_dish.stl"
+   ],
+   "petal": [
+    "touge_wheelset_petal.stl",
+    "touge_wheelset_petal.stl"
+   ]
+  }
  },
  {
   "id": "vektor",
@@ -628,7 +1365,34 @@ window.GARAGE = [
    "top",
    "glass",
    "accent"
-  ]
+  ],
+  "wheel_style": "hex",
+  "wheel_files": {
+   "spoke": [
+    "vektor_wheelset_r9_spoke.stl",
+    "vektor_wheelset_r11_spoke.stl"
+   ],
+   "hex": [
+    "vektor_wheelset_r9_hex.stl",
+    "vektor_wheelset_r11_hex.stl"
+   ],
+   "mesh": [
+    "vektor_wheelset_r9_mesh.stl",
+    "vektor_wheelset_r11_mesh.stl"
+   ],
+   "turbo": [
+    "vektor_wheelset_r9_turbo.stl",
+    "vektor_wheelset_r11_turbo.stl"
+   ],
+   "dish": [
+    "vektor_wheelset_r9_dish.stl",
+    "vektor_wheelset_r11_dish.stl"
+   ],
+   "petal": [
+    "vektor_wheelset_r9_petal.stl",
+    "vektor_wheelset_r11_petal.stl"
+   ]
+  }
  },
  {
   "id": "hexa",
@@ -751,7 +1515,34 @@ window.GARAGE = [
    "glass",
    "accent",
    "trim"
-  ]
+  ],
+  "wheel_style": "hex",
+  "wheel_files": {
+   "spoke": [
+    "hexa_wheelset_spoke.stl",
+    "hexa_wheelset_spoke.stl"
+   ],
+   "hex": [
+    "hexa_wheelset_hex.stl",
+    "hexa_wheelset_hex.stl"
+   ],
+   "mesh": [
+    "hexa_wheelset_mesh.stl",
+    "hexa_wheelset_mesh.stl"
+   ],
+   "turbo": [
+    "hexa_wheelset_turbo.stl",
+    "hexa_wheelset_turbo.stl"
+   ],
+   "dish": [
+    "hexa_wheelset_dish.stl",
+    "hexa_wheelset_dish.stl"
+   ],
+   "petal": [
+    "hexa_wheelset_petal.stl",
+    "hexa_wheelset_petal.stl"
+   ]
+  }
  },
  {
   "id": "pod",
@@ -873,7 +1664,34 @@ window.GARAGE = [
    "top",
    "glass",
    "accent"
-  ]
+  ],
+  "wheel_style": "hex",
+  "wheel_files": {
+   "spoke": [
+    "pod_wheelset_spoke.stl",
+    "pod_wheelset_spoke.stl"
+   ],
+   "hex": [
+    "pod_wheelset_hex.stl",
+    "pod_wheelset_hex.stl"
+   ],
+   "mesh": [
+    "pod_wheelset_mesh.stl",
+    "pod_wheelset_mesh.stl"
+   ],
+   "turbo": [
+    "pod_wheelset_turbo.stl",
+    "pod_wheelset_turbo.stl"
+   ],
+   "dish": [
+    "pod_wheelset_dish.stl",
+    "pod_wheelset_dish.stl"
+   ],
+   "petal": [
+    "pod_wheelset_petal.stl",
+    "pod_wheelset_petal.stl"
+   ]
+  }
  }
 ];
 window.ADDONS = [
@@ -952,5 +1770,31 @@ window.ADDONS = [
   "price": null,
   "fit_tested": false,
   "bytes": 8284
+ }
+];
+window.WHEELS = [
+ {
+  "id": "spoke",
+  "name": "Five-spoke"
+ },
+ {
+  "id": "hex",
+  "name": "Hex dish"
+ },
+ {
+  "id": "mesh",
+  "name": "Cross mesh"
+ },
+ {
+  "id": "turbo",
+  "name": "Turbofan"
+ },
+ {
+  "id": "dish",
+  "name": "Deep dish"
+ },
+ {
+  "id": "petal",
+  "name": "Petal"
  }
 ];

@@ -62,7 +62,18 @@ def box(x0, x1, y0, y1, z0, z1):
     return M.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, y0, z0])
 
 
-def arch(rc):                    # wheel arch outline around (0,0): true arc, 42 deg tangent shoulders, short flat roof
+def arch_basket(rc):             # low wheel arch for low bonnets: arc to 45 deg, 45 deg shoulders, ~0.83 rc flat bridge at rc
+    n = 6
+    k = rc / math.cos(math.pi / 4 / (2 * n))
+    arc = [(rc, 0)] + [(k * math.cos(a), k * math.sin(a)) for a in np.linspace(math.pi / 4 / (2 * n), math.pi / 4 - math.pi / 4 / (2 * n), n)]
+    xa, za = rc * math.cos(math.pi / 4), rc * math.sin(math.pi / 4)
+    right = [(rc, -60)] + arc + [(xa, za), (xa - (rc - za), rc)]
+    return right + [(-x, z) for x, z in reversed(right)]
+
+
+def arch(rc, roof='pointed'):    # wheel arch outline around (0,0): true arc, 42 deg tangent shoulders, short flat roof
+    if roof == 'basket':
+        return arch_basket(rc)
     th, f = math.radians(42), 0.16 * rc
     top = (rc - f * math.cos(th)) / math.sin(th)
     n = 7
@@ -114,6 +125,133 @@ def opening(rc, style):
 
 
 
+
+# ---------------- extra wheel faces (wheel picker) ----------------
+# All stay inside 0.72 R, so the showcase paints them as hub, and every pocket wall leans ~50 deg (no bridges face-down).
+WHEEL_STYLES = {'spoke': 'Five-spoke', 'hex': 'Hex dish', 'mesh': 'Cross mesh', 'turbo': 'Turbofan', 'dish': 'Deep dish', 'petal': 'Petal'}
+FACE_STYLES = ('mesh', 'turbo', 'dish', 'petal')
+POCKET_LEAN = 0.84            # inset per mm of depth (tan 40 deg): walls lean ~50 deg from horizontal
+
+
+def taper(pts, d):
+    """convex pocket: outline at the face (z<=0), shrunk by d*POCKET_LEAN at depth d"""
+    p = np.asarray(pts, float)
+    top = poly(p)
+    while True:
+        inner = top.offset(-d * POCKET_LEAN, m3.JoinType.Miter)
+        if not inner.is_empty() and inner.area() > 0.05:
+            break
+        d *= 0.8
+    a = top.extrude(0.6).translate([0, 0, -0.6])
+    b = inner.extrude(0.01).translate([0, 0, d])
+    return M.batch_hull([a, b])
+
+
+def _sector(r1, r2, a0, a1, n=3):
+    return [(r2 * math.cos(a), r2 * math.sin(a)) for a in np.linspace(a0, a1, n)] + \
+           [(r1 * math.cos(a), r1 * math.sin(a)) for a in np.linspace(a1, a0, max(2, n - 1))]
+
+
+def face_pockets(style, R):
+    cuts = []
+    if style == 'mesh':                               # cross-spoke mesh: two staggered rings of triangles
+        for i in range(10):
+            c = i * 2 * math.pi / 10
+            a, b = 0.27 * R, 0.46 * R
+            cuts.append(taper([(a * math.cos(c - 0.22), a * math.sin(c - 0.22)), (b * math.cos(c), b * math.sin(c)), (a * math.cos(c + 0.22), a * math.sin(c + 0.22))], 1.2))
+            c2 = c + math.pi / 10
+            a2, b2 = 0.70 * R, 0.49 * R
+            cuts.append(taper([(a2 * math.cos(c2 - 0.17), a2 * math.sin(c2 - 0.17)), (a2 * math.cos(c2 + 0.17), a2 * math.sin(c2 + 0.17)), (b2 * math.cos(c2), b2 * math.sin(c2))], 1.2))
+    elif style == 'turbo':                            # turbofan: nine swept blades, each split into convex quads
+        for i in range(9):
+            c = i * 2 * math.pi / 9
+            ring = []
+            for t in np.linspace(0, 1, 4):
+                r, a, w = (0.30 + 0.40 * t) * R, c + 0.6 * t, 0.10 + 0.07 * t
+                ring.append(((r * math.cos(a - w), r * math.sin(a - w)), (r * math.cos(a + w), r * math.sin(a + w))))
+            for (p0, p1), (q0, q1) in zip(ring[:-1], ring[1:]):
+                cuts.append(taper([p0, q0, q1, p1], 1.4))
+    elif style == 'dish':                             # deep dish: four lug holes and a lip groove
+        for i in range(4):
+            c = i * math.pi / 2 + math.pi / 4
+            cuts.append(taper([(0.36 * R * math.cos(c) + 0.11 * R * math.cos(t), 0.36 * R * math.sin(c) + 0.11 * R * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 12, endpoint=False)], 1.2))
+        for i in range(16):
+            a0 = i * 2 * math.pi / 16
+            cuts.append(taper(_sector(0.58 * R, 0.70 * R, a0 + 0.03, a0 + 2 * math.pi / 16 - 0.03, 3), 0.8))
+    elif style == 'petal':                            # five teardrop windows
+        for i in range(5):
+            c = i * 2 * math.pi / 5
+            pts = [(0.26 * R * math.cos(c), 0.26 * R * math.sin(c))]
+            for a in np.linspace(-1.9, 1.9, 9):
+                px, py = 0.50 * R + 0.16 * R * math.cos(a), 0.16 * R * math.sin(a)
+                pts.append((px * math.cos(c) - py * math.sin(c), px * math.sin(c) + py * math.cos(c)))
+            cuts.append(taper(pts, 1.8))
+    return M.batch_boolean(cuts, m3.OpType.Add)
+
+
+# ---------------- low-poly lofted bodies (shape helper; no fit values here) ----------------
+def section(hw, tuck, zsh, sc, gb, gt, rf, ztop, zb, lean=0.9, zmid=0.42):
+    """One cross-section (y, z), symmetric: 45 deg rocker tuck-under, body side with its crease at zmid,
+    upper side leaning in, shoulder chamfer, greenhouse base gb, glass top gt, roof edge rf, crown ztop."""
+    lean = max(0.05, min(lean, hw - sc - gb[0] - 0.3))
+    zm = zb + tuck + zmid * (zsh - sc - zb - tuck)
+    R = [(hw - tuck, zb), (hw, zb + tuck), (hw, zm), (hw - lean, zsh - sc), (hw - lean - sc, zsh), tuple(gb), tuple(gt), tuple(rf)]
+    return R + [(0.0, ztop)] + [(-y, z) for y, z in reversed(R)]
+
+
+def loft(stations, ky=1.0):
+    """stations: [(x, [(y,z)...])], all with the same point count, walked counter-clockwise seen from +x.
+    Straight facets between stations, flat end caps. ky scales the width."""
+    st = [(x, [tuple(p) for p in P]) for x, P in sorted(stations, key=lambda t: t[0])]
+    # an end whose underside is raised (a valance) gets a 45-degree chamfer, never a shallow ramp that prints in air
+    for end, nb, sgn in ((0, 1, 1), (len(st) - 1, len(st) - 2, -1)):
+        xe, Pe = st[end]
+        xn, Pn = st[nb]
+        d = min(z for _, z in Pe) - min(z for _, z in Pn)
+        if d > 0.05 and abs(xe - xn) > d + 0.2:
+            t = 1 - d / abs(xe - xn)
+            zn = min(z for _, z in Pn)
+            P = [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for a, b in zip(Pn, Pe)]
+            P = [(y, zn) if abs(a[1] - zn) < 1e-6 else (y, z) for (y, z), a in zip(P, Pn)]
+            st.insert(max(end, nb) if sgn < 0 else 1, (xe + sgn * d, P))
+    n = len(st[0][1])
+    V, F = [], []
+    for x, P in st:
+        V += [(x, y * ky, z) for y, z in P]
+    K = len(st)
+    for k in range(K - 1):
+        a, b = k * n, (k + 1) * n
+        for i in range(n):
+            j = (i + 1) % n
+            F += [(a + i, b + j, b + i), (a + i, a + j, b + j)]
+    for cap, flip in ((0, True), (K - 1, False)):
+        P = np.array([(y * ky, z) for y, z in st[cap][1]])
+        area = 0.5 * np.sum(P[:, 0] * np.roll(P[:, 1], -1) - np.roll(P[:, 0], -1) * P[:, 1])
+        idx = np.arange(n) if area > 0 else np.arange(n)[::-1]
+        tris = m3.triangulate([P[idx]])
+        for t in tris:
+            f = tuple(cap * n + idx[t])
+            F.append((f[0], f[2], f[1]) if not flip else f)
+    mesh = trimesh.Trimesh(np.array(V, float), np.array(F), process=True)
+    trimesh.repair.fix_normals(mesh)
+    return M(m3.Mesh(vert_properties=np.asarray(mesh.vertices, np.float32), tri_verts=np.asarray(mesh.faces, np.uint32)))
+
+
+def station(hw, zsh, gb, gt, rf, ztop, zb, tuck=1.6, sc=1.4, **kw):
+    return section(hw, tuck, zsh, sc, gb, gt, rf, ztop, zb, **kw)
+
+
+def deck_station(hw, zsh, zc, zb, tuck=1.6, sc=1.4, edge=None, crown=0.8):
+    """a station with no cabin: bonnet or deck lid, gently crowned; zc is the centre height"""
+    e = edge if edge is not None else hw - sc - 2.2
+    return section(hw, tuck, zsh, sc, (e, zc - crown * 0.9), (e * 0.62, zc - crown * 0.45), (e * 0.3, zc - crown * 0.1), zc, zb)
+
+
+def cbox(x0, x1, y0, y1, z0, z1, c=0.8):
+    """box with every edge chamfered by c (kid-safe edges)"""
+    return M.batch_hull([box(x0 + c, x1 - c, y0, y1, z0 + c, z1 - c), box(x0, x1, y0 + c, y1 - c, z0 + c, z1 - c), box(x0 + c, x1 - c, y0 + c, y1 - c, z0, z1)])
+
+
 def shift(pts, dx, dz):
     return [(x + dx, z + dz) for x, z in pts]
 
@@ -130,6 +268,11 @@ def wheelset(R, W, style):
     k = R / 10.0
     r0, r1 = 2.8 * k, 7.2 * k
     dep = 0.6 * (r1 - r0)
+    if style in FACE_STYLES:                          # pocketed faces: every pocket tapers ~50 deg, so it prints face-down
+        groove = face_pockets(style, R)
+        ws -= groove.translate([0, 0, -yo])
+        ws -= groove.mirror([0, 0, 1]).translate([0, 0, yo])
+        return ws, dict(yo=yo, yi=yi, run=run)
     tri = poly([(r0, 0), (r1, 0), ((r0 + r1) / 2, dep)])
     if style == 'spoke':                              # retro 5-spoke, V-groove so it prints face-down
         groove = tri.revolve(40)
@@ -144,7 +287,7 @@ def wheelset(R, W, style):
     return ws, dict(yo=yo, yi=yi, run=run)          # z-axis, centred
 
 
-def wheel_cavity(R, W, xa, za, info):
+def wheel_cavity(R, W, xa, za, info, roof='pointed'):
     rc = R + ARCH_GAP
     y0 = info['yi'] - SIDE_GAP
     rs = AXLE_R + 1.6
@@ -152,10 +295,10 @@ def wheel_cavity(R, W, xa, za, info):
     out = None
     for s in (1, -1):
         a, b = (y0, W) if s > 0 else (-W, -y0)
-        big = ext_y(shift(arch(rc), xa, za), a, b)
+        big = ext_y(shift(arch(rc, roof), xa, za), a, b)
         e = 0.02
-        slab_big = ext_y(shift(arch(rc), xa, za), *((y0 - e, y0) if s > 0 else (-y0, -y0 + e)))
-        slab_small = ext_y(shift(arch(rs), xa, za), *((y1 - e, y1) if s > 0 else (-y1, -y1 + e)))
+        slab_big = ext_y(shift(arch(rc, roof), xa, za), *((y0 - e, y0) if s > 0 else (-y0, -y0 + e)))
+        slab_small = ext_y(shift(arch(rs, roof), xa, za), *((y1 - e, y1) if s > 0 else (-y1, -y1 + e)))
         cone = M.batch_hull([slab_big, slab_small])
         part = big + cone
         out = part if out is None else out + part
@@ -230,6 +373,7 @@ class Car:
         s.glass, s.accent = [], []
         s.adds = []
         s.arch = 'round'             # 'round' or 'suv'
+        s.arch_roof = 'pointed'      # 'pointed' (tall cavity roof) or 'basket' (low bonnets: arc, 45 deg shoulders, short bridge)
         s.mount = None               # (x, roof z) of the add-on socket
         s.bumper = 0                 # bumper height above the body underside, 0 for none
         s.trim = None
@@ -239,6 +383,7 @@ class Car:
         getattr(s, group).append((axis, shapes, sign, d))
 
     def build(s, wheel_style):
+        s.wheel_style = wheel_style
         solid = s.base + s.top if s.top is not None else s.base
         for a in s.adds:
             solid += a
@@ -256,9 +401,9 @@ class Car:
         lips, skin_cut, skin_fill = None, None, None
         for xa, R in s.axles:
             rc = R + ARCH_GAP
-            hole = poly(shift(opening(rc, s.arch), xa, R))
+            hole = poly(shift(arch_basket(rc) if s.arch_roof == 'basket' else opening(rc, s.arch), xa, R))
             ring = hole.offset(LIP_W, m3.JoinType.Round if s.arch == 'round' else m3.JoinType.Miter, 2.0, 32) - hole
-            fill = poly(shift(arch(rc), xa, R)) - hole            # closes the pointed cavity down to the visible opening
+            fill = poly(shift(arch(rc, s.arch_roof), xa, R)) - hole   # closes the cavity down to the visible opening
             for y0, y1 in ((W / 2 - SKIN, W / 2 + LIP_H), (-W / 2 - LIP_H, -W / 2 + SKIN)):
                 ex = lambda cs: cs.extrude(y1 - y0).rotate([90, 0, 0]).translate([0, y1, 0])
                 lip = ex(ring) ^ reach ^ box(-300, 300, -300, 300, zb, 300)
@@ -272,7 +417,7 @@ class Car:
         sets, cav, ymin = [], None, 99
         for xa, R in s.axles:
             ws, info = wheelset(R, W, wheel_style)
-            c, y1 = wheel_cavity(R, W, xa, R, info)
+            c, y1 = wheel_cavity(R, W, xa, R, info, s.arch_roof)
             ymin = min(ymin, y1)
             cav = c if cav is None else cav + c
             sets.append(dict(mesh=ws, x=xa, R=R, len=2 * info['yo']))
@@ -330,6 +475,14 @@ class Car:
         body -= M.cylinder(9, 1.3, 1.3, 16).translate([0, 0, zb - 0.01]) + M.cylinder(1.5, 1.3, 0.05, 16).translate([0, 0, zb + 8.98])
         s.body, s.plate, s.sets, s.inl, s.solid = body, plate, sets, inl, solid
         return s
+
+
+def drop_slivers(man, min_mm3=1.0):
+    """remove zero-volume boolean debris (separate shells under min_mm3), keep everything else"""
+    parts = man.decompose()
+    if len(parts) < 2:
+        return man
+    return M.batch_boolean([p for p in parts if p.volume() >= min_mm3], m3.OpType.Add)
 
 
 def tm(man):

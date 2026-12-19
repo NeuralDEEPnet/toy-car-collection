@@ -1,6 +1,6 @@
 // Pocket Garage viewer. Plain script: three.js r128 (global THREE) + OrbitControls, data in window.GARAGE.
 {
-const CARS = window.GARAGE, ADDONS = window.ADDONS || [];
+const CARS = window.GARAGE, ADDONS = window.ADDONS || [], WHEELS = window.WHEELS || [];
 const $ = id => document.getElementById(id);
 const SLOTS = [['paint', 'Paint'], ['top', 'Roof'], ['accent', 'Trim'], ['glass', 'Glass'], ['hub', 'Hubs']];
 const SWATCH = {
@@ -14,7 +14,7 @@ const FINISH = { gloss: [0.22, 0.05, 1], satin: [0.45, 0.0, 0.5], metal: [0.3, 0
 const KEY = 'pocket-garage-v2';
 
 // ---- state (remembered per viewer; survives a republish through claude.hot) ----
-let state = { car: CARS[0].id, colors: {}, addon: {}, finish: 'satin', scale: 100, explode: false, roll: false, spin: false };
+let state = { car: CARS[0].id, colors: {}, addon: {}, wheel: {}, finish: 'satin', scale: 100, explode: false, roll: false, spin: false };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const hot = window.claude && window.claude.hot;
@@ -24,6 +24,8 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } c
 if (hot && hot.snapshot) hot.snapshot(() => state);
 const car = () => CARS.find(c => c.id === state.car);
 const addon = () => ADDONS.find(a => a.id === (state.addon || {})[state.car]);
+const wheelStyle = (c = car()) => { const w = (state.wheel || {})[c.id]; return c.wheel_files && c.wheel_files[w] ? w : c.wheel_style; };
+const wheelFile = (c, a, st) => { const i = c.axles.indexOf(a); return st === c.wheel_style ? a.file : c.wheel_files[st][i]; };
 const col = slot => (state.colors[state.car] || {})[slot] || car().colors[slot];
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
@@ -33,8 +35,16 @@ $('slots').innerHTML = SLOTS.map(([k, label]) => `<div class="slot" style="margi
   SWATCH[k].map(h => `<button data-c="${h}" style="background:${h}" aria-label="${label} ${h}"></button>`).join('') +
   `<input type="color" id="c-${k}" aria-label="${label} custom colour"></div></div>`).join('');
 
+$('wheels').innerHTML = WHEELS.map(w => `<button class="pill" data-wheel="${esc(w.id)}">${esc(w.name)}</button>`).join('');
 $('addons').innerHTML = `<button class="pill" data-addon="">None</button>` + ADDONS.map(a => `<button class="pill" data-addon="${esc(a.id)}">${esc(a.name)}</button>`).join('');
 
+const wname = id => (WHEELS.find(w => w.id === id) || { name: id }).name;
+function pickFile(c, f) {                       // a wheelset download follows the picked wheel face
+  const st = wheelStyle(c);
+  if (st === c.wheel_style || !/wheelset/.test(f)) return f;
+  const a = c.axles.find(x => x.file === f);
+  return a ? wheelFile(c, a, st) : f;
+}
 function renderPage() {
   const c = car(), s = state.scale / 100;
   document.querySelectorAll('#cars button').forEach(b => b.setAttribute('aria-pressed', b.dataset.car === c.id));
@@ -46,6 +56,9 @@ function renderPage() {
     $('c-' + k).value = v;
   });
   document.querySelectorAll('[data-finish]').forEach(b => b.setAttribute('aria-pressed', b.dataset.finish === state.finish));
+  const ws = wheelStyle(c);
+  document.querySelectorAll('[data-wheel]').forEach(b => b.setAttribute('aria-pressed', b.dataset.wheel === ws));
+  $('wheelnote').textContent = ws === c.wheel_style ? '· this car\'s own face' : '· same fit, different face';
   const ad = addon();
   document.querySelectorAll('[data-addon]').forEach(b => b.setAttribute('aria-pressed', b.dataset.addon === (ad ? ad.id : '')));
   $('addnote').textContent = ad ? '· ' + ad.summary : '· pushes into the roof socket';
@@ -67,7 +80,7 @@ function renderPage() {
   const label = f => f.includes('body') ? 'Body' : f.includes('base') ? 'Baseplate' : 'Wheelset' + (/_r(\d+)/.test(f) ? ' ' + 2 * RegExp.$1 + ' mm' : '');
   $('parts').tBodies[0].innerHTML = c.parts.map(p => `<tr><td><b>${label(p.file)}</b></td><td class="n">× ${p.qty}</td><td class="n">${p.dims.map(d => d.toFixed(1)).join(' × ')}</td>` +
     `<td class="n">${p.wall.toFixed(2)} mm</td><td class="n">${p.overhang.toFixed(2)}%</td><td><span class="ok">${p.verdict === 'pass' ? 'Pass' : esc(p.verdict)}</span></td>` +
-    `<td><button class="dl" data-file="${esc(p.file)}">STL, ${(p.bytes / 1024).toFixed(0)} KB</button></td></tr>`).join('') +
+    `<td><button class="dl" data-file="${esc(pickFile(c, p.file))}">STL${pickFile(c, p.file) === p.file ? ', ' + (p.bytes / 1024).toFixed(0) + ' KB' : ', ' + esc(wname(ws))}</button></td></tr>`).join('') +
     `<tr><td><b>All parts on one plate</b></td><td class="n">× 1</td><td colspan="4">Body, baseplate and wheelsets arranged for one print</td><td><button class="dl" data-file="${esc(c.plate.file)}">STL, ${(c.plate.bytes / 1024).toFixed(0)} KB</button></td></tr>` +
     (ad ? `<tr><td><b>Add-on: ${esc(ad.name)}</b></td><td class="n">× 1</td><td class="n">${ad.size_mm.map(d => d.toFixed(1)).join(' × ')}</td><td class="n">${ad.wall_min_mm.toFixed(2)} mm</td><td class="n">${ad.overhang_pct.toFixed(2)}%</td><td><span class="ok">${ad.print_check === 'pass' ? 'Pass' : esc(ad.print_check)}</span></td><td><button class="dl" data-addon-file="addon_${esc(ad.id)}.stl">STL, ${(ad.bytes / 1024).toFixed(0)} KB</button></td></tr>` : '');
 }
@@ -168,28 +181,53 @@ async function loadCar(c) {
   if (T.cache[c.id]) return T.cache[c.id];
   const P = await pack(c, got => { $('load').textContent = `Loading ${c.name}: ${(got / 1024).toFixed(0)} KB`; });
   const g = new THREE.Group(), body = new THREE.Group(), wheels = [];
-  const wsFiles = [...new Set(c.axles.map(a => a.file))];
   const views = c.view.map(v => stl(P[`view/${c.id}_${v}.stl`]));
   const plate = stl(P[`stl/${c.id}_baseplate.stl`]);
-  const ws = wsFiles.map(f => stl(P['stl/' + f]));
   c.view.forEach((v, i) => body.add(mesh(views[i], v)));
   const pl = mesh(plate, 'plate'); pl.position.z = c.zb - 2.4;
   c.axles.forEach(a => {
-    const pos = ws[wsFiles.indexOf(a.file)], hub = [], tire = [], lim = (0.78 * a.R + 0.05) ** 2;
-    for (let i = 0; i < pos.length; i += 9) {         // hub faces sit inside 78% of the radius on the outer discs
-      let h = true;
-      for (let k = 0; k < 9; k += 3) if (pos[i + k] ** 2 + pos[i + k + 1] ** 2 > lim || Math.abs(pos[i + k + 2] - a.len / 2) < a.len / 2 - 3.2) h = false;
-      const dst = h ? hub : tire;
-      for (let k = 0; k < 9; k++) dst.push(pos[i + k] - (k % 3 === 2 ? a.len / 2 : 0));
-    }
-    const piv = new THREE.Group(); piv.position.set(a.x, 0, a.R); piv.userData.R = a.R;
-    const inner = new THREE.Group(); inner.rotation.x = Math.PI / 2;
-    inner.add(mesh(new Float32Array(tire), 'tire'), mesh(new Float32Array(hub), 'hub'));
-    piv.add(inner); wheels.push(piv); g.add(piv);
+    const piv = new THREE.Group(); piv.position.set(a.x, 0, a.R); piv.userData.R = a.R; piv.userData.axle = a;
+    wheels.push(piv); g.add(piv);
   });
   g.add(body, pl);
   const add = new THREE.Group(); add.position.set(c.mount[0], 0, c.mount[1]); g.add(add);
-  return (T.cache[c.id] = { g, body, pl, wheels, add });
+  const m = (T.cache[c.id] = { g, body, pl, wheels, add, wheel: null });
+  await setWheels(c, m, wheelStyle(c), P);
+  return m;
+}
+
+function wheelParts(pos, a) {                   // split a wheelset into hub and tyre for colour
+  const hub = [], tire = [], lim = (0.78 * a.R + 0.05) ** 2;
+  for (let i = 0; i < pos.length; i += 9) {
+    let h = true;
+    for (let k = 0; k < 9; k += 3) if (pos[i + k] ** 2 + pos[i + k + 1] ** 2 > lim || Math.abs(pos[i + k + 2] - a.len / 2) < a.len / 2 - 3.2) h = false;
+    const dst = h ? hub : tire;
+    for (let k = 0; k < 9; k++) dst.push(pos[i + k] - (k % 3 === 2 ? a.len / 2 : 0));
+  }
+  return [new Float32Array(tire), new Float32Array(hub)];
+}
+
+async function setWheels(c, m, st, P) {
+  if (m.wheel === st) return;
+  const src = st === c.wheel_style ? (P || await pack(c)) : await pack({ id: 'wheels/' + c.id + '-' + st });
+  const key = f => (st === c.wheel_style ? 'stl/' : 'wheels/') + f;
+  const geoms = {};
+  m.wheels.forEach(piv => {
+    const a = piv.userData.axle, f = wheelFile(c, a, st);
+    const [tire, hub] = geoms[f] || (geoms[f] = wheelParts(stl(src[key(f)]), a));
+    while (piv.children.length) piv.remove(piv.children[0]);
+    const inner = new THREE.Group(); inner.rotation.x = Math.PI / 2;
+    inner.add(mesh(tire, 'tire'), mesh(hub, 'hub'));
+    piv.add(inner);
+  });
+  m.wheel = st;
+}
+
+async function showWheels() {
+  const T = three; if (!T || !T.cur) return;
+  const c = car(), m = T.cur;
+  try { await setWheels(c, m, wheelStyle(c)); } catch (e) { $('load').textContent = 'Could not load that wheel face.'; }
+  if (T.cur === m) { paint(); pose(); }
 }
 
 async function showAddon() {
@@ -236,7 +274,7 @@ async function showCar() {
     T.cur = m; T.root.add(m.g);
     T.ctl.target.set(0, c.H * 0.45, 0);
     $('load').textContent = '';
-    paint(); pose(); showAddon();
+    paint(); pose(); showAddon(); showWheels();
   } catch (e) { $('load').textContent = 'Could not load the 3D files for ' + c.name + '.'; }
 }
 
@@ -269,13 +307,14 @@ const setColor = (slot, v) => { (state.colors[state.car] = state.colors[state.ca
 $('cars').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.car = b.dataset.car; save(); renderPage(); showCar(); });
 $('slots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setColor(b.parentNode.dataset.slot, b.dataset.c); });
 $('slots').addEventListener('input', e => { if (e.target.type === 'color') setColor(e.target.parentNode.dataset.slot, e.target.value); });
+$('wheels').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; (state.wheel = state.wheel || {})[state.car] = b.dataset.wheel; save(); renderPage(); showWheels(); });
 $('addons').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; (state.addon = state.addon || {})[state.car] = b.dataset.addon; save(); renderPage(); showAddon(); });
 document.querySelectorAll('[data-finish]').forEach(b => b.addEventListener('click', () => { state.finish = b.dataset.finish; save(); renderPage(); paint(); }));
 [['explode', 'b-explode'], ['roll', 'b-roll'], ['spin', 'b-spin']].forEach(([k, id]) => $(id).addEventListener('click', () => { state[k] = !state[k]; if (three && k === 'roll') three.t = 0; save(); renderPage(); if (three) three.dirty = true; }));
 $('scale').addEventListener('input', e => { state.scale = +e.target.value; save(); renderPage(); pose(); });
 $('b-reset').addEventListener('click', () => { delete state.colors[state.car]; state.finish = 'satin'; save(); renderPage(); paint(); });
 $('b-copy').addEventListener('click', async () => {
-  const txt = `${car().name} at ${state.scale}%, ${state.finish}: ` + SLOTS.map(([k, l]) => `${l} ${col(k)}`).join(', ') + (addon() ? ', add-on ' + addon().name : '');
+  const txt = `${car().name} at ${state.scale}%, ${state.finish}: ` + SLOTS.map(([k, l]) => `${l} ${col(k)}`).join(', ') + ', wheels ' + wname(wheelStyle()) + (addon() ? ', add-on ' + addon().name : '');
   try { await navigator.clipboard.writeText(txt); $('b-copy').textContent = 'Copied'; } catch (e) { $('b-copy').textContent = 'Copy blocked'; }
   setTimeout(() => { $('b-copy').textContent = 'Copy colour recipe'; }, 1600);
 });
@@ -286,7 +325,11 @@ $('parts').addEventListener('click', async e => {
   try {
     const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
     if (!dl) { msg.textContent = 'Downloads are not available in this view. Open the page signed in to your organisation, or ask the owner for the STL files.'; return; }
-    const data = new Blob([isAddon ? bytes((await pack({ id: 'addons' }))[file]) : file.endsWith('_printplate.stl') ? plateStl(await pack(car()), car().plate.layout) : bytes((await pack(car()))['stl/' + file])], { type: 'model/stl' });
+    const c = car(), st = wheelStyle(c);
+    const wp = st === c.wheel_style ? {} : Object.fromEntries(Object.entries(await pack({ id: 'wheels/' + c.id + '-' + st })).map(([k, v]) => ['stl/' + k.slice(7), v]));
+    const P = Object.assign({}, isAddon ? {} : await pack(c), wp);
+    const layout = c.plate.layout.map(([f, dx, dy]) => [pickFile(c, f), dx, dy]);
+    const data = new Blob([isAddon ? bytes((await pack({ id: 'addons' }))[file]) : file.endsWith('_printplate.stl') ? plateStl(P, layout) : bytes(P['stl/' + file])], { type: 'model/stl' });
     await dl.save({ filename: file, data });
     msg.textContent = 'Saved ' + file;
   } catch (err) { msg.textContent = 'Download of ' + file + ' did not complete.'; }

@@ -10,7 +10,7 @@ import importlib.util, json, os, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'shared'))
 from garage import *  # noqa: E402,F401,F403
-from garage import PLATE_T, save  # noqa: E402
+from garage import PLATE_T, save, wheelset, WHEEL_STYLES  # noqa: E402
 
 OUT = os.path.join(ROOT, 'build')
 CARS = sorted(d for d in os.listdir(os.path.join(ROOT, 'cars')) if not d.startswith('_') and os.path.isdir(os.path.join(ROOT, 'cars', d, 'src')))
@@ -52,20 +52,34 @@ def main():
         r['layout'] = layout
         save(plate_all, f'{OUT}/stl/{n}_printplate.stl')
         # viewer pieces (assembled coordinates)
-        paint = c.body ^ c.base
+        vb = c.body
+        paint = vb ^ c.base
         for a in c.adds:
-            paint += c.body ^ a
-        top = c.body - c.base
+            paint += vb ^ a
+        top = vb - c.base
         for a in c.adds:
             top -= a
         if c.trim is not None:                       # bumpers get their own colour in the showcase
-            save(c.body ^ c.trim, f'{OUT}/view/{n}_trim.stl')
+            save(vb ^ c.trim, f'{OUT}/view/{n}_trim.stl')
             paint -= c.trim
             top -= c.trim
         save(paint, f'{OUT}/view/{n}_paint.stl')
         save(top, f'{OUT}/view/{n}_top.stl')
         for g, man in c.inl.items():
             save(man, f'{OUT}/view/{n}_{g}.stl')
+        # every wheel face for the showcase wheel picker (same profile and fit, different face pocket)
+        os.makedirs(f'{OUT}/wheels', exist_ok=True)
+        r['wheel_style'] = c.wheel_style
+        r['wheel_files'] = {}
+        for st in WHEEL_STYLES:
+            files = []
+            for ws in c.sets:
+                tag = 'wheelset' if len({a[1] for a in c.axles}) == 1 else f"wheelset_r{int(ws['R'])}"
+                f = f'{n}_{tag}_{st}.stl'
+                if f not in files:
+                    save(wheelset(ws['R'], c.W, st)[0].translate([0, 0, ws['len'] / 2]), f'{OUT}/wheels/{f}')
+                files.append(f)
+            r['wheel_files'][st] = files
         # assembly checks
         fixed = c.body + c.plate
         gaps, clash = [], 0.0

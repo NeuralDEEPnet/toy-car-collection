@@ -17,8 +17,8 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
     d = os.path.dirname(cj_path)
     cj = json.load(open(cj_path))
     k = cj['slug']
-    if k not in build:
-        continue
+    if k not in build or not all(os.path.exists(os.path.join(EV, os.path.basename(p['file'])[:-4].replace('-', '_') + '.json')) for p in cj['parts']):
+        continue                      # only cars with a fresh evidence pack for every part
     os.makedirs(os.path.join(d, 'print-check'), exist_ok=True)
     packs, rows, verdicts = {}, [], []
     for p in cj['parts']:

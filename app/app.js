@@ -48,7 +48,7 @@ function renderPage() {
   document.querySelectorAll('[data-finish]').forEach(b => b.setAttribute('aria-pressed', b.dataset.finish === state.finish));
   const ad = addon();
   document.querySelectorAll('[data-addon]').forEach(b => b.setAttribute('aria-pressed', b.dataset.addon === (ad ? ad.id : '')));
-  $('addnote').textContent = ad ? '· ' + ad.summary : '· pushes onto the roof post';
+  $('addnote').textContent = ad ? '· ' + ad.summary : '· pushes into the roof socket';
   [['explode', 'b-explode'], ['roll', 'b-roll'], ['spin', 'b-spin']].forEach(([k, id]) => $(id).setAttribute('aria-pressed', !!state[k]));
   $('scale').value = state.scale;
   $('scalev').textContent = state.scale + '%';
@@ -215,10 +215,10 @@ function paint() {
   three.cur.g.traverse(o => {
     if (!o.isMesh) return;
     const s = o.userData.slot, m = o.material;
-    m.color.set(s === 'addon' ? col('accent') : col(s) || c.colors[s]).convertSRGBToLinear();
+    m.color.set(s === 'addon' ? col('accent') : s === 'trim' ? col('hub') : col(s) || c.colors[s]).convertSRGBToLinear();
     const shell = s === 'paint' || s === 'top';
     m.roughness = shell ? rough : s === 'glass' ? 0.08 : s === 'tire' ? 0.9 : s === 'accent' ? 0.3 : 0.45;
-    m.metalness = shell ? metal : s === 'hub' ? 0.6 : s === 'glass' ? 0.4 : 0;
+    m.metalness = shell ? metal : s === 'hub' || s === 'trim' ? 0.6 : s === 'glass' ? 0.4 : 0;
     m.envMapIntensity = shell ? env : 1;
     const glow = s === 'accent' && c.style === 'Cyber';
     m.emissive.set(glow ? col(s) : '#000000').convertSRGBToLinear(); m.emissiveIntensity = glow ? 0.3 : 0;

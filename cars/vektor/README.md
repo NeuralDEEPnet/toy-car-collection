@@ -19,7 +19,7 @@ Raked stance on staggered wheels, canopy cabin, light blades and twin fins. A cy
 
 Assembly: drop both wheelsets into the body's channels, glue the four pegs, press the baseplate on, and drive the screw through the centre hole.
 
-`exports/vektor-printplate.stl` has every part of this car arranged on one bed. The roof carries a low post for the push-on parts in [`shared/addons/`](../../shared/addons/).
+`exports/vektor-printplate.stl` has every part of this car arranged on one bed. The roof carries a flush socket for the push-on parts in [`shared/addons/`](../../shared/addons/).
 
 ## Print check
 
@@ -27,7 +27,7 @@ Verdict **pass** on 2026-12-18, every part. Evidence is in [`print-check/`](prin
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 100.0 × 48.4 × 34.3 | 1.60 mm | 1.71% | pass |
+| body | 1 | 100.0 × 48.4 × 30.8 | 1.00 mm | 1.70% | pass |
 | wheelset-r11 | 1 | 22.0 × 22.0 × 50.0 | 1.98 mm | 0.00% | pass |
 | wheelset-r9 | 1 | 18.0 × 18.0 × 50.0 | 1.62 mm | 0.00% | pass |
 | baseplate | 1 | 95.0 × 40.0 × 6.9 | 1.90 mm | 0.00% | pass |

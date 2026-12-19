@@ -22,4 +22,5 @@ def build():
     c.engrave('glass', 'x', [rect(-8.5, 8.5, 17.2, 20.8)], 1)                                    # grille
     c.engrave('accent', 'x', [rect(-15.5, 15.5, 18.6, 20.8)], -1)                              # tail light bar
     c.mount = (-11.5, 38.6)
+    c.bumper = 6
     return c.build('spoke')

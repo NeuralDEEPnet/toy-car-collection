@@ -5,9 +5,9 @@
   "status": "print-checked",
   "summary": "One-box bus with a split windscreen, V nose panel and a two-tone roof.",
   "dimensions_mm": {
-    "length": 92.0,
+    "length": 95.4,
     "width": 48.0,
-    "height": 51.0
+    "height": 47.5
   },
   "wheels": {
     "wheel": "20 mm five-spoke",
@@ -106,6 +106,6 @@
   "addon_mount": {
     "x_mm": -4,
     "roof_z_mm": 47.5,
-    "note": "Roof post for shared/addons. Fit is untested."
+    "note": "Flush roof socket for shared/addons. Fit is untested."
   }
 }

@@ -19,7 +19,7 @@ Low seventies wedge with a long nose, pop-up lamp covers and full-width light st
 
 Assembly: drop both wheelsets into the body's channels, glue the four pegs, press the baseplate on, and drive the screw through the centre hole.
 
-`exports/dart-printplate.stl` has every part of this car arranged on one bed. The roof carries a low post for the push-on parts in [`shared/addons/`](../../shared/addons/).
+`exports/dart-printplate.stl` has every part of this car arranged on one bed. The roof carries a flush socket for the push-on parts in [`shared/addons/`](../../shared/addons/).
 
 ## Print check
 
@@ -27,9 +27,9 @@ Verdict **pass** on 2026-12-18, every part. Evidence is in [`print-check/`](prin
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 96.0 × 46.4 × 34.5 | 1.60 mm | 1.84% | pass |
+| body | 1 | 99.4 × 47.4 × 31.0 | 1.00 mm | 1.78% | pass |
 | wheelset | 2 | 20.0 × 20.0 × 48.0 | 2.40 mm | 0.00% | pass |
-| baseplate | 1 | 91.0 × 38.0 × 6.9 | 1.90 mm | 0.00% | pass |
+| baseplate | 1 | 94.4 × 38.0 × 6.9 | 1.90 mm | 0.00% | pass |
 
 CAD assembly: 0.35 mm minimum gap between wheelset and body, 0.0 mm³ interference. This clearance is **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 

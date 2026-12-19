@@ -19,7 +19,7 @@ Square-shouldered pickup with an open load bed that carries small cargo. Five-sp
 
 Assembly: drop both wheelsets into the body's channels, glue the four pegs, press the baseplate on, and drive the screw through the centre hole.
 
-`exports/mesa-printplate.stl` has every part of this car arranged on one bed. The roof carries a low post for the push-on parts in [`shared/addons/`](../../shared/addons/).
+`exports/mesa-printplate.stl` has every part of this car arranged on one bed. The roof carries a flush socket for the push-on parts in [`shared/addons/`](../../shared/addons/).
 
 ## Print check
 
@@ -27,9 +27,9 @@ Verdict **pass** on 2026-12-18, every part. Evidence is in [`print-check/`](prin
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 98.0 × 46.4 × 39.1 | 1.11 mm | 1.44% | pass |
+| body | 1 | 101.4 × 47.4 × 35.6 | 1.00 mm | 1.40% | pass |
 | wheelset | 2 | 20.0 × 20.0 × 48.0 | 2.40 mm | 0.00% | pass |
-| baseplate | 1 | 93.0 × 38.0 × 6.9 | 1.90 mm | 0.00% | pass |
+| baseplate | 1 | 96.4 × 38.0 × 6.9 | 1.90 mm | 0.00% | pass |
 
 CAD assembly: 0.35 mm minimum gap between wheelset and body, 0.0 mm³ interference. This clearance is **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 

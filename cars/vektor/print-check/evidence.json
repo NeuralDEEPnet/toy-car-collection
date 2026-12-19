@@ -9,15 +9,15 @@
   "vektor-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-19T00:40:51+00:00",
+   "generatedAt": "2026-12-19T01:07:35+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
     {
      "name": "vektor-body.stl",
      "format": "STL",
-     "bytes": 186084,
-     "sha256": "880102b15fc630e7165851583e7d25b8870e3fac9ae0679c8c9b65f3e809a3d5",
+     "bytes": 189284,
+     "sha256": "216dc81d1c2e0b52e056058b50c6f0b855fd3cff53d3777e5c39d3cb8b8a0e26",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -39,16 +39,16 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.6,
+     "min_mm": 1.0,
      "p5_mm": 2.942,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.05,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.2
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.71,
+     "area_pct": 1.7,
      "limit_deg": 45,
      "suggested_up_axis": null
     },
@@ -62,7 +62,7 @@
      "dims_mm": [
       100.0,
       48.4,
-      34.3
+      30.8
      ],
      "fits_as_placed": true,
      "fits_with_up_axis": "+X"
@@ -72,31 +72,31 @@
     "bbox_mm": [
      100.0,
      48.4,
-     34.3
+     30.8
     ],
-    "volume_mm3": 92683.0,
-    "surface_mm2": 17849.5,
-    "mass_g": 117.7,
+    "volume_mm3": 92047.3,
+    "surface_mm2": 17899.2,
+    "mass_g": 116.9,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
    "parts": [
     {
      "name": "vektor-body.stl",
-     "triangles": 3720,
+     "triangles": 3784,
      "bbox_mm": [
       100.0,
       48.4,
-      34.3
+      30.8
      ],
-     "volume_mm3": 92683.0,
-     "area_mm2": 17849.5,
+     "volume_mm3": 92047.3,
+     "area_mm2": 17899.2,
      "shells": 1,
      "open_edges": 0,
      "nonmanifold_edges": 0,
      "inverted_normals": false,
-     "overhang_pct": 1.71,
-     "wall_min_mm": 1.6,
+     "overhang_pct": 1.7,
+     "wall_min_mm": 1.0,
      "wall_p5_mm": 2.942,
      "cmf": null
     }
@@ -107,7 +107,7 @@
   "vektor-wheelset-r11": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-19T00:40:52+00:00",
+   "generatedAt": "2026-12-19T01:07:37+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
@@ -205,7 +205,7 @@
   "vektor-wheelset-r9": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-19T00:40:53+00:00",
+   "generatedAt": "2026-12-19T01:07:37+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
@@ -303,7 +303,7 @@
   "vektor-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-19T00:40:51+00:00",
+   "generatedAt": "2026-12-19T01:07:35+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [

@@ -21,4 +21,5 @@ def build():
     c.engrave('accent', 'y', [rect(-13, 13, 13.2, 15)])                                      # sill line
     c.mount = (-1.5, 41)
     c.arch = 'suv'
+    c.bumper = 6.5
     return c.build('spoke')

@@ -9,15 +9,15 @@
   "dart-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-19T00:40:40+00:00",
+   "generatedAt": "2026-12-19T01:07:25+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
     {
      "name": "dart-body.stl",
      "format": "STL",
-     "bytes": 187184,
-     "sha256": "4a1114dd8444f2fd427f354fef4fbb8d825f13c82a0fb3e7438dacc81b0c0d4a",
+     "bytes": 192884,
+     "sha256": "886e5f7219a765f54341537f685b50827c54175d47219df53ff44114334f6561",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -39,16 +39,16 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.6,
+     "min_mm": 1.0,
      "p5_mm": 2.8,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.05,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.2
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.84,
+     "area_pct": 1.78,
      "limit_deg": 45,
      "suggested_up_axis": null
     },
@@ -60,9 +60,9 @@
       250
      ],
      "dims_mm": [
-      96.0,
-      46.4,
-      34.5
+      99.4,
+      47.4,
+      31.0
      ],
      "fits_as_placed": true,
      "fits_with_up_axis": "+X"
@@ -70,33 +70,33 @@
    },
    "totals": {
     "bbox_mm": [
-     96.0,
-     46.4,
-     34.5
+     99.4,
+     47.4,
+     31.0
     ],
-    "volume_mm3": 84023.6,
-    "surface_mm2": 16738.5,
-    "mass_g": 106.7,
+    "volume_mm3": 84249.5,
+    "surface_mm2": 17222.7,
+    "mass_g": 107.0,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
    "parts": [
     {
      "name": "dart-body.stl",
-     "triangles": 3742,
+     "triangles": 3856,
      "bbox_mm": [
-      96.0,
-      46.4,
-      34.5
+      99.4,
+      47.4,
+      31.0
      ],
-     "volume_mm3": 84023.6,
-     "area_mm2": 16738.5,
+     "volume_mm3": 84249.5,
+     "area_mm2": 17222.7,
      "shells": 1,
      "open_edges": 0,
      "nonmanifold_edges": 0,
      "inverted_normals": false,
-     "overhang_pct": 1.84,
-     "wall_min_mm": 1.6,
+     "overhang_pct": 1.78,
+     "wall_min_mm": 1.0,
      "wall_p5_mm": 2.8,
      "cmf": null
     }
@@ -107,7 +107,7 @@
   "dart-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-19T00:40:42+00:00",
+   "generatedAt": "2026-12-19T01:07:26+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
@@ -205,7 +205,7 @@
   "dart-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-19T00:40:40+00:00",
+   "generatedAt": "2026-12-19T01:07:24+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
@@ -213,7 +213,7 @@
      "name": "dart-baseplate.stl",
      "format": "STL",
      "bytes": 40084,
-     "sha256": "a47d6d5e63331c7381d498d1ed7c1b389e02d619a148d1351ebd225a5f0666d5",
+     "sha256": "b33a919d258a7407c233b5287593862809febd3662e11839e8b8809f9b0c6d7a",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -256,7 +256,7 @@
       250
      ],
      "dims_mm": [
-      91.0,
+      94.4,
       38.0,
       6.9
      ],
@@ -266,13 +266,13 @@
    },
    "totals": {
     "bbox_mm": [
-     91.0,
+     94.4,
      38.0,
      6.9
     ],
-    "volume_mm3": 5144.9,
-    "surface_mm2": 4905.1,
-    "mass_g": 6.5,
+    "volume_mm3": 5253.0,
+    "surface_mm2": 5011.6,
+    "mass_g": 6.7,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -281,12 +281,12 @@
      "name": "dart-baseplate.stl",
      "triangles": 800,
      "bbox_mm": [
-      91.0,
+      94.4,
       38.0,
       6.9
      ],
-     "volume_mm3": 5144.9,
-     "area_mm2": 4905.1,
+     "volume_mm3": 5253.0,
+     "area_mm2": 5011.6,
      "shells": 1,
      "open_edges": 0,
      "nonmanifold_edges": 0,

@@ -58,6 +58,10 @@ def main():
         top = c.body - c.base
         for a in c.adds:
             top -= a
+        if c.trim is not None:                       # bumpers get their own colour in the showcase
+            save(c.body ^ c.trim, f'{OUT}/view/{n}_trim.stl')
+            paint -= c.trim
+            top -= c.trim
         save(paint, f'{OUT}/view/{n}_paint.stl')
         save(top, f'{OUT}/view/{n}_top.stl')
         for g, man in c.inl.items():

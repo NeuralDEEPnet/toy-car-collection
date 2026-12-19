@@ -20,4 +20,5 @@ def build():
     c.engrave('accent', 'x', [[(0, 17), (6, 27), (-6, 27)]], 1)   # nose V panel
     c.engrave('accent', 'x', [rect(12, 16, 18, 23), rect(-16, -12, 18, 23)], -1)
     c.mount = (-4, 47.5)
+    c.bumper = 6
     return c.build('spoke')

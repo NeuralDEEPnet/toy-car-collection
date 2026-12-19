@@ -30,7 +30,7 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
     cars.append(dict(id=k, name=cj['name'], style=cj['style'].capitalize(), kind=cj.get('kind', 'Car'), mount=v.get('mount'), plate=dict(file=f'{k}_printplate.stl', bytes=os.path.getsize(os.path.join(B, 'stl', f'{k}_printplate.stl')), layout=v['layout']), blurb=cj['summary'],
                      colors={c['part']: c['hex'] for c in cj['colours']}, L=v['bbox'][0], W=v['bbox'][1], H=v['bbox'][2], zb=v['zb'],
                      axles=v['axles'], gap=min(v['min_gap_mm']), clash=v['clash_mm3'], parts=parts,
-                     view=[s for s in ('paint', 'top', 'glass', 'accent') if os.path.exists(os.path.join(B, 'view', f'{k}_{s}.stl'))]))
+                     view=[s for s in ('paint', 'top', 'glass', 'accent', 'trim') if os.path.exists(os.path.join(B, 'view', f'{k}_{s}.stl'))]))
     pack = {}
     for sub in ('stl', 'view'):
         for f in sorted(glob.glob(os.path.join(B, sub, f'{k}_*.stl'))):

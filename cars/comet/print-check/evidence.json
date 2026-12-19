@@ -9,15 +9,15 @@
   "comet-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-19T00:40:38+00:00",
+   "generatedAt": "2026-12-19T01:07:23+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
     {
      "name": "comet-body.stl",
      "format": "STL",
-     "bytes": 201184,
-     "sha256": "0d8548e9be214e3793a44943dc764acf7274ffb54b34ace4d934117666cc11b4",
+     "bytes": 210884,
+     "sha256": "95b455769bc0eb3c365fccafd539d9240dc4411b73aa49c1d4f9ef11cdd95cf1",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -39,16 +39,16 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.6,
+     "min_mm": 1.0,
      "p5_mm": 2.8,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.07,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.2
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.77,
+     "area_pct": 1.72,
      "limit_deg": 45,
      "suggested_up_axis": null
     },
@@ -60,9 +60,9 @@
       250
      ],
      "dims_mm": [
-      98.0,
-      46.4,
-      36.7
+      101.4,
+      47.4,
+      33.2
      ],
      "fits_as_placed": true,
      "fits_with_up_axis": "+X"
@@ -70,33 +70,33 @@
    },
    "totals": {
     "bbox_mm": [
-     98.0,
-     46.4,
-     36.7
+     101.4,
+     47.4,
+     33.2
     ],
-    "volume_mm3": 89888.1,
-    "surface_mm2": 17395.0,
-    "mass_g": 114.2,
+    "volume_mm3": 90339.7,
+    "surface_mm2": 17915.6,
+    "mass_g": 114.7,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
    "parts": [
     {
      "name": "comet-body.stl",
-     "triangles": 4022,
+     "triangles": 4216,
      "bbox_mm": [
-      98.0,
-      46.4,
-      36.7
+      101.4,
+      47.4,
+      33.2
      ],
-     "volume_mm3": 89888.1,
-     "area_mm2": 17395.0,
+     "volume_mm3": 90339.7,
+     "area_mm2": 17915.6,
      "shells": 1,
      "open_edges": 0,
      "nonmanifold_edges": 0,
      "inverted_normals": false,
-     "overhang_pct": 1.77,
-     "wall_min_mm": 1.6,
+     "overhang_pct": 1.72,
+     "wall_min_mm": 1.0,
      "wall_p5_mm": 2.8,
      "cmf": null
     }
@@ -107,7 +107,7 @@
   "comet-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-19T00:40:39+00:00",
+   "generatedAt": "2026-12-19T01:07:24+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
@@ -205,7 +205,7 @@
   "comet-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-19T00:40:37+00:00",
+   "generatedAt": "2026-12-19T01:07:22+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
    "files": [
@@ -213,7 +213,7 @@
      "name": "comet-baseplate.stl",
      "format": "STL",
      "bytes": 40084,
-     "sha256": "a3d4eedcfdb3fce13a1f6459d208e217a2ba243d56c0ee781818b13a9bdf6ea7",
+     "sha256": "20373e88428615cf46f6946a93c9ab55640f600ed832f066878fb9c2ee8a6760",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -256,7 +256,7 @@
       250
      ],
      "dims_mm": [
-      93.0,
+      96.4,
       38.0,
       6.9
      ],
@@ -266,13 +266,13 @@
    },
    "totals": {
     "bbox_mm": [
-     93.0,
+     96.4,
      38.0,
      6.9
     ],
-    "volume_mm3": 5327.3,
-    "surface_mm2": 5066.7,
-    "mass_g": 6.8,
+    "volume_mm3": 5435.4,
+    "surface_mm2": 5173.2,
+    "mass_g": 6.9,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -281,12 +281,12 @@
      "name": "comet-baseplate.stl",
      "triangles": 800,
      "bbox_mm": [
-      93.0,
+      96.4,
       38.0,
       6.9
      ],
-     "volume_mm3": 5327.3,
-     "area_mm2": 5066.7,
+     "volume_mm3": 5435.4,
+     "area_mm2": 5173.2,
      "shells": 1,
      "open_edges": 0,
      "nonmanifold_edges": 0,

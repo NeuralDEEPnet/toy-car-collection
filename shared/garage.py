@@ -72,35 +72,32 @@ def arch(rc):                    # wheel arch outline around (0,0): true arc, 42
     return right + [(-x, z) for x, z in reversed(right)]
 
 
-# roof mount for add-on parts: one low post on every roof, one socket in every add-on
+# roof mount for add-on parts: one flush socket in every roof, one peg under every add-on
 POST_L, POST_W, POST_H = 12.0, 7.0, 3.5     # post footprint and height
 SOCKET_GAP = 0.2                             # clearance per side, post <-> socket (untested)
 SOCKET_RIB = 0.3                             # crush ribs stand this far into the socket, so the fit is a light press
 SOCKET_DEPTH = 3.9
 
 
-def mount_post(x, z):
+def mount_peg():
+    """Peg under an add-on: hangs below z=0, chamfered tip, overlaps 1 mm into the part above."""
     a, b, t = POST_L / 2, POST_W / 2, 0.8
-    return M.hull_points([(x + sx * a, sy * b, z - 1) for sx in (1, -1) for sy in (1, -1)] +
-                         [(x + sx * a, sy * b, z + POST_H - t) for sx in (1, -1) for sy in (1, -1)] +
-                         [(x + sx * (a - t), sy * (b - t), z + POST_H) for sx in (1, -1) for sy in (1, -1)])
+    return M.hull_points([(sx * a, sy * b, 1) for sx in (1, -1) for sy in (1, -1)] +
+                         [(sx * a, sy * b, -POST_H + t) for sx in (1, -1) for sy in (1, -1)] +
+                         [(sx * (a - t), sy * (b - t), -POST_H) for sx in (1, -1) for sy in (1, -1)])
 
 
-def mount_socket(open_up=False):
-    """Negative of the post, centred on the origin, floor at z=0. Subtract it from an add-on.
-
-    open_up=False: the add-on prints socket-down, so the ceiling is chamfered to bridge cleanly.
-    open_up=True: the add-on prints upside down and the socket is a plain open pocket.
-    """
+def mount_socket(x, z):
+    """Flush pocket in a car roof at (x, roof z): an open-topped recess with four crush ribs, nothing to bridge."""
     a, b, h = POST_L / 2 + SOCKET_GAP, POST_W / 2 + SOCKET_GAP, SOCKET_DEPTH
-    if open_up:
-        cav = box(-a, a, -b, b, -0.01, h)
-    else:
-        cav = ext_x([(-b, -0.01), (b, -0.01), (b, h), (b - 2.2, h + 2.6), (-b + 2.2, h + 2.6), (-b, h)], -a, a)
+    cav = box(-a, a, -b, b, -h, 0.5)
     for sx in (-3.2, 3.2):
         for sy in (1, -1):
-            cav -= box(sx - 0.5, sx + 0.5, sy * b - (SOCKET_RIB if sy > 0 else 0), sy * b + (SOCKET_RIB if sy < 0 else 0), -1, h + 3)
-    return cav
+            cav -= box(sx - 0.5, sx + 0.5, sy * b - (SOCKET_RIB if sy > 0 else 0), sy * b + (SOCKET_RIB if sy < 0 else 0), -h - 1, 1)
+    return cav.translate([x, 0, z])
+
+
+BUMPER_OUT, BUMPER_WRAP = 1.7, 4.5   # bumper stands this proud and wraps this far round each end
 
 
 LIP_W, LIP_H = 2.6, 1.2          # fender flare: width round the arch, height proud of the body side
@@ -233,7 +230,9 @@ class Car:
         s.glass, s.accent = [], []
         s.adds = []
         s.arch = 'round'             # 'round' or 'suv'
-        s.mount = None               # (x, roof z) of the add-on post
+        s.mount = None               # (x, roof z) of the add-on socket
+        s.bumper = 0                 # bumper height above the body underside, 0 for none
+        s.trim = None
         s.cuts = []                  # solids removed from the body before details (a pickup bed, a vent)
 
     def engrave(s, group, axis, shapes, sign=0, d=0.7):
@@ -245,11 +244,13 @@ class Car:
             solid += a
         for cut in s.cuts:
             solid -= cut
-        if s.mount:
-            post = mount_post(*s.mount)
-            solid += post
-            s.adds.append(post)
         W, zb = s.W, s.zb
+        if s.bumper:
+            f0 = (solid ^ box(-300, 300, -300, 300, s.zb, s.zb + 0.5)).project()
+            fb = f0.bounds()
+            ends = CS.square([BUMPER_WRAP + 5, 400]).translate([fb[2] - BUMPER_WRAP, -200]) + CS.square([BUMPER_WRAP + 5, 400]).translate([fb[0] - 5, -200])
+            s.trim = (f0.offset(BUMPER_OUT, m3.JoinType.Round, 2.0, 16) ^ ends).extrude(s.bumper).translate([0, 0, s.zb])
+            solid += s.trim
         # fender lips: a low rim round each arch that follows the body silhouette
         reach = solid + solid.translate([0, LIP_H, 0]) + solid.translate([0, -LIP_H, 0])
         lips, skin_cut, skin_fill = None, None, None
@@ -295,6 +296,8 @@ class Car:
                 body -= tot
                 inl[g] = tot
         body = body - cav - skin_cut + (skin_fill ^ solid)
+        if s.mount:
+            body -= mount_socket(*s.mount)
         # baseplate
         foot = (solid ^ box(-200, 200, -200, 200, zb, zb + 0.5)).project().offset(-2.5, m3.JoinType.Miter)
         strip = ymin - 0.7

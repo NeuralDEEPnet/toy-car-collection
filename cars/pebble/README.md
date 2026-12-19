@@ -19,7 +19,7 @@ One-box bus with a split windscreen, V nose panel and a two-tone roof. A retro m
 
 Assembly: drop both wheelsets into the body's channels, glue the four pegs, press the baseplate on, and drive the screw through the centre hole.
 
-`exports/pebble-printplate.stl` has every part of this car arranged on one bed. The roof carries a low post for the push-on parts in [`shared/addons/`](../../shared/addons/).
+`exports/pebble-printplate.stl` has every part of this car arranged on one bed. The roof carries a flush socket for the push-on parts in [`shared/addons/`](../../shared/addons/).
 
 ## Print check
 
@@ -27,9 +27,9 @@ Verdict **pass** on 2026-12-18, every part. Evidence is in [`print-check/`](prin
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 92.0 × 46.4 × 45.6 | 1.60 mm | 1.55% | pass |
+| body | 1 | 95.4 × 47.4 × 42.1 | 1.00 mm | 1.51% | pass |
 | wheelset | 2 | 20.0 × 20.0 × 48.0 | 2.40 mm | 0.00% | pass |
-| baseplate | 1 | 87.0 × 38.0 × 6.9 | 1.90 mm | 0.00% | pass |
+| baseplate | 1 | 90.4 × 38.0 × 6.9 | 1.90 mm | 0.00% | pass |
 
 CAD assembly: 0.35 mm minimum gap between wheelset and body, 0.0 mm³ interference. This clearance is **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 

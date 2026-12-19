@@ -20,4 +20,5 @@ def build():
     for y in (-14.5, 9.5):                                                                   # pop-up lamp covers
         c.engrave('glass', 'z', box(31, 36, y, y + 5, 10, 60), d=0.5)
     c.mount = (-8, 36.4)
+    c.bumper = 5
     return c.build('spoke')

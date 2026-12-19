@@ -1,5 +1,5 @@
 {
-  "note": "Add-on catalogue, kept apart from the cars so it can be offered separately. price is null until pricing exists. Every add-on fits every car through the shared roof post.",
+  "note": "Add-on catalogue, kept apart from the cars so it can be offered separately. price is null until pricing exists. Every add-on fits every car through the shared roof socket.",
   "addons": [
     {
       "id": "cargo",
@@ -9,12 +9,12 @@
       "size_mm": [
         50.0,
         34.0,
-        11.5
+        14.0
       ],
-      "prints": "socket down",
+      "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 1.0,
-      "overhang_pct": 0.77,
+      "wall_min_mm": 7.0,
+      "overhang_pct": 0.0,
       "tier": "add-on",
       "price": null,
       "fit_tested": false
@@ -27,12 +27,12 @@
       "size_mm": [
         46.0,
         34.0,
-        9.6
+        9.5
       ],
-      "prints": "socket down",
+      "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 1.0,
-      "overhang_pct": 0.71,
+      "wall_min_mm": 3.0,
+      "overhang_pct": 0.0,
       "tier": "add-on",
       "price": null,
       "fit_tested": false
@@ -45,12 +45,12 @@
       "size_mm": [
         34.0,
         44.0,
-        13.0
+        13.9
       ],
-      "prints": "socket down",
+      "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 1.0,
-      "overhang_pct": 0.9,
+      "wall_min_mm": 0.995,
+      "overhang_pct": 0.5,
       "tier": "add-on",
       "price": null,
       "fit_tested": false
@@ -63,11 +63,11 @@
       "size_mm": [
         71.0,
         20.0,
-        8.2
+        6.9
       ],
-      "prints": "upside down",
+      "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 1.0,
+      "wall_min_mm": 2.024,
       "overhang_pct": 0.0,
       "tier": "add-on",
       "price": null,

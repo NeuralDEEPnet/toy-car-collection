@@ -19,7 +19,7 @@ One-box city shuttle with wraparound glass, a two-tone waist and hex-dish wheels
 
 Assembly: drop both wheelsets into the body's channels, glue the four pegs, press the baseplate on, and drive the screw through the centre hole.
 
-`exports/pod-printplate.stl` has every part of this car arranged on one bed. The roof carries a low post for the push-on parts in [`shared/addons/`](../../shared/addons/).
+`exports/pod-printplate.stl` has every part of this car arranged on one bed. The roof carries a flush socket for the push-on parts in [`shared/addons/`](../../shared/addons/).
 
 ## Print check
 
@@ -27,7 +27,7 @@ Verdict **pass** on 2026-12-18, every part. Evidence is in [`print-check/`](prin
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 94.0 × 48.4 × 42.1 | 1.60 mm | 1.62% | pass |
+| body | 1 | 94.0 × 48.4 × 38.6 | 1.00 mm | 1.62% | pass |
 | wheelset | 2 | 20.0 × 20.0 × 50.0 | 1.80 mm | 0.00% | pass |
 | baseplate | 1 | 89.0 × 40.0 × 6.9 | 1.90 mm | 0.00% | pass |
 

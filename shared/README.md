@@ -10,7 +10,7 @@ Everything the cars have in common lives here, defined once. A car never carries
 | Wheel module | The wheel shapes the collection uses, in retro and cyber flavours, all on the same hub |
 | Axle module | The captive one-piece wheelset and its bearing channel, so a wheel cannot be pulled off by hand |
 | [`test-prints/`](test-prints/) | `bearing-coupon.stl`: one block with three bearing channels at 0.25, 0.35 and 0.45 mm, marked with one, two or three notches. Print it with any wheelset before a batch |
-| [`addons/`](addons/) | Push-on roof parts and the one roof mount they share |
+| [`addons/`](addons/) | Push-on roof parts and the one flush roof socket they share |
 
 ## The system: captive one-piece wheelsets
 
@@ -36,6 +36,8 @@ Wheel arches: the visible opening in the body side is a true half circle (`round
 Wheel flavours: `spoke` (retro five-spoke) and `hex` (cyber hex dish). Both are V-grooves so the face on the bed needs no support.
 
 Engraved details use `pocket()`, which leans every recess wall about 51° so windows, lights and stripes add no overhang and no thin lip.
+
+Retro cars and the rover carry bumpers (`c.bumper`), 1.7 mm proud and grounded on the bed so they need no support; the showcase colours them like the hubs.
 
 Build everything with `python3 scripts/build.py` from the repository root.
 

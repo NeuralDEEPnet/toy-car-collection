@@ -1,15 +1,15 @@
 {
  "spec": "3DJ Design Evidence Pack v1",
  "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
- "generatedAt": "2026-12-18T23:10:16+00:00",
+ "generatedAt": "2026-12-19T01:06:58+00:00",
  "provenance": "asset-inspection",
  "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
  "files": [
   {
    "name": "addon-lights.stl",
    "format": "STL",
-   "bytes": 9084,
-   "sha256": "68993137a65e71f94a097abac8d4a013e218cfdb2b5d4be934107679aab79f3a",
+   "bytes": 5484,
+   "sha256": "b4b638799557ca4e4b4b0191652564f4b70e88e4db34c167e19dda6972766f6a",
    "source": "file",
    "read_as": {
     "units": "mm",
@@ -31,16 +31,16 @@
   },
   "wall": {
    "status": "ok",
-   "min_mm": 1.0,
-   "p5_mm": 5.893,
+   "min_mm": 0.995,
+   "p5_mm": 10.4,
    "area_below_0_8mm_pct": 0.0,
-   "area_below_1_2mm_pct": 0.22,
+   "area_below_1_2mm_pct": 0.29,
    "nozzle_safe_mm": 0.8,
    "recommended_mm": 1.2
   },
   "overhang": {
    "status": "ok",
-   "area_pct": 0.9,
+   "area_pct": 0.5,
    "limit_deg": 45,
    "suggested_up_axis": null
   },
@@ -54,7 +54,7 @@
    "dims_mm": [
     34.0,
     44.0,
-    13.0
+    13.9
    ],
    "fits_as_placed": true,
    "fits_with_up_axis": "+X"
@@ -64,32 +64,32 @@
   "bbox_mm": [
    34.0,
    44.0,
-   13.0
+   13.9
   ],
-  "volume_mm3": 13770.9,
-  "surface_mm2": 4419.6,
-  "mass_g": 17.5,
+  "volume_mm3": 14633.0,
+  "surface_mm2": 4390.0,
+  "mass_g": 18.6,
   "mass_material": "PETG",
   "density_g_cm3": 1.27
  },
  "parts": [
   {
    "name": "addon_lights.stl",
-   "triangles": 180,
+   "triangles": 108,
    "bbox_mm": [
     34.0,
     44.0,
-    13.0
+    13.9
    ],
-   "volume_mm3": 13770.9,
-   "area_mm2": 4419.6,
+   "volume_mm3": 14633.0,
+   "area_mm2": 4390.0,
    "shells": 1,
    "open_edges": 0,
    "nonmanifold_edges": 0,
    "inverted_normals": false,
-   "overhang_pct": 0.9,
-   "wall_min_mm": 1.0,
-   "wall_p5_mm": 5.893,
+   "overhang_pct": 0.5,
+   "wall_min_mm": 0.995,
+   "wall_p5_mm": 10.4,
    "cmf": null
   }
  ],

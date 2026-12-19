@@ -7,7 +7,7 @@
   "dimensions_mm": {
     "length": 94.0,
     "width": 50.0,
-    "height": 47.5
+    "height": 44.0
   },
   "wheels": {
     "wheel": "20 mm hex-dish",
@@ -106,6 +106,6 @@
   "addon_mount": {
     "x_mm": -6,
     "roof_z_mm": 44,
-    "note": "Roof post for shared/addons. Fit is untested."
+    "note": "Flush roof socket for shared/addons. Fit is untested."
   }
 }

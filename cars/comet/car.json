@@ -5,9 +5,9 @@
   "status": "print-checked",
   "summary": "Long hood, hood scoop, twin stripes and a fastback roof. Five-spoke wheels.",
   "dimensions_mm": {
-    "length": 98.0,
+    "length": 101.4,
     "width": 48.0,
-    "height": 42.1
+    "height": 38.6
   },
   "wheels": {
     "wheel": "20 mm five-spoke",
@@ -106,6 +106,6 @@
   "addon_mount": {
     "x_mm": -11.5,
     "roof_z_mm": 38.6,
-    "note": "Roof post for shared/addons. Fit is untested."
+    "note": "Flush roof socket for shared/addons. Fit is untested."
   }
 }

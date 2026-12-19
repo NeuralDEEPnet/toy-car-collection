@@ -5,9 +5,9 @@
   "status": "print-checked",
   "summary": "Tall angular rover on 26 mm hex-dish wheels with a roof pod and quad lamps.",
   "dimensions_mm": {
-    "length": 96.0,
+    "length": 97.5,
     "width": 52.0,
-    "height": 51.7
+    "height": 48.2
   },
   "wheels": {
     "wheel": "26 mm hex-dish",
@@ -106,6 +106,6 @@
   "addon_mount": {
     "x_mm": -11,
     "roof_z_mm": 48.2,
-    "note": "Roof post for shared/addons. Fit is untested."
+    "note": "Flush roof socket for shared/addons. Fit is untested."
   }
 }

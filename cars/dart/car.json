@@ -5,9 +5,9 @@
   "status": "print-checked",
   "summary": "Low seventies wedge with a long nose, pop-up lamp covers and full-width light strips.",
   "dimensions_mm": {
-    "length": 96.0,
+    "length": 99.4,
     "width": 48.0,
-    "height": 39.9
+    "height": 36.4
   },
   "wheels": {
     "wheel": "20 mm five-spoke",
@@ -106,6 +106,6 @@
   "addon_mount": {
     "x_mm": -8,
     "roof_z_mm": 36.4,
-    "note": "Roof post for shared/addons. Fit is untested."
+    "note": "Flush roof socket for shared/addons. Fit is untested."
   }
 }

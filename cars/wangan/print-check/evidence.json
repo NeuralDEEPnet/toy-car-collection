@@ -9,15 +9,15 @@
   "wangan-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:10:15+00:00",
+   "generatedAt": "2026-12-19T14:25:07+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "wangan-body.stl",
      "format": "STL",
-     "bytes": 821184,
-     "sha256": "d8528822ecefa0b80b214aff6fee68161fe10481587c3142a643f3c14adf1a9f",
+     "bytes": 850484,
+     "sha256": "2be250ab8ebbd3163c9c4ce1fdc08532ed197c554bab53bdb8cec1afc033ba47",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -38,19 +38,19 @@
     },
     "wall": {
      "status": "review",
-     "min_mm": 0.52,
+     "min_mm": 0.54,
      "p5_mm": 2.6,
-     "area_below_0_8mm_pct": 1.33,
-     "area_below_1_2mm_pct": 2.0,
+     "area_below_0_8mm_pct": 1.25,
+     "area_below_1_2mm_pct": 1.62,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "review",
-     "area_pct": 6.87,
+     "area_pct": 7.02,
      "limit_deg": 45,
-     "layers_starting_in_air": 2
+     "layers_starting_in_air": 0
     },
     "bed": {
      "status": "ok",
@@ -73,9 +73,9 @@
      46.4,
      29.4
     ],
-    "volume_mm3": 70925.6,
-    "surface_mm2": 16361.1,
-    "mass_g": 90.1,
+    "volume_mm3": 69823.2,
+    "surface_mm2": 16053.1,
+    "mass_g": 88.7,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -88,7 +88,7 @@
   "wangan-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:10:16+00:00",
+   "generatedAt": "2026-12-19T14:25:08+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -164,7 +164,7 @@
   "wangan-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:10:16+00:00",
+   "generatedAt": "2026-12-19T14:25:08+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [

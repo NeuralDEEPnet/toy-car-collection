@@ -9,15 +9,15 @@
   "touge-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:10:18+00:00",
+   "generatedAt": "2026-12-19T14:25:10+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "touge-body.stl",
      "format": "STL",
-     "bytes": 726484,
-     "sha256": "0dff75f9622bdde6b8abe2ab5ba588ee9a8370b886ae315070ae74694de340c6",
+     "bytes": 763484,
+     "sha256": "3b29b863566fd7e12844e03a941d60e9879bac910dec04549b14260fef9f2c26",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -38,17 +38,17 @@
     },
     "wall": {
      "status": "review",
-     "min_mm": 0.44,
-     "p5_mm": 2.53,
-     "area_below_0_8mm_pct": 1.52,
-     "area_below_1_2mm_pct": 2.13,
+     "min_mm": 0.45,
+     "p5_mm": 1.84,
+     "area_below_0_8mm_pct": 1.95,
+     "area_below_1_2mm_pct": 3.63,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "review",
-     "area_pct": 6.67,
+     "area_pct": 7.13,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -73,9 +73,9 @@
      46.4,
      28.9
     ],
-    "volume_mm3": 74688.6,
-    "surface_mm2": 16057.0,
-    "mass_g": 94.9,
+    "volume_mm3": 72695.6,
+    "surface_mm2": 15916.7,
+    "mass_g": 92.3,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -88,7 +88,7 @@
   "touge-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:10:20+00:00",
+   "generatedAt": "2026-12-19T14:25:12+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -164,15 +164,15 @@
   "touge-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:10:20+00:00",
+   "generatedAt": "2026-12-19T14:25:12+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "touge-baseplate.stl",
      "format": "STL",
-     "bytes": 50084,
-     "sha256": "df0567d081cc5c970e8705b8b6c04e2b237839d88306b49f3b6bb60fb6bb9af8",
+     "bytes": 49384,
+     "sha256": "ffe4095fb11000744107edd69c4fdafd13cbaca24964a1756c14b495e7362df5",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -228,8 +228,8 @@
      37.3,
      6.9
     ],
-    "volume_mm3": 5014.2,
-    "surface_mm2": 4787.0,
+    "volume_mm3": 5014.9,
+    "surface_mm2": 4787.5,
     "mass_g": 6.4,
     "mass_material": "PETG",
     "density_g_cm3": 1.27

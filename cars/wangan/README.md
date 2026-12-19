@@ -25,9 +25,11 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 100.0 × 46.4 × 29.4 | 0.52 mm | 6.87% | review |
+| body | 1 | 100.0 × 46.4 × 29.4 | 0.54 mm | 7.02% | review |
 | wheelset | 2 | 20.0 × 20.0 × 48.0 | 4.48 mm | 0.12% | pass |
 | baseplate | 1 | 89.0 × 37.4 × 6.9 | 2.40 mm | 0.00% | pass |
+
+Design pass: the nose and tail taper in plan view, so the wheels sit at the corners.
 
 Why **review**: the body is a smooth loft (rounded sections joined by monotone cubic curves), but about 1.2–2.2% of the surface (area-weighted ray samples) still measures under 0.8 mm, at flare rims and the edges of the window and lamp recesses, against about 0.1% on the earlier cars. The low bonnet uses the `basket` arch roof, whose 9 mm flat top over each wheel is a short bridge anchored at both ends; the layer check counts those bridge layers. Both need a look on a real print before this car moves to `print-checked`.
 

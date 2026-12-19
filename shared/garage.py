@@ -241,11 +241,13 @@ def _pchip_slopes(x, y):
     return m
 
 
-def loft(stations, ky=1.0, soft=1.0, step=LOFT_STEP):
+def loft(stations, ky=1.0, soft=1.0, step=LOFT_STEP, plan=None):
     """stations: [(x, [(y,z)...])], all with the same point count, walked counter-clockwise seen from +x.
     The body is smooth: each section's corners are rounded (SECTION_RADII x soft), and the stations are joined by
     monotone cubic curves sampled every `step` mm, so it reads as one clean surface instead of flat facets.
-    The two end bays stay straight so a raised valance keeps its 45-degree chamfer. Flat end caps. ky scales the width."""
+    The two end bays stay straight so a raised valance keeps its 45-degree chamfer. Flat end caps. ky scales the width.
+    plan=(x_front, d_front, x_rear, d_rear) tapers the plan view: ahead of x_front the body narrows smoothly by up to
+    d_front mm at the nose, and behind x_rear by up to d_rear mm at the tail (corners pulled in, wheels at the corners)."""
     st = [(x, [tuple(p) for p in P]) for x, P in sorted(stations, key=lambda t: t[0])]
     # an end whose underside is raised (a valance) gets a 45-degree chamfer, never a shallow ramp that prints in air
     for end, nb, sgn in ((0, 1, 1), (len(st) - 1, len(st) - 2, -1)):
@@ -280,9 +282,24 @@ def loft(stations, ky=1.0, soft=1.0, step=LOFT_STEP):
             rows.append((x0 + (x1 - x0) * t, v.reshape(-1, 2)))
     rows.append((xs[-1], Y[-1].reshape(-1, 2)))
     n = len(rows[0][1])
+    x_lo, x_hi = xs[0], xs[-1]
+    hw = max(abs(y) for _, P in rows for y, _ in P) * ky
+
+    def pinch(x):                                     # plan-view width factor, smoothstep from the axle to the end
+        if not plan:
+            return 1.0
+        xf, df, xr, dr = plan
+        if x > xf:
+            t = (x - xf) / (x_hi - xf)
+            return 1 - df / hw * t * t * (3 - 2 * t)
+        if x < xr:
+            t = (xr - x) / (xr - x_lo)
+            return 1 - dr / hw * t * t * (3 - 2 * t)
+        return 1.0
     V, F = [], []
     for x, P in rows:
-        V += [(x, y * ky, z) for y, z in P]
+        k = ky * pinch(x)
+        V += [(x, y * k, z) for y, z in P]
     K = len(rows)
     for k in range(K - 1):
         a, b = k * n, (k + 1) * n
@@ -290,7 +307,7 @@ def loft(stations, ky=1.0, soft=1.0, step=LOFT_STEP):
             j = (i + 1) % n
             F += [(a + i, b + j, b + i), (a + i, a + j, b + j)]
     for cap, flip in ((0, True), (K - 1, False)):
-        P = np.array([(y * ky, z) for y, z in rows[cap][1]])
+        P = np.array([(y * ky * pinch(rows[cap][0]), z) for y, z in rows[cap][1]])
         area = 0.5 * np.sum(P[:, 0] * np.roll(P[:, 1], -1) - np.roll(P[:, 0], -1) * P[:, 1])
         idx = np.arange(n) if area > 0 else np.arange(n)[::-1]
         tris = m3.triangulate([P[idx]])
@@ -451,6 +468,7 @@ class Car:
         s.trim = None
         s.cuts = []                  # solids removed from the body before details (a pickup bed, a vent)
         s.fine = False               # dense recess sampling for smooth lofted bodies
+        s.lip_in = 0.0               # extra inward depth of the arch lips, so they stay attached where the plan tapers
 
     def engrave(s, group, axis, shapes, sign=0, d=0.7):
         getattr(s, group).append((axis, shapes, sign, d))
@@ -477,7 +495,7 @@ class Car:
             hole = poly(shift(arch_basket(rc) if s.arch_roof == 'basket' else opening(rc, s.arch), xa, R))
             ring = hole.offset(LIP_W, m3.JoinType.Round if s.arch == 'round' else m3.JoinType.Miter, 2.0, 32) - hole
             fill = poly(shift(arch(rc, s.arch_roof), xa, R)) - hole   # closes the cavity down to the visible opening
-            for y0, y1 in ((W / 2 - SKIN, W / 2 + LIP_H), (-W / 2 - LIP_H, -W / 2 + SKIN)):
+            for y0, y1 in ((W / 2 - SKIN - s.lip_in, W / 2 + LIP_H), (-W / 2 - LIP_H, -W / 2 + SKIN + s.lip_in)):
                 ex = lambda cs: cs.extrude(y1 - y0).rotate([90, 0, 0]).translate([0, y1, 0])
                 lip = ex(ring) ^ reach ^ box(-300, 300, -300, 300, zb, 300)
                 lips = lip if lips is None else lips + lip

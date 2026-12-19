@@ -611,7 +611,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "boxer_printplate.stl",
-   "bytes": 1083384,
+   "bytes": 1116484,
    "layout": [
     [
      "boxer_body.stl",
@@ -669,18 +669,18 @@ window.GARAGE = [
    {
     "file": "boxer_body.stl",
     "qty": 1,
-    "bytes": 886584,
+    "bytes": 915884,
     "verdict": "review",
     "dims": [
      100.8,
      46.4,
      31.4
     ],
-    "vol": 72.3,
-    "wall": 0.37,
-    "overhang": 5.63,
+    "vol": 71.1,
+    "wall": 0.44,
+    "overhang": 5.62,
     "watertight": true,
-    "sha": "1f95123a5f03"
+    "sha": "7ea9400aaffb"
    },
    {
     "file": "boxer_wheelset_r10.stl",
@@ -717,18 +717,18 @@ window.GARAGE = [
    {
     "file": "boxer_baseplate.stl",
     "qty": 1,
-    "bytes": 54484,
+    "bytes": 58284,
     "verdict": "pass",
     "dims": [
      95.8,
-     38.0,
+     37.1,
      6.9
     ],
     "vol": 5.3,
-    "wall": 2.38,
+    "wall": 2.0,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "a0c78434d7ef"
+    "sha": "40bddd2c7cff"
    }
   ],
   "view": [
@@ -772,12 +772,12 @@ window.GARAGE = [
   "style": "Retro",
   "kind": "Wedge supercar",
   "mount": [
-   -8.0,
+   -2.0,
    30.7
   ],
   "plate": {
    "file": "origami_printplate.stl",
-   "bytes": 1031684,
+   "bytes": 1046184,
    "layout": [
     [
      "origami_body.stl",
@@ -835,18 +835,18 @@ window.GARAGE = [
    {
     "file": "origami_body.stl",
     "qty": 1,
-    "bytes": 785284,
+    "bytes": 800584,
     "verdict": "review",
     "dims": [
      100.0,
      48.6,
      25.3
     ],
-    "vol": 65.8,
-    "wall": 0.66,
-    "overhang": 6.25,
+    "vol": 66.8,
+    "wall": 0.35,
+    "overhang": 6.42,
     "watertight": true,
-    "sha": "d2615aac9a41"
+    "sha": "f1850eb2d8c0"
    },
    {
     "file": "origami_wheelset_r11.stl",
@@ -883,7 +883,7 @@ window.GARAGE = [
    {
     "file": "origami_baseplate.stl",
     "qty": 1,
-    "bytes": 40084,
+    "bytes": 39284,
     "verdict": "pass",
     "dims": [
      89.2,
@@ -894,7 +894,7 @@ window.GARAGE = [
     "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "2f06166dc01b"
+    "sha": "d16e59876426"
    }
   ],
   "view": [
@@ -942,7 +942,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "wangan_printplate.stl",
-   "bytes": 1043184,
+   "bytes": 1072484,
    "layout": [
     [
      "wangan_body.stl",
@@ -1000,18 +1000,18 @@ window.GARAGE = [
    {
     "file": "wangan_body.stl",
     "qty": 1,
-    "bytes": 821184,
+    "bytes": 850484,
     "verdict": "review",
     "dims": [
      100.0,
      46.4,
      29.4
     ],
-    "vol": 70.9,
-    "wall": 0.52,
-    "overhang": 6.87,
+    "vol": 69.8,
+    "wall": 0.54,
+    "overhang": 7.02,
     "watertight": true,
-    "sha": "d8528822ecef"
+    "sha": "2be250ab8ebb"
    },
    {
     "file": "wangan_wheelset.stl",
@@ -1086,12 +1086,12 @@ window.GARAGE = [
   "style": "Retro",
   "kind": "Eighties hatch coupe",
   "mount": [
-   -7.0,
+   -10.0,
    34.3
   ],
   "plate": {
    "file": "touge_printplate.stl",
-   "bytes": 926884,
+   "bytes": 963184,
    "layout": [
     [
      "touge_body.stl",
@@ -1149,18 +1149,18 @@ window.GARAGE = [
    {
     "file": "touge_body.stl",
     "qty": 1,
-    "bytes": 726484,
+    "bytes": 763484,
     "verdict": "review",
     "dims": [
      98.0,
      46.4,
      28.9
     ],
-    "vol": 74.7,
-    "wall": 0.44,
-    "overhang": 6.67,
+    "vol": 72.7,
+    "wall": 0.45,
+    "overhang": 7.13,
     "watertight": true,
-    "sha": "0dff75f9622b"
+    "sha": "3b29b863566f"
    },
    {
     "file": "touge_wheelset.stl",
@@ -1181,7 +1181,7 @@ window.GARAGE = [
    {
     "file": "touge_baseplate.stl",
     "qty": 1,
-    "bytes": 50084,
+    "bytes": 49384,
     "verdict": "pass",
     "dims": [
      89.8,
@@ -1192,7 +1192,7 @@ window.GARAGE = [
     "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "df0567d081cc"
+    "sha": "ffe4095fb110"
    }
   ],
   "view": [

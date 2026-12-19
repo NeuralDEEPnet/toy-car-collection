@@ -26,14 +26,15 @@ def build():
         (-48.0, deck_station(22.2, 22.6, 25.2, ZB, sc=1.8, edge=17.8, crown=0.2)),
         (-50.0, deck_station(21.0, 19.4, 20.0, ZB + 2.4, tuck=2.0, sc=1.6, edge=17.0, crown=0.3)),
     ]
-    c.base = loft(st, KY)
+    c.base = loft(st, KY, plan=(30.0, 3.0, -25.0, 1.5))
     c.fine = True                   # smooth body: recesses sample the skin densely
+    c.lip_in = 4.0                  # arch lips reach in to the tapered nose and tail
     y = lambda v: v * KY
     c.engrave('glass', 'y', [[(15.0, 25.2), (5.0, 33.0), (-7.0, 33.8), (-19.5, 30.4), (-22.0, 26.8), (-22.0, 25.9)]])
     c.engrave('glass', 'x', [symq((y(14.2), 24.6), (y(12.0), 34.8))], 1)                  # windscreen
     c.engrave('glass', 'x', [symq((y(10.8), 29.2), (y(9.0), 34.0))], -1)                  # rear glass on the arc
-    c.engrave('glass', 'x', [[(y(15.6) + 3.2 * math.cos(a), 18.9 + 3.2 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 16, endpoint=False)],
-                             [(-y(15.6) + 3.2 * math.cos(a), 18.9 + 3.2 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 16, endpoint=False)]], 1)  # frog-eye lamps
+    c.engrave('glass', 'x', [[(y(14.2) + 3.0 * math.cos(a), 18.9 + 3.0 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 16, endpoint=False)],
+                             [(-y(14.2) + 3.0 * math.cos(a), 18.9 + 3.0 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 16, endpoint=False)]], 1)  # frog-eye lamps
     for y0 in (2.6, -5.6):                                                                 # twin bonnet stripes
         c.engrave('accent', 'z', box(18.6, 48.0, y(y0), y(y0 + 3.0), 18, 26), d=0.6)
     for i in range(5):                                                                     # engine-lid slats

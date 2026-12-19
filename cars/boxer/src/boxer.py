@@ -22,14 +22,22 @@ def build():
         pod = ccyl('x', 3.8, 38.0, 48.4, s * 14.4, 22.6, 1.0, 64)
         c.adds.append(M.batch_hull([pod, pod.translate([-1.6, 0, -6.0])]))   # skirt to the wing, no tunnel under the pod
     c.adds.append(cprism([(-46.0, 21.6), (-50.6, 21.6), (-50.6, 23.8), (-46.0, 24.8)], 'y', -17.0, 17.0, 0.6))   # ducktail lip
+    # charcoal bumpers and sills (the 'top' colour)
+    dark = [cprism([(44.4, ZB), (50.2, ZB), (50.2, 11.0), (46.4, 12.0)], 'y', -18.6, 18.6, 0.6),
+            cprism([(-44.0, ZB), (-51.0, ZB), (-51.0, 12.0), (-46.0, 13.0)], 'y', -18.6, 18.6, 0.6)]
+    for s in (1, -1):
+        dark.append(cprism([(s * 18.4, ZB), (s * 22.6, ZB), (s * 22.6, 8.4), (s * 20.8, 9.8)], 'x', -9.4, 15.4, 0.6))
+    c.top = dark[0]
+    for d in dark[1:]:
+        c.top += d
     c.fine = True
     for x0, x1 in ((-25.6, -10.4), (-8.4, 7.6)):                   # two side windows under the roof circle
         c.engrave('glass', 'y', [arc_window(RX, RZ, RR - 3.4, 24.0, x0, x1)])
     c.engrave('glass', 'z', box(4.0, 13.4, -10.6, 10.6, 24.0, 36.0))                    # windscreen
     c.engrave('glass', 'z', box(-31.0, -24.0, -9.0, 9.0, 23.0, 36.0))                   # rear glass on the circle
     c.engrave('glass', 'x', [circle(14.4, 22.6, 2.7, 32), circle(-14.4, 22.6, 2.7, 32)], 1)   # the lamp lenses
-    c.engrave('accent', 'x', [rect(-17.0, 17.0, 17.6, 19.2)], -1)                       # tail light bar
-    c.engrave('glass', 'x', [rect(-12.0, 12.0, 10.0, 11.6)], 1)                         # front air slot
+    c.engrave('accent', 'x', [rect(-17.0, 17.0, 17.4, 19.8)], -1)                       # tail light bar
+    c.engrave('glass', 'x', [rect(-12.0, 12.0, 12.8, 14.4)], 1)                         # front air slot
     for i in range(6):                                                                 # engine-lid slats
         c.engrave('glass', 'z', box(-44.0 + i * 1.9, -43.0 + i * 1.9, -7.0, 7.0, 20, 30), d=0.6)
     c.arch_roof = 'basket'

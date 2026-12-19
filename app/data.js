@@ -611,7 +611,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "boxer_printplate.stl",
-   "bytes": 417484,
+   "bytes": 426084,
    "layout": [
     [
      "boxer_body.stl",
@@ -638,14 +638,14 @@ window.GARAGE = [
   "blurb": "Neo-retro rear-engined coupe: a three-view body with a shoulder crease, a tumblehome roof cut from one circle, round lamp pods and a cyan tail light bar.",
   "colors": {
    "paint": "#dedad1",
-   "top": "#dedad1",
+   "top": "#2a2c30",
    "accent": "#3fc8f2",
    "glass": "#1b242b",
    "hub": "#c9c7c1",
    "tire": "#1f1f21",
    "plate": "#2a2a2d"
   },
-  "L": 99.6,
+  "L": 101.2,
   "W": 48.0,
   "H": 36.0,
   "zb": 5.4,
@@ -669,18 +669,18 @@ window.GARAGE = [
    {
     "file": "boxer_body.stl",
     "qty": 1,
-    "bytes": 233484,
+    "bytes": 240084,
     "verdict": "review",
     "dims": [
-     99.6,
+     101.2,
      46.4,
      30.6
     ],
-    "vol": 69.0,
+    "vol": 69.6,
     "wall": 0.18,
-    "overhang": 5.99,
+    "overhang": 5.22,
     "watertight": true,
-    "sha": "0d2f7902104e"
+    "sha": "a339497ba169"
    },
    {
     "file": "boxer_wheelset_r10.stl",
@@ -717,18 +717,18 @@ window.GARAGE = [
    {
     "file": "boxer_baseplate.stl",
     "qty": 1,
-    "bytes": 41684,
+    "bytes": 43684,
     "verdict": "pass",
     "dims": [
-     94.0,
-     36.8,
+     96.2,
+     38.0,
      6.9
     ],
-    "vol": 5.3,
+    "vol": 5.5,
     "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "c7b5d04427fd"
+    "sha": "9bd886c7ef87"
    }
   ],
   "view": [
@@ -937,12 +937,12 @@ window.GARAGE = [
   "style": "Retro",
   "kind": "Nineties grand tourer",
   "mount": [
-   -12.0,
-   34.6
+   -5.0,
+   28.8
   ],
   "plate": {
    "file": "wangan_printplate.stl",
-   "bytes": 567684,
+   "bytes": 331284,
    "layout": [
     [
      "wangan_body.stl",
@@ -955,43 +955,43 @@ window.GARAGE = [
      50
     ],
     [
-     "wangan_wheelset.stl",
-     -40.0,
-     -38.0
+     "wangan_wheelset_r9.stl",
+     -41.0,
+     -37.0
     ],
     [
-     "wangan_wheelset.stl",
+     "wangan_wheelset_r10.stl",
      -4.0,
      -38.0
     ]
    ]
   },
-  "blurb": "Art Deco streamliner: a narrow fuselage between four pontoon wings, a teardrop cabin, a bar grille and speed lines.",
+  "blurb": "Neo-retro grand tourer in flat planes: a long low bonnet, a shoulder crease, a low fastback, a charcoal lower band with squared flares, and warm light bars nose and tail.",
   "colors": {
-   "paint": "#cf7a45",
-   "top": "#cf7a45",
-   "accent": "#8e2f2c",
+   "paint": "#a35a30",
+   "top": "#26282c",
+   "accent": "#f6c78a",
    "glass": "#1b242b",
    "hub": "#c9c7c1",
    "tire": "#1f1f21",
    "plate": "#2a2a2d"
   },
-  "L": 100.0,
+  "L": 101.6,
   "W": 48.0,
-  "H": 34.6,
+  "H": 28.8,
   "zb": 5.4,
   "axles": [
    {
     "x": 30,
-    "R": 10,
+    "R": 9,
     "len": 48.0,
-    "file": "wangan_wheelset.stl"
+    "file": "wangan_wheelset_r9.stl"
    },
    {
     "x": -28,
     "R": 10,
     "len": 48.0,
-    "file": "wangan_wheelset.stl"
+    "file": "wangan_wheelset_r10.stl"
    }
   ],
   "gap": 0.35,
@@ -1000,50 +1000,66 @@ window.GARAGE = [
    {
     "file": "wangan_body.stl",
     "qty": 1,
-    "bytes": 355284,
-    "verdict": "review",
+    "bytes": 147684,
+    "verdict": "pass",
     "dims": [
-     100.0,
-     46.4,
-     29.2
+     101.6,
+     46.8,
+     23.4
     ],
-    "vol": 52.7,
-    "wall": 0.39,
-    "overhang": 2.89,
+    "vol": 64.0,
+    "wall": 1.59,
+    "overhang": 4.56,
     "watertight": true,
-    "sha": "cec4828281ce"
+    "sha": "6449203cf7e2"
    },
    {
-    "file": "wangan_wheelset.stl",
-    "qty": 2,
-    "bytes": 85484,
+    "file": "wangan_wheelset_r10.stl",
+    "qty": 1,
+    "bytes": 72284,
     "verdict": "pass",
     "dims": [
      20.0,
      20.0,
      48.0
     ],
-    "vol": 7.5,
-    "wall": 4.48,
-    "overhang": 0.12,
+    "vol": 7.3,
+    "wall": 2.4,
+    "overhang": 0.0,
     "watertight": true,
-    "sha": "11d6eeffa88e"
+    "sha": "b47599ebe474"
+   },
+   {
+    "file": "wangan_wheelset_r9.stl",
+    "qty": 1,
+    "bytes": 72284,
+    "verdict": "pass",
+    "dims": [
+     18.0,
+     18.0,
+     48.0
+    ],
+    "vol": 5.9,
+    "wall": 2.16,
+    "overhang": 0.0,
+    "watertight": true,
+    "sha": "5bce3ed6e592"
    },
    {
     "file": "wangan_baseplate.stl",
     "qty": 1,
-    "bytes": 41684,
+    "bytes": 39284,
     "verdict": "pass",
     "dims": [
-     95.0,
-     34.9,
+     96.6,
+     38.0,
      6.9
     ],
-    "vol": 4.4,
-    "wall": 2.39,
-    "overhang": 0.66,
+    "vol": 5.4,
+    "wall": 2.4,
+    "overhang": 0.0,
     "watertight": true,
-    "sha": "112b0f3f6ba4"
+    "sha": "6efc6d324dbf"
    }
   ],
   "view": [
@@ -1052,31 +1068,31 @@ window.GARAGE = [
    "glass",
    "accent"
   ],
-  "wheel_style": "turbo",
+  "wheel_style": "spoke",
   "wheel_files": {
    "spoke": [
-    "wangan_wheelset_spoke.stl",
-    "wangan_wheelset_spoke.stl"
+    "wangan_wheelset_r9_spoke.stl",
+    "wangan_wheelset_r10_spoke.stl"
    ],
    "hex": [
-    "wangan_wheelset_hex.stl",
-    "wangan_wheelset_hex.stl"
+    "wangan_wheelset_r9_hex.stl",
+    "wangan_wheelset_r10_hex.stl"
    ],
    "mesh": [
-    "wangan_wheelset_mesh.stl",
-    "wangan_wheelset_mesh.stl"
+    "wangan_wheelset_r9_mesh.stl",
+    "wangan_wheelset_r10_mesh.stl"
    ],
    "turbo": [
-    "wangan_wheelset_turbo.stl",
-    "wangan_wheelset_turbo.stl"
+    "wangan_wheelset_r9_turbo.stl",
+    "wangan_wheelset_r10_turbo.stl"
    ],
    "dish": [
-    "wangan_wheelset_dish.stl",
-    "wangan_wheelset_dish.stl"
+    "wangan_wheelset_r9_dish.stl",
+    "wangan_wheelset_r10_dish.stl"
    ],
    "petal": [
-    "wangan_wheelset_petal.stl",
-    "wangan_wheelset_petal.stl"
+    "wangan_wheelset_r9_petal.stl",
+    "wangan_wheelset_r10_petal.stl"
    ]
   }
  },
@@ -1091,7 +1107,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "touge_printplate.stl",
-   "bytes": 331284,
+   "bytes": 334584,
    "layout": [
     [
      "touge_body.stl",
@@ -1149,18 +1165,18 @@ window.GARAGE = [
    {
     "file": "touge_body.stl",
     "qty": 1,
-    "bytes": 139284,
+    "bytes": 142584,
     "verdict": "pass",
     "dims": [
      101.2,
      46.4,
      36.4
     ],
-    "vol": 104.9,
-    "wall": 1.89,
-    "overhang": 1.62,
+    "vol": 105.0,
+    "wall": 1.54,
+    "overhang": 1.61,
     "watertight": true,
-    "sha": "42717a7c8af3"
+    "sha": "c2e2b749748a"
    },
    {
     "file": "touge_wheelset.stl",

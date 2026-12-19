@@ -1,36 +1,44 @@
-"""Wangan GT: an Art Deco streamliner. Shape definition only; fit values come from shared/garage.py.
-A narrow chamfered fuselage between four pontoon wings (cylinders with tapered ends) over the wheels,
-a teardrop cabin cut from one circle, a vertical-bar grille and three speed lines on each rear wing."""
+"""Wangan GT: a neo-retro grand tourer in flat planes. Shape definition only; fit values come from shared/garage.py.
+Three views make the lower body (a long low bonnet over smaller front wheels, a flat nose, a shoulder crease
+nose to tail), a low fastback glasshouse sits on top, and a charcoal lower band wraps it: a front lip, sills,
+a rear diffuser and squared flares. Warm light bars cross the nose and the tail."""
 from garage import *  # noqa: F401,F403
 
 ZB = 5.4
-PY, PZ, PR = 12.4, 11.8, 9.6      # pontoon axis (y, z) and radius
+HW = 22.6
+ROOF = 28.8
 
 
 def build():
-    c = Car('wangan', 100, 44, ZB, [(30, 10), (-28, 10)])
-    body = cprism([(-50, ZB), (50, ZB), (50, 14.0), (45.0, 19.0), (-47.0, 21.6), (-50, 18.6)], 'y', -16.0, 16.0, 2.0)
+    c = Car('wangan', 100, 44, ZB, [(30, 9), (-28, 10)])
+    side = [(50.0, ZB), (50.0, 13.4), (46.0, 16.8), (40.0, 20.4), (19.0, 21.0), (-36.0, 23.4), (-50.0, 22.4), (-50.0, ZB)]
+    plan = [(50.0, 18.4), (46.0, HW), (-46.6, HW), (-50.0, 19.4), (-50.0, -19.4), (-46.6, -HW), (46.0, -HW), (50.0, -18.4)]
+    section = sym_section([(21.4, ZB), (HW, ZB + 1.6), (HW, 14.6), (20.4, 23.8)])
+    lower = body3(side, plan, section, 1.4)
+    house = (cprism([(16.0, 20.0), (16.0, 21.0), (2.0, ROOF), (-12.0, ROOF), (-40.0, 22.8), (-40.0, 20.0)], 'y', -30, 30, 1.2)
+             ^ cprism(sym_section([(19.6, 20.0), (14.4, ROOF + 0.2)]), 'x', -60, 60, 1.0))
+    c.base = lower + house
+    # charcoal lower band (the 'top' colour): front lip, sills between the arches, rear diffuser, and the flares
+    dark = [cprism([(44.0, ZB), (50.8, ZB), (50.8, 8.8), (46.0, 9.6)], 'y', -20.4, 20.4, 0.6),
+            cprism([(-44.0, ZB), (-50.8, ZB), (-50.8, 9.4), (-46.0, 10.2)], 'y', -20.4, 20.4, 0.6)]
     for s in (1, -1):
-        front = M.batch_hull([ccyl('x', PR, 10.0, 40.0, s * PY, PZ, 0.6, 72), ccyl('x', PR * 0.55, 48.0, 50.0, s * PY * 0.92, PZ - 1.6, 0.6, 72)])
-        rear = M.batch_hull([ccyl('x', PR, -40.0, -14.0, s * PY, PZ, 0.6, 72), ccyl('x', PR * 0.6, -50.0, -48.0, s * PY * 0.95, PZ - 1.0, 0.6, 72)])
-        body += (front + rear) ^ box(-60, 60, -22, 22, ZB, 60)
-    cabin = ccyl('y', 17.0, -12.8, 12.8, -12.0, 17.6, 1.4, 96) ^ box(-60, 60, -30, 30, 18.0, 60)
-    tail = cprism([(-28.0, 18.0), (-28.0, 32.0), (-46.0, 22.0), (-46.0, 18.0)], 'y', -9.0, 9.0, 1.2)   # the teardrop tapers into a fin
-    c.base = body + cabin + tail
+        dark.append(cprism([(s * 19.6, ZB), (s * 23.4, ZB), (s * 23.4, 8.4), (s * 21.6, 9.8)], 'x', -13.4, 16.4, 0.6))
+    c.top = dark[0]
+    for d in dark[1:]:
+        c.top += d
     c.fine = True
-    c.engrave('glass', 'y', [arc_window(-12.0, 17.6, 14.2, 22.6, -24.0, 1.6)])
-    c.engrave('glass', 'x', [symq((10.4, 22.4), (8.6, 30.2))], 1)                      # windscreen
-    for i in range(5):                                                                 # vertical-bar grille
-        yy = -7.2 + i * 3.6
-        c.engrave('accent', 'x', [rect(yy - 0.9, yy + 0.9, 8.4, 16.4)], 1)
-    for s in (1, -1):
-        c.engrave('glass', 'x', [circle(s * PY * 0.92, PZ - 1.6, 3.0, 32)], 1)           # lamps in the pontoon noses
-        c.engrave('accent', 'x', [circle(s * PY * 0.95, PZ - 1.0, 2.6, 32)], -1)          # round tail lamps
-    for k in range(3):                                                                 # speed lines on the rear wings
-        z = 12.6 + k * 2.8
-        c.engrave('accent', 'y', [rect(-38.0 + k * 3.0, -18.0, z, z + 1.5)])
+    c.engrave('glass', 'y', [[(13.0, 21.6), (1.6, 27.0), (-9.6, 27.1), (-9.6, 21.8)], [(-11.4, 21.8), (-11.4, 27.1), (-31.0, 22.8)]])
+    c.engrave('glass', 'z', box(3.6, 15.0, -13.0, 13.0, 20.6, 29.0))                     # windscreen
+    c.engrave('glass', 'z', box(-36.0, -14.0, -11.6, 11.6, 22.0, 29.5))                   # fastback glass
+    c.engrave('accent', 'x', [rect(-18.0, 18.0, 10.4, 12.8)], 1)                          # front light bar
+    c.engrave('accent', 'x', [rect(-18.4, 18.4, 17.0, 19.4)], -1)                         # tail light bar
+    c.engrave('glass', 'x', [rect(-15.0, 15.0, 11.6, 15.2)], -1)                          # dark tail panel
+    for s in (1, -1):                                                                   # twin bonnet creases
+        c.engrave('glass', 'z', box(25.0, 39.0, *sorted((s * 6.0, s * 7.2)), 15, 23), d=0.6)
+    c.arch = 'suv'
     c.arch_roof = 'basket'
-    c.mount = (-12.0, 34.6)
-    c.build('turbo')
+    c.mount = (-5.0, ROOF)
+    c.build('spoke')
+    c.adds.pop()                       # the arch lips the build added: show them in the charcoal 'top' colour too
     c.body = drop_slivers(c.body)
     return c

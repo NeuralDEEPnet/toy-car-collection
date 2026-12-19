@@ -25,6 +25,8 @@ def build():
         sill = [(s * 19.0, ZB), (s * 22.9, ZB), (s * 22.9, 8.8), (s * 21.0, 10.6)]
         dark.append(cprism(sill, 'x', -13.6, 14.4, 0.6))
     dark.append(cprism([(-30.0, 39.6), (-30.0, 41.8), (-45.0, 41.4), (-45.0, 40.6), (-40.4, 36.0)], 'y', -17.6, 17.6, 0.6))
+    for s in (1, -1):                                                # roof rails, flat on the roof so nothing bridges
+        dark.append(cprism([(s * 14.0, ROOF - 0.4), (s * 16.0, ROOF - 0.4), (s * 16.0, ROOF + 1.2), (s * 14.4, ROOF + 1.4)], 'x', -28.0, 4.0, 0.4))
     c.top = dark[0]
     for d in dark[1:]:
         c.top += d
@@ -33,7 +35,7 @@ def build():
                              [(-10.0, 30.0), (-10.0, 38.4), (-35.4, 38.4), (-40.0, 31.0), (-40.0, 30.0)]])
     c.engrave('glass', 'z', box(8.4, 15.6, -14.4, 14.4, 29.0, 39.6))                     # windscreen
     c.engrave('glass', 'x', [rect(-13.6, 13.6, 31.0, 37.6)], -1)                          # hatch glass
-    c.engrave('accent', 'x', [rect(-19.0, 19.0, 22.4, 24.2)], -1)                         # tail light bar
+    c.engrave('accent', 'x', [rect(-19.0, 19.0, 22.0, 24.6)], -1)                         # tail light bar
     c.engrave('accent', 'x', [rect(12.4, 18.2, 19.0, 23.6), rect(-18.2, -12.4, 19.0, 23.6)], 1)   # square lamps
     c.engrave('glass', 'x', [rect(-10.0, 10.0, 19.0, 23.6)], 1)                           # grille
     for i in range(4):                                                                  # bonnet louvres

@@ -3,20 +3,20 @@
   "slug": "wangan",
   "style": "retro",
   "status": "modelled",
-  "summary": "Art Deco streamliner: a narrow fuselage between four pontoon wings, a teardrop cabin, a bar grille and speed lines.",
+  "summary": "Neo-retro grand tourer in flat planes: a long low bonnet, a shoulder crease, a low fastback, a charcoal lower band with squared flares, and warm light bars nose and tail.",
   "dimensions_mm": {
-    "length": 100.0,
+    "length": 101.6,
     "width": 48.0,
-    "height": 34.6
+    "height": 28.8
   },
   "wheels": {
-    "wheel": "20 mm turbofan (any face from shared/garage.py WHEEL_STYLES fits)",
+    "wheel": "18 mm and 20 mm five-spoke (any face from shared/garage.py WHEEL_STYLES fits)",
     "axle": "captive one-piece wheelset, 6 mm axle (shared/garage.py)"
   },
   "axles": [
     {
       "x_mm": 30,
-      "wheel_radius_mm": 10,
+      "wheel_radius_mm": 9,
       "wheelset_length_mm": 48.0
     },
     {
@@ -34,11 +34,18 @@
       "quantity": 1
     },
     {
-      "name": "wheelset",
-      "file": "exports/wangan-wheelset.stl",
-      "file_3mf": "exports/wangan-wheelset.3mf",
+      "name": "wheelset-r10",
+      "file": "exports/wangan-wheelset-r10.stl",
+      "file_3mf": "exports/wangan-wheelset-r10.3mf",
       "print_in_place": false,
-      "quantity": 2
+      "quantity": 1
+    },
+    {
+      "name": "wheelset-r9",
+      "file": "exports/wangan-wheelset-r9.stl",
+      "file_3mf": "exports/wangan-wheelset-r9.3mf",
+      "print_in_place": false,
+      "quantity": 1
     },
     {
       "name": "baseplate",
@@ -62,7 +69,7 @@
     "notes": "Body flat on its underside. Wheelsets stand on one wheel with 4 walls and 40% infill; add a brim on bed-slingers. Baseplate flat side down. Solid bodies print faster than hollowed ones on these shapes (sliced: 1 h 50 min solid vs 2 h 35 min hollow for the Boxer body)."
   },
   "print_check": {
-    "verdict": "review",
+    "verdict": "pass",
     "date": "2026-12-19",
     "evidence": "print-check/evidence.json"
   },
@@ -74,15 +81,15 @@
   "colours": [
     {
       "part": "paint",
-      "hex": "#cf7a45"
+      "hex": "#a35a30"
     },
     {
       "part": "top",
-      "hex": "#cf7a45"
+      "hex": "#26282c"
     },
     {
       "part": "accent",
-      "hex": "#8e2f2c"
+      "hex": "#f6c78a"
     },
     {
       "part": "glass",

@@ -1,12 +1,12 @@
 # Wangan GT
 
-Art Deco streamliner: a narrow fuselage between four pontoon wings, a teardrop cabin, a bar grille and speed lines. An Art Deco streamliner from simple solids: a chamfered fuselage, cylinder pontoon wings with tapered ends and a cabin cut from one circle, designed by Neural Deep Net.
+Neo-retro grand tourer in flat planes: a long low bonnet, a shoulder crease, a low fastback, a charcoal lower band with squared flares, and warm light bars nose and tail. Sketched first in SketchMonkey, then built from three chamfered views and simple blocks, designed by Neural Deep Net.
 
 | | |
 | --- | --- |
 | Style | retro |
-| Size | 100.0 × 48.0 × 34.6 mm |
-| Wheels | 20 mm turbofan by default, captive one-piece wheelsets from [`shared/`](../../shared/). Every face in `WHEEL_STYLES` fits |
+| Size | 101.6 × 48.0 × 28.8 mm |
+| Wheels | 18 mm and 20 mm five-spoke by default, captive one-piece wheelsets from [`shared/`](../../shared/). Every face in `WHEEL_STYLES` fits |
 | Parts | 4 printed pieces (body, baseplate, two wheelsets), plus one M3 × 8 screw. Nothing prints in place |
 | Status | modelled |
 
@@ -25,18 +25,17 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 100.0 × 46.4 × 29.2 | 0.39 mm | 2.89% | review |
-| wheelset | 2 | 20.0 × 20.0 × 48.0 | 4.48 mm | 0.12% | pass |
-| baseplate | 1 | 95.0 × 34.9 × 6.9 | 2.39 mm | 0.66% | pass |
+| body | 1 | 101.6 × 46.8 × 23.4 | 1.59 mm | 4.56% | pass |
+| wheelset-r10 | 1 | 20.0 × 20.0 × 48.0 | 2.40 mm | 0.00% | pass |
+| wheelset-r9 | 1 | 18.0 × 18.0 × 48.0 | 2.16 mm | 0.00% | pass |
+| baseplate | 1 | 96.6 × 38.0 × 6.9 | 2.40 mm | 0.00% | pass |
 
-Design pass: the nose and tail taper in plan view, so the wheels sit at the corners.
-
-Why **review**: the body is a smooth loft (rounded sections joined by monotone cubic curves), but about 1.2–2.2% of the surface (area-weighted ray samples) still measures under 0.8 mm, at flare rims and the edges of the window and lamp recesses, against about 0.1% on the earlier cars. The low bonnet uses the `basket` arch roof, whose 9 mm flat top over each wheel is a short bridge anchored at both ends; the layer check counts those bridge layers. Both need a look on a real print before this car moves to `print-checked`.
+Design pass: smaller 18 mm front wheels let the bonnet sit low over the front arch, the charcoal parts (lip, sills, diffuser, flares) show in the roof colour in the app, and the bonnet creases are 0.6 mm recesses.
 
 CAD assembly: 0.35 mm minimum gap between wheelset and body, 0.0 mm³ interference. This clearance is **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 
 ## Notes
 
-- Shape lives in [`src/wangan.py`](src/wangan.py): smooth lofted sections (`loft()` rounds each corner and joins the stations with monotone cubic curves), every fit value from `shared/garage.py`.
+- Shape lives in [`src/wangan.py`](src/wangan.py): chamfered three-view solids from the kit in `shared/garage.py` (`body3`, `cprism`, `ccyl`), every fit value from `shared/garage.py`.
 - An original design inspired by an era, not a copy of a production car, logo or badge.
 - Loose wheelsets and baseplates are small parts. An adult assembles the car and checks the baseplate is fixed.

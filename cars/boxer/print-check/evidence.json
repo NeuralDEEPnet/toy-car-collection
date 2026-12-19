@@ -9,15 +9,15 @@
   "boxer-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:24:55+00:00",
+   "generatedAt": "2026-12-19T15:08:50+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "boxer-body.stl",
      "format": "STL",
-     "bytes": 915884,
-     "sha256": "7ea9400aaffbb5253c83029037bc03f311522713953c8b53daf264aadcaf21f4",
+     "bytes": 2132584,
+     "sha256": "73167b3f08ab9d755f96ca1942cfb42e1e59fd7ec3b5c395561c0545815c3adf",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -38,17 +38,17 @@
     },
     "wall": {
      "status": "review",
-     "min_mm": 0.44,
+     "min_mm": 0.17,
      "p5_mm": 2.6,
-     "area_below_0_8mm_pct": 2.02,
-     "area_below_1_2mm_pct": 2.4,
+     "area_below_0_8mm_pct": 2.15,
+     "area_below_1_2mm_pct": 2.65,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "review",
-     "area_pct": 5.62,
+     "area_pct": 5.91,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -60,22 +60,22 @@
       250
      ],
      "dims_mm": [
-      100.8,
-      46.4,
-      31.4
+      101.0,
+      46.2,
+      32.4
      ],
      "fits_as_placed": true
     }
    },
    "totals": {
     "bbox_mm": [
-     100.8,
-     46.4,
-     31.4
+     101.0,
+     46.2,
+     32.4
     ],
-    "volume_mm3": 71129.1,
-    "surface_mm2": 16204.5,
-    "mass_g": 90.3,
+    "volume_mm3": 72428.6,
+    "surface_mm2": 16006.6,
+    "mass_g": 92.0,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -88,7 +88,7 @@
   "boxer-wheelset-r10": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:24:56+00:00",
+   "generatedAt": "2026-12-19T15:08:52+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -164,7 +164,7 @@
   "boxer-wheelset-r11": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:24:58+00:00",
+   "generatedAt": "2026-12-19T15:08:53+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -240,15 +240,15 @@
   "boxer-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:24:58+00:00",
+   "generatedAt": "2026-12-19T15:08:54+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "boxer-baseplate.stl",
      "format": "STL",
-     "bytes": 58284,
-     "sha256": "40bddd2c7cff4cb6b5d7181b9c94b9f79f7a217fe2bba382d8ccd5ae4ad5a3db",
+     "bytes": 64284,
+     "sha256": "ea9e1341aac6d20a746d39bd870b9a95a06459ec5b651e56885830a95ce0c93c",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -269,9 +269,9 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 2.0,
+     "min_mm": 2.12,
      "p5_mm": 2.4,
-     "area_below_0_8mm_pct": 0.07,
+     "area_below_0_8mm_pct": 0.05,
      "area_below_1_2mm_pct": 0.47,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
@@ -304,9 +304,9 @@
      37.1,
      6.9
     ],
-    "volume_mm3": 5298.7,
-    "surface_mm2": 5176.8,
-    "mass_g": 6.7,
+    "volume_mm3": 5236.2,
+    "surface_mm2": 5125.6,
+    "mass_g": 6.6,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

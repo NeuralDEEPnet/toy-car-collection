@@ -26,7 +26,7 @@ def build():
         (-48.0, deck_station(22.2, 22.6, 25.2, ZB, sc=1.8, edge=17.8, crown=0.2)),
         (-50.0, deck_station(21.0, 19.4, 20.0, ZB + 2.4, tuck=2.0, sc=1.6, edge=17.0, crown=0.3)),
     ]
-    c.base = loft(st, KY, plan=(30.0, 3.0, -25.0, 1.5))
+    c.base = subd_loft(st, KY, plan=(30.0, 3.0, -25.0, 1.5), waist=(-20.0, 22.0, 1.0), crease=SUBD_CREASE, round=0.7)   # Blender subd body: soft die-cast, rear haunches
     c.fine = True                   # smooth body: recesses sample the skin densely
     c.lip_in = 4.0                  # arch lips reach in to the tapered nose and tail
     y = lambda v: v * KY

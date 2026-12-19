@@ -25,7 +25,7 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 100.0 × 48.6 × 25.3 | 0.35 mm | 6.42% | review |
+| body | 1 | 101.2 × 50.7 × 26.2 | 0.65 mm | 7.53% | review |
 | wheelset-r11 | 1 | 22.0 × 22.0 × 50.0 | 4.73 mm | 0.21% | pass |
 | wheelset-r9 | 1 | 18.0 × 18.0 × 50.0 | 3.86 mm | 0.20% | pass |
 | baseplate | 1 | 89.2 × 40.0 × 6.9 | 2.40 mm | 0.00% | pass |

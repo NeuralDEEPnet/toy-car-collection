@@ -5,9 +5,9 @@
   "status": "modelled",
   "summary": "Folded-paper wedge supercar: knife-edge nose, cab-forward glasshouse, flank ducts, louvred deck and big rear tyres.",
   "dimensions_mm": {
-    "length": 100.0,
+    "length": 101.2,
     "width": 50.0,
-    "height": 30.7
+    "height": 31.6
   },
   "wheels": {
     "wheel": "18 mm and 22 mm deep-dish (any face from shared/garage.py WHEEL_STYLES fits)",

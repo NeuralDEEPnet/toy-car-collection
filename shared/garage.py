@@ -242,6 +242,9 @@ def _pchip_slopes(x, y):
 
 
 def loft(stations, ky=1.0, soft=1.0, step=LOFT_STEP, plan=None):
+    if os.environ.get('GARAGE_BODY') == 'subd':      # A/B switch: the same stations through the Blender subd body
+        xs_ = sorted(x for x, _ in stations)
+        return subd_loft(stations, ky, plan, crease=SUBD_CREASE, waist=(xs_[0] * 0.3, xs_[-1] * 0.3, 0.9))
     """stations: [(x, [(y,z)...])], all with the same point count, walked counter-clockwise seen from +x.
     The body is smooth: each section's corners are rounded (SECTION_RADII x soft), and the stations are joined by
     monotone cubic curves sampled every `step` mm, so it reads as one clean surface instead of flat facets.
@@ -427,6 +430,26 @@ def pocket(solid, axis, sg, pts, d, fine=False):
         if not inner.is_empty():
             break
         d *= 0.7
+    lo_u, hi_u = np.asarray(outer.to_polygons()[0])[:, 0].min(), np.asarray(outer.to_polygons()[0])[:, 0].max()
+    if fine and hi_u - lo_u > POCKET_CHUNK * 1.5:
+        # a long recess on a body that curves in plan (waist, taper): one convex hull would bridge the hollow and
+        # leave the recess zero-deep in the middle, so build it in short overlapping chunks that each follow the skin
+        cuts = np.linspace(lo_u, hi_u, int(math.ceil((hi_u - lo_u) / POCKET_CHUNK)) + 1)
+        parts = []
+        for a0, a1 in zip(cuts[:-1], cuts[1:]):
+            strip = CS.square([a1 - a0 + 1.0, 1000]).translate([a0 - 0.5, -500])
+            o, i = outer ^ strip, inner ^ strip
+            if o.is_empty() or i.is_empty():
+                continue
+            parts.append(_pocket_hull(solid, axis, sg, o, i, d, es, gs))
+        return M.batch_boolean(parts, m3.OpType.Add) ^ solid
+    return _pocket_hull(solid, axis, sg, outer, inner, d, es, gs) ^ solid
+
+
+POCKET_CHUNK = 6.0       # mm, longest stretch of a fine recess built as one hull
+
+
+def _pocket_hull(solid, axis, sg, outer, inner, d, es, gs):
     P = []
     for ring, off in ((outer.to_polygons()[0], 0.4 * sg), (inner.to_polygons()[0], -d * sg)):
         ring = np.asarray(ring, float)
@@ -444,7 +467,7 @@ def pocket(solid, axis, sg, pts, d, fine=False):
         for u, v in pts2:
             w = surface(solid, axis, sg, u, v) + off
             P.append((u, w, v) if axis == 'y' else (w, u, v))
-    return M.hull_points(P) ^ solid
+    return M.hull_points(P)
 
 
 def rect(a0, a1, b0, b1):
@@ -586,3 +609,15 @@ def save(man, path):
     t = tm(man)
     t.export(path)
     return t
+
+
+SUBD_CREASE = {1: 0.5, 3: 0.7, 4: 0.7}      # rocker tuck line and the shoulder chamfer stay crisp
+
+
+def subd_loft(stations, ky=1.0, plan=None, waist=None, crease=None, round=0.5):
+    """Blender subdivision-surface body (see shared/subd.py): the same stations, one curvature-smooth surface."""
+    from subd import subd_loft as _sl
+    man, err = _sl(stations, ky, plan, waist, crease, round)
+    if err > 0.15:
+        print(f'  subd fit: stations matched to {err:.2f} mm', file=sys.stderr)
+    return man

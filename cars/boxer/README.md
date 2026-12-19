@@ -25,10 +25,10 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 100.8 × 46.4 × 31.4 | 0.44 mm | 5.62% | review |
+| body | 1 | 101.0 × 46.2 × 32.4 | 0.17 mm | 5.91% | review |
 | wheelset-r10 | 1 | 20.0 × 20.0 × 48.0 | 5.99 mm | 0.07% | pass |
 | wheelset-r11 | 1 | 22.0 × 22.0 × 48.0 | 5.99 mm | 0.02% | pass |
-| baseplate | 1 | 95.8 × 37.1 × 6.9 | 2.00 mm | 0.00% | pass |
+| baseplate | 1 | 95.8 × 37.1 × 6.9 | 2.12 mm | 0.00% | pass |
 
 Design pass: the nose and tail taper in plan view, so the wheels sit at the corners; the frog-eye lamps moved 1.4 mm inboard to stay on the tapered wings.
 

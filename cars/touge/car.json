@@ -5,9 +5,9 @@
   "status": "modelled",
   "summary": "Eighties hatch coupe: flat bonnet with pop-up lamp lids, thin pillars, two-tone lower band and a full-width tail panel.",
   "dimensions_mm": {
-    "length": 98.0,
+    "length": 98.7,
     "width": 48.0,
-    "height": 34.3
+    "height": 35.4
   },
   "wheels": {
     "wheel": "20 mm cross-mesh (any face from shared/garage.py WHEEL_STYLES fits)",

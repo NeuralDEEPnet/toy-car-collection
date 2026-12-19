@@ -24,7 +24,7 @@ def build():
         (-45.0, deck_station(24.4, 23.8, 23.4, ZB, sc=2.0, edge=19.0, crown=0.3)),
         (-50.0, deck_station(23.6, 21.6, 21.4, ZB + 2.0, tuck=2.2, sc=1.6, edge=19.0, crown=0.2)),
     ]
-    c.base = loft(st, KY, soft=0.45, plan=(30.0, 3.5, -27.0, 1.0))   # taut folded-paper language: small radii, crisp folds
+    c.base = subd_loft(st, KY, plan=(30.0, 3.5, -27.0, 1.0), waist=(-19.0, 22.0, 0.8), crease={1: 0.7, 3: 0.95, 4: 0.95, 5: 0.8, 7: 0.7}, round=0.25)   # taut folded paper: crisp creases   # taut folded-paper language: small radii, crisp folds
     c.fine = True                   # smooth body: recesses sample the skin densely
     c.lip_in = 4.0                  # arch lips reach in to the tapered nose and tail
     y = lambda v: v * KY
@@ -42,7 +42,7 @@ def build():
     c.engrave('accent', 'x', [rect(-y(20.0), y(20.0), 12.2, 14.2)], 1)                      # front air slot
     c.engrave('accent', 'x', [rect(-y(9.0), y(9.0), 13.6, 18.0)], -1)                       # rear grille
     c.arch_roof = 'basket'          # low bonnet over the wheels
-    c.mount = (-2.0, 30.7)
+    c.mount = (-2.0, 31.7)
     c.build('dish')
     c.body = drop_slivers(c.body)
     return c

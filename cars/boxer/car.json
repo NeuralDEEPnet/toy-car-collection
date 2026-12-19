@@ -5,9 +5,9 @@
   "status": "modelled",
   "summary": "Seventies rear-engined coupe: frog-eye lamps up on the wings, one long roof arc, flared rear arches and a ducktail.",
   "dimensions_mm": {
-    "length": 100.8,
+    "length": 101.0,
     "width": 48.0,
-    "height": 36.8
+    "height": 37.8
   },
   "wheels": {
     "wheel": "20 mm and 22 mm petal (any face from shared/garage.py WHEEL_STYLES fits)",

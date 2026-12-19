@@ -9,15 +9,15 @@
   "origami-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:25:00+00:00",
+   "generatedAt": "2026-12-19T15:08:29+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "origami-body.stl",
      "format": "STL",
-     "bytes": 800584,
-     "sha256": "f1850eb2d8c0f22755775e1addb88a8c3611fbc00c0f37e5c1f0b8a2033376d7",
+     "bytes": 1996784,
+     "sha256": "5eb2c7c0c36a6e9ba30b837455aec1fa5a72f4a438d5ce78641f2084790afb49",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -38,17 +38,17 @@
     },
     "wall": {
      "status": "review",
-     "min_mm": 0.35,
+     "min_mm": 0.65,
      "p5_mm": 2.6,
-     "area_below_0_8mm_pct": 2.0,
-     "area_below_1_2mm_pct": 2.72,
+     "area_below_0_8mm_pct": 1.2,
+     "area_below_1_2mm_pct": 2.3,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "review",
-     "area_pct": 6.42,
+     "area_pct": 7.53,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -60,22 +60,22 @@
       250
      ],
      "dims_mm": [
-      100.0,
-      48.6,
-      25.3
+      101.2,
+      50.7,
+      26.2
      ],
      "fits_as_placed": true
     }
    },
    "totals": {
     "bbox_mm": [
-     100.0,
-     48.6,
-     25.3
+     101.2,
+     50.7,
+     26.2
     ],
-    "volume_mm3": 66806.1,
-    "surface_mm2": 15600.9,
-    "mass_g": 84.8,
+    "volume_mm3": 66843.4,
+    "surface_mm2": 15509.2,
+    "mass_g": 84.9,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -88,7 +88,7 @@
   "origami-wheelset-r11": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:25:02+00:00",
+   "generatedAt": "2026-12-19T15:08:30+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -164,7 +164,7 @@
   "origami-wheelset-r9": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:25:04+00:00",
+   "generatedAt": "2026-12-19T15:08:32+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -240,15 +240,15 @@
   "origami-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:25:04+00:00",
+   "generatedAt": "2026-12-19T15:08:32+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "origami-baseplate.stl",
      "format": "STL",
-     "bytes": 39284,
-     "sha256": "d16e598764267737fcb800f2c00af706dde4a2bfa29e5a543516b781920eb0d8",
+     "bytes": 49284,
+     "sha256": "6902797859347b42950bd0a15c8459a849763873b281386f96c4332d6f4d4480",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -272,7 +272,7 @@
      "min_mm": 2.4,
      "p5_mm": 2.4,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.18,
+     "area_below_1_2mm_pct": 0.08,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
@@ -304,9 +304,9 @@
      40.0,
      6.9
     ],
-    "volume_mm3": 5243.7,
-    "surface_mm2": 4995.3,
-    "mass_g": 6.7,
+    "volume_mm3": 5235.0,
+    "surface_mm2": 4988.1,
+    "mass_g": 6.6,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

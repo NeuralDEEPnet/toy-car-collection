@@ -25,9 +25,9 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 100.0 × 46.4 × 29.4 | 0.54 mm | 7.02% | review |
+| body | 1 | 101.1 × 46.4 × 30.3 | 0.36 mm | 7.97% | review |
 | wheelset | 2 | 20.0 × 20.0 × 48.0 | 4.48 mm | 0.12% | pass |
-| baseplate | 1 | 89.0 × 37.4 × 6.9 | 2.40 mm | 0.00% | pass |
+| baseplate | 1 | 89.0 × 37.2 × 6.9 | 2.40 mm | 0.00% | pass |
 
 Design pass: the nose and tail taper in plan view, so the wheels sit at the corners.
 

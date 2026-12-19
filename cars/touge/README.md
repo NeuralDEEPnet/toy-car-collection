@@ -25,9 +25,9 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 98.0 × 46.4 × 28.9 | 0.45 mm | 7.13% | review |
+| body | 1 | 98.7 × 47.3 × 30.0 | 0.17 mm | 7.45% | review |
 | wheelset | 2 | 20.0 × 20.0 × 48.0 | 4.65 mm | 0.08% | pass |
-| baseplate | 1 | 89.8 × 37.3 × 6.9 | 2.40 mm | 0.00% | pass |
+| baseplate | 1 | 89.8 × 36.9 × 6.9 | 2.40 mm | 0.00% | pass |
 
 Design pass (proportion check in wheel units): the glasshouse sits 4 mm further back than the first version, so the dash-to-axle reads front-engine, rear-drive.
 

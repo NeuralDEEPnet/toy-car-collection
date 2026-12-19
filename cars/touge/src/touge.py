@@ -12,6 +12,7 @@ def build():
     st = [
         (49.0, deck_station(21.4, 16.6, 17.4, ZB + 1.6, tuck=2.0, sc=1.6, edge=18.0, crown=0.3)),
         (46.0, deck_station(22.6, 19.6, 20.0, ZB, sc=1.4, edge=19.4, crown=0.4)),
+        (38.0, deck_station(22.8, 22.4, 22.9, ZB, sc=1.4, edge=19.5, crown=0.4)),   # flat bonnet held over the front arches
         (28.5, deck_station(23.0, 22.8, 23.2, ZB, sc=1.4, edge=19.6, crown=0.4)),
         (12.0, station(23.0, 23.0, (20.6, 23.6), (12.0, 23.9), (5.0, 24.0), 24.0, ZB, sc=1.4)),
         (0.0, station(22.9, 23.0, (21.0, 24.0), (17.6, 32.6), (15.4, 33.8), 34.2, ZB, sc=1.2)),
@@ -21,7 +22,7 @@ def build():
         (-46.0, deck_station(23.0, 25.0, 26.6, ZB, sc=1.4, edge=19.8, crown=0.3)),
         (-49.0, deck_station(22.4, 24.2, 25.8, ZB + 1.6, tuck=2.0, sc=1.4, edge=19.4, crown=0.3)),
     ]
-    c.base = loft(st, KY, plan=(28.5, 1.5, -27.0, 1.0))
+    c.base = subd_loft(st, KY, plan=(28.5, 1.5, -27.0, 1.0), waist=(-19.0, 20.5, 0.8), crease={1: 0.6, 3: 0.85, 4: 0.85}, round=0.4)   # eighties box: firmer shoulder
     c.fine = True                   # smooth body: recesses sample the skin densely
     c.lip_in = 4.0                  # arch lips reach in to the tapered nose and tail
     y = lambda v: v * KY
@@ -30,13 +31,13 @@ def build():
     c.engrave('glass', 'x', [symq((y(17.0), 24.4), (y(14.8), 33.4))], 1)                  # windscreen
     c.engrave('glass', 'z', box(-36.0, -21.6, -y(13.0), y(13.0), 26.0, 35.0))             # hatch glass
     for s in (1, -1):
-        c.engrave('glass', 'z', box(38.5, 45.0, *sorted((s * y(11.5), s * y(19.5))), 15, 30))   # pop-up lamp lids
+        c.engrave('glass', 'z', box(38.5, 45.0, *sorted((s * y(11.5), s * y(18.2))), 15, 30))   # pop-up lamp lids (kept on the deck, off the shoulder roll)
     c.engrave('accent', 'y', [rect(-47.0, 47.0, 6.6, 11.4)])                               # two-tone lower band
     c.engrave('accent', 'x', [rect(-y(20.4), y(20.4), 7.4, 10.8)], 0)                       # dark bumpers, both ends
     c.engrave('accent', 'x', [rect(-y(20.0), y(20.0), 20.4, 23.6)], -1)                     # tail-lamp panel
     c.engrave('accent', 'x', [rect(-y(17.0), y(17.0), 12.6, 14.6)], 1)                      # grille slot
     c.arch_roof = 'basket'          # low bonnet over the wheels
-    c.mount = (-10.0, 34.3)
+    c.mount = (-10.0, 35.5)
     c.build('mesh')
     c.body = drop_slivers(c.body)
     return c

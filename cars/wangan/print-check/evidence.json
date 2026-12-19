@@ -9,15 +9,15 @@
   "wangan-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:25:07+00:00",
+   "generatedAt": "2026-12-19T15:08:41+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "wangan-body.stl",
      "format": "STL",
-     "bytes": 850484,
-     "sha256": "2be250ab8ebbd3163c9c4ce1fdc08532ed197c554bab53bdb8cec1afc033ba47",
+     "bytes": 1969984,
+     "sha256": "0770874be3e23c6a291b6110ac8dacd29fe52bfa2a2e8315b183bd11c1fcfb26",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -38,17 +38,17 @@
     },
     "wall": {
      "status": "review",
-     "min_mm": 0.54,
-     "p5_mm": 2.6,
-     "area_below_0_8mm_pct": 1.25,
-     "area_below_1_2mm_pct": 1.62,
+     "min_mm": 0.36,
+     "p5_mm": 2.58,
+     "area_below_0_8mm_pct": 1.47,
+     "area_below_1_2mm_pct": 1.95,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "review",
-     "area_pct": 7.02,
+     "area_pct": 7.97,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -60,22 +60,22 @@
       250
      ],
      "dims_mm": [
-      100.0,
+      101.1,
       46.4,
-      29.4
+      30.3
      ],
      "fits_as_placed": true
     }
    },
    "totals": {
     "bbox_mm": [
-     100.0,
+     101.1,
      46.4,
-     29.4
+     30.3
     ],
-    "volume_mm3": 69823.2,
-    "surface_mm2": 16053.1,
-    "mass_g": 88.7,
+    "volume_mm3": 70315.8,
+    "surface_mm2": 15892.3,
+    "mass_g": 89.3,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -88,7 +88,7 @@
   "wangan-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:25:08+00:00",
+   "generatedAt": "2026-12-19T15:08:42+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -164,15 +164,15 @@
   "wangan-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T14:25:08+00:00",
+   "generatedAt": "2026-12-19T15:08:43+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "wangan-baseplate.stl",
      "format": "STL",
-     "bytes": 51284,
-     "sha256": "e2d2bb57451ece4e1c84bb76daf629a1c09cebe67775d50c1e027f169979cfb6",
+     "bytes": 57284,
+     "sha256": "1c82bb8a95772ffe3dd0a636e846932038d1002e0bd46cc7ef8877c47bbbbf9f",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -195,8 +195,8 @@
      "status": "ok",
      "min_mm": 2.4,
      "p5_mm": 2.4,
-     "area_below_0_8mm_pct": 0.02,
-     "area_below_1_2mm_pct": 0.15,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.18,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
@@ -216,7 +216,7 @@
      ],
      "dims_mm": [
       89.0,
-      37.4,
+      37.2,
       6.9
      ],
      "fits_as_placed": true
@@ -225,12 +225,12 @@
    "totals": {
     "bbox_mm": [
      89.0,
-     37.4,
+     37.2,
      6.9
     ],
-    "volume_mm3": 5111.0,
-    "surface_mm2": 4863.8,
-    "mass_g": 6.5,
+    "volume_mm3": 5038.8,
+    "surface_mm2": 4802.1,
+    "mass_g": 6.4,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

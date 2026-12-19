@@ -9,15 +9,15 @@
   "boxer-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T16:40:20+00:00",
+   "generatedAt": "2026-12-19T17:25:26+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "boxer-body.stl",
      "format": "STL",
-     "bytes": 252184,
-     "sha256": "fbea1250400c2f20cf0e1ed7cb69f225c6d2e1682865618e3d79bc4d4d0ed36e",
+     "bytes": 233484,
+     "sha256": "0d2f7902104e2aad6ddaa93e5928dd6af43c932c1701fb3899d78e4b9760ff18",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -38,17 +38,17 @@
     },
     "wall": {
      "status": "review",
-     "min_mm": 0.68,
-     "p5_mm": 2.6,
-     "area_below_0_8mm_pct": 1.62,
-     "area_below_1_2mm_pct": 2.13,
+     "min_mm": 0.18,
+     "p5_mm": 2.11,
+     "area_below_0_8mm_pct": 1.47,
+     "area_below_1_2mm_pct": 2.3,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
-     "status": "ok",
-     "area_pct": 4.57,
+     "status": "review",
+     "area_pct": 5.99,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -60,7 +60,7 @@
       250
      ],
      "dims_mm": [
-      100.0,
+      99.6,
       46.4,
       30.6
      ],
@@ -69,25 +69,26 @@
    },
    "totals": {
     "bbox_mm": [
-     100.0,
+     99.6,
      46.4,
      30.6
     ],
-    "volume_mm3": 65317.8,
-    "surface_mm2": 15480.3,
-    "mass_g": 83.0,
+    "volume_mm3": 68954.4,
+    "surface_mm2": 16191.9,
+    "mass_g": 87.6,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
    "warnings": [
-    "wall: review"
+    "wall: review",
+    "overhang: review"
    ],
    "verdict": "review"
   },
   "boxer-wheelset-r10": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T16:40:21+00:00",
+   "generatedAt": "2026-12-19T17:25:28+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -163,7 +164,7 @@
   "boxer-wheelset-r11": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T16:40:22+00:00",
+   "generatedAt": "2026-12-19T17:25:29+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -239,15 +240,15 @@
   "boxer-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T16:40:23+00:00",
+   "generatedAt": "2026-12-19T17:25:30+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "boxer-baseplate.stl",
      "format": "STL",
-     "bytes": 41384,
-     "sha256": "476f071e4a8bca2328cef34decd1a8a315ee631675a26913c5d3f18575a9354f",
+     "bytes": 41684,
+     "sha256": "c7b5d04427fd6d33f5f7daf36482b9a926df7ada734d8fef0e0f85dd62fd3c3d",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -271,7 +272,7 @@
      "min_mm": 2.4,
      "p5_mm": 2.4,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.12,
+     "area_below_1_2mm_pct": 0.08,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
@@ -290,8 +291,8 @@
       250
      ],
      "dims_mm": [
-      95.0,
-      36.4,
+      94.0,
+      36.8,
       6.9
      ],
      "fits_as_placed": true
@@ -299,12 +300,12 @@
    },
    "totals": {
     "bbox_mm": [
-     95.0,
-     36.4,
+     94.0,
+     36.8,
      6.9
     ],
-    "volume_mm3": 5283.9,
-    "surface_mm2": 5149.4,
+    "volume_mm3": 5293.4,
+    "surface_mm2": 5154.9,
     "mass_g": 6.7,
     "mass_material": "PETG",
     "density_g_cm3": 1.27

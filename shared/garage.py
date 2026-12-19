@@ -663,3 +663,14 @@ def arc_window(cx, cz, r, z0, x0=-1e9, x1=1e9, n=40):
     pts = [(x, z) for x, z in pts if z >= z0 and x0 <= x <= x1]
     xa, xb = pts[-1][0], pts[0][0]
     return pts + [(xa, z0), (xb, z0)]
+
+
+def body3(side, plan, section, c=1.2, L=80.0, W=40.0, z0=-10.0, z1=80.0):
+    """hard-surface body from three views, each a convex polygon extruded with chamfered edges:
+    side (x,z) x plan (x,y) x cross-section (y,z). The section's upper side leaning in gives a crisp shoulder crease."""
+    return cprism(side, 'y', -W, W, c) ^ cprism(plan, 'z', z0, z1, c) ^ cprism(section, 'x', -L, L, c)
+
+
+def sym_section(half):
+    """[(halfwidth, z)] from the bottom up -> closed symmetric cross-section"""
+    return [(y, z) for y, z in half] + [(-y, z) for y, z in reversed(half)]

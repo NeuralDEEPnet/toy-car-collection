@@ -611,7 +611,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "boxer_printplate.stl",
-   "bytes": 435884,
+   "bytes": 417484,
    "layout": [
     [
      "boxer_body.stl",
@@ -635,17 +635,17 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Bauhaus rear-engined coupe: a chamfered slab, one circle for the whole roof and two round lamp pods on the wings.",
+  "blurb": "Neo-retro rear-engined coupe: a three-view body with a shoulder crease, a tumblehome roof cut from one circle, round lamp pods and a cyan tail light bar.",
   "colors": {
    "paint": "#dedad1",
    "top": "#dedad1",
-   "accent": "#4f6b55",
+   "accent": "#3fc8f2",
    "glass": "#1b242b",
    "hub": "#c9c7c1",
    "tire": "#1f1f21",
    "plate": "#2a2a2d"
   },
-  "L": 100.0,
+  "L": 99.6,
   "W": 48.0,
   "H": 36.0,
   "zb": 5.4,
@@ -669,18 +669,18 @@ window.GARAGE = [
    {
     "file": "boxer_body.stl",
     "qty": 1,
-    "bytes": 252184,
+    "bytes": 233484,
     "verdict": "review",
     "dims": [
-     100.0,
+     99.6,
      46.4,
      30.6
     ],
-    "vol": 65.3,
-    "wall": 0.68,
-    "overhang": 4.57,
+    "vol": 69.0,
+    "wall": 0.18,
+    "overhang": 5.99,
     "watertight": true,
-    "sha": "fbea1250400c"
+    "sha": "0d2f7902104e"
    },
    {
     "file": "boxer_wheelset_r10.stl",
@@ -717,18 +717,18 @@ window.GARAGE = [
    {
     "file": "boxer_baseplate.stl",
     "qty": 1,
-    "bytes": 41384,
+    "bytes": 41684,
     "verdict": "pass",
     "dims": [
-     95.0,
-     36.4,
+     94.0,
+     36.8,
      6.9
     ],
     "vol": 5.3,
     "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "476f071e4a8b"
+    "sha": "c7b5d04427fd"
    }
   ],
   "view": [
@@ -772,12 +772,12 @@ window.GARAGE = [
   "style": "Retro",
   "kind": "Wedge supercar",
   "mount": [
-   -2.0,
-   27.0
+   -3.0,
+   27.4
   ],
   "plate": {
    "file": "origami_printplate.stl",
-   "bytes": 414784,
+   "bytes": 391184,
    "layout": [
     [
      "origami_body.stl",
@@ -801,11 +801,11 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Bauhaus wedge supercar: one flat plane from a knife-edge nose to the tail, a faceted canopy and twin air boxes.",
+  "blurb": "Neo-retro wedge coupe in flat planes: a long falling bonnet, a crisp shoulder crease, lime light bars across the nose and tail, a splitter lip and a fastback glasshouse.",
   "colors": {
    "paint": "#8e2f2c",
    "top": "#8e2f2c",
-   "accent": "#1d2024",
+   "accent": "#d8f25a",
    "glass": "#11181c",
    "hub": "#c9c7c1",
    "tire": "#19191c",
@@ -813,7 +813,7 @@ window.GARAGE = [
   },
   "L": 100.0,
   "W": 50.0,
-  "H": 27.0,
+  "H": 27.4,
   "zb": 5.4,
   "axles": [
    {
@@ -835,18 +835,18 @@ window.GARAGE = [
    {
     "file": "origami_body.stl",
     "qty": 1,
-    "bytes": 168984,
+    "bytes": 145284,
     "verdict": "review",
     "dims": [
      100.0,
-     47.6,
-     21.6
+     48.4,
+     22.0
     ],
-    "vol": 56.1,
-    "wall": 0.44,
-    "overhang": 4.97,
+    "vol": 60.6,
+    "wall": 0.91,
+    "overhang": 5.01,
     "watertight": true,
-    "sha": "df0f5be2ab1a"
+    "sha": "3d73883e8657"
    },
    {
     "file": "origami_wheelset_r11.stl",
@@ -883,18 +883,18 @@ window.GARAGE = [
    {
     "file": "origami_baseplate.stl",
     "qty": 1,
-    "bytes": 39484,
+    "bytes": 39584,
     "verdict": "pass",
     "dims": [
      95.0,
-     38.0,
+     38.8,
      6.9
     ],
     "vol": 5.3,
     "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "f5e99904832b"
+    "sha": "5af82d40d560"
    }
   ],
   "view": [
@@ -1086,12 +1086,12 @@ window.GARAGE = [
   "style": "Retro",
   "kind": "Eighties hatch coupe",
   "mount": [
-   -10.0,
-   34.4
+   -14.0,
+   40.4
   ],
   "plate": {
    "file": "touge_printplate.stl",
-   "bytes": 356984,
+   "bytes": 331284,
    "layout": [
     [
      "touge_body.stl",
@@ -1115,29 +1115,29 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Bauhaus hatch coupe: two chamfered boxes, square pop-up lamp lids, a two-tone lower band and a full-width tail panel.",
+  "blurb": "Neo-retro boxy hatch in flat planes: a shoulder crease nose to tail, dark squared flares, bumpers, sills and roof spoiler, and a cyan tail light bar.",
   "colors": {
-   "paint": "#efe8d8",
-   "top": "#efe8d8",
-   "accent": "#1d2024",
+   "paint": "#71846f",
+   "top": "#22252a",
+   "accent": "#3fd0f0",
    "glass": "#1b242b",
    "hub": "#c9c7c1",
    "tire": "#1f1f21",
    "plate": "#2a2a2d"
   },
-  "L": 98.0,
+  "L": 101.2,
   "W": 48.0,
-  "H": 34.4,
+  "H": 41.8,
   "zb": 5.4,
   "axles": [
    {
-    "x": 28.5,
+    "x": 29.0,
     "R": 10,
     "len": 48.0,
     "file": "touge_wheelset.stl"
    },
    {
-    "x": -27,
+    "x": -28.0,
     "R": 10,
     "len": 48.0,
     "file": "touge_wheelset.stl"
@@ -1149,18 +1149,18 @@ window.GARAGE = [
    {
     "file": "touge_body.stl",
     "qty": 1,
-    "bytes": 166584,
-    "verdict": "review",
+    "bytes": 139284,
+    "verdict": "pass",
     "dims": [
-     98.0,
+     101.2,
      46.4,
-     29.0
+     36.4
     ],
-    "vol": 76.1,
-    "wall": 1.83,
-    "overhang": 6.06,
+    "vol": 104.9,
+    "wall": 1.89,
+    "overhang": 1.62,
     "watertight": true,
-    "sha": "ca1f67ecb229"
+    "sha": "42717a7c8af3"
    },
    {
     "file": "touge_wheelset.stl",
@@ -1181,18 +1181,18 @@ window.GARAGE = [
    {
     "file": "touge_baseplate.stl",
     "qty": 1,
-    "bytes": 40084,
+    "bytes": 41684,
     "verdict": "pass",
     "dims": [
-     93.0,
-     36.4,
+     96.2,
+     38.0,
      6.9
     ],
-    "vol": 5.1,
+    "vol": 5.3,
     "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "ac64654e56c4"
+    "sha": "3e644a1af45e"
    }
   ],
   "view": [

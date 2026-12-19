@@ -35,9 +35,9 @@ Every car in the collection follows the same rules, so they look and play like o
 | [Hexa](cars/hexa/) | cyber rover | `print-checked` |
 | [Pod](cars/pod/) | cyber shuttle | `print-checked` |
 | [Boxer 73](cars/boxer/) | retro rear-engined coupe | `modelled` (print check: review) |
-| [Origami](cars/origami/) | retro wedge supercar | `modelled` (print check: review) |
+| [Origami](cars/origami/) | retro wedge coupe | `modelled` (print check: review) |
 | [Wangan GT](cars/wangan/) | retro nineties grand tourer | `modelled` (print check: review) |
-| [Touge](cars/touge/) | retro eighties hatch coupe | `modelled` (print check: review) |
+| [Touge](cars/touge/) | retro boxy hatch | `modelled` (print check: pass) |
 
 Status is one of `concept`, `modelled`, `print-checked`, or `printed`. The meaning of each is in [`docs/print-check.md`](docs/print-check.md).
 

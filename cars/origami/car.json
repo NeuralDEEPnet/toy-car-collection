@@ -3,11 +3,11 @@
   "slug": "origami",
   "style": "retro",
   "status": "modelled",
-  "summary": "Bauhaus wedge supercar: one flat plane from a knife-edge nose to the tail, a faceted canopy and twin air boxes.",
+  "summary": "Neo-retro wedge coupe in flat planes: a long falling bonnet, a crisp shoulder crease, lime light bars across the nose and tail, a splitter lip and a fastback glasshouse.",
   "dimensions_mm": {
     "length": 100.0,
     "width": 50.0,
-    "height": 27.0
+    "height": 27.4
   },
   "wheels": {
     "wheel": "18 mm and 22 mm deep-dish (any face from shared/garage.py WHEEL_STYLES fits)",
@@ -89,7 +89,7 @@
     },
     {
       "part": "accent",
-      "hex": "#1d2024"
+      "hex": "#d8f25a"
     },
     {
       "part": "glass",

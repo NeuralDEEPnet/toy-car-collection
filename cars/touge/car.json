@@ -3,11 +3,11 @@
   "slug": "touge",
   "style": "retro",
   "status": "modelled",
-  "summary": "Bauhaus hatch coupe: two chamfered boxes, square pop-up lamp lids, a two-tone lower band and a full-width tail panel.",
+  "summary": "Neo-retro boxy hatch in flat planes: a shoulder crease nose to tail, dark squared flares, bumpers, sills and roof spoiler, and a cyan tail light bar.",
   "dimensions_mm": {
-    "length": 98.0,
+    "length": 101.2,
     "width": 48.0,
-    "height": 34.4
+    "height": 41.8
   },
   "wheels": {
     "wheel": "20 mm cross-mesh (any face from shared/garage.py WHEEL_STYLES fits)",
@@ -62,7 +62,7 @@
     "notes": "Body flat on its underside. Wheelsets stand on one wheel with 4 walls and 40% infill; add a brim on bed-slingers. Baseplate flat side down. Solid bodies print faster than hollowed ones on these shapes (sliced: 1 h 50 min solid vs 2 h 35 min hollow for the Boxer body)."
   },
   "print_check": {
-    "verdict": "review",
+    "verdict": "pass",
     "date": "2026-12-19",
     "evidence": "print-check/evidence.json"
   },
@@ -74,15 +74,15 @@
   "colours": [
     {
       "part": "paint",
-      "hex": "#efe8d8"
+      "hex": "#71846f"
     },
     {
       "part": "top",
-      "hex": "#efe8d8"
+      "hex": "#22252a"
     },
     {
       "part": "accent",
-      "hex": "#1d2024"
+      "hex": "#3fd0f0"
     },
     {
       "part": "glass",

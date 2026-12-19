@@ -9,15 +9,15 @@
   "origami-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T16:40:24+00:00",
+   "generatedAt": "2026-12-19T17:25:31+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "origami-body.stl",
      "format": "STL",
-     "bytes": 168984,
-     "sha256": "df0f5be2ab1aebb11b83c9e789775a7d15c2c688aa68cc3d72d4258e3957bf45",
+     "bytes": 145284,
+     "sha256": "3d73883e8657742d24829c81a6d235ccac46f6f7a4e3a48fa6fa386043e4fbb6",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -38,17 +38,17 @@
     },
     "wall": {
      "status": "review",
-     "min_mm": 0.44,
-     "p5_mm": 2.3,
-     "area_below_0_8mm_pct": 1.45,
-     "area_below_1_2mm_pct": 2.5,
+     "min_mm": 0.91,
+     "p5_mm": 2.46,
+     "area_below_0_8mm_pct": 0.67,
+     "area_below_1_2mm_pct": 1.98,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
-     "status": "ok",
-     "area_pct": 4.97,
+     "status": "review",
+     "area_pct": 5.01,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -61,8 +61,8 @@
      ],
      "dims_mm": [
       100.0,
-      47.6,
-      21.6
+      48.4,
+      22.0
      ],
      "fits_as_placed": true
     }
@@ -70,24 +70,25 @@
    "totals": {
     "bbox_mm": [
      100.0,
-     47.6,
-     21.6
+     48.4,
+     22.0
     ],
-    "volume_mm3": 56078.6,
-    "surface_mm2": 15936.7,
-    "mass_g": 71.2,
+    "volume_mm3": 60583.5,
+    "surface_mm2": 15086.0,
+    "mass_g": 76.9,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
    "warnings": [
-    "wall: review"
+    "wall: review",
+    "overhang: review"
    ],
    "verdict": "review"
   },
   "origami-wheelset-r11": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T16:40:25+00:00",
+   "generatedAt": "2026-12-19T17:25:33+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -163,7 +164,7 @@
   "origami-wheelset-r9": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T16:40:27+00:00",
+   "generatedAt": "2026-12-19T17:25:34+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -239,15 +240,15 @@
   "origami-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T16:40:27+00:00",
+   "generatedAt": "2026-12-19T17:25:35+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "origami-baseplate.stl",
      "format": "STL",
-     "bytes": 39484,
-     "sha256": "f5e99904832b33ed4939d7353446af083d3448c224c9a6bb0d3cfdfa40beeb66",
+     "bytes": 39584,
+     "sha256": "5af82d40d560693024b539447437f39d4248407f669ce5ea8fd620794ee27554",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -271,7 +272,7 @@
      "min_mm": 2.4,
      "p5_mm": 2.4,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.03,
+     "area_below_1_2mm_pct": 0.05,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
@@ -291,7 +292,7 @@
      ],
      "dims_mm": [
       95.0,
-      38.0,
+      38.8,
       6.9
      ],
      "fits_as_placed": true
@@ -300,12 +301,12 @@
    "totals": {
     "bbox_mm": [
      95.0,
-     38.0,
+     38.8,
      6.9
     ],
-    "volume_mm3": 5267.5,
-    "surface_mm2": 5033.6,
-    "mass_g": 6.7,
+    "volume_mm3": 5330.5,
+    "surface_mm2": 5089.9,
+    "mass_g": 6.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

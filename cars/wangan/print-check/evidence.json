@@ -9,15 +9,15 @@
   "wangan-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T15:08:41+00:00",
+   "generatedAt": "2026-12-19T16:40:31+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "wangan-body.stl",
      "format": "STL",
-     "bytes": 1969984,
-     "sha256": "0770874be3e23c6a291b6110ac8dacd29fe52bfa2a2e8315b183bd11c1fcfb26",
+     "bytes": 355284,
+     "sha256": "cec4828281ce937f682143c203ecc06e14da99c1674529f0f006ffb66eb9052c",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -38,17 +38,17 @@
     },
     "wall": {
      "status": "review",
-     "min_mm": 0.36,
-     "p5_mm": 2.58,
-     "area_below_0_8mm_pct": 1.47,
-     "area_below_1_2mm_pct": 1.95,
+     "min_mm": 0.39,
+     "p5_mm": 1.7,
+     "area_below_0_8mm_pct": 2.45,
+     "area_below_1_2mm_pct": 3.92,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
-     "status": "review",
-     "area_pct": 7.97,
+     "status": "ok",
+     "area_pct": 2.89,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -60,35 +60,34 @@
       250
      ],
      "dims_mm": [
-      101.1,
+      100.0,
       46.4,
-      30.3
+      29.2
      ],
      "fits_as_placed": true
     }
    },
    "totals": {
     "bbox_mm": [
-     101.1,
+     100.0,
      46.4,
-     30.3
+     29.2
     ],
-    "volume_mm3": 70315.8,
-    "surface_mm2": 15892.3,
-    "mass_g": 89.3,
+    "volume_mm3": 52716.3,
+    "surface_mm2": 13928.2,
+    "mass_g": 66.9,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
    "warnings": [
-    "wall: review",
-    "overhang: review"
+    "wall: review"
    ],
    "verdict": "review"
   },
   "wangan-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T15:08:42+00:00",
+   "generatedAt": "2026-12-19T16:40:33+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -164,15 +163,15 @@
   "wangan-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T15:08:43+00:00",
+   "generatedAt": "2026-12-19T16:40:33+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "wangan-baseplate.stl",
      "format": "STL",
-     "bytes": 57284,
-     "sha256": "1c82bb8a95772ffe3dd0a636e846932038d1002e0bd46cc7ef8877c47bbbbf9f",
+     "bytes": 41684,
+     "sha256": "112b0f3f6ba40807c0e42ccc0044f2f98608efedcd265cf4035bd63e14353540",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -193,17 +192,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 2.4,
+     "min_mm": 2.39,
      "p5_mm": 2.4,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.18,
+     "area_below_1_2mm_pct": 0.12,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 0.0,
+     "area_pct": 0.66,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -215,8 +214,8 @@
       250
      ],
      "dims_mm": [
-      89.0,
-      37.2,
+      95.0,
+      34.9,
       6.9
      ],
      "fits_as_placed": true
@@ -224,13 +223,13 @@
    },
    "totals": {
     "bbox_mm": [
-     89.0,
-     37.2,
+     95.0,
+     34.9,
      6.9
     ],
-    "volume_mm3": 5038.8,
-    "surface_mm2": 4802.1,
-    "mass_g": 6.4,
+    "volume_mm3": 4396.8,
+    "surface_mm2": 4343.1,
+    "mass_g": 5.6,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

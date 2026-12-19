@@ -3,11 +3,11 @@
   "slug": "wangan",
   "style": "retro",
   "status": "modelled",
-  "summary": "Nineties grand tourer: long nose with an oval intake, bubble cabin set back, four round tail lamps and a hoop wing.",
+  "summary": "Art Deco streamliner: a narrow fuselage between four pontoon wings, a teardrop cabin, a bar grille and speed lines.",
   "dimensions_mm": {
-    "length": 101.1,
+    "length": 100.0,
     "width": 48.0,
-    "height": 35.7
+    "height": 34.6
   },
   "wheels": {
     "wheel": "20 mm turbofan (any face from shared/garage.py WHEEL_STYLES fits)",

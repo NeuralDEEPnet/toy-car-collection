@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build every car: print-orientation STLs, viewer pieces and assembly clearance checks.
 
-    pip install manifold3d trimesh numpy bpy==5.3.1   # bpy (Blender as a module) builds the smooth retro bodies
+    pip install manifold3d trimesh numpy   # (bpy==5.3.1 only for the optional subd bodies in shared/subd.py)
     python3 scripts/build.py            # writes build/ and refreshes cars/<name>/exports/
 
 Meshes land in build/stl (print parts) and build/view (coloured pieces for the showcase).

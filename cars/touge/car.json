@@ -3,11 +3,11 @@
   "slug": "touge",
   "style": "retro",
   "status": "modelled",
-  "summary": "Eighties hatch coupe: flat bonnet with pop-up lamp lids, thin pillars, two-tone lower band and a full-width tail panel.",
+  "summary": "Bauhaus hatch coupe: two chamfered boxes, square pop-up lamp lids, a two-tone lower band and a full-width tail panel.",
   "dimensions_mm": {
-    "length": 98.7,
+    "length": 98.0,
     "width": 48.0,
-    "height": 35.4
+    "height": 34.4
   },
   "wheels": {
     "wheel": "20 mm cross-mesh (any face from shared/garage.py WHEEL_STYLES fits)",

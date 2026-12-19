@@ -1,11 +1,11 @@
 # Boxer 73
 
-Seventies rear-engined coupe: frog-eye lamps up on the wings, one long roof arc, flared rear arches and a ducktail. A retro rear-engined coupe with a smooth, rounded body, designed by Neural Deep Net.
+Bauhaus rear-engined coupe: a chamfered slab, one circle for the whole roof and two round lamp pods on the wings. Built from three simple solids, Bauhaus style: a chamfered slab, a roof cut from one circle, and two cylinder lamp pods, designed by Neural Deep Net.
 
 | | |
 | --- | --- |
 | Style | retro |
-| Size | 100.8 × 48.0 × 36.8 mm |
+| Size | 100.0 × 48.0 × 36.0 mm |
 | Wheels | 20 mm and 22 mm petal by default, captive one-piece wheelsets from [`shared/`](../../shared/). Every face in `WHEEL_STYLES` fits |
 | Parts | 4 printed pieces (body, baseplate, two wheelsets), plus one M3 × 8 screw. Nothing prints in place |
 | Status | modelled |
@@ -25,10 +25,10 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 101.0 × 46.2 × 32.4 | 0.17 mm | 5.91% | review |
+| body | 1 | 100.0 × 46.4 × 30.6 | 0.68 mm | 4.57% | review |
 | wheelset-r10 | 1 | 20.0 × 20.0 × 48.0 | 5.99 mm | 0.07% | pass |
 | wheelset-r11 | 1 | 22.0 × 22.0 × 48.0 | 5.99 mm | 0.02% | pass |
-| baseplate | 1 | 95.8 × 37.1 × 6.9 | 2.12 mm | 0.00% | pass |
+| baseplate | 1 | 95.0 × 36.4 × 6.9 | 2.40 mm | 0.00% | pass |
 
 Design pass: the nose and tail taper in plan view, so the wheels sit at the corners; the frog-eye lamps moved 1.4 mm inboard to stay on the tapered wings.
 

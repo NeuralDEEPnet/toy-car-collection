@@ -1,11 +1,11 @@
 # Origami
 
-Folded-paper wedge supercar: knife-edge nose, cab-forward glasshouse, flank ducts, louvred deck and big rear tyres. A retro wedge supercar with a smooth, rounded body, designed by Neural Deep Net.
+Bauhaus wedge supercar: one flat plane from a knife-edge nose to the tail, a faceted canopy and twin air boxes. Folded from flat planes, Bauhaus style: a wedge in side view, 45-degree corners in plan and a faceted canopy, designed by Neural Deep Net.
 
 | | |
 | --- | --- |
 | Style | retro |
-| Size | 100.0 × 50.0 × 30.7 mm |
+| Size | 100.0 × 50.0 × 27.0 mm |
 | Wheels | 18 mm and 22 mm deep-dish by default, captive one-piece wheelsets from [`shared/`](../../shared/). Every face in `WHEEL_STYLES` fits |
 | Parts | 4 printed pieces (body, baseplate, two wheelsets), plus one M3 × 8 screw. Nothing prints in place |
 | Status | modelled |
@@ -25,10 +25,10 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 101.2 × 50.7 × 26.2 | 0.65 mm | 7.53% | review |
+| body | 1 | 100.0 × 47.6 × 21.6 | 0.44 mm | 4.97% | review |
 | wheelset-r11 | 1 | 22.0 × 22.0 × 50.0 | 4.73 mm | 0.21% | pass |
 | wheelset-r9 | 1 | 18.0 × 18.0 × 50.0 | 3.86 mm | 0.20% | pass |
-| baseplate | 1 | 89.2 × 40.0 × 6.9 | 2.40 mm | 0.00% | pass |
+| baseplate | 1 | 95.0 × 38.0 × 6.9 | 2.40 mm | 0.00% | pass |
 
 Design pass (proportion check in wheel units): the cabin sits 6 mm further forward than the first version, so the dash-to-axle reads mid-engine, and the body uses tighter radii (`soft=0.45`) for a taut folded-paper surface.
 

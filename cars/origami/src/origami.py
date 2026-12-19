@@ -1,48 +1,44 @@
-"""Origami: seventies wedge supercar. Shape definition only; fit values come from shared/garage.py.
-One line from a knife-edge nose to a low roof, the cab pushed forward, trapezoid side glass, intake ducts cut
-into the flanks, twin air boxes behind the cabin and big rear tyres."""
+"""Origami: wedge supercar folded from flat planes, Bauhaus style: a triangle in side view.
+Shape definition only; fit values come from shared/garage.py.
+One plane runs from a knife-edge nose to the tail, the plan is cut back at 45 degrees at both ends,
+and a faceted canopy sits on it like a folded paper roof, with two air boxes behind it."""
 from garage import *  # noqa: F401,F403
 
 ZB = 5.4
-KY = 0.983
+HW = 22.6
+
+
+def top(x):                      # the wedge plane: 11.0 mm at the nose, rising to the tail
+    return 11.0 + (50.0 - x) * 13.4 / 94.0
 
 
 def build():
     c = Car('origami', 100, 46, ZB, [(30, 9), (-27, 11)])
-    st = [
-        (50.0, deck_station(21.0, 11.8, 12.6, ZB + 1.8, tuck=1.8, sc=1.2, edge=17.0, crown=0.3)),
-        (44.0, deck_station(23.6, 15.0, 15.0, ZB, sc=1.6, edge=18.6, crown=0.4)),
-        (39.0, station(23.4, 20.6, (15.0, 19.8), (9.5, 17.8), (4.5, 17.2), 17.0, ZB, sc=4.2)),
-        (30.0, station(23.6, 21.4, (15.0, 20.6), (9.5, 19.2), (4.5, 18.9), 18.8, ZB, sc=4.2)),
-        (22.0, station(24.0, 22.2, (17.0, 22.4), (10.0, 22.2), (5.0, 22.1), 22.0, ZB, sc=3.0)),
-        (16.0, station(24.2, 22.2, (19.4, 22.8), (12.5, 24.4), (6.0, 24.7), 24.8, ZB, sc=2.4)),
-        (3.0, station(24.4, 22.0, (20.0, 22.6), (14.0, 29.0), (11.0, 30.4), 30.8, ZB, sc=2.2)),
-        (-7.0, station(24.6, 23.0, (20.4, 23.6), (13.6, 29.0), (10.6, 30.3), 30.6, ZB, sc=2.0)),
-        (-19.0, station(24.8, 27.2, (15.6, 27.8), (12.2, 26.4), (6.0, 26.2), 26.1, ZB, sc=2.4)),
-        (-27.0, station(25.0, 27.6, (15.4, 28.2), (12.0, 26.0), (6.0, 25.8), 25.7, ZB, sc=2.4)),
-        (-37.0, station(24.8, 26.4, (15.6, 26.6), (12.0, 25.0), (6.0, 24.8), 24.7, ZB, sc=2.4)),
-        (-45.0, deck_station(24.4, 23.8, 23.4, ZB, sc=2.0, edge=19.0, crown=0.3)),
-        (-50.0, deck_station(23.6, 21.6, 21.4, ZB + 2.0, tuck=2.2, sc=1.6, edge=19.0, crown=0.2)),
-    ]
-    c.base = subd_loft(st, KY, plan=(30.0, 3.5, -27.0, 1.0), waist=(-19.0, 22.0, 0.8), crease={1: 0.7, 3: 0.95, 4: 0.95, 5: 0.8, 7: 0.7}, round=0.25)   # taut folded paper: crisp creases   # taut folded-paper language: small radii, crisp folds
-    c.fine = True                   # smooth body: recesses sample the skin densely
-    c.lip_in = 4.0                  # arch lips reach in to the tapered nose and tail
-    y = lambda v: v * KY
-    c.engrave('glass', 'y', [[(14.5, 23.6), (3.5, 28.3), (-6.8, 28.4), (-6.8, 23.9)]])
-    c.engrave('glass', 'x', [symq((y(15.4), 25.2), (y(11.0), 29.8))], 1)                  # windscreen
-    c.engrave('glass', 'x', [symq((y(9.0), 26.8), (y(8.4), 29.8))], -1)                   # steep rear glass
+    wedge = cprism([(-50, ZB), (50, ZB), (50, top(50)), (-44, top(-44)), (-50, top(-44) - 0.6)], 'y', -HW, HW, 1.6)
+    plan = cprism([(50, 16.0), (43.4, HW), (-46.0, HW), (-50, 18.6), (-50, -18.6), (-46.0, -HW), (43.4, -HW), (50, -16.0)], 'z', ZB - 4, 60, 0.01)
+    canopy = (cprism([(24, 12), (24, 15.2), (6, 26.6), (-10, 27.0), (-19, 21.2), (-19, 12)], 'y', -18.0, 18.0, 1.4)
+              ^ cprism([(-18.0, 12), (18.0, 12), (12.6, 27.2), (-12.6, 27.2)], 'x', -30, 30, 0.01))
+    c.base = (wedge ^ plan) + canopy
+    for s in (1, -1):                                            # front wheel boxes: the wedge folds up over the small front tyres
+        c.adds.append(cprism([(17.0, 10.0), (43.0, 10.0), (45.4, 15.4), (41.4, 21.4), (19.0, 21.4)], 'y', *sorted((s * 12.6, s * HW)), 1.2))
+    c.adds.append(cprism([(17.0, 10.0), (43.0, 10.0), (45.4, 14.6), (41.4, 19.8), (19.0, 19.8)], 'y', -13.0, 13.0, 1.2))   # lower centre deck between them, over the axle
+    for s in (1, -1):                                            # air boxes behind the canopy
+        c.adds.append(cprism([(-30, 12), (-14, 12), (-14, 22.6), (-17, 25.4), (-30, 25.4)], 'y', *sorted((s * 13.8, s * 20.6)), 1.0))
+    c.fine = True
+    c.engrave('glass', 'y', [[(19.0, 18.8), (5.6, 25.4), (-7.2, 25.6), (-7.2, 19.6)], [(-9.0, 20.0), (-9.0, 25.4), (-15.4, 21.6)]])
+    c.engrave('glass', 'z', box(6.6, 19.0, -11.6, 11.6, 20.6, 26.0))                    # windscreen on the canopy front slope
+    c.engrave('glass', 'z', box(-17.4, -11.0, -9.0, 9.0, 22.0, 28.0))                    # rear glass on the canopy slope
     for s in (1, -1):
-        c.engrave('glass', 'z', box(37.0, 44.0, *sorted((s * y(9.5), s * y(17.5))), 12, 20))   # pop-up lamp lids
-    c.engrave('glass', 'x', [[(y(10.0), 13.6), (y(21.0), 13.6), (y(21.0), 18.0), (y(12.0), 18.0)],
-                             [(-y(10.0), 13.6), (-y(12.0), 18.0), (-y(21.0), 18.0), (-y(21.0), 13.6)]], -1)   # trapezoid tail lamps
-    c.engrave('accent', 'y', [[(-3.0, 19.8), (-18.0, 20.6), (-18.0, 15.4)]])               # flank intake ducts
-    c.engrave('accent', 'x', [rect(y(19.4), y(21.6), 24.8, 27.2), rect(-y(21.6), -y(19.4), 24.8, 27.2)], 1)   # air-box mouths, outboard of the cabin
-    for i in range(7):                                                                    # engine louvres
-        c.engrave('accent', 'z', box(-40.0 + i * 2.2, -39.0 + i * 2.2, -y(10.0), y(10.0), 22, 27), d=0.6)
-    c.engrave('accent', 'x', [rect(-y(20.0), y(20.0), 12.2, 14.2)], 1)                      # front air slot
-    c.engrave('accent', 'x', [rect(-y(9.0), y(9.0), 13.6, 18.0)], -1)                       # rear grille
-    c.arch_roof = 'basket'          # low bonnet over the wheels
-    c.mount = (-2.0, 31.7)
+        c.engrave('glass', 'z', box(36.0, 42.0, *sorted((s * 14.0, s * 21.0)), 17, 24))   # pop-up lamp lids on the wheel boxes
+    c.engrave('glass', 'x', [[(10.0, 17.0), (20.0, 17.0), (20.0, 20.6), (12.6, 20.6)],
+                             [(-10.0, 17.0), (-12.6, 20.6), (-20.0, 20.6), (-20.0, 17.0)]], -1)   # trapezoid tail lamps
+    c.engrave('accent', 'y', [[(-0.5, 16.6), (-12.0, 18.4), (-12.0, 12.6)]])              # triangle intake on each flank
+    c.engrave('accent', 'x', [rect(15.4, 20.6, 22.0, 24.4), rect(-20.6, -15.4, 22.0, 24.4)], 1)   # air-box mouths
+    for i in range(6):                                                                  # engine louvres
+        c.engrave('accent', 'z', box(-43.0 + i * 2.2, -42.0 + i * 2.2, -9.0, 9.0, 18, 30), d=0.6)
+    c.engrave('accent', 'x', [rect(-17.0, 17.0, 7.8, 9.6)], 1)                            # front air slot
+    c.arch_roof = 'basket'
+    c.mount = (-2.0, 27.0)
     c.build('dish')
     c.body = drop_slivers(c.body)
     return c

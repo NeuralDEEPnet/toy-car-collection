@@ -425,11 +425,13 @@ def pocket(solid, axis, sg, pts, d, fine=False):
     fine: sample the skin densely, so the recess edge follows a curved (lofted) body cleanly."""
     es, gs = (0.6, 1.2) if fine else (2.0, 2.4)
     outer = poly(pts)
-    while True:
+    for _ in range(40):
         inner = outer.offset(-1.25 * (d + 0.4), m3.JoinType.Miter)
         if not inner.is_empty():
             break
         d *= 0.7
+    else:
+        raise ValueError(f'recess too narrow for a chamfered pocket (needs > 1 mm): {pts}')
     lo_u, hi_u = np.asarray(outer.to_polygons()[0])[:, 0].min(), np.asarray(outer.to_polygons()[0])[:, 0].max()
     if fine and hi_u - lo_u > POCKET_CHUNK * 1.5:
         # a long recess on a body that curves in plan (waist, taper): one convex hull would bridge the hollow and
@@ -621,3 +623,43 @@ def subd_loft(stations, ky=1.0, plan=None, waist=None, crease=None, round=0.5):
     if err > 0.15:
         print(f'  subd fit: stations matched to {err:.2f} mm', file=sys.stderr)
     return man
+
+
+# ---------------- Bauhaus / Art Deco kit: simple solids with flat faces and 45-degree chamfers ----------------
+def _ext(cs, axis, a0, a1):
+    if axis == 'y':
+        return cs.extrude(a1 - a0).rotate([90, 0, 0]).translate([0, a1, 0])
+    if axis == 'x':
+        return cs.extrude(a1 - a0).transform(np.array([[0, 0, 1, a0], [1, 0, 0, 0], [0, 1, 0, 0]], float))
+    return cs.extrude(a1 - a0).translate([0, 0, a0])
+
+
+def cprism(pts, axis, a0, a1, c=1.2):
+    """a convex polygon (side view (x,z) for 'y', front view (y,z) for 'x', plan (x,y) for 'z') extruded from a0 to a1,
+    every edge chamfered c at 45 degrees: the basic Bauhaus solid"""
+    p = poly(pts)
+    q = p.offset(-c, m3.JoinType.Miter)
+    return M.batch_hull([_ext(p, axis, a0 + c, a1 - c), _ext(q, axis, a0, a1)])
+
+
+def ccyl(axis, r, a0, a1, u, v, c=1.0, n=72, r1=None):
+    """cylinder (or cone to r1) along axis, centred on (u, v) in the other two axes, both ends chamfered c"""
+    r1 = r if r1 is None else r1
+    P = []
+    for a, rr in ((a0, r - c), (a0 + c, r), (a1 - c, r1), (a1, r1 - c)):
+        for t in np.linspace(0, 2 * math.pi, n, endpoint=False):
+            p, q = u + rr * math.cos(t), v + rr * math.sin(t)
+            P.append((a, p, q) if axis == 'x' else (p, a, q) if axis == 'y' else (p, q, a))
+    return M.hull_points(P)
+
+
+def circle(cx, cz, r, n=40):
+    return [(cx + r * math.cos(t), cz + r * math.sin(t)) for t in np.linspace(0, 2 * math.pi, n, endpoint=False)]
+
+
+def arc_window(cx, cz, r, z0, x0=-1e9, x1=1e9, n=40):
+    """side-glass shape under a roof arc: the part of a circle (cx, cz, r) above z0, cut to x0..x1"""
+    pts = [(cx + r * math.cos(t), cz + r * math.sin(t)) for t in np.linspace(0, math.pi, n * 2)]
+    pts = [(x, z) for x, z in pts if z >= z0 and x0 <= x <= x1]
+    xa, xb = pts[-1][0], pts[0][0]
+    return pts + [(xa, z0), (xb, z0)]

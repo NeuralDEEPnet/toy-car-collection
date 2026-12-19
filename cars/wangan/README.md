@@ -1,11 +1,11 @@
 # Wangan GT
 
-Nineties grand tourer: long nose with an oval intake, bubble cabin set back, four round tail lamps and a hoop wing. A retro nineties grand tourer with a smooth, rounded body, designed by Neural Deep Net.
+Art Deco streamliner: a narrow fuselage between four pontoon wings, a teardrop cabin, a bar grille and speed lines. An Art Deco streamliner from simple solids: a chamfered fuselage, cylinder pontoon wings with tapered ends and a cabin cut from one circle, designed by Neural Deep Net.
 
 | | |
 | --- | --- |
 | Style | retro |
-| Size | 100.0 × 48.0 × 34.8 mm |
+| Size | 100.0 × 48.0 × 34.6 mm |
 | Wheels | 20 mm turbofan by default, captive one-piece wheelsets from [`shared/`](../../shared/). Every face in `WHEEL_STYLES` fits |
 | Parts | 4 printed pieces (body, baseplate, two wheelsets), plus one M3 × 8 screw. Nothing prints in place |
 | Status | modelled |
@@ -25,9 +25,9 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 101.1 × 46.4 × 30.3 | 0.36 mm | 7.97% | review |
+| body | 1 | 100.0 × 46.4 × 29.2 | 0.39 mm | 2.89% | review |
 | wheelset | 2 | 20.0 × 20.0 × 48.0 | 4.48 mm | 0.12% | pass |
-| baseplate | 1 | 89.0 × 37.2 × 6.9 | 2.40 mm | 0.00% | pass |
+| baseplate | 1 | 95.0 × 34.9 × 6.9 | 2.39 mm | 0.66% | pass |
 
 Design pass: the nose and tail taper in plan view, so the wheels sit at the corners.
 

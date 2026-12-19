@@ -1,6 +1,6 @@
 # Touge
 
-Eighties hatch coupe: flat bonnet with pop-up lamp lids, thin pillars, two-tone lower band and a full-width tail panel. A retro eighties hatch coupe with a smooth, rounded body, designed by Neural Deep Net.
+Bauhaus hatch coupe: two chamfered boxes, square pop-up lamp lids, a two-tone lower band and a full-width tail panel. Two chamfered boxes, Bauhaus style: a slab body cut back at 45 degrees and a glasshouse box with a raked screen and flat hatch, designed by Neural Deep Net.
 
 | | |
 | --- | --- |
@@ -25,9 +25,9 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 98.7 × 47.3 × 30.0 | 0.17 mm | 7.45% | review |
+| body | 1 | 98.0 × 46.4 × 29.0 | 1.83 mm | 6.06% | review |
 | wheelset | 2 | 20.0 × 20.0 × 48.0 | 4.65 mm | 0.08% | pass |
-| baseplate | 1 | 89.8 × 36.9 × 6.9 | 2.40 mm | 0.00% | pass |
+| baseplate | 1 | 93.0 × 36.4 × 6.9 | 2.40 mm | 0.00% | pass |
 
 Design pass (proportion check in wheel units): the glasshouse sits 4 mm further back than the first version, so the dash-to-axle reads front-engine, rear-drive.
 

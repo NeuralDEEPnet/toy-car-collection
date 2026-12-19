@@ -3,11 +3,11 @@
   "slug": "origami",
   "style": "retro",
   "status": "modelled",
-  "summary": "Folded-paper wedge supercar: knife-edge nose, cab-forward glasshouse, flank ducts, louvred deck and big rear tyres.",
+  "summary": "Bauhaus wedge supercar: one flat plane from a knife-edge nose to the tail, a faceted canopy and twin air boxes.",
   "dimensions_mm": {
-    "length": 101.2,
+    "length": 100.0,
     "width": 50.0,
-    "height": 31.6
+    "height": 27.0
   },
   "wheels": {
     "wheel": "18 mm and 22 mm deep-dish (any face from shared/garage.py WHEEL_STYLES fits)",

@@ -3,11 +3,11 @@
   "slug": "boxer",
   "style": "retro",
   "status": "modelled",
-  "summary": "Seventies rear-engined coupe: frog-eye lamps up on the wings, one long roof arc, flared rear arches and a ducktail.",
+  "summary": "Bauhaus rear-engined coupe: a chamfered slab, one circle for the whole roof and two round lamp pods on the wings.",
   "dimensions_mm": {
-    "length": 101.0,
+    "length": 100.0,
     "width": 48.0,
-    "height": 37.8
+    "height": 36.0
   },
   "wheels": {
     "wheel": "20 mm and 22 mm petal (any face from shared/garage.py WHEEL_STYLES fits)",

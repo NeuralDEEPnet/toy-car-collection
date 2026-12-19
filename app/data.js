@@ -606,12 +606,12 @@ window.GARAGE = [
   "style": "Retro",
   "kind": "Rear-engined coupe",
   "mount": [
-   -6.0,
-   37.0
+   -9.0,
+   36.0
   ],
   "plate": {
    "file": "boxer_printplate.stl",
-   "bytes": 2339184,
+   "bytes": 435884,
    "layout": [
     [
      "boxer_body.stl",
@@ -635,7 +635,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Seventies rear-engined coupe: frog-eye lamps up on the wings, one long roof arc, flared rear arches and a ducktail.",
+  "blurb": "Bauhaus rear-engined coupe: a chamfered slab, one circle for the whole roof and two round lamp pods on the wings.",
   "colors": {
    "paint": "#dedad1",
    "top": "#dedad1",
@@ -645,9 +645,9 @@ window.GARAGE = [
    "tire": "#1f1f21",
    "plate": "#2a2a2d"
   },
-  "L": 101.0,
+  "L": 100.0,
   "W": 48.0,
-  "H": 37.8,
+  "H": 36.0,
   "zb": 5.4,
   "axles": [
    {
@@ -669,18 +669,18 @@ window.GARAGE = [
    {
     "file": "boxer_body.stl",
     "qty": 1,
-    "bytes": 2132584,
+    "bytes": 252184,
     "verdict": "review",
     "dims": [
-     101.0,
-     46.2,
-     32.4
+     100.0,
+     46.4,
+     30.6
     ],
-    "vol": 72.4,
-    "wall": 0.17,
-    "overhang": 5.91,
+    "vol": 65.3,
+    "wall": 0.68,
+    "overhang": 4.57,
     "watertight": true,
-    "sha": "73167b3f08ab"
+    "sha": "fbea1250400c"
    },
    {
     "file": "boxer_wheelset_r10.stl",
@@ -717,18 +717,18 @@ window.GARAGE = [
    {
     "file": "boxer_baseplate.stl",
     "qty": 1,
-    "bytes": 64284,
+    "bytes": 41384,
     "verdict": "pass",
     "dims": [
-     95.8,
-     37.1,
+     95.0,
+     36.4,
      6.9
     ],
-    "vol": 5.2,
-    "wall": 2.12,
+    "vol": 5.3,
+    "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "ea9e1341aac6"
+    "sha": "476f071e4a8b"
    }
   ],
   "view": [
@@ -773,11 +773,11 @@ window.GARAGE = [
   "kind": "Wedge supercar",
   "mount": [
    -2.0,
-   31.7
+   27.0
   ],
   "plate": {
    "file": "origami_printplate.stl",
-   "bytes": 2252384,
+   "bytes": 414784,
    "layout": [
     [
      "origami_body.stl",
@@ -801,7 +801,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Folded-paper wedge supercar: knife-edge nose, cab-forward glasshouse, flank ducts, louvred deck and big rear tyres.",
+  "blurb": "Bauhaus wedge supercar: one flat plane from a knife-edge nose to the tail, a faceted canopy and twin air boxes.",
   "colors": {
    "paint": "#8e2f2c",
    "top": "#8e2f2c",
@@ -811,9 +811,9 @@ window.GARAGE = [
    "tire": "#19191c",
    "plate": "#202024"
   },
-  "L": 101.2,
+  "L": 100.0,
   "W": 50.0,
-  "H": 31.6,
+  "H": 27.0,
   "zb": 5.4,
   "axles": [
    {
@@ -835,18 +835,18 @@ window.GARAGE = [
    {
     "file": "origami_body.stl",
     "qty": 1,
-    "bytes": 1996784,
+    "bytes": 168984,
     "verdict": "review",
     "dims": [
-     101.2,
-     50.7,
-     26.2
+     100.0,
+     47.6,
+     21.6
     ],
-    "vol": 66.8,
-    "wall": 0.65,
-    "overhang": 7.53,
+    "vol": 56.1,
+    "wall": 0.44,
+    "overhang": 4.97,
     "watertight": true,
-    "sha": "5eb2c7c0c36a"
+    "sha": "df0f5be2ab1a"
    },
    {
     "file": "origami_wheelset_r11.stl",
@@ -883,18 +883,18 @@ window.GARAGE = [
    {
     "file": "origami_baseplate.stl",
     "qty": 1,
-    "bytes": 49284,
+    "bytes": 39484,
     "verdict": "pass",
     "dims": [
-     89.2,
-     40.0,
+     95.0,
+     38.0,
      6.9
     ],
-    "vol": 5.2,
+    "vol": 5.3,
     "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "690279785934"
+    "sha": "f5e99904832b"
    }
   ],
   "view": [
@@ -937,12 +937,12 @@ window.GARAGE = [
   "style": "Retro",
   "kind": "Nineties grand tourer",
   "mount": [
-   -9.0,
-   35.0
+   -12.0,
+   34.6
   ],
   "plate": {
    "file": "wangan_printplate.stl",
-   "bytes": 2197984,
+   "bytes": 567684,
    "layout": [
     [
      "wangan_body.stl",
@@ -966,7 +966,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Nineties grand tourer: long nose with an oval intake, bubble cabin set back, four round tail lamps and a hoop wing.",
+  "blurb": "Art Deco streamliner: a narrow fuselage between four pontoon wings, a teardrop cabin, a bar grille and speed lines.",
   "colors": {
    "paint": "#cf7a45",
    "top": "#cf7a45",
@@ -976,9 +976,9 @@ window.GARAGE = [
    "tire": "#1f1f21",
    "plate": "#2a2a2d"
   },
-  "L": 101.1,
+  "L": 100.0,
   "W": 48.0,
-  "H": 35.7,
+  "H": 34.6,
   "zb": 5.4,
   "axles": [
    {
@@ -1000,18 +1000,18 @@ window.GARAGE = [
    {
     "file": "wangan_body.stl",
     "qty": 1,
-    "bytes": 1969984,
+    "bytes": 355284,
     "verdict": "review",
     "dims": [
-     101.1,
+     100.0,
      46.4,
-     30.3
+     29.2
     ],
-    "vol": 70.3,
-    "wall": 0.36,
-    "overhang": 7.97,
+    "vol": 52.7,
+    "wall": 0.39,
+    "overhang": 2.89,
     "watertight": true,
-    "sha": "0770874be3e2"
+    "sha": "cec4828281ce"
    },
    {
     "file": "wangan_wheelset.stl",
@@ -1032,18 +1032,18 @@ window.GARAGE = [
    {
     "file": "wangan_baseplate.stl",
     "qty": 1,
-    "bytes": 57284,
+    "bytes": 41684,
     "verdict": "pass",
     "dims": [
-     89.0,
-     37.2,
+     95.0,
+     34.9,
      6.9
     ],
-    "vol": 5.0,
-    "wall": 2.4,
-    "overhang": 0.0,
+    "vol": 4.4,
+    "wall": 2.39,
+    "overhang": 0.66,
     "watertight": true,
-    "sha": "1c82bb8a9577"
+    "sha": "112b0f3f6ba4"
    }
   ],
   "view": [
@@ -1087,11 +1087,11 @@ window.GARAGE = [
   "kind": "Eighties hatch coupe",
   "mount": [
    -10.0,
-   35.5
+   34.4
   ],
   "plate": {
    "file": "touge_printplate.stl",
-   "bytes": 2108484,
+   "bytes": 356984,
    "layout": [
     [
      "touge_body.stl",
@@ -1115,7 +1115,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Eighties hatch coupe: flat bonnet with pop-up lamp lids, thin pillars, two-tone lower band and a full-width tail panel.",
+  "blurb": "Bauhaus hatch coupe: two chamfered boxes, square pop-up lamp lids, a two-tone lower band and a full-width tail panel.",
   "colors": {
    "paint": "#efe8d8",
    "top": "#efe8d8",
@@ -1125,9 +1125,9 @@ window.GARAGE = [
    "tire": "#1f1f21",
    "plate": "#2a2a2d"
   },
-  "L": 98.7,
+  "L": 98.0,
   "W": 48.0,
-  "H": 35.4,
+  "H": 34.4,
   "zb": 5.4,
   "axles": [
    {
@@ -1149,18 +1149,18 @@ window.GARAGE = [
    {
     "file": "touge_body.stl",
     "qty": 1,
-    "bytes": 1906084,
+    "bytes": 166584,
     "verdict": "review",
     "dims": [
-     98.7,
-     47.3,
-     30.0
+     98.0,
+     46.4,
+     29.0
     ],
-    "vol": 74.5,
-    "wall": 0.17,
-    "overhang": 7.45,
+    "vol": 76.1,
+    "wall": 1.83,
+    "overhang": 6.06,
     "watertight": true,
-    "sha": "4bd123ee6900"
+    "sha": "ca1f67ecb229"
    },
    {
     "file": "touge_wheelset.stl",
@@ -1181,18 +1181,18 @@ window.GARAGE = [
    {
     "file": "touge_baseplate.stl",
     "qty": 1,
-    "bytes": 52084,
+    "bytes": 40084,
     "verdict": "pass",
     "dims": [
-     89.8,
-     36.9,
+     93.0,
+     36.4,
      6.9
     ],
-    "vol": 5.0,
+    "vol": 5.1,
     "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "a314fb2df844"
+    "sha": "ac64654e56c4"
    }
   ],
   "view": [

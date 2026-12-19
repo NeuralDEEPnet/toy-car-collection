@@ -9,15 +9,15 @@
   "boxer-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T19:58:36+00:00",
+   "generatedAt": "2026-12-19T22:30:22+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "boxer-body.stl",
      "format": "STL",
-     "bytes": 240084,
-     "sha256": "a339497ba16911647d56c68d704484727e55e19ddd4678d90742868798508d20",
+     "bytes": 246584,
+     "sha256": "3acd438942429457b92dfdc4b8e4166455cc49eb88031ca0684c70d77d99da0b",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -38,17 +38,17 @@
     },
     "wall": {
      "status": "review",
-     "min_mm": 0.18,
-     "p5_mm": 2.25,
-     "area_below_0_8mm_pct": 1.57,
-     "area_below_1_2mm_pct": 2.53,
+     "min_mm": 0.16,
+     "p5_mm": 2.6,
+     "area_below_0_8mm_pct": 1.65,
+     "area_below_1_2mm_pct": 2.38,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "review",
-     "area_pct": 5.22,
+     "area_pct": 5.16,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -73,9 +73,9 @@
      46.4,
      30.6
     ],
-    "volume_mm3": 69606.4,
-    "surface_mm2": 16465.2,
-    "mass_g": 88.4,
+    "volume_mm3": 70542.4,
+    "surface_mm2": 16687.9,
+    "mass_g": 89.6,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -88,7 +88,7 @@
   "boxer-wheelset-r10": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T19:58:38+00:00",
+   "generatedAt": "2026-12-19T22:30:23+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -164,7 +164,7 @@
   "boxer-wheelset-r11": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T19:58:39+00:00",
+   "generatedAt": "2026-12-19T22:30:25+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -240,7 +240,7 @@
   "boxer-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-19T19:58:39+00:00",
+   "generatedAt": "2026-12-19T22:30:25+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [

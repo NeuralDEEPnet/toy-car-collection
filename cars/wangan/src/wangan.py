@@ -33,8 +33,8 @@ def build():
     c.engrave('accent', 'x', [rect(-18.0, 18.0, 10.4, 12.8)], 1)                          # front light bar
     c.engrave('accent', 'x', [rect(-18.4, 18.4, 17.0, 19.4)], -1)                         # tail light bar
     c.engrave('glass', 'x', [rect(-15.0, 15.0, 11.6, 15.2)], -1)                          # dark tail panel
-    for s in (1, -1):                                                                   # twin bonnet creases
-        c.engrave('glass', 'z', box(25.0, 39.0, *sorted((s * 6.0, s * 7.2)), 15, 23), d=0.6)
+    for i in range(3):                                                                  # three slim bonnet vents
+        c.engrave('glass', 'z', box(30.0 + i * 2.6, 31.2 + i * 2.6, -8.0, 8.0, 15, 23), d=0.6)
     c.arch = 'suv'
     c.arch_roof = 'basket'
     c.mount = (-5.0, ROOF)

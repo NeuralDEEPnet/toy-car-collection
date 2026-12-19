@@ -18,10 +18,11 @@ def build():
     roof = (ccyl('y', RR, -30, 30, RX, RZ, 0.01, 120) ^ cprism(sym_section([(18.6, 18.0), (13.2, 36.4)]), 'x', -60, 60, 1.2)
             ^ box(-60, 60, -30, 30, 20.0, 60))
     c.base = lower + roof
-    for s in (1, -1):                                            # frog-eye lamp pods on the front wings
+    for s in (1, -1):                                            # raised front wings that grow into the round lamps
         pod = ccyl('x', 3.8, 38.0, 48.4, s * 14.4, 22.6, 1.0, 64)
-        c.adds.append(M.batch_hull([pod, pod.translate([-1.6, 0, -6.0])]))   # skirt to the wing, no tunnel under the pod
-    c.adds.append(cprism([(-46.0, 21.6), (-50.6, 21.6), (-50.6, 23.8), (-46.0, 24.8)], 'y', -17.0, 17.0, 0.6))   # ducktail lip
+        tail = ccyl('x', 3.2, 14.0, 16.0, s * 15.2, 21.0, 0.6, 64)
+        c.adds.append(M.batch_hull([pod, tail, pod.translate([-1.6, 0, -6.0])]))
+    c.adds.append(cprism([(-44.5, 22.6), (-50.6, 22.6), (-50.6, 25.4), (-45.5, 25.8)], 'y', -17.6, 17.6, 0.6))   # ducktail
     # charcoal bumpers and sills (the 'top' colour)
     dark = [cprism([(44.4, ZB), (50.2, ZB), (50.2, 11.0), (46.4, 12.0)], 'y', -18.6, 18.6, 0.6),
             cprism([(-44.0, ZB), (-51.0, ZB), (-51.0, 12.0), (-46.0, 13.0)], 'y', -18.6, 18.6, 0.6)]

@@ -35,6 +35,7 @@ def build():
                              [(-10.0, 30.0), (-10.0, 38.4), (-35.4, 38.4), (-40.0, 31.0), (-40.0, 30.0)]])
     c.engrave('glass', 'z', box(8.4, 15.6, -14.4, 14.4, 29.0, 39.6))                     # windscreen
     c.engrave('glass', 'x', [rect(-13.6, 13.6, 31.0, 37.6)], -1)                          # hatch glass
+    c.engrave('accent', 'y', [rect(-41.0, -14.0, 24.4, 26.4)])                            # cyan bar on the rear doors
     c.engrave('accent', 'x', [rect(-19.0, 19.0, 22.0, 24.6)], -1)                         # tail light bar
     c.engrave('accent', 'x', [rect(12.4, 18.2, 19.0, 23.6), rect(-18.2, -12.4, 19.0, 23.6)], 1)   # square lamps
     c.engrave('glass', 'x', [rect(-10.0, 10.0, 19.0, 23.6)], 1)                           # grille

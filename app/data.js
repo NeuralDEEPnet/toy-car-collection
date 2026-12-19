@@ -611,7 +611,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "boxer_printplate.stl",
-   "bytes": 426084,
+   "bytes": 432584,
    "layout": [
     [
      "boxer_body.stl",
@@ -641,7 +641,7 @@ window.GARAGE = [
    "top": "#2a2c30",
    "accent": "#3fc8f2",
    "glass": "#1b242b",
-   "hub": "#c9c7c1",
+   "hub": "#2a2c30",
    "tire": "#1f1f21",
    "plate": "#2a2a2d"
   },
@@ -669,18 +669,18 @@ window.GARAGE = [
    {
     "file": "boxer_body.stl",
     "qty": 1,
-    "bytes": 240084,
+    "bytes": 246584,
     "verdict": "review",
     "dims": [
      101.2,
      46.4,
      30.6
     ],
-    "vol": 69.6,
-    "wall": 0.18,
-    "overhang": 5.22,
+    "vol": 70.5,
+    "wall": 0.16,
+    "overhang": 5.16,
     "watertight": true,
-    "sha": "a339497ba169"
+    "sha": "3acd43894242"
    },
    {
     "file": "boxer_wheelset_r10.stl",
@@ -942,7 +942,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "wangan_printplate.stl",
-   "bytes": 331284,
+   "bytes": 332084,
    "layout": [
     [
      "wangan_body.stl",
@@ -970,9 +970,9 @@ window.GARAGE = [
   "colors": {
    "paint": "#a35a30",
    "top": "#26282c",
-   "accent": "#f6c78a",
+   "accent": "#ffe3a6",
    "glass": "#1b242b",
-   "hub": "#c9c7c1",
+   "hub": "#7a3f22",
    "tire": "#1f1f21",
    "plate": "#2a2a2d"
   },
@@ -1000,7 +1000,7 @@ window.GARAGE = [
    {
     "file": "wangan_body.stl",
     "qty": 1,
-    "bytes": 147684,
+    "bytes": 148484,
     "verdict": "pass",
     "dims": [
      101.6,
@@ -1008,10 +1008,10 @@ window.GARAGE = [
      23.4
     ],
     "vol": 64.0,
-    "wall": 1.59,
-    "overhang": 4.56,
+    "wall": 1.57,
+    "overhang": 4.55,
     "watertight": true,
-    "sha": "6449203cf7e2"
+    "sha": "f3da1cfd77a9"
    },
    {
     "file": "wangan_wheelset_r10.stl",
@@ -1107,7 +1107,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "touge_printplate.stl",
-   "bytes": 334584,
+   "bytes": 338584,
    "layout": [
     [
      "touge_body.stl",
@@ -1137,7 +1137,7 @@ window.GARAGE = [
    "top": "#22252a",
    "accent": "#3fd0f0",
    "glass": "#1b242b",
-   "hub": "#c9c7c1",
+   "hub": "#34383b",
    "tire": "#1f1f21",
    "plate": "#2a2a2d"
   },
@@ -1165,7 +1165,7 @@ window.GARAGE = [
    {
     "file": "touge_body.stl",
     "qty": 1,
-    "bytes": 142584,
+    "bytes": 146584,
     "verdict": "pass",
     "dims": [
      101.2,
@@ -1173,10 +1173,10 @@ window.GARAGE = [
      36.4
     ],
     "vol": 105.0,
-    "wall": 1.54,
-    "overhang": 1.61,
+    "wall": 1.67,
+    "overhang": 1.6,
     "watertight": true,
-    "sha": "c2e2b749748a"
+    "sha": "c23dbee52811"
    },
    {
     "file": "touge_wheelset.stl",

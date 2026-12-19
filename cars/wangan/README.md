@@ -25,12 +25,12 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 101.6 × 46.8 × 23.4 | 1.59 mm | 4.56% | pass |
+| body | 1 | 101.6 × 46.8 × 23.4 | 1.57 mm | 4.55% | pass |
 | wheelset-r10 | 1 | 20.0 × 20.0 × 48.0 | 2.40 mm | 0.00% | pass |
 | wheelset-r9 | 1 | 18.0 × 18.0 × 48.0 | 2.16 mm | 0.00% | pass |
 | baseplate | 1 | 96.6 × 38.0 × 6.9 | 2.40 mm | 0.00% | pass |
 
-Design pass: smaller 18 mm front wheels let the bonnet sit low over the front arch, the charcoal parts (lip, sills, diffuser, flares) show in the roof colour in the app, and the bonnet creases are 0.6 mm recesses.
+Design pass: smaller 18 mm front wheels let the bonnet sit low over the front arch, the charcoal parts (lip, sills, diffuser, flares) show in the roof colour in the app, and the three bonnet vents are 0.6 mm recesses.
 
 CAD assembly: 0.35 mm minimum gap between wheelset and body, 0.0 mm³ interference. This clearance is **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 

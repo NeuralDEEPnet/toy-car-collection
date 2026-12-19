@@ -25,12 +25,12 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 101.2 × 46.4 × 30.6 | 0.18 mm | 5.22% | review |
+| body | 1 | 101.2 × 46.4 × 30.6 | 0.16 mm | 5.16% | review |
 | wheelset-r10 | 1 | 20.0 × 20.0 × 48.0 | 5.99 mm | 0.07% | pass |
 | wheelset-r11 | 1 | 22.0 × 22.0 × 48.0 | 5.99 mm | 0.02% | pass |
 | baseplate | 1 | 96.2 × 38.0 × 6.9 | 2.40 mm | 0.00% | pass |
 
-Design pass: charcoal bumpers and sills (shown in the roof colour in the app) frame the bone body, the lamp pods carry a skirt down to the wing, so nothing prints over a tunnel, and the rear arch lips reach 1.2 mm further in to stay joined where the flank leans in under the crease.
+Design pass: charcoal bumpers and sills (shown in the roof colour in the app) frame the bone body, the round lamps grow out of raised front wings (one hull, so nothing prints over a tunnel), and the rear arch lips reach 1.2 mm further in to stay joined where the flank leans in under the crease.
 
 Why **review**: the low bonnet uses the `basket` arch roof, whose 9 mm flat top over each wheel is a short bridge anchored at both ends, so the overhang gate counts it (about 6% of the surface, most of it inside the wheel arches). About 1.5% of the surface measures under 0.8 mm, at the edges of the lamp lenses and window recesses. Both need a look on a real print before this car moves to `print-checked`.
 

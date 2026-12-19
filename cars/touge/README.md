@@ -25,7 +25,7 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 101.2 × 46.4 × 36.4 | 1.54 mm | 1.61% | pass |
+| body | 1 | 101.2 × 46.4 × 36.4 | 1.67 mm | 1.60% | pass |
 | wheelset | 2 | 20.0 × 20.0 × 48.0 | 4.65 mm | 0.08% | pass |
 | baseplate | 1 | 96.2 × 38.0 × 6.9 | 2.40 mm | 0.00% | pass |
 

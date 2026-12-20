@@ -8,16 +8,16 @@
  "parts": {
   "dart-body": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-19T01:07:25+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
+   "generatedAt": "2026-12-20T12:26:31+00:00",
    "provenance": "asset-inspection",
-   "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "dart-body.stl",
      "format": "STL",
-     "bytes": 192884,
-     "sha256": "886e5f7219a765f54341537f685b50827c54175d47219df53ff44114334f6561",
+     "bytes": 213584,
+     "sha256": "3ae302dc01c1802cb39535978ad41bf60eb17c614d4513615900f129a1fbd186",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -26,31 +26,31 @@
     }
    ],
    "units": "mm",
-   "orientation": "Z-up, as placed in the file (after up-axis conversion)",
+   "orientation": "Z-up, as placed in the file",
    "scope": "whole model",
    "gates": {
     "watertight": {
      "status": "ok",
      "open_edges": 0,
      "nonmanifold_edges": 0,
-     "inconsistent_edges": 0,
-     "failing_parts": [],
-     "rule": "every edge shared by exactly 2 triangles"
+     "shells": 1,
+     "rule": "every edge shared by exactly 2 triangles, one shell"
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.0,
-     "p5_mm": 2.8,
-     "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.05,
+     "min_mm": 2.6,
+     "p5_mm": 3.58,
+     "area_below_0_8mm_pct": 0.03,
+     "area_below_1_2mm_pct": 0.13,
      "nozzle_safe_mm": 0.8,
-     "recommended_mm": 1.2
+     "recommended_mm": 1.6,
+     "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.78,
+     "area_pct": 1.87,
      "limit_deg": 45,
-     "suggested_up_axis": null
+     "layers_starting_in_air": 0
     },
     "bed": {
      "status": "ok",
@@ -64,8 +64,7 @@
       47.4,
       31.0
      ],
-     "fits_as_placed": true,
-     "fits_with_up_axis": "+X"
+     "fits_as_placed": true
     }
    },
    "totals": {
@@ -74,42 +73,21 @@
      47.4,
      31.0
     ],
-    "volume_mm3": 84249.5,
-    "surface_mm2": 17222.7,
-    "mass_g": 107.0,
+    "volume_mm3": 83941.9,
+    "surface_mm2": 16926.4,
+    "mass_g": 106.6,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
-   "parts": [
-    {
-     "name": "dart-body.stl",
-     "triangles": 3856,
-     "bbox_mm": [
-      99.4,
-      47.4,
-      31.0
-     ],
-     "volume_mm3": 84249.5,
-     "area_mm2": 17222.7,
-     "shells": 1,
-     "open_edges": 0,
-     "nonmanifold_edges": 0,
-     "inverted_normals": false,
-     "overhang_pct": 1.78,
-     "wall_min_mm": 1.0,
-     "wall_p5_mm": 2.8,
-     "cmf": null
-    }
-   ],
    "warnings": [],
    "verdict": "pass"
   },
   "dart-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-19T01:07:26+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
+   "generatedAt": "2026-12-20T12:26:33+00:00",
    "provenance": "asset-inspection",
-   "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "dart-wheelset.stl",
@@ -124,31 +102,31 @@
     }
    ],
    "units": "mm",
-   "orientation": "Z-up, as placed in the file (after up-axis conversion)",
+   "orientation": "Z-up, as placed in the file",
    "scope": "whole model",
    "gates": {
     "watertight": {
      "status": "ok",
      "open_edges": 0,
      "nonmanifold_edges": 0,
-     "inconsistent_edges": 0,
-     "failing_parts": [],
-     "rule": "every edge shared by exactly 2 triangles"
+     "shells": 1,
+     "rule": "every edge shared by exactly 2 triangles, one shell"
     },
     "wall": {
      "status": "ok",
      "min_mm": 2.4,
-     "p5_mm": 4.603,
+     "p5_mm": 4.08,
      "area_below_0_8mm_pct": 0.0,
      "area_below_1_2mm_pct": 0.0,
      "nozzle_safe_mm": 0.8,
-     "recommended_mm": 1.2
+     "recommended_mm": 1.6,
+     "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
      "area_pct": 0.0,
      "limit_deg": 45,
-     "suggested_up_axis": null
+     "layers_starting_in_air": 0
     },
     "bed": {
      "status": "ok",
@@ -162,8 +140,7 @@
       20.0,
       48.0
      ],
-     "fits_as_placed": true,
-     "fits_with_up_axis": "+X"
+     "fits_as_placed": true
     }
    },
    "totals": {
@@ -178,42 +155,21 @@
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
-   "parts": [
-    {
-     "name": "dart-wheelset.stl",
-     "triangles": 1444,
-     "bbox_mm": [
-      20.0,
-      20.0,
-      48.0
-     ],
-     "volume_mm3": 7303.0,
-     "area_mm2": 2843.1,
-     "shells": 1,
-     "open_edges": 0,
-     "nonmanifold_edges": 0,
-     "inverted_normals": false,
-     "overhang_pct": 0.0,
-     "wall_min_mm": 2.4,
-     "wall_p5_mm": 4.603,
-     "cmf": null
-    }
-   ],
    "warnings": [],
    "verdict": "pass"
   },
   "dart-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-19T01:07:24+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
+   "generatedAt": "2026-12-20T12:26:33+00:00",
    "provenance": "asset-inspection",
-   "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "dart-baseplate.stl",
      "format": "STL",
      "bytes": 40084,
-     "sha256": "b33a919d258a7407c233b5287593862809febd3662e11839e8b8809f9b0c6d7a",
+     "sha256": "5ec382ba4fb5402cff3e77a792ad198454f552c24c1caca14e821272234b20fb",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -222,31 +178,31 @@
     }
    ],
    "units": "mm",
-   "orientation": "Z-up, as placed in the file (after up-axis conversion)",
+   "orientation": "Z-up, as placed in the file",
    "scope": "whole model",
    "gates": {
     "watertight": {
      "status": "ok",
      "open_edges": 0,
      "nonmanifold_edges": 0,
-     "inconsistent_edges": 0,
-     "failing_parts": [],
-     "rule": "every edge shared by exactly 2 triangles"
+     "shells": 1,
+     "rule": "every edge shared by exactly 2 triangles, one shell"
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.903,
+     "min_mm": 2.4,
      "p5_mm": 2.4,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.12,
      "nozzle_safe_mm": 0.8,
-     "recommended_mm": 1.2
+     "recommended_mm": 1.6,
+     "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
      "area_pct": 0.0,
      "limit_deg": 45,
-     "suggested_up_axis": null
+     "layers_starting_in_air": 0
     },
     "bed": {
      "status": "ok",
@@ -256,47 +212,25 @@
       250
      ],
      "dims_mm": [
-      94.4,
-      38.0,
+      87.6,
+      37.3,
       6.9
      ],
-     "fits_as_placed": true,
-     "fits_with_up_axis": "+X"
+     "fits_as_placed": true
     }
    },
    "totals": {
     "bbox_mm": [
-     94.4,
-     38.0,
+     87.6,
+     37.3,
      6.9
     ],
-    "volume_mm3": 5253.0,
-    "surface_mm2": 5011.6,
-    "mass_g": 6.7,
+    "volume_mm3": 4984.3,
+    "surface_mm2": 4751.7,
+    "mass_g": 6.3,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
-   "parts": [
-    {
-     "name": "dart-baseplate.stl",
-     "triangles": 800,
-     "bbox_mm": [
-      94.4,
-      38.0,
-      6.9
-     ],
-     "volume_mm3": 5253.0,
-     "area_mm2": 5011.6,
-     "shells": 1,
-     "open_edges": 0,
-     "nonmanifold_edges": 0,
-     "inverted_normals": false,
-     "overhang_pct": 0.0,
-     "wall_min_mm": 1.903,
-     "wall_p5_mm": 2.4,
-     "cmf": null
-    }
-   ],
    "warnings": [],
    "verdict": "pass"
   }

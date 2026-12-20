@@ -1,0 +1,25 @@
+// Vektor: body shell for 3DJ CAD (https://www.3dj.app). Styling only: wheels, axles and every fit value come from
+// shared/garage.py. `python3 scripts/shell_3dj.py vektor` prints this file with the shared kit folded in, ready to build.
+const undercut = Param.bool("Undercut", true);
+const sillH = Param.number("Sill height", 3.4, { min: 1, max: 6, step: 0.2, unit: "mm" });
+const tuck = Param.number("Rocker tuck", 2.6, { min: 0.4, max: 4, step: 0.2, unit: "mm" });
+const noseT = Param.number("Nose undercut", 2.8, { min: 0.4, max: 5, step: 0.2, unit: "mm" });
+const tailT = Param.number("Tail undercut", 2.8, { min: 0.4, max: 5, step: 0.2, unit: "mm" });
+const cladH = Param.number("Cladding height", 5.4, { min: 3, max: 10, step: 0.2, unit: "mm" });
+const chinVents = Param.bool("Chin vents", true);
+
+// @kit
+
+const ZB = 5.4;
+const side = [[-50, 5.4], [50, 5.4], [50, 13.5], [43, 21], [28, 25.6], [7, 30], [-30, 31.5], [-50, 30]];
+const plan = [[-50, 20.5], [-44, 23], [42, 23], [47, 19.5], [50, 14]];
+const front = [[23, 5.4], [23, 28.8], [21.5, 30.5], [14, 31.5]];
+const base = lowerBody(side, plan, front, ZB);
+const top = threeView([[22, 25.5], [2, 36.2], [-22, 36.2], [-46, 29.5]], [[-47, 12], [-22, 15.5], [3, 15.5], [23, 11]], [[17, 24], [12.5, 36.2]]);
+const band = cladding(side, plan, front, ZB, cladH);
+const clad = chinVents ? vents(band, side, ZB, [-7.5, 0, 7.5], 5, 2.4) : band;
+return [
+  { name: "base", shape: base, color: "#3a3f49" },
+  { name: "top", shape: top, color: "#2b2e35" },
+  { name: "cladding", shape: clad, color: "#3a3f49" },
+];

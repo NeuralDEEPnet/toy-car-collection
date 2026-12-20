@@ -63,7 +63,7 @@
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -107,5 +107,24 @@
     "x_mm": -4,
     "roof_z_mm": 47.5,
     "note": "Flush roof socket for shared/addons. Fit is untested."
+  },
+  "body_shell": {
+    "source": "src/pebble-shell.3dj.js",
+    "step": "exports/pebble-shell.step",
+    "undercut_mm": {
+      "sill_height": 4,
+      "rocker_tuck": 2.6,
+      "nose_and_tail": 3
+    },
+    "note": "Lower body, cabin, cladding and bumpers modelled in 3DJ CAD (B-Rep). src/pebble.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py.",
+    "cladding_mm": {
+      "height": 6.0,
+      "proud": 1.4
+    },
+    "bumper_mm": {
+      "height": 10.0,
+      "lift": 4.4,
+      "proud": 1.7
+    }
   }
 }

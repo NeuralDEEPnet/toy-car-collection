@@ -4,7 +4,9 @@
     pip install manifold3d trimesh numpy   # (bpy==5.3.1 only for the optional subd bodies in shared/subd.py)
     python3 scripts/build.py            # writes build/ and refreshes cars/<name>/exports/
 
-Meshes land in build/stl (print parts) and build/view (coloured pieces for the showcase).
+Meshes land in build/stl (print parts) and build/view (coloured pieces for the showcase). Start from an empty build/
+folder when a car loses a piece, so no stale mesh is packed into the showcase. Body shells that come from 3DJ CAD are
+read from cars/<name>/src/shell/ (see scripts/shell_3dj.py).
 """
 import importlib.util, json, os, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

@@ -6,8 +6,8 @@ from garage import *  # noqa: F401,F403
 
 def build():
     c = Car('mesa', 98, 44, 5.4, [(29, 10), (-29, 10)])
-    s = shell('mesa')                                    # lower body, cab and bumpers: mesa-shell.3dj.js, built in 3DJ
-    c.base, c.top, c.trim = s['base'], s['top'], s['bumper']
+    s = shell('mesa')                                    # lower body, cab, cladding and bumpers: mesa-shell.3dj.js, built in 3DJ
+    c.base, c.top, c.trim, c.clad = s['base'], s['top'], s['bumper'], s['cladding']
     c.engrave('glass', 'y', [[(8.4, 31.8), (5, 39.2), (-7.6, 39.2), (-7.6, 31.8)]])
     c.engrave('glass', 'x', [symq((15.5, 31.2), (13.8, 39.4))], 1)
     c.engrave('glass', 'x', [symq((15, 32.4), (13.8, 39.4))], -1)

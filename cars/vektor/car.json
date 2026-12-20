@@ -5,7 +5,7 @@
   "status": "print-checked",
   "summary": "Raked stance on staggered wheels, canopy cabin, light blades and twin fins.",
   "dimensions_mm": {
-    "length": 100.0,
+    "length": 102.8,
     "width": 50.0,
     "height": 36.2
   },
@@ -123,6 +123,15 @@
       "rocker_tuck": 2.6,
       "nose_and_tail": 2.8
     },
-    "note": "Lower body, cabin modelled in 3DJ CAD (B-Rep). src/vektor.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py."
+    "note": "Lower body, cabin and cladding modelled in 3DJ CAD (B-Rep). src/vektor.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py.",
+    "cladding_mm": {
+      "height": 5.4,
+      "proud": 1.4
+    },
+    "chin_vents": {
+      "count": 3,
+      "width_mm": 5,
+      "height_mm": 2.4
+    }
   }
 }

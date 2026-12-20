@@ -116,6 +116,15 @@
       "rocker_tuck": 2.8,
       "nose_and_tail": 3.2
     },
-    "note": "Lower body, cabin and bumpers modelled in 3DJ CAD (B-Rep). src/mesa.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py."
+    "note": "Lower body, cabin, cladding and bumpers modelled in 3DJ CAD (B-Rep). src/mesa.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py.",
+    "cladding_mm": {
+      "height": 6.0,
+      "proud": 1.4
+    },
+    "bumper_mm": {
+      "height": 9.6,
+      "lift": 4.4,
+      "proud": 1.7
+    }
   }
 }

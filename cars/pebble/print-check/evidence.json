@@ -9,15 +9,15 @@
   "pebble-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T05:01:29+00:00",
+   "generatedAt": "2026-12-20T12:22:21+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "pebble-body.stl",
      "format": "STL",
-     "bytes": 210984,
-     "sha256": "e0a4815340b9985075c9c9235ba2cf718a816271418034a2b4316247f1fd1a1f",
+     "bytes": 217384,
+     "sha256": "c7a462ea29a5d72ea2fc2ba760b5966cdad887b5df5aec2d32a28047fc772575",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -39,9 +39,9 @@
     "wall": {
      "status": "ok",
      "min_mm": 2.6,
-     "p5_mm": 5.48,
-     "area_below_0_8mm_pct": 0.07,
-     "area_below_1_2mm_pct": 0.18,
+     "p5_mm": 7.21,
+     "area_below_0_8mm_pct": 0.02,
+     "area_below_1_2mm_pct": 0.08,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
@@ -73,9 +73,9 @@
      47.4,
      42.1
     ],
-    "volume_mm3": 139725.5,
-    "surface_mm2": 19907.2,
-    "mass_g": 177.5,
+    "volume_mm3": 140262.7,
+    "surface_mm2": 20004.8,
+    "mass_g": 178.1,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -85,7 +85,7 @@
   "pebble-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T05:01:31+00:00",
+   "generatedAt": "2026-12-20T12:22:22+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -161,15 +161,15 @@
   "pebble-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T05:01:31+00:00",
+   "generatedAt": "2026-12-20T12:22:23+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "pebble-baseplate.stl",
      "format": "STL",
-     "bytes": 40484,
-     "sha256": "32ef6c031efbae8fa176493e0f963b64fb752daf44c61ae381cbc01e1446537e",
+     "bytes": 40084,
+     "sha256": "fc964b1d9baab2915734f2365bc8174a74a186ce77f992c5976d3ce5f925f7d6",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -193,7 +193,7 @@
      "min_mm": 2.4,
      "p5_mm": 2.4,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.1,
+     "area_below_1_2mm_pct": 0.07,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
@@ -212,8 +212,8 @@
       250
      ],
      "dims_mm": [
-      85.2,
-      34.5,
+      84.6,
+      37.2,
       6.9
      ],
      "fits_as_placed": true
@@ -221,13 +221,13 @@
    },
    "totals": {
     "bbox_mm": [
-     85.2,
-     34.5,
+     84.6,
+     37.2,
      6.9
     ],
-    "volume_mm3": 4586.2,
-    "surface_mm2": 4394.4,
-    "mass_g": 5.8,
+    "volume_mm3": 4767.3,
+    "surface_mm2": 4556.0,
+    "mass_g": 6.1,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

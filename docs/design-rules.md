@@ -47,5 +47,6 @@ The numbers here are starting targets for a 0.4 mm nozzle. They are design guida
 - **Two style lines.** Retro cars borrow rounded, friendly silhouettes from classic eras. Cyber cars use wedges, hard creases, and light bars.
 - **Shared stance.** The same scale, the same wheel family, and the same ride height logic, so any two cars look right side by side.
 - **Tucked underside.** The lower body leans in below a sill line, along the rockers and under the nose and tail, the way a real car's does. Keep every one of those faces steeper than 45° so the body still prints without supports.
+- **Cladding and floating bumpers.** A low band of cladding links the arch flares into rocker panels, a chin and a rear valance, and a slim bumper bar floats above the chin on a shadow line. Keep the band and the bars at least 1.4 mm proud with sloped tops, lean the underside of a floating bar steeper than 45°, and keep chin vents open to the bed with at least 2.4 mm of chin between them, so nothing is thin, sharp or needs supports.
 - **Original designs.** Cars are inspired by eras and genres, not copies of real production models, logos, or badges.
 - **Colour.** Each car lists suggested filament colours in its `car.json`, drawn from one collection palette.

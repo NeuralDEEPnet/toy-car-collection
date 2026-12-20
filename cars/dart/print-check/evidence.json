@@ -9,15 +9,15 @@
   "dart-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T05:01:13+00:00",
+   "generatedAt": "2026-12-20T12:26:31+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "dart-body.stl",
      "format": "STL",
-     "bytes": 204784,
-     "sha256": "6be10da3dde5b260cc6874d3594c9841c6374c37a58ecf5c5446d94f55e9894d",
+     "bytes": 213584,
+     "sha256": "3ae302dc01c1802cb39535978ad41bf60eb17c614d4513615900f129a1fbd186",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -38,17 +38,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 2.58,
-     "p5_mm": 2.8,
-     "area_below_0_8mm_pct": 0.08,
-     "area_below_1_2mm_pct": 0.22,
+     "min_mm": 2.6,
+     "p5_mm": 3.58,
+     "area_below_0_8mm_pct": 0.03,
+     "area_below_1_2mm_pct": 0.13,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.83,
+     "area_pct": 1.87,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -73,9 +73,9 @@
      47.4,
      31.0
     ],
-    "volume_mm3": 83623.2,
-    "surface_mm2": 16806.8,
-    "mass_g": 106.2,
+    "volume_mm3": 83941.9,
+    "surface_mm2": 16926.4,
+    "mass_g": 106.6,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -85,7 +85,7 @@
   "dart-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T05:01:14+00:00",
+   "generatedAt": "2026-12-20T12:26:33+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -161,15 +161,15 @@
   "dart-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T05:01:15+00:00",
+   "generatedAt": "2026-12-20T12:26:33+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "dart-baseplate.stl",
      "format": "STL",
-     "bytes": 40484,
-     "sha256": "3c658ec7e35eaa03346ed5c09bc34f3ac993e01e0d97412f27f970879db27d7b",
+     "bytes": 40084,
+     "sha256": "5ec382ba4fb5402cff3e77a792ad198454f552c24c1caca14e821272234b20fb",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -193,7 +193,7 @@
      "min_mm": 2.4,
      "p5_mm": 2.4,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.18,
+     "area_below_1_2mm_pct": 0.12,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
@@ -212,8 +212,8 @@
       250
      ],
      "dims_mm": [
-      89.6,
-      34.5,
+      87.6,
+      37.3,
       6.9
      ],
      "fits_as_placed": true
@@ -221,13 +221,13 @@
    },
    "totals": {
     "bbox_mm": [
-     89.6,
-     34.5,
+     87.6,
+     37.3,
      6.9
     ],
-    "volume_mm3": 4834.2,
-    "surface_mm2": 4622.7,
-    "mass_g": 6.1,
+    "volume_mm3": 4984.3,
+    "surface_mm2": 4751.7,
+    "mass_g": 6.3,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

@@ -116,6 +116,15 @@
       "rocker_tuck": 2.6,
       "nose_and_tail": 3
     },
-    "note": "Lower body, cabin and bumpers modelled in 3DJ CAD (B-Rep). src/comet.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py."
+    "note": "Lower body, cabin, cladding and bumpers modelled in 3DJ CAD (B-Rep). src/comet.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py.",
+    "cladding_mm": {
+      "height": 5.6,
+      "proud": 1.4
+    },
+    "bumper_mm": {
+      "height": 9.0,
+      "lift": 4.0,
+      "proud": 1.7
+    }
   }
 }

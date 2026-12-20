@@ -6,8 +6,8 @@ from garage import *  # noqa: F401,F403
 
 def build():
     c = Car('pebble', 92, 44, 5.4, [(27, 10), (-27, 10)])
-    s = shell('pebble')                                  # one body, split at the waist, and bumpers: pebble-shell.3dj.js, built in 3DJ
-    c.base, c.top, c.trim = s['base'], s['top'], s['bumper']
+    s = shell('pebble')                                  # one body split at the waist, cladding and bumpers: pebble-shell.3dj.js, built in 3DJ
+    c.base, c.top, c.trim, c.clad = s['base'], s['top'], s['bumper'], s['cladding']
     c.engrave('glass', 'y', [[(x1, 32), (x1 - (3.2 if x1 > 30 else 0), 42), (x0, 42), (x0, 32)] for x0, x1 in ((16, 31), (-2, 13), (-20, -5), (-38, -23))])
     c.engrave('glass', 'x', [[(1.2, 32), (16.6, 32), (15.2, 42.5), (1.2, 42.5)], [(-1.2, 32), (-1.2, 42.5), (-15.2, 42.5), (-16.6, 32)]], 1)  # split windscreen
     c.engrave('glass', 'x', [symq((15, 33), (14, 42))], -1)

@@ -5,7 +5,7 @@
   "status": "print-checked",
   "summary": "One-box city shuttle with wraparound glass, a two-tone waist and hex-dish wheels.",
   "dimensions_mm": {
-    "length": 94.0,
+    "length": 96.8,
     "width": 50.0,
     "height": 44.0
   },
@@ -116,6 +116,10 @@
       "rocker_tuck": 2.6,
       "nose_and_tail": 3
     },
-    "note": "Lower body, cabin modelled in 3DJ CAD (B-Rep). src/pod.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py."
+    "note": "Lower body, cabin and cladding modelled in 3DJ CAD (B-Rep). src/pod.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py.",
+    "cladding_mm": {
+      "height": 6.4,
+      "proud": 1.4
+    }
   }
 }

@@ -9,15 +9,15 @@
   "mesa-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T05:01:10+00:00",
+   "generatedAt": "2026-12-20T12:22:11+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "mesa-body.stl",
      "format": "STL",
-     "bytes": 129984,
-     "sha256": "299924bd7a6d6b9ccffc4dee6e1cfc2c82570465e3a7694e961b558e2ed00521",
+     "bytes": 135084,
+     "sha256": "5265c59a997b58cbfb595b0aca04be2abb4c0aa29cd971d4f2b30546db8c96eb",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -38,17 +38,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.68,
-     "p5_mm": 2.6,
-     "area_below_0_8mm_pct": 0.18,
-     "area_below_1_2mm_pct": 0.4,
+     "min_mm": 1.6,
+     "p5_mm": 2.8,
+     "area_below_0_8mm_pct": 0.38,
+     "area_below_1_2mm_pct": 0.57,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.44,
+     "area_pct": 1.43,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -73,9 +73,9 @@
      47.4,
      35.6
     ],
-    "volume_mm3": 87436.1,
-    "surface_mm2": 18379.6,
-    "mass_g": 111.0,
+    "volume_mm3": 87993.3,
+    "surface_mm2": 18496.3,
+    "mass_g": 111.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -85,7 +85,7 @@
   "mesa-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T05:01:11+00:00",
+   "generatedAt": "2026-12-20T12:22:12+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -161,15 +161,15 @@
   "mesa-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T05:01:12+00:00",
+   "generatedAt": "2026-12-20T12:22:13+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "mesa-baseplate.stl",
      "format": "STL",
-     "bytes": 40484,
-     "sha256": "e6bfbef2da737cca1a65c594d2af0a984fa9aed4967eae808ee8f24312bd3afc",
+     "bytes": 40084,
+     "sha256": "1e7a57c1df7f9db4faa15db03127299c58663914ca688b84d450c9191fbf7f89",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -193,7 +193,7 @@
      "min_mm": 2.4,
      "p5_mm": 2.4,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.12,
+     "area_below_1_2mm_pct": 0.08,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
@@ -212,8 +212,8 @@
       250
      ],
      "dims_mm": [
-      90.8,
-      34.1,
+      90.2,
+      36.9,
       6.9
      ],
      "fits_as_placed": true
@@ -221,13 +221,13 @@
    },
    "totals": {
     "bbox_mm": [
-     90.8,
-     34.1,
+     90.2,
+     36.9,
      6.9
     ],
-    "volume_mm3": 4941.0,
-    "surface_mm2": 4715.5,
-    "mass_g": 6.3,
+    "volume_mm3": 5149.0,
+    "surface_mm2": 4899.5,
+    "mass_g": 6.5,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

@@ -5,7 +5,7 @@
     python3 scripts/shell_3dj.py mesa --compact     # the same without comments, for a connector with a size limit
     python3 scripts/shell_3dj.py mesa export.zip    # unpack a 3DJ per-part ZIP export into cars/mesa/src/shell/
 
-A car's lower body, glasshouse and bumpers are modelled in 3DJ's B-Rep kernel from cars/<name>/src/<name>-shell.3dj.js
+A car's lower body, glasshouse, cladding and bumpers are modelled in 3DJ's B-Rep kernel from cars/<name>/src/<name>-shell.3dj.js
 and shared/shell-kit.3dj.js. Build the printed script in 3DJ, export it as a per-part ZIP and unpack it here;
 shared/garage.py then cuts the wheel and axle system into those solids. Export STEP from the same script for
 cars/<name>/exports/<name>-shell.step.

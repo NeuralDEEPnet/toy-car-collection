@@ -6,8 +6,8 @@ from garage import *  # noqa: F401,F403
 
 def build():
     c = Car('comet', 98, 44, 5.4, [(29, 10), (-29, 10)])
-    s = shell('comet')                                   # lower body, fastback and bumpers: comet-shell.3dj.js, built in 3DJ
-    c.base, c.top, c.trim = s['base'], s['top'], s['bumper']
+    s = shell('comet')                                   # lower body, fastback, cladding and bumpers: comet-shell.3dj.js, built in 3DJ
+    c.base, c.top, c.trim, c.clad = s['base'], s['top'], s['bumper'], s['cladding']
     c.adds.append(M.hull_points([(18, -5, 27), (18, 5, 27), (34, -6, 27), (34, 6, 27), (20, -4.4, 29.5), (20, 4.4, 29.5), (33, -5, 28.6), (33, 5, 28.6)]))
     c.engrave('glass', 'y', [[(3.4, 28.6), (-3.2, 36.9), (-12, 36.9), (-12, 28.6)], [(-14, 28.8), (-14, 36.6), (-19, 36.6), (-33, 28.8)]])
     c.engrave('glass', 'x', [symq((15.4, 30.1), (13.4, 37))], 1)

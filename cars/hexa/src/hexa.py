@@ -6,8 +6,9 @@ from garage import *  # noqa: F401,F403
 
 def build():
     c = Car('hexa', 96, 48, 8.4, [(28, 13), (-28, 13)])
-    s = shell('hexa')                                    # lower body, cabin and bumpers: hexa-shell.3dj.js, built in 3DJ
-    c.base, c.top, c.trim = s['base'], s['top'], s['bumper']
+    s = shell('hexa')                                    # lower body, cabin, cladding and bumpers: hexa-shell.3dj.js, built in 3DJ
+    c.base, c.top, c.trim, c.clad = s['base'], s['top'], s['bumper'], s['cladding']
+    c.clad_trim = True                                   # rover: cladding and flares in the bumper colour
     c.adds.append(M.hull_points([(-2, -11, 45.5), (-2, 11, 45.5), (-20, -11, 45.5), (-20, 11, 45.5), (-4, -9, 48.2), (-4, 9, 48.2), (-18, -9, 48.2), (-18, 9, 48.2)]))  # roof pod
     c.engrave('glass', 'y', [[(9.5, 36.5), (3.6, 44.2), (-9, 44.2), (-9, 36.5)], [(-11.5, 36.5), (-11.5, 44.2), (-23, 44.2), (-28.6, 36.5)]])
     c.engrave('glass', 'x', [symq((15.5, 36.6), (14, 44.4))], 1)

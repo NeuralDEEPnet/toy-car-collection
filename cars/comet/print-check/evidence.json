@@ -9,15 +9,15 @@
   "comet-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T05:01:26+00:00",
+   "generatedAt": "2026-12-20T12:22:17+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "comet-body.stl",
      "format": "STL",
-     "bytes": 225784,
-     "sha256": "94e89e8b144e21a1a26b890975851b280b17dde134e2d0a5078593e382f4d7a0",
+     "bytes": 230184,
+     "sha256": "31643ee54b0625475c5390b6661adb2bcf73e343ff60ed4bbca3a1483452c224",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -39,8 +39,8 @@
     "wall": {
      "status": "ok",
      "min_mm": 2.6,
-     "p5_mm": 2.8,
-     "area_below_0_8mm_pct": 0.1,
+     "p5_mm": 3.77,
+     "area_below_0_8mm_pct": 0.03,
      "area_below_1_2mm_pct": 0.2,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
@@ -48,7 +48,7 @@
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.76,
+     "area_pct": 1.75,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -73,9 +73,9 @@
      47.4,
      33.2
     ],
-    "volume_mm3": 89486.6,
-    "surface_mm2": 17444.1,
-    "mass_g": 113.6,
+    "volume_mm3": 89950.9,
+    "surface_mm2": 17554.3,
+    "mass_g": 114.2,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -85,7 +85,7 @@
   "comet-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T05:01:28+00:00",
+   "generatedAt": "2026-12-20T12:22:19+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -161,15 +161,15 @@
   "comet-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T05:01:28+00:00",
+   "generatedAt": "2026-12-20T12:22:19+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "comet-baseplate.stl",
      "format": "STL",
-     "bytes": 40484,
-     "sha256": "02890479489e368b555033f752cee021101aab4eb6d4dc5c749e26dd97fa61d5",
+     "bytes": 40084,
+     "sha256": "73f6e1cb5e43b47bc5bb0c012c436f7f9ab19b67ee93a5829b176c25ad3583e4",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -193,7 +193,7 @@
      "min_mm": 2.4,
      "p5_mm": 2.4,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.12,
+     "area_below_1_2mm_pct": 0.05,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
@@ -212,8 +212,8 @@
       250
      ],
      "dims_mm": [
-      90.8,
-      34.5,
+      90.2,
+      37.3,
       6.9
      ],
      "fits_as_placed": true
@@ -221,13 +221,13 @@
    },
    "totals": {
     "bbox_mm": [
-     90.8,
-     34.5,
+     90.2,
+     37.3,
      6.9
     ],
-    "volume_mm3": 4973.5,
-    "surface_mm2": 4744.7,
-    "mass_g": 6.3,
+    "volume_mm3": 5181.6,
+    "surface_mm2": 4928.7,
+    "mass_g": 6.6,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

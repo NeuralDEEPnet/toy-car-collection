@@ -75,14 +75,38 @@ const lowerBody = (side, plan, front, zb) => {
   return undercut ? body.intersect(tub(outlineAt(side, plan, front, zb + sillH), zb)) : body;
 };
 
-// -- bumpers: a bar round each end, BUMPER_OUT proud of the body, wrapping BUMPER_WRAP along the flanks.
-// It stands on the print bed with the body, its top edge is chamfered, and it takes the same undercut.
-const BUMPER_OUT = 1.7, BUMPER_WRAP = 4.5, BUMPER_EDGE = 0.8;
-const bumpers = (side, plan, front, zb, height) => {
+// -- lower cladding: one band right round the car, the way rocker panels, a chin and a rear valance frame a real one.
+// It stands CLAD_OUT proud (a touch more than the arch flares, which grow out of it), takes the same undercut as the body,
+// and its top slopes back to the body over CLAD_TOP so there is no ledge to catch. `height` is where it meets the body.
+const CLAD_OUT = 1.4, CLAD_TOP = 1.6;
+const cladding = (side, plan, front, zb, height) => {
+  const body = outlineAt(side, plan, front, zb + sillH), ring = inset(body, () => -CLAD_OUT), zt = zb + height;
+  const band = planSolid(ring, zb, zt - CLAD_TOP).add(loft([polygon(ring), polygon(body)], [zt - CLAD_TOP, zt]));
+  return undercut ? band.intersect(tub(ring, zb)) : band;
+};
+
+// -- chin vents: notches through the cladding under the nose, open to the print bed, so the chin reads as an air dam
+// (or as the ribs of a skid plate on a truck). `ys` are their centres across the car, `w` the width at the bed and `h`
+// the height. Each narrows to VENT_TOP at its roof; keep (w - VENT_TOP) / 2 under 0.8 h so the sides lean steeper than
+// 50 degrees and print without supports, and leave at least 2.4 mm of chin between two vents.
+const VENT_TOP = 1.8;
+const vents = (clad, side, zb, ys, w, h) => {
+  const x1 = spanAt(side, zb + sillH)[1], a = w / 2, b = VENT_TOP / 2;
+  const slot = (y) => frontSolid([[y - a, zb - 1], [y + a, zb - 1], [y + a, zb], [y + b, zb + h], [y - b, zb + h], [y - a, zb]], x1 - 8, x1 + 4);
+  return ys.reduce((c, y) => c.subtract(slot(y)), clad);
+};
+
+// -- bumpers: a bar round each end, BUMPER_OUT proud of the body, wrapping BUMPER_WRAP along the flanks, top edge chamfered.
+// With no `lift` it stands on the print bed and takes the body's undercut. With a `lift` (at least the sill height) it
+// floats above the chin: its underside leans out from the body over BUMPER_UNDER, steeper than 45 degrees, so it still
+// prints without supports.
+const BUMPER_OUT = 1.7, BUMPER_WRAP = 4.5, BUMPER_EDGE = 0.8, BUMPER_UNDER = 2.6;
+const bumpers = (side, plan, front, zb, height, lift = 0) => {
   const body = outlineAt(side, plan, front, zb + sillH), ring = inset(body, () => -BUMPER_OUT);
-  const xs = body.map((p) => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs);
-  let bar = chamfer(planSolid(ring, zb, zb + height), BUMPER_EDGE, { atZ: zb + height });
-  if (undercut) bar = bar.intersect(tub(ring, zb));
+  const xs = body.map((p) => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = zb + lift, z1 = z0 + BUMPER_UNDER;
+  let bar = chamfer(planSolid(ring, lift > 0 ? z1 : zb, zb + height), BUMPER_EDGE, { atZ: zb + height });
+  if (lift > 0) bar = bar.add(loft([polygon(inset(body, () => 0.3)), polygon(ring)], [z0, z1]));
+  else if (undercut) bar = bar.intersect(tub(ring, zb));
   const end = (cx) => bar.intersect(box(BUMPER_WRAP + 5, 200, 100).translate(cx, 0, zb - 10));
   return [end(x1 - BUMPER_WRAP + (BUMPER_WRAP + 5) / 2), end(x0 + BUMPER_WRAP - (BUMPER_WRAP + 5) / 2)];
 };

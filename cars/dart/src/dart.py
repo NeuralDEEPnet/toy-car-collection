@@ -6,8 +6,8 @@ from garage import *  # noqa: F401,F403
 
 def build():
     c = Car('dart', 96, 44, 5.4, [(28, 10), (-28, 10)])
-    s = shell('dart')                                    # lower body, canopy and bumpers: dart-shell.3dj.js, built in 3DJ
-    c.base, c.top, c.trim = s['base'], s['top'], s['bumper']
+    s = shell('dart')                                    # lower body, canopy, cladding and bumpers: dart-shell.3dj.js, built in 3DJ
+    c.base, c.top, c.trim, c.clad = s['base'], s['top'], s['bumper'], s['cladding']
     c.engrave('glass', 'y', [[(3.6, 29.4), (-1.4, 34.6), (-15, 34.6), (-26, 29.4)]])
     c.engrave('glass', 'x', [symq((15.5, 29.4), (14, 35))], 1)
     c.engrave('glass', 'x', [symq((13.5, 30.2), (13, 35))], -1)

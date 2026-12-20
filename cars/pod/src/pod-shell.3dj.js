@@ -5,6 +5,7 @@ const sillH = Param.number("Sill height", 4, { min: 1, max: 6, step: 0.2, unit: 
 const tuck = Param.number("Rocker tuck", 2.6, { min: 0.4, max: 4, step: 0.2, unit: "mm" });
 const noseT = Param.number("Nose undercut", 3, { min: 0.4, max: 5, step: 0.2, unit: "mm" });
 const tailT = Param.number("Tail undercut", 3, { min: 0.4, max: 5, step: 0.2, unit: "mm" });
+const cladH = Param.number("Cladding height", 6.4, { min: 3, max: 10, step: 0.2, unit: "mm" });
 
 // @kit
 
@@ -15,7 +16,9 @@ const front = [[23, 5.4], [23, 30], [19.5, 42], [15, 44]];
 const full = lowerBody(side, plan, front, ZB);
 const base = full.intersect(box(400, 400, 29));                          // two-tone split at the waist
 const top = full.intersect(box(400, 400, 100).translateZ(29));
+const clad = cladding(side, plan, front, ZB, cladH);
 return [
   { name: "base", shape: base, color: "#3f5f7a" },
   { name: "top", shape: top, color: "#dedad1" },
+  { name: "cladding", shape: clad, color: "#3f5f7a" },
 ];

@@ -5,7 +5,7 @@
   "status": "print-checked",
   "summary": "Long hood, hood scoop, twin stripes and a fastback roof. Five-spoke wheels.",
   "dimensions_mm": {
-    "length": 101.4,
+    "length": 101.1,
     "width": 48.0,
     "height": 38.6
   },
@@ -63,7 +63,7 @@
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -107,5 +107,15 @@
     "x_mm": -11.5,
     "roof_z_mm": 38.6,
     "note": "Flush roof socket for shared/addons. Fit is untested."
+  },
+  "body_shell": {
+    "source": "src/comet-shell.3dj.js",
+    "step": "exports/comet-shell.step",
+    "undercut_mm": {
+      "sill_height": 3.8,
+      "rocker_tuck": 2.6,
+      "nose_and_tail": 3
+    },
+    "note": "Lower body, cabin and bumpers modelled in 3DJ CAD (B-Rep). src/comet.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py."
   }
 }

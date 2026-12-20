@@ -5,7 +5,7 @@ One-box bus with a split windscreen, V nose panel and a two-tone roof. A retro m
 | | |
 | --- | --- |
 | Style | retro |
-| Size | 92 × 48 × 51.0 mm |
+| Size | 95.4 × 48 × 47.5 mm |
 | Wheels | 20 mm five-spoke, captive one-piece wheelsets from [`shared/`](../../shared/) |
 | Parts | 4 printed pieces (body, baseplate, two wheelsets), plus one M3 × 8 screw. Nothing prints in place |
 | Status | print-checked |
@@ -23,17 +23,18 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 ## Print check
 
-Verdict **pass** on 2026-12-18, every part. Evidence is in [`print-check/`](print-check/).
+Verdict **pass** on 2026-12-20, every part. Evidence is in [`print-check/`](print-check/).
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 95.4 × 47.4 × 42.1 | 1.00 mm | 1.51% | pass |
+| body | 1 | 95.4 × 47.4 × 42.1 | 2.60 mm | 1.54% | pass |
 | wheelset | 2 | 20.0 × 20.0 × 48.0 | 2.40 mm | 0.00% | pass |
-| baseplate | 1 | 90.4 × 38.0 × 6.9 | 1.90 mm | 0.00% | pass |
+| baseplate | 1 | 85.2 × 34.5 × 6.9 | 2.40 mm | 0.00% | pass |
 
 CAD assembly: 0.35 mm minimum gap between wheelset and body, 0.0 mm³ interference. This clearance is **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 
 ## Notes
 
-- Shape lives in [`src/pebble.py`](src/pebble.py); every fit value comes from `shared/garage.py`.
+- The body shell (lower body, cabin and bumpers) is modelled in 3DJ CAD: [`src/pebble-shell.3dj.js`](src/pebble-shell.3dj.js), with the solids it exports in `src/shell/` and an editable B-Rep copy in [`exports/pebble-shell.step`](exports/pebble-shell.step). [`src/pebble.py`](src/pebble.py) adds the wheel arches, axle channels and details; every fit value comes from `shared/garage.py`.
+- Below a sill line 4 mm above the underside the body leans in: 2.6 mm along the rockers and 3 mm under the nose and tail, bumpers included. Every one of those faces is steeper than 50° from the bed, so the body still prints without supports.
 - Loose wheelsets and baseplates are small parts. An adult assembles the car and checks the baseplate is fixed.

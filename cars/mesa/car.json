@@ -63,7 +63,7 @@
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -107,5 +107,15 @@
     "x_mm": -1.5,
     "roof_z_mm": 41,
     "note": "Flush roof socket for shared/addons. Fit is untested."
+  },
+  "body_shell": {
+    "source": "src/mesa-shell.3dj.js",
+    "step": "exports/mesa-shell.step",
+    "undercut_mm": {
+      "sill_height": 4,
+      "rocker_tuck": 2.8,
+      "nose_and_tail": 3.2
+    },
+    "note": "Lower body, cabin and bumpers modelled in 3DJ CAD (B-Rep). src/mesa.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py."
   }
 }

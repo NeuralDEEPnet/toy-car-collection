@@ -11,7 +11,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "comet_printplate.stl",
-   "bytes": 395284,
+   "bytes": 410584,
    "layout": [
     [
      "comet_body.stl",
@@ -45,7 +45,7 @@ window.GARAGE = [
    "tire": "#1f1f21",
    "plate": "#2a2a2d"
   },
-  "L": 101.4,
+  "L": 101.1,
   "W": 48.0,
   "H": 38.6,
   "zb": 5.4,
@@ -69,18 +69,18 @@ window.GARAGE = [
    {
     "file": "comet_body.stl",
     "qty": 1,
-    "bytes": 210884,
+    "bytes": 225784,
     "verdict": "pass",
     "dims": [
-     101.4,
+     101.1,
      47.4,
      33.2
     ],
-    "vol": 90.3,
-    "wall": 1.0,
-    "overhang": 1.72,
+    "vol": 89.5,
+    "wall": 2.6,
+    "overhang": 1.76,
     "watertight": true,
-    "sha": "95b455769bc0"
+    "sha": "94e89e8b144e"
    },
    {
     "file": "comet_wheelset.stl",
@@ -101,18 +101,18 @@ window.GARAGE = [
    {
     "file": "comet_baseplate.stl",
     "qty": 1,
-    "bytes": 40084,
+    "bytes": 40484,
     "verdict": "pass",
     "dims": [
-     96.4,
-     38.0,
+     90.8,
+     34.5,
      6.9
     ],
-    "vol": 5.4,
-    "wall": 1.903,
+    "vol": 5.0,
+    "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "20373e884286"
+    "sha": "02890479489e"
    }
   ],
   "view": [
@@ -161,7 +161,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "pebble_printplate.stl",
-   "bytes": 383084,
+   "bytes": 395784,
    "layout": [
     [
      "pebble_body.stl",
@@ -219,18 +219,18 @@ window.GARAGE = [
    {
     "file": "pebble_body.stl",
     "qty": 1,
-    "bytes": 198684,
+    "bytes": 210984,
     "verdict": "pass",
     "dims": [
      95.4,
      47.4,
      42.1
     ],
-    "vol": 140.5,
-    "wall": 1.0,
-    "overhang": 1.51,
+    "vol": 139.7,
+    "wall": 2.6,
+    "overhang": 1.54,
     "watertight": true,
-    "sha": "a1b95d8f59e2"
+    "sha": "e0a4815340b9"
    },
    {
     "file": "pebble_wheelset.stl",
@@ -251,18 +251,18 @@ window.GARAGE = [
    {
     "file": "pebble_baseplate.stl",
     "qty": 1,
-    "bytes": 40084,
+    "bytes": 40484,
     "verdict": "pass",
     "dims": [
-     90.4,
-     38.0,
+     85.2,
+     34.5,
      6.9
     ],
-    "vol": 5.0,
-    "wall": 1.903,
+    "vol": 4.6,
+    "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "1cce7d78ffa4"
+    "sha": "32ef6c031efb"
    }
   ],
   "view": [
@@ -311,7 +311,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "mesa_printplate.stl",
-   "bytes": 303384,
+   "bytes": 314784,
    "layout": [
     [
      "mesa_body.stl",
@@ -369,18 +369,18 @@ window.GARAGE = [
    {
     "file": "mesa_body.stl",
     "qty": 1,
-    "bytes": 118984,
+    "bytes": 129984,
     "verdict": "pass",
     "dims": [
      101.4,
      47.4,
      35.6
     ],
-    "vol": 88.4,
-    "wall": 1.0,
-    "overhang": 1.4,
+    "vol": 87.4,
+    "wall": 1.68,
+    "overhang": 1.44,
     "watertight": true,
-    "sha": "376b0b4c32c8"
+    "sha": "299924bd7a6d"
    },
    {
     "file": "mesa_wheelset.stl",
@@ -401,18 +401,18 @@ window.GARAGE = [
    {
     "file": "mesa_baseplate.stl",
     "qty": 1,
-    "bytes": 40084,
+    "bytes": 40484,
     "verdict": "pass",
     "dims": [
-     96.4,
-     38.0,
+     90.8,
+     34.1,
      6.9
     ],
-    "vol": 5.4,
-    "wall": 1.903,
+    "vol": 4.9,
+    "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "20373e884286"
+    "sha": "e6bfbef2da73"
    }
   ],
   "view": [
@@ -461,7 +461,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "dart_printplate.stl",
-   "bytes": 377284,
+   "bytes": 389584,
    "layout": [
     [
      "dart_body.stl",
@@ -519,18 +519,18 @@ window.GARAGE = [
    {
     "file": "dart_body.stl",
     "qty": 1,
-    "bytes": 192884,
+    "bytes": 204784,
     "verdict": "pass",
     "dims": [
      99.4,
      47.4,
      31.0
     ],
-    "vol": 84.2,
-    "wall": 1.0,
-    "overhang": 1.78,
+    "vol": 83.6,
+    "wall": 2.58,
+    "overhang": 1.83,
     "watertight": true,
-    "sha": "886e5f7219a7"
+    "sha": "6be10da3dde5"
    },
    {
     "file": "dart_wheelset.stl",
@@ -551,18 +551,18 @@ window.GARAGE = [
    {
     "file": "dart_baseplate.stl",
     "qty": 1,
-    "bytes": 40084,
+    "bytes": 40484,
     "verdict": "pass",
     "dims": [
-     94.4,
-     38.0,
+     89.6,
+     34.5,
      6.9
     ],
-    "vol": 5.3,
-    "wall": 1.903,
+    "vol": 4.8,
+    "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "b33a919d258a"
+    "sha": "3c658ec7e35e"
    }
   ],
   "view": [
@@ -735,8 +735,7 @@ window.GARAGE = [
    "paint",
    "top",
    "glass",
-   "accent",
-   "trim"
+   "accent"
   ],
   "wheel_style": "petal",
   "wheel_files": {
@@ -1256,7 +1255,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "vektor_printplate.stl",
-   "bytes": 352484,
+   "bytes": 369684,
    "layout": [
     [
      "vektor_body.stl",
@@ -1314,18 +1313,18 @@ window.GARAGE = [
    {
     "file": "vektor_body.stl",
     "qty": 1,
-    "bytes": 189284,
+    "bytes": 206184,
     "verdict": "pass",
     "dims": [
      100.0,
      48.4,
      30.8
     ],
-    "vol": 92.0,
-    "wall": 1.0,
-    "overhang": 1.7,
+    "vol": 91.2,
+    "wall": 2.6,
+    "overhang": 1.74,
     "watertight": true,
-    "sha": "216dc81d1c2e"
+    "sha": "6ff6898a580b"
    },
    {
     "file": "vektor_wheelset_r11.stl",
@@ -1362,18 +1361,18 @@ window.GARAGE = [
    {
     "file": "vektor_baseplate.stl",
     "qty": 1,
-    "bytes": 39284,
+    "bytes": 39584,
     "verdict": "pass",
     "dims": [
-     95.0,
-     40.0,
+     90.2,
+     36.6,
      6.9
     ],
-    "vol": 5.6,
-    "wall": 1.903,
+    "vol": 5.2,
+    "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "fc4d8cd8ada1"
+    "sha": "8c7d18cf36db"
    }
   ],
   "view": [
@@ -1421,7 +1420,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "hexa_printplate.stl",
-   "bytes": 288384,
+   "bytes": 300584,
    "layout": [
     [
      "hexa_body.stl",
@@ -1455,7 +1454,7 @@ window.GARAGE = [
    "tire": "#1f1f21",
    "plate": "#2a2a2d"
   },
-  "L": 97.5,
+  "L": 98.2,
   "W": 52.0,
   "H": 48.2,
   "zb": 8.4,
@@ -1479,18 +1478,18 @@ window.GARAGE = [
    {
     "file": "hexa_body.stl",
     "qty": 1,
-    "bytes": 124384,
+    "bytes": 136584,
     "verdict": "pass",
     "dims": [
-     97.49,
+     98.2,
      51.4,
      39.8
     ],
-    "vol": 109.5,
-    "wall": 1.0,
-    "overhang": 1.6,
+    "vol": 108.6,
+    "wall": 2.6,
+    "overhang": 1.64,
     "watertight": true,
-    "sha": "7597832f2faa"
+    "sha": "937aa3f17777"
    },
    {
     "file": "hexa_wheelset.stl",
@@ -1514,15 +1513,15 @@ window.GARAGE = [
     "bytes": 40084,
     "verdict": "pass",
     "dims": [
-     92.49,
-     42.0,
+     87.2,
+     37.7,
      6.9
     ],
-    "vol": 4.6,
-    "wall": 1.903,
+    "vol": 4.2,
+    "wall": 2.35,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "aa7512e219c1"
+    "sha": "f2cb2637a6c5"
    }
   ],
   "view": [
@@ -1571,7 +1570,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "pod_printplate.stl",
-   "bytes": 349284,
+   "bytes": 360284,
    "layout": [
     [
      "pod_body.stl",
@@ -1629,18 +1628,18 @@ window.GARAGE = [
    {
     "file": "pod_body.stl",
     "qty": 1,
-    "bytes": 185284,
+    "bytes": 195884,
     "verdict": "pass",
     "dims": [
      94.0,
      48.4,
      38.6
     ],
-    "vol": 131.1,
-    "wall": 1.0,
-    "overhang": 1.62,
+    "vol": 130.1,
+    "wall": 2.6,
+    "overhang": 1.65,
     "watertight": true,
-    "sha": "a69201fe514a"
+    "sha": "65a25fbe01c3"
    },
    {
     "file": "pod_wheelset.stl",
@@ -1661,18 +1660,18 @@ window.GARAGE = [
    {
     "file": "pod_baseplate.stl",
     "qty": 1,
-    "bytes": 40084,
+    "bytes": 40484,
     "verdict": "pass",
     "dims": [
-     89.0,
-     40.0,
+     83.8,
+     36.5,
      6.9
     ],
-    "vol": 5.5,
-    "wall": 1.903,
+    "vol": 5.1,
+    "wall": 2.4,
     "overhang": 0.0,
     "watertight": true,
-    "sha": "abee0f10fd8e"
+    "sha": "c9d24e4c245e"
    }
   ],
   "view": [

@@ -54,7 +54,7 @@ The full walkthrough is in [`cars/README.md`](cars/README.md).
 ## Tools
 
 - **SketchMonkey** for concepts and colour, material, and finish direction.
-- **[3DJ](https://www.3dj.app) CAD and OpenSCAD** for the parametric models.
+- **[3DJ](https://www.3dj.app) CAD** for the body shells of the seven print-checked cars (B-Rep solids with STEP exports), and Python with `manifold3d` in [`shared/garage.py`](shared/garage.py) for the wheel and axle system and the details cut into them.
 - **Turntable** for 3D viewing and renders.
 - **Print confirm** for the print check on every car, or `scripts/print_check.py` for the same evidence pack from the repo.
 

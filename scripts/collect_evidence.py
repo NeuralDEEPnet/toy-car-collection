@@ -13,6 +13,25 @@ import trimesh
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EV = sys.argv[1]
 build = json.load(open(os.path.join(ROOT, 'build', 'build.json')))
+
+
+def report(ev):
+    """The short Markdown report for one part, from its evidence pack."""
+    g, t = ev['gates'], ev['totals']
+    word = lambda k: {'ok': 'PASS', 'review': 'REVIEW', 'fail': 'FAIL'}[g[k]['status']]
+    size = ' × '.join('%.1f' % x for x in t['bbox_mm'])
+    wt, w, o = g['watertight'], g['wall'], g['overhang']
+    closed = 'closed, one shell' if wt['status'] == 'ok' else f"{wt['open_edges']} open edges, {wt['nonmanifold_edges']} non-manifold edges, {wt['shells']} shells"
+    air = '' if not o.get('layers_starting_in_air') else f", {o['layers_starting_in_air']} layers start in mid-air"
+    return (f"**Print check: {ev['verdict'].upper()}** · {ev['spec']}\n\n"
+            '| Gate | Result | Detail |\n|---|---|---|\n'
+            f"| Watertight | {word('watertight')} | {closed} |\n"
+            f"| Wall thickness | {word('wall')} | min {w['min_mm']} mm, p5 {w['p5_mm']} mm; {w['area_below_0_8mm_pct']}% of area under 0.8 mm, {w['area_below_1_2mm_pct']}% under 1.2 mm |\n"
+            f"| Overhang | {word('overhang')} | {o['area_pct']}% of area past {o['limit_deg']}°{air} |\n"
+            f"| Build envelope | {word('bed')} | {size} mm in a {' × '.join(str(x) for x in g['bed']['envelope_mm'])} mm volume |\n\n"
+            f"Size {size} mm · volume {t['volume_mm3'] / 1000:.2f} cm³ · ≈{t['mass_g']} g of {t['mass_material']} (solid)\n")
+
+
 for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
     d = os.path.dirname(cj_path)
     cj = json.load(open(cj_path))
@@ -29,9 +48,12 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
         for q in ev.get('parts', []):
             q['name'] = dash + '.stl'
         packs[dash] = ev
+        g = ev['gates']
         if os.path.exists(os.path.join(EV, under + '.md')):
             shutil.copy(os.path.join(EV, under + '.md'), os.path.join(d, 'print-check', dash + '.md'))
-        g = ev['gates']
+        else:                             # no report came with the pack: write one, so no older report is left beside new numbers
+            with open(os.path.join(d, 'print-check', dash + '.md'), 'w') as fh:
+                fh.write(report(ev))
         verdicts.append(ev['verdict'])
         rows.append(f"| {p['name']} | {p['quantity']} | {' × '.join('%.1f' % x for x in ev['totals']['bbox_mm'])} | {g['wall']['min_mm']:.2f} mm | {g['overhang']['area_pct']:.2f}% | {ev['verdict']} |")
         m = trimesh.load(os.path.join(d, p['file']))

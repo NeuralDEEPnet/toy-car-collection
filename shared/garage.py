@@ -108,9 +108,6 @@ def mount_socket(x, z):
     return cav.translate([x, 0, z])
 
 
-BUMPER_OUT, BUMPER_WRAP = 1.7, 4.5   # bumper stands this proud and wraps this far round each end
-
-
 LIP_W, LIP_H = 2.6, 1.2          # fender flare: width round the arch, height proud of the body side
 SKIN = 1.6                       # depth of body side that carries the visible arch opening
 
@@ -480,6 +477,30 @@ def symq(lo, hi):                # [(half, z_lo)], [(half, z_hi)] -> symmetric q
     return [(-lo[0], lo[1]), (lo[0], lo[1]), (hi[0], hi[1]), (-hi[0], hi[1])]
 
 
+# ---------------- body shells from 3DJ CAD ----------------
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def shell(name):
+    """A car's body shell as modelled in 3DJ CAD (B-Rep): {part: solid} read from cars/<name>/src/shell/*.stl,
+    the per-part export of cars/<name>/src/<name>-shell.3dj.js (see scripts/shell_3dj.py). Parts named bumper-*
+    are joined into one 'bumper'. The shell is styling only; every fit value is cut in by Car.build()."""
+    d = os.path.join(ROOT, 'cars', name, 'src', 'shell')
+    parts = {}
+    for f in sorted(os.listdir(d)):
+        if not f.endswith('.stl'):
+            continue
+        t = trimesh.load(os.path.join(d, f), force='mesh')
+        t.vertices = np.round(t.vertices, 5)         # STL stores 32-bit floats: snap back onto the drawn numbers
+        t.merge_vertices()
+        man = M(m3.Mesh64(vert_properties=np.asarray(t.vertices, np.float64), tri_verts=np.asarray(t.faces, np.uint64)))
+        if man.status() != m3.Error.NoError or man.volume() <= 0:
+            raise ValueError(f'{name}: shell part {f} is not a closed solid ({man.status()})')
+        key = f[:-4].split('-')[0] if f.startswith('bumper') else f[:-4]
+        parts[key] = parts[key] + man if key in parts else man
+    return parts
+
+
 class Car:
     def __init__(s, name, L, W, zb, axles):
         s.name, s.L, s.W, s.zb, s.axles = name, L, W, zb, axles   # axles: [(x, R)]
@@ -489,8 +510,7 @@ class Car:
         s.arch = 'round'             # 'round' or 'suv'
         s.arch_roof = 'pointed'      # 'pointed' (tall cavity roof) or 'basket' (low bonnets: arc, 45 deg shoulders, short bridge)
         s.mount = None               # (x, roof z) of the add-on socket
-        s.bumper = 0                 # bumper height above the body underside, 0 for none
-        s.trim = None
+        s.trim = None                # bumpers, from the 3DJ shell: joined to the body, coloured like the hubs in the showcase
         s.cuts = []                  # solids removed from the body before details (a pickup bed, a vent)
         s.fine = False               # dense recess sampling for smooth lofted bodies
         s.lip_in = 0.0               # extra inward depth of the arch lips, so they stay attached where the plan tapers
@@ -506,27 +526,36 @@ class Car:
         for cut in s.cuts:
             solid -= cut
         W, zb = s.W, s.zb
-        if s.bumper:
-            f0 = (solid ^ box(-300, 300, -300, 300, s.zb, s.zb + 0.5)).project()
-            fb = f0.bounds()
-            ends = CS.square([BUMPER_WRAP + 5, 400]).translate([fb[2] - BUMPER_WRAP, -200]) + CS.square([BUMPER_WRAP + 5, 400]).translate([fb[0] - 5, -200])
-            s.trim = (f0.offset(BUMPER_OUT, m3.JoinType.Round, 2.0, 16) ^ ends).extrude(s.bumper).translate([0, 0, s.zb])
+        if s.trim is not None:
             solid += s.trim
         # fender lips: a low rim round each arch that follows the body silhouette
         reach = solid + solid.translate([0, LIP_H, 0]) + solid.translate([0, -LIP_H, 0])
         lips, skin_cut, skin_fill = None, None, None
+        foot = solid.slice(zb + 0.02)                # where the body meets the bed: a tucked rocker stands inboard of W/2
         for xa, R in s.axles:
             rc = R + ARCH_GAP
             hole = poly(shift(arch_basket(rc) if s.arch_roof == 'basket' else opening(rc, s.arch), xa, R))
             ring = hole.offset(LIP_W, m3.JoinType.Round if s.arch == 'round' else m3.JoinType.Miter, 2.0, 32) - hole
             fill = poly(shift(arch(rc, s.arch_roof), xa, R)) - hole   # closes the cavity down to the visible opening
+            # a flare has to stay rooted in the body all the way down a tucked rocker, or it leaves a slot and a knife edge on the bed
+            root = 0.0
+            for x in np.linspace(xa - rc - LIP_W, xa + rc + LIP_W, 13):
+                strip = foot ^ CS.square([0.1, W]).translate([x - 0.05, 0])
+                if not strip.is_empty():
+                    root = max(root, W / 2 - SKIN - s.lip_in - strip.bounds()[3])
+            root = min(root + 0.3, 4.0) if root > 0.05 else 0.0
             for y0, y1 in ((W / 2 - SKIN - s.lip_in, W / 2 + LIP_H), (-W / 2 - LIP_H, -W / 2 + SKIN + s.lip_in)):
                 ex = lambda cs: cs.extrude(y1 - y0).rotate([90, 0, 0]).translate([0, y1, 0])
-                lip = ex(ring) ^ reach ^ box(-300, 300, -300, 300, zb, 300)
+                deep = lambda cs: cs.extrude(y1 - y0 + root).rotate([90, 0, 0]).translate([0, y1 + (root if y1 < 0 else 0), 0])
+                lip = deep(ring) ^ reach ^ box(-300, 300, -300, 300, zb, 300)
                 lips = lip if lips is None else lips + lip
                 skin_cut = ex(hole) if skin_cut is None else skin_cut + ex(hole)
                 f = ex(fill) ^ reach
                 skin_fill = f if skin_fill is None else skin_fill + f
+        if s.trim is not None:                       # a flare stops on top of a bumper instead of climbing over it
+            for bar in s.trim.decompose():
+                bb = bar.bounding_box()
+                lips -= box(bb[0], bb[3], -300, 300, bb[2] - 1, bb[5])
         solid += lips
         s.adds.append(lips)
         # wheels

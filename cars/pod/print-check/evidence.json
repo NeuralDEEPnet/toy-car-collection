@@ -8,16 +8,16 @@
  "parts": {
   "pod-body": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-19T01:07:33+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
+   "generatedAt": "2026-12-20T05:01:23+00:00",
    "provenance": "asset-inspection",
-   "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "pod-body.stl",
      "format": "STL",
-     "bytes": 185284,
-     "sha256": "a69201fe514af4fb00786fcb3658f2094c5870666b3b799a0f8d18c4d1cdaae4",
+     "bytes": 195884,
+     "sha256": "65a25fbe01c329c2527d927cd7141c380c606e305e5634d50c0919f8b4ca715a",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -26,31 +26,31 @@
     }
    ],
    "units": "mm",
-   "orientation": "Z-up, as placed in the file (after up-axis conversion)",
+   "orientation": "Z-up, as placed in the file",
    "scope": "whole model",
    "gates": {
     "watertight": {
      "status": "ok",
      "open_edges": 0,
      "nonmanifold_edges": 0,
-     "inconsistent_edges": 0,
-     "failing_parts": [],
-     "rule": "every edge shared by exactly 2 triangles"
+     "shells": 1,
+     "rule": "every edge shared by exactly 2 triangles, one shell"
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.0,
-     "p5_mm": 6.741,
+     "min_mm": 2.6,
+     "p5_mm": 5.9,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.05,
+     "area_below_1_2mm_pct": 0.1,
      "nozzle_safe_mm": 0.8,
-     "recommended_mm": 1.2
+     "recommended_mm": 1.6,
+     "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.62,
+     "area_pct": 1.65,
      "limit_deg": 45,
-     "suggested_up_axis": null
+     "layers_starting_in_air": 0
     },
     "bed": {
      "status": "ok",
@@ -64,8 +64,7 @@
       48.4,
       38.6
      ],
-     "fits_as_placed": true,
-     "fits_with_up_axis": "+X"
+     "fits_as_placed": true
     }
    },
    "totals": {
@@ -74,42 +73,21 @@
      48.4,
      38.6
     ],
-    "volume_mm3": 131094.8,
-    "surface_mm2": 19289.5,
-    "mass_g": 166.5,
+    "volume_mm3": 130130.6,
+    "surface_mm2": 18887.0,
+    "mass_g": 165.3,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
-   "parts": [
-    {
-     "name": "pod-body.stl",
-     "triangles": 3704,
-     "bbox_mm": [
-      94.0,
-      48.4,
-      38.6
-     ],
-     "volume_mm3": 131094.8,
-     "area_mm2": 19289.5,
-     "shells": 1,
-     "open_edges": 0,
-     "nonmanifold_edges": 0,
-     "inverted_normals": false,
-     "overhang_pct": 1.62,
-     "wall_min_mm": 1.0,
-     "wall_p5_mm": 6.741,
-     "cmf": null
-    }
-   ],
    "warnings": [],
    "verdict": "pass"
   },
   "pod-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-19T01:07:35+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
+   "generatedAt": "2026-12-20T05:01:25+00:00",
    "provenance": "asset-inspection",
-   "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "pod-wheelset.stl",
@@ -124,31 +102,31 @@
     }
    ],
    "units": "mm",
-   "orientation": "Z-up, as placed in the file (after up-axis conversion)",
+   "orientation": "Z-up, as placed in the file",
    "scope": "whole model",
    "gates": {
     "watertight": {
      "status": "ok",
      "open_edges": 0,
      "nonmanifold_edges": 0,
-     "inconsistent_edges": 0,
-     "failing_parts": [],
-     "rule": "every edge shared by exactly 2 triangles"
+     "shells": 1,
+     "rule": "every edge shared by exactly 2 triangles, one shell"
     },
     "wall": {
      "status": "ok",
      "min_mm": 1.8,
-     "p5_mm": 5.071,
+     "p5_mm": 4.52,
      "area_below_0_8mm_pct": 0.0,
      "area_below_1_2mm_pct": 0.0,
      "nozzle_safe_mm": 0.8,
-     "recommended_mm": 1.2
+     "recommended_mm": 1.6,
+     "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
      "area_pct": 0.0,
      "limit_deg": 45,
-     "suggested_up_axis": null
+     "layers_starting_in_air": 0
     },
     "bed": {
      "status": "ok",
@@ -162,8 +140,7 @@
       20.0,
       50.0
      ],
-     "fits_as_placed": true,
-     "fits_with_up_axis": "+X"
+     "fits_as_placed": true
     }
    },
    "totals": {
@@ -178,42 +155,21 @@
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
-   "parts": [
-    {
-     "name": "pod-wheelset.stl",
-     "triangles": 1240,
-     "bbox_mm": [
-      20.0,
-      20.0,
-      50.0
-     ],
-     "volume_mm3": 7389.0,
-     "area_mm2": 2890.1,
-     "shells": 1,
-     "open_edges": 0,
-     "nonmanifold_edges": 0,
-     "inverted_normals": false,
-     "overhang_pct": 0.0,
-     "wall_min_mm": 1.8,
-     "wall_p5_mm": 5.071,
-     "cmf": null
-    }
-   ],
    "warnings": [],
    "verdict": "pass"
   },
   "pod-baseplate": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
-   "generatedAt": "2026-12-19T01:07:33+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
+   "generatedAt": "2026-12-20T05:01:25+00:00",
    "provenance": "asset-inspection",
-   "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "pod-baseplate.stl",
      "format": "STL",
-     "bytes": 40084,
-     "sha256": "abee0f10fd8e9c484d17bce8f05025b4743d9326afdf0fe326a0733ed7b0a06e",
+     "bytes": 40484,
+     "sha256": "c9d24e4c245e483ab2d60e272c60cf08503e33a5ec884fcfda12c5865a3676c3",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -222,31 +178,31 @@
     }
    ],
    "units": "mm",
-   "orientation": "Z-up, as placed in the file (after up-axis conversion)",
+   "orientation": "Z-up, as placed in the file",
    "scope": "whole model",
    "gates": {
     "watertight": {
      "status": "ok",
      "open_edges": 0,
      "nonmanifold_edges": 0,
-     "inconsistent_edges": 0,
-     "failing_parts": [],
-     "rule": "every edge shared by exactly 2 triangles"
+     "shells": 1,
+     "rule": "every edge shared by exactly 2 triangles, one shell"
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.903,
+     "min_mm": 2.4,
      "p5_mm": 2.4,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.15,
      "nozzle_safe_mm": 0.8,
-     "recommended_mm": 1.2
+     "recommended_mm": 1.6,
+     "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
      "area_pct": 0.0,
      "limit_deg": 45,
-     "suggested_up_axis": null
+     "layers_starting_in_air": 0
     },
     "bed": {
      "status": "ok",
@@ -256,47 +212,25 @@
       250
      ],
      "dims_mm": [
-      89.0,
-      40.0,
+      83.8,
+      36.5,
       6.9
      ],
-     "fits_as_placed": true,
-     "fits_with_up_axis": "+X"
+     "fits_as_placed": true
     }
    },
    "totals": {
     "bbox_mm": [
-     89.0,
-     40.0,
+     83.8,
+     36.5,
      6.9
     ],
-    "volume_mm3": 5536.3,
-    "surface_mm2": 5217.7,
-    "mass_g": 7.0,
+    "volume_mm3": 5073.2,
+    "surface_mm2": 4789.6,
+    "mass_g": 6.4,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
-   "parts": [
-    {
-     "name": "pod-baseplate.stl",
-     "triangles": 800,
-     "bbox_mm": [
-      89.0,
-      40.0,
-      6.9
-     ],
-     "volume_mm3": 5536.3,
-     "area_mm2": 5217.7,
-     "shells": 1,
-     "open_edges": 0,
-     "nonmanifold_edges": 0,
-     "inverted_normals": false,
-     "overhang_pct": 0.0,
-     "wall_min_mm": 1.903,
-     "wall_p5_mm": 2.4,
-     "cmf": null
-    }
-   ],
    "warnings": [],
    "verdict": "pass"
   }

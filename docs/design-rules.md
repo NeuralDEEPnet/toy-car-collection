@@ -46,5 +46,6 @@ The numbers here are starting targets for a 0.4 mm nozzle. They are design guida
 - **Low-poly.** Flat facets and clear planes, with as few faces as still read as the car.
 - **Two style lines.** Retro cars borrow rounded, friendly silhouettes from classic eras. Cyber cars use wedges, hard creases, and light bars.
 - **Shared stance.** The same scale, the same wheel family, and the same ride height logic, so any two cars look right side by side.
+- **Tucked underside.** The lower body leans in below a sill line, along the rockers and under the nose and tail, the way a real car's does. Keep every one of those faces steeper than 45° so the body still prints without supports.
 - **Original designs.** Cars are inspired by eras and genres, not copies of real production models, logos, or badges.
 - **Colour.** Each car lists suggested filament colours in its `car.json`, drawn from one collection palette.

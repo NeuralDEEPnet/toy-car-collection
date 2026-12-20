@@ -5,7 +5,7 @@ Tall angular rover on 26 mm hex-dish wheels with a roof pod and quad lamps. A cy
 | | |
 | --- | --- |
 | Style | cyber |
-| Size | 96 × 52 × 51.7 mm |
+| Size | 98.2 × 52 × 48.2 mm |
 | Wheels | 26 mm hex-dish, captive one-piece wheelsets from [`shared/`](../../shared/) |
 | Parts | 4 printed pieces (body, baseplate, two wheelsets), plus one M3 × 8 screw. Nothing prints in place |
 | Status | print-checked |
@@ -23,17 +23,18 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 ## Print check
 
-Verdict **pass** on 2026-12-18, every part. Evidence is in [`print-check/`](print-check/).
+Verdict **pass** on 2026-12-20, every part. Evidence is in [`print-check/`](print-check/).
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 97.5 × 51.4 × 39.8 | 1.00 mm | 1.60% | pass |
+| body | 1 | 98.2 × 51.4 × 39.8 | 2.60 mm | 1.64% | pass |
 | wheelset | 2 | 26.0 × 26.0 × 52.0 | 2.34 mm | 0.00% | pass |
-| baseplate | 1 | 92.5 × 42.0 × 6.9 | 1.90 mm | 0.00% | pass |
+| baseplate | 1 | 87.2 × 37.7 × 6.9 | 2.35 mm | 0.00% | pass |
 
 CAD assembly: 0.35 mm minimum gap between wheelset and body, 0.0 mm³ interference. This clearance is **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 
 ## Notes
 
-- Shape lives in [`src/hexa.py`](src/hexa.py); every fit value comes from `shared/garage.py`.
+- The body shell (lower body, cabin and bumpers) is modelled in 3DJ CAD: [`src/hexa-shell.3dj.js`](src/hexa-shell.3dj.js), with the solids it exports in `src/shell/` and an editable B-Rep copy in [`exports/hexa-shell.step`](exports/hexa-shell.step). [`src/hexa.py`](src/hexa.py) adds the wheel arches, axle channels and details; every fit value comes from `shared/garage.py`.
+- Below a sill line 4.6 mm above the underside the body leans in: 3 mm along the rockers and 3.4 mm under the nose and tail, bumpers included. Every one of those faces is steeper than 50° from the bed, so the body still prints without supports.
 - Loose wheelsets and baseplates are small parts. An adult assembles the car and checks the baseplate is fixed.

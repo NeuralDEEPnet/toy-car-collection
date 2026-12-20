@@ -11,6 +11,7 @@ Everything the cars have in common lives here, defined once. A car never carries
 | Axle module | The captive one-piece wheelset and its bearing channel, so a wheel cannot be pulled off by hand |
 | [`test-prints/`](test-prints/) | `bearing-coupon.stl`: one block with three bearing channels at 0.25, 0.35 and 0.45 mm, marked with one, two or three notches. Print it with any wheelset before a batch |
 | [`addons/`](addons/) | Push-on roof parts and the one flush roof socket they share |
+| [`shell-kit.3dj.js`](shell-kit.3dj.js) | The 3DJ CAD kit for body shells: three-view bodies, the lower-body undercut, and bumpers |
 
 ## The system: captive one-piece wheelsets
 
@@ -39,7 +40,9 @@ Wheel flavours: `spoke` (retro five-spoke) and `hex` (cyber hex dish) are V-groo
 
 Engraved details use `pocket()`, which leans every recess wall about 51° so windows, lights and stripes add no overhang and no thin lip.
 
-Retro cars and the rover carry bumpers (`c.bumper`), 1.7 mm proud and grounded on the bed so they need no support; the showcase colours them like the hubs.
+Body shells from 3DJ CAD: Comet, Pebble, Mesa, Dart, Vektor, Hexa and Pod keep their lower body, cabin and bumpers in a [3DJ](https://www.3dj.app) script, `cars/<name>/src/<name>-shell.3dj.js`, built with the shared kit in [`shell-kit.3dj.js`](shell-kit.3dj.js). The kit crosses the car's three flat views into one B-Rep solid, then gives it an automotive underside: below one sill line that runs right round the car, the rockers tuck in, the nose and tail valances rake back, and the corners are mitred between the two. Every lean is steeper than 50° from the bed, so the body still prints flat with no supports. `python3 scripts/shell_3dj.py <name>` prints the script to build in 3DJ; the per-part solids it exports are kept in `cars/<name>/src/shell/`, with a STEP copy in `exports/`. `shell()` in `garage.py` loads those solids, and the build cuts the wheel and axle system into them, so a shell holds styling only and no fit values.
+
+Bumpers come from the same kit: a bar 1.7 mm proud that wraps 4.5 mm round each corner, with a 0.8 mm chamfer on its top edge and the same undercut as the body beneath it. A car passes them to the build as `c.trim`; they are part of the body print, grounded on the bed, and the showcase colours them like the hubs. Arch flares stop on top of a bumper, and they stay rooted in the body all the way down a tucked rocker, so no slot or knife edge is left on the first layers.
 
 Lofted bodies: `loft()`, `station()` and `deck_station()` build a low-poly body from cross-sections along the car (45° rocker tuck, body-side crease, tumblehome, shoulder chamfer, glasshouse). An end with a raised valance automatically gets a 45° chamfer underneath. `drop_slivers()` removes zero-volume boolean debris. These are shape helpers only; they hold no fit values.
 

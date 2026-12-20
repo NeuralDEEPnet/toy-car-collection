@@ -8,7 +8,7 @@ One folder per car. Each folder holds everything needed to understand, rebuild, 
 cars/<car-name>/
 ├── car.json        name, style, status, dimensions, print settings, print check result
 ├── README.md       short description and anything a printer should know
-├── src/            parametric source (OpenSCAD .scad or a 3DJ CAD script)
+├── src/            parametric source (Python on shared/garage.py, a 3DJ CAD body shell, or OpenSCAD)
 ├── exports/        STL and 3MF, plus STEP or GLB when available
 ├── renders/        still renders and turntable clips
 └── print-check/    evidence from the print check

@@ -6,7 +6,7 @@
 
 Measures the print-orientation STLs in build/stl/: closed mesh, area-weighted wall thickness (ray sampled),
 overhang area past 45 deg, bed fit, and a slice-by-slice check that no layer starts in mid-air.
-Needs trimesh, numpy, shapely, rtree.
+Needs trimesh, numpy, scipy, shapely, rtree.
 """
 import datetime, hashlib, json, os, sys
 import numpy as np, trimesh

@@ -5,7 +5,7 @@ Raked stance on staggered wheels, canopy cabin, light blades and twin fins. A cy
 | | |
 | --- | --- |
 | Style | cyber |
-| Size | 100 × 50 × 39.7 mm |
+| Size | 100 × 50 × 36.2 mm |
 | Wheels | 18 mm / 22 mm hex-dish, captive one-piece wheelsets from [`shared/`](../../shared/) |
 | Parts | 4 printed pieces (body, baseplate, two wheelsets), plus one M3 × 8 screw. Nothing prints in place |
 | Status | print-checked |
@@ -23,18 +23,19 @@ Assembly: drop both wheelsets into the body's channels, glue the four pegs, pres
 
 ## Print check
 
-Verdict **pass** on 2026-12-18, every part. Evidence is in [`print-check/`](print-check/).
+Verdict **pass** on 2026-12-20, every part. Evidence is in [`print-check/`](print-check/).
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 100.0 × 48.4 × 30.8 | 1.00 mm | 1.70% | pass |
+| body | 1 | 100.0 × 48.4 × 30.8 | 2.60 mm | 1.74% | pass |
 | wheelset-r11 | 1 | 22.0 × 22.0 × 50.0 | 1.98 mm | 0.00% | pass |
 | wheelset-r9 | 1 | 18.0 × 18.0 × 50.0 | 1.62 mm | 0.00% | pass |
-| baseplate | 1 | 95.0 × 40.0 × 6.9 | 1.90 mm | 0.00% | pass |
+| baseplate | 1 | 90.2 × 36.6 × 6.9 | 2.40 mm | 0.00% | pass |
 
 CAD assembly: 0.35 mm minimum gap between wheelset and body, 0.0 mm³ interference. This clearance is **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 
 ## Notes
 
-- Shape lives in [`src/vektor.py`](src/vektor.py); every fit value comes from `shared/garage.py`.
+- The body shell (lower body, cabin) is modelled in 3DJ CAD: [`src/vektor-shell.3dj.js`](src/vektor-shell.3dj.js), with the solids it exports in `src/shell/` and an editable B-Rep copy in [`exports/vektor-shell.step`](exports/vektor-shell.step). [`src/vektor.py`](src/vektor.py) adds the wheel arches, axle channels and details; every fit value comes from `shared/garage.py`.
+- Below a sill line 3.4 mm above the underside the body leans in: 2.6 mm along the rockers and 2.8 mm under the nose and tail. Every one of those faces is steeper than 50° from the bed, so the body still prints without supports.
 - Loose wheelsets and baseplates are small parts. An adult assembles the car and checks the baseplate is fixed.

@@ -5,7 +5,7 @@
   "status": "print-checked",
   "summary": "Tall angular rover on 26 mm hex-dish wheels with a roof pod and quad lamps.",
   "dimensions_mm": {
-    "length": 97.5,
+    "length": 98.2,
     "width": 52.0,
     "height": 48.2
   },
@@ -63,7 +63,7 @@
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -107,5 +107,15 @@
     "x_mm": -11,
     "roof_z_mm": 48.2,
     "note": "Flush roof socket for shared/addons. Fit is untested."
+  },
+  "body_shell": {
+    "source": "src/hexa-shell.3dj.js",
+    "step": "exports/hexa-shell.step",
+    "undercut_mm": {
+      "sill_height": 4.6,
+      "rocker_tuck": 3,
+      "nose_and_tail": 3.4
+    },
+    "note": "Lower body, cabin and bumpers modelled in 3DJ CAD (B-Rep). src/hexa.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py."
   }
 }

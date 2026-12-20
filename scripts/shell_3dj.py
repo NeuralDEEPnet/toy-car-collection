@@ -23,17 +23,23 @@ def script(car):
 
 def unpack(car, zpath):
     dst = os.path.join(ROOT, 'cars', car, 'src', 'shell')
-    os.makedirs(dst, exist_ok=True)
-    for f in os.listdir(dst):
-        if f.endswith('.stl'):
-            os.remove(os.path.join(dst, f))
-    with zipfile.ZipFile(zpath) as z:
+    parts = {}
+    with zipfile.ZipFile(zpath) as z:                 # read the whole export first: a wrong path or a bad archive must not cost the shell we have
         for n in z.namelist():
             if n.lower().endswith('.stl'):
                 part = re.sub(r'[^a-z0-9]+', '-', os.path.splitext(os.path.basename(n))[0].lower()).strip('-')
                 part = re.sub(r'^\d+-', '', part)                 # 3DJ numbers the parts: 01-base.stl
-                open(os.path.join(dst, part + '.stl'), 'wb').write(z.read(n))
-                print('  ', part + '.stl')
+                parts[part] = z.read(n)
+    if 'base' not in parts:
+        sys.exit(f'{zpath}: no base.stl in this export, so {dst} was left as it is')
+    os.makedirs(dst, exist_ok=True)
+    for f in os.listdir(dst):
+        if f.endswith('.stl') and f[:-4] not in parts:
+            os.remove(os.path.join(dst, f))
+    for part in sorted(parts):
+        with open(os.path.join(dst, part + '.stl'), 'wb') as fh:
+            fh.write(parts[part])
+        print('  ', part + '.stl')
 
 
 def compact(js):

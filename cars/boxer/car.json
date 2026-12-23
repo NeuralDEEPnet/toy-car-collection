@@ -11,7 +11,7 @@
   },
   "wheels": {
     "wheel": "20 mm and 22 mm petal (any face from shared/garage.py WHEEL_STYLES fits)",
-    "axle": "captive one-piece wheelset, 6 mm axle (shared/garage.py)"
+    "axle": "one-piece wheelset on a 9 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
     {
@@ -46,18 +46,7 @@
       "file_3mf": "exports/boxer-wheelset-r11.3mf",
       "print_in_place": false,
       "quantity": 1
-    },
-    {
-      "name": "baseplate",
-      "file": "exports/boxer-baseplate.stl",
-      "file_3mf": "exports/boxer-baseplate.3mf",
-      "print_in_place": false,
-      "quantity": 1
     }
-  ],
-  "hardware": [
-    "1 x M3 x 8 self-tapping screw",
-    "glue for the four baseplate pegs"
   ],
   "print_settings": {
     "material": "PETG or PLA",
@@ -65,18 +54,31 @@
     "layer_height_mm": 0.2,
     "walls": 3,
     "infill_percent": 15,
+    "infill_pattern": "lightning",
     "supports": false,
-    "notes": "Body flat on its underside. Wheelsets stand on one wheel with 4 walls and 40% infill; add a brim on bed-slingers. Baseplate flat side down. Solid bodies print faster than hollowed ones on these shapes (sliced: 1 h 50 min solid vs 2 h 35 min hollow for the Boxer body)."
+    "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, so the axle is nearly solid. Add a brim on bed-slingers.",
+    "sliced": {
+      "slicer": "PrusaSlicer 2.7.2",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper 0.4 nozzle",
+      "filament_profile": "Prusament PLA @MINIIS",
+      "body_min": 99,
+      "body_g": 29.6,
+      "wheelsets_min": 67,
+      "wheelsets_g": 15.6,
+      "car_min": 167,
+      "car_g": 45.2,
+      "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
+    }
   },
   "print_check": {
     "verdict": "review",
-    "date": "2026-12-19",
+    "date": "2026-12-23",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
     "printed": false,
     "wheels_spin": null,
-    "notes": "Not printed yet. The 0.35 mm axle clearance is an untested CAD value."
+    "notes": "Not printed yet in the three-part design. The 9 mm axle, its 0.35 mm bearing clearance and the 0.5 mm snap are untested CAD values."
   },
   "colours": [
     {
@@ -102,10 +104,6 @@
     {
       "part": "tire",
       "hex": "#1f1f21"
-    },
-    {
-      "part": "plate",
-      "hex": "#2a2a2d"
     }
   ],
   "kind": "Rear-engined coupe",

@@ -1,23 +1,69 @@
 {
  "spec": "3DJ Design Evidence Pack v1",
- "note": "One evidence pack per part, inspected in print orientation. Assembly clearance was measured on the CAD assembly by scripts/build.py.",
+ "note": "One evidence pack per part, inspected in print orientation. Assembly clearance was measured on the CAD assembly by scripts/build.py. The snap figures are beam-theory calculations from shared/garage.py, not measurements.",
  "assembly": {
-  "min_gap_wheelset_to_body_mm": 0.35,
-  "interference_mm3": 0.0
+  "min_gap_wheelset_to_body_mm": 0.322,
+  "interference_mm3": 0.0,
+  "snap": [
+   {
+    "x": 27,
+    "clip_length_mm": 12.4,
+    "throat_mm": 8.0,
+    "axle_mm": 9.0,
+    "roof_over_clip_mm": 15.7,
+    "pla": {
+     "stiffness_n_per_mm": 91.5,
+     "peak_stress_mpa": 49.3,
+     "peak_strain_pct": 1.59,
+     "across_layers_mpa": 10.3,
+     "pull_out_n": 40.2
+    },
+    "petg": {
+     "stiffness_n_per_mm": 50.2,
+     "peak_stress_mpa": 27.0,
+     "peak_strain_pct": 1.59,
+     "across_layers_mpa": 5.7,
+     "pull_out_n": 22.1
+    },
+    "loose_wheelset_fits_small_parts_cylinder": false
+   },
+   {
+    "x": -27,
+    "clip_length_mm": 12.4,
+    "throat_mm": 8.0,
+    "axle_mm": 9.0,
+    "roof_over_clip_mm": 15.7,
+    "pla": {
+     "stiffness_n_per_mm": 91.5,
+     "peak_stress_mpa": 49.3,
+     "peak_strain_pct": 1.59,
+     "across_layers_mpa": 10.3,
+     "pull_out_n": 40.2
+    },
+    "petg": {
+     "stiffness_n_per_mm": 50.2,
+     "peak_stress_mpa": 27.0,
+     "peak_strain_pct": 1.59,
+     "across_layers_mpa": 5.7,
+     "pull_out_n": 22.1
+    },
+    "loose_wheelset_fits_small_parts_cylinder": false
+   }
+  ]
  },
  "parts": {
   "pebble-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T12:22:21+00:00",
+   "generatedAt": "2026-12-23T11:25:25+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "pebble-body.stl",
      "format": "STL",
-     "bytes": 217384,
-     "sha256": "c7a462ea29a5d72ea2fc2ba760b5966cdad887b5df5aec2d32a28047fc772575",
+     "bytes": 236184,
+     "sha256": "e1708a977becb8029e61e02260e2f371787c13c444544159cee68aa01415ce73",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -38,17 +84,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 2.6,
-     "p5_mm": 7.21,
-     "area_below_0_8mm_pct": 0.02,
-     "area_below_1_2mm_pct": 0.08,
+     "min_mm": 1.6,
+     "p5_mm": 2.6,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.12,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.54,
+     "area_pct": 2.06,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -73,9 +119,9 @@
      47.4,
      42.1
     ],
-    "volume_mm3": 140262.7,
-    "surface_mm2": 20004.8,
-    "mass_g": 178.1,
+    "volume_mm3": 137323.4,
+    "surface_mm2": 23274.8,
+    "mass_g": 174.4,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -85,15 +131,15 @@
   "pebble-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T12:22:22+00:00",
+   "generatedAt": "2026-12-23T11:25:26+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "pebble-wheelset.stl",
      "format": "STL",
-     "bytes": 72284,
-     "sha256": "b47599ebe47469edb53f8036f65948f45752568ba14983ca5850c6dc9da332f5",
+     "bytes": 85084,
+     "sha256": "f7e77c89d9cfebe26e087ab14a820ec16b5e8690939124776dca9415499135d2",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -115,7 +161,7 @@
     "wall": {
      "status": "ok",
      "min_mm": 2.4,
-     "p5_mm": 4.08,
+     "p5_mm": 4.05,
      "area_below_0_8mm_pct": 0.0,
      "area_below_1_2mm_pct": 0.0,
      "nozzle_safe_mm": 0.8,
@@ -149,85 +195,9 @@
      20.0,
      48.0
     ],
-    "volume_mm3": 7303.0,
-    "surface_mm2": 2843.1,
-    "mass_g": 9.3,
-    "mass_material": "PETG",
-    "density_g_cm3": 1.27
-   },
-   "warnings": [],
-   "verdict": "pass"
-  },
-  "pebble-baseplate": {
-   "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T12:22:23+00:00",
-   "provenance": "asset-inspection",
-   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
-   "files": [
-    {
-     "name": "pebble-baseplate.stl",
-     "format": "STL",
-     "bytes": 40084,
-     "sha256": "fc964b1d9baab2915734f2365bc8174a74a186ce77f992c5976d3ce5f925f7d6",
-     "source": "file",
-     "read_as": {
-      "units": "mm",
-      "up": "z"
-     }
-    }
-   ],
-   "units": "mm",
-   "orientation": "Z-up, as placed in the file",
-   "scope": "whole model",
-   "gates": {
-    "watertight": {
-     "status": "ok",
-     "open_edges": 0,
-     "nonmanifold_edges": 0,
-     "shells": 1,
-     "rule": "every edge shared by exactly 2 triangles, one shell"
-    },
-    "wall": {
-     "status": "ok",
-     "min_mm": 2.4,
-     "p5_mm": 2.4,
-     "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.07,
-     "nozzle_safe_mm": 0.8,
-     "recommended_mm": 1.6,
-     "note": "area-weighted ray samples; min_mm is the 1st percentile"
-    },
-    "overhang": {
-     "status": "ok",
-     "area_pct": 0.0,
-     "limit_deg": 45,
-     "layers_starting_in_air": 0
-    },
-    "bed": {
-     "status": "ok",
-     "envelope_mm": [
-      220,
-      220,
-      250
-     ],
-     "dims_mm": [
-      84.6,
-      37.2,
-      6.9
-     ],
-     "fits_as_placed": true
-    }
-   },
-   "totals": {
-    "bbox_mm": [
-     84.6,
-     37.2,
-     6.9
-    ],
-    "volume_mm3": 4767.3,
-    "surface_mm2": 4556.0,
-    "mass_g": 6.1,
+    "volume_mm3": 7945.2,
+    "surface_mm2": 2979.4,
+    "mass_g": 10.1,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

@@ -14,9 +14,11 @@ The numbers here are starting targets for a 0.4 mm nozzle. They are design guida
 
 ### No small detachable parts
 
-- A part is a choking hazard for children under three if it fits inside the small parts test cylinder, which is 31.7 mm across and up to 57.1 mm deep. A toy car wheel always fits, so **wheels must be captive**.
-- Print-in-place axles are preferred, because the wheel is trapped by the body itself.
-- Snap-in axles are allowed only when the snap cannot be undone by hand and survives a firm pull on the wheel.
+- A part is a choking hazard for children under three if it fits inside the small parts test cylinder, which is 31.7 mm across and up to 57.1 mm deep. A toy car wheel always fits, so **a wheel never comes off on its own**: it is one piece with its axle and with the wheel on the other end.
+- Wheelsets snap into the body from below, with the snap-in bearing from [`../shared/`](../shared/). A snap is a spring, and a spring can be undone, so three things have to hold:
+  - a loose wheelset does not fit the small parts cylinder in any position (`scripts/build.py` checks this for every car and writes it into the evidence),
+  - the axle is thick enough that a wheel does not break off it: 9 mm, with a filleted joint,
+  - the snap survives a firm pull on one wheel in the physical check. If a child can pull it out, tighten `SNAP` in `shared/` or glue the clip shut as described there.
 - No glued-on details, no loose accessories, no removable drivers or cargo.
 - The finished car must not fit inside that cylinder either, in any orientation. The simple way to guarantee it is a car at least 66 mm long, which is longer than the cylinder's longest diagonal.
 
@@ -24,7 +26,7 @@ The numbers here are starting targets for a 0.4 mm nozzle. They are design guida
 
 - Body walls are at least 1.6 mm thick, and at least 2 mm around axles and wheel arches.
 - Fill windows in as solid facets instead of leaving thin pillars. If a pillar is part of the look, make it at least 3 mm thick.
-- Prefer solid or well-filled bodies over thin shells. The car should survive a drop from table height onto a hard floor.
+- Model bodies solid and let the slicer hollow them with lightning infill under a 3-wall skin ([`print-settings.md`](print-settings.md)). Do not model thin shells: an inner wall costs more filament than it saves and leaves edges to crack. The car should survive a drop from table height onto a hard floor.
 
 ## Wheels and axles
 
@@ -37,7 +39,7 @@ The numbers here are starting targets for a 0.4 mm nozzle. They are design guida
 ## Printability
 
 - Every car prints without supports, flat side down.
-- Keep overhangs at 45° or steeper from horizontal, and keep bridges short.
+- Keep overhangs steeper than 45° from horizontal. A face at exactly 45° reads as an overhang in the print check, so aim for 47° or more. Keep bridges under 10 mm and anchored on both sides.
 - No feature thinner than two nozzle widths.
 - The car fits a 180 × 180 mm bed with room to spare.
 

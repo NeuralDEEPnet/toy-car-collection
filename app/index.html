@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pocket Garage</title>
-<meta name="claude:search" content="Pocket Garage is an interactive showcase of eleven 3D-printable low-poly toy cars, retro and cyber, including retro icons such as a rear-engined coupe, a wedge supercar, a nineties grand tourer and an eighties hatch coupe, built like die-cast toys with captive free-spinning wheels. Pick a car, orbit it in a 3D viewer, recolour the paint, roof, trim, glass and wheels, pick one of six wheel faces, push on roof add-ons such as a cargo box or surfboard, explode the parts, roll the wheels and change print scale. It lists sizes, print-check results, print settings, assembly steps and STL downloads. A toy car configurator and print catalogue on a quiet warm-paper page.">
+<meta name="claude:search" content="Pocket Garage is an interactive showcase of eleven 3D-printable low-poly toy cars, retro and cyber, including retro icons such as a rear-engined coupe, a wedge supercar, a nineties grand tourer and an eighties hatch coupe, each made of three prints: a body and two one-piece wheelsets that snap in from below and spin freely. Pick a car, orbit it in a 3D viewer, recolour the paint, roof, trim, glass and wheels, pick one of six wheel faces, push on roof add-ons such as a cargo box or surfboard, explode the parts, roll the wheels and change print scale. It lists sizes, print-check results, print settings, assembly steps and STL downloads. A toy car configurator and print catalogue on a quiet warm-paper page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
 <style>
 :root{color-scheme:light;--y:#eeeae1;--ink:#1d2024;--paper:#faf8f3;--red:#8e2f2c;--mute:#6a665c}
@@ -79,7 +79,7 @@ li{margin-bottom:8px;max-width:64ch}
 <body>
 <header class="band" style="padding-bottom:0"><div class="in">
   <h1>Pocket Garage</h1>
-  <p>Eleven printable toy cars built like die-cast: a body, a baseplate, and two one-piece wheelsets that spin freely and cannot come off. Pick one, paint it, choose its wheels, add a roof part, pull it apart.</p>
+  <p>Eleven printable toy cars, three prints each: a body and two one-piece wheelsets that snap in from below and spin freely. No baseplate, no screw, no glue. Pick one, paint it, choose its wheels, add a roof part, pull it apart.</p>
 </div></header>
 
 <section class="band" style="padding-top:0"><div class="in">
@@ -128,29 +128,29 @@ li{margin-bottom:8px;max-width:64ch}
 
 <section class="band paper"><div class="in two">
   <div>
-    <h2>Wheels that spin: the axle rides on two lines, with air all round</h2>
-    <p>Each wheelset is one print: a 6 mm axle with a wheel fused on each end, like the steel axle in a die-cast car. It sits in a channel with a pointed roof, so the axle rides on two lines of contact with 0.35 mm of air all round. The baseplate closes the channel from below.</p>
+    <h2>Wheels that snap in and spin: a spring clip in the body holds each axle</h2>
+    <p>Each wheelset is one print: a 9 mm axle with a wheel fused on each end. The axle is half as thick again as before, which makes it 3.4 times as strong where the old ones broke. Push it into the underside of the body and it clicks past a spring clip that is printed as part of the body. Beside each wheel the axle rides on a flat-roofed saddle, with 0.35 mm of air all round.</p>
     <p>The wheel backs are cones steeper than 45°, so the wheelset prints standing on one wheel with no supports and nothing to clean out of the bearing.</p>
-    <p class="note">Clearances were measured on the CAD assembly for every car: 0.35 mm minimum gap between wheelset and body, zero interference.</p>
+    <p class="note">Clearances were measured on the CAD assembly for every car: 0.32 mm minimum gap between wheelset and body, zero interference. The snap is a calculated design and has not been test-printed yet: print the snap coupon from the repository first.</p>
   </div>
-  <svg viewBox="0 0 520 280" role="img" aria-label="Cross-section of the axle bearing: body with a pointed-roof channel, axle inside with a small gap, baseplate rib below.">
-    <rect x="20" y="20" width="480" height="170" fill="#8e2f2c"/>
-    <path d="M190 190V120l40-46h60l40 46v70z" fill="#faf8f3"/>
-    <circle cx="260" cy="128" r="50" fill="#1d2024"/>
-    <circle cx="260" cy="128" r="50" fill="none" stroke="#faf8f3" stroke-width="1" stroke-dasharray="3 5" transform="scale(.7)" transform-origin="260 128"/>
-    <rect x="20" y="194" width="480" height="40" fill="#1d2024"/>
-    <rect x="216" y="182" width="88" height="14" fill="#1d2024"/>
+  <svg viewBox="0 0 520 362" role="img" aria-label="Cross-section of the snap-in bearing: the axle sits in a spring clip that is part of the body. The clip hangs from a rib inside a pocket of air, and its throat is narrower than the axle.">
+    <rect x="20" y="6" width="480" height="299.8" fill="#8e2f2c"/>
+    <path d="M132.0 225.4L132.0 305.8L132.4 305.8L133.7 305.8L135.8 305.8L138.4 305.8L141.6 305.8L144.9 305.8L375.1 305.8L378.4 305.8L381.6 305.8L384.2 305.8L386.3 305.8L387.6 305.8L388.0 305.8L388.0 225.4L388.0 224.7L387.6 217.1L387.5 215.8L386.3 208.3L386.0 207.0L384.1 199.7L383.6 198.4L380.9 191.3L380.4 190.1L376.9 183.3L376.3 182.1L372.1 175.8L371.3 174.7L368.0 170.5L368.1 170.5L260.0 41.7L151.9 170.5L152.0 170.5L148.7 174.7L147.9 175.8L143.7 182.1L143.1 183.3L139.6 190.1L139.1 191.3L136.4 198.4L135.9 199.7L134.0 207.0L133.7 208.3L132.5 215.8L132.4 217.1L132.0 224.7z" fill="#faf8f3"/>
+    <path d="M375.1 305.8L375.1 225.4L374.7 217.8L373.5 210.3L371.5 203.0L368.8 196.0L365.4 189.2L361.2 182.9L356.5 177.0L351.1 171.6L345.2 166.9L338.9 162.7L332.1 159.3L325.1 156.6L317.8 154.6L310.3 153.4L302.7 153.1L217.3 153.1L209.7 153.4L202.2 154.6L194.9 156.6L187.9 159.3L181.1 162.7L174.8 166.9L168.9 171.6L163.5 177.0L158.8 182.9L154.6 189.2L151.2 196.0L148.5 203.0L146.5 210.3L145.3 217.8L144.9 225.4L144.9 305.8z" fill="#8e2f2c"/>
+    <path d="M249.6 155.7L270.4 155.7L270.4 35.2L249.6 35.2z" fill="#8e2f2c"/>
+    <path d="M302.7 179.1L319.2 224.4L320.0 226.4L321.2 230.6L322.1 234.7L322.7 239.0L323.0 243.2L323.1 247.5L322.8 251.8L322.3 256.0L321.5 260.2L320.3 264.4L319.0 268.4L317.3 272.4L315.4 276.2L313.2 279.9L312.0 281.7L312.0 295.4L319.3 305.8L319.3 305.8L200.7 305.8L200.7 305.8L208.0 295.4L208.0 281.7L206.8 279.9L204.6 276.2L202.7 272.4L201.0 268.4L199.7 264.4L198.5 260.2L197.7 256.0L197.2 251.8L196.9 247.5L197.0 243.2L197.3 239.0L197.9 234.7L198.8 230.6L200.0 226.4L200.8 224.4L217.3 179.1z" fill="#faf8f3"/>
+    <circle cx="260" cy="246" r="58.5" fill="#1d2024"/>
     <g font-family="Archivo,sans-serif" font-size="15" font-weight="700" fill="#1d2024">
-      <text x="34" y="46" fill="#faf8f3">Body</text>
-      <text x="34" y="220" fill="#faf8f3">Baseplate with retainer rib</text>
-      <text x="260" y="134" fill="#eeeae1" text-anchor="middle">6 mm axle</text>
-      <text x="34" y="84" fill="#faf8f3">Pointed roof:</text>
-      <text x="34" y="103" fill="#faf8f3" font-weight="400">two contact lines</text>
-      <text x="356" y="62" fill="#faf8f3">0.35 mm gap</text>
-      <text x="356" y="81" fill="#faf8f3" font-weight="400">all round the axle</text>
-      <text x="34" y="266" font-weight="400">Also 1.1 mm round the tyre and 1.2 mm beside each wheel.</text>
+      <text x="32" y="30" fill="#faf8f3">Body</text>
+      <text x="260" y="251" fill="#eeeae1" text-anchor="middle">9 mm axle</text>
+      <text x="32" y="118" fill="#faf8f3">Spring clip,</text>
+      <text x="32" y="137" fill="#faf8f3" font-weight="400">part of the body</text>
+      <text x="400" y="218" fill="#faf8f3">Air, so the</text>
+      <text x="400" y="237" fill="#faf8f3" font-weight="400">clip can open</text>
+      <text x="32" y="330">The throat is 8 mm wide: the axle clicks past it.</text>
+      <text x="32" y="350" font-weight="400">The flat top of the clip is its spring. 0.35 mm of air round the axle.</text>
     </g>
-    <path d="M176 88l50-8M352 70l-30 44" stroke="#faf8f3" stroke-width="2" fill="none"/>
+    <path d="M96 146L176 178M396 222L380 212" stroke="#faf8f3" stroke-width="2" fill="none"/>
   </svg>
 </div></section>
 
@@ -158,16 +158,15 @@ li{margin-bottom:8px;max-width:64ch}
   <h2 id="partsh">Parts and print check</h2>
   <div class="scroll"><table class="stack" id="parts"><thead><tr><th>Part</th><th>Print</th><th>Size as printed, mm</th><th>Thinnest wall</th><th>Overhang area</th><th>Check</th><th>File</th></tr></thead><tbody></tbody></table></div>
   <div id="dlmsg" role="status"></div>
-  <p class="note">Checked with the 3DJ Design Evidence Pack v1 gates: watertight mesh, walls of 1.2 mm or more, under 2% of area steeper than 45°, fits a 220 × 220 × 250 mm bed. This is a geometry inspection, not a toy-safety certification. Slice and print one before a batch.</p>
+  <p class="note">Checked with the repository's print check: watertight mesh, almost no surface under 0.8 mm thick, under 5% of area steeper than 45° with no layer starting in mid-air, fits a 220 × 220 × 250 mm bed. This is a geometry inspection, not a toy-safety certification. Slice and print one before a batch.</p>
 </div></section>
 
 <section class="band ink"><div class="in two">
   <div>
     <h2>Print it</h2>
     <ol>
-      <li><b>Body:</b> flat on its underside, 0.2 mm layers, 3 walls, 15 to 20% infill. No supports.</li>
-      <li><b>Wheelsets:</b> standing on one wheel, 4 walls and 40% infill so the axle is nearly solid. PETG rolls quieter and wears longer than PLA.</li>
-      <li><b>Baseplate:</b> flat side down, pegs up.</li>
+      <li><b>Body:</b> flat on its underside, 0.2 mm layers, 3 walls, 15% lightning infill, which leaves it hollow inside. No supports.</li>
+      <li><b>Wheelsets:</b> standing on one wheel, 4 walls and 40% infill so the 9 mm axle is nearly solid. PETG bends before it breaks, rolls quieter and wears longer than PLA.</li>
       <li><b>Add-ons:</b> flat top down, peg up. No supports.</li>
       <li>Windows, lights and stripes are 0.7 mm recesses with sloped edges: fill them with paint, or swap filament for the last layers.</li>
     </ol>
@@ -175,13 +174,13 @@ li{margin-bottom:8px;max-width:64ch}
   <div>
     <h2>Build it</h2>
     <ol>
-      <li>Turn the body over and drop both wheelsets into their channels.</li>
-      <li>Put a drop of glue on the four pegs and press the baseplate home.</li>
-      <li>Drive one M3 × 8 self-tapping screw through the centre hole. The wheelsets are now captive.</li>
+      <li>Turn the body over and lay a wheelset across its bearing.</li>
+      <li>Push the axle down with both thumbs until it clicks past the clip. Do the same with the other wheelset.</li>
+      <li>Pull on each wheel. It should take a firm pull to get a wheelset out again.</li>
       <li>Flick a wheel: it should coast. If it drags, your printer over-extrudes; print the wheelsets at 98% across the axle.</li>
       <li>Add-ons push straight down into the roof socket and pull straight off. They are sized for hands of five and up.</li>
     </ol>
-    <p class="note">Loose wheelsets and baseplates are small parts. An adult should assemble the car and check the baseplate is fixed before a child plays with it.</p>
+    <p class="note">A wheelset is one piece and too long to be a small part, so a wheel cannot come off on its own. An adult should snap the wheelsets in and check how hard they are to pull out before a child plays with the car.</p>
   </div>
 </div></section>
 

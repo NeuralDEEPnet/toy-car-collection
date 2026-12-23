@@ -1,8 +1,8 @@
 # Toy Car Collection
 
-3D-printable toy cars in low-poly retro and cyber styles, built to play like die-cast toys. Wheels spin freely, bodies survive being dropped, and nothing small can come off.
+3D-printable toy cars in low-poly retro and cyber styles, built to play like die-cast toys. Each car is three prints: a body and two one-piece wheelsets that snap in from below. No baseplate, no screw, no glue. Wheels spin freely, bodies survive being dropped, and nothing small can come off.
 
-Eleven cars and four push-on add-on parts are modelled. Seven pass the digital print check; four newer retro icons are modelled and waiting on a test print to clear their `review` verdict. Nothing has been logged as test-printed yet, so wheel clearances are still CAD values.
+Eleven cars and four push-on add-on parts are modelled. Seven are print-checked. Four newer retro icons are modelled: two of them pass the digital print check, and Boxer 73 and Origami are waiting on a test print to clear their `review` verdict. Nothing has been logged as test-printed yet, so the wheel clearances and the snap fit are still CAD values. Print the two coupons in [`shared/test-prints/`](shared/test-prints/) first.
 
 ## What is in here
 
@@ -18,7 +18,8 @@ Eleven cars and four push-on add-on parts are modelled. Seven pass the digital p
 Every car in the collection follows the same rules, so they look and play like one set.
 
 - **Shared scale.** Cars share one scale, one wheel size range, and one axle system, all defined once in [`shared/`](shared/).
-- **Wheels that spin.** Axles are print-in-place or snap-in, with clearances proven on a test print before a car relies on them.
+- **Wheels that snap in and spin.** A wheelset is one print: a 9 mm axle with a wheel fused on each end. It clicks into a spring clip that is part of the body. Clearances and the snap must be proven on a test print before a car relies on them.
+- **Hollow from the slicer.** Bodies are solid in CAD and printed with lightning infill, which is what saves time and filament. The profiles are in [`shared/print-profiles/`](shared/print-profiles/).
 - **Kid-safe by design.** No sharp edges, no small detachable parts, sturdy walls. See [`docs/design-rules.md`](docs/design-rules.md).
 - **Print checked.** A car is not done until it passes the print check and has STL/3MF exports and print settings. See [`docs/print-check.md`](docs/print-check.md).
 - **Style language.** Low-poly facets, retro and cyber silhouettes, and a consistent colour, material, and finish palette.

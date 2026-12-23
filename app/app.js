@@ -67,21 +67,23 @@ function renderPage() {
   $('scalev').textContent = state.scale + '%';
   const gap = c.gap * s;
   $('scaleout').textContent = `${(c.L * s).toFixed(0)} × ${(c.W * s).toFixed(0)} × ${(c.H * s).toFixed(0)} mm, axle gap ${gap.toFixed(2)} mm. ` +
-    (gap < 0.3 ? 'Below 0.30 mm the wheels may bind: keep the wheelsets a touch smaller than the body.' : gap > 0.5 ? 'Wheels will be looser but still captive.' : 'Wheels spin freely.');
+    (gap < 0.3 ? 'Below 0.30 mm the wheels may bind: keep the wheelsets a touch smaller than the body.' : gap > 0.5 ? 'Wheels will be looser, and so will the snap.' : 'Wheels spin freely.');
   const R = c.axles.map(a => a.R * 2 * s);
   const vol = c.parts.reduce((t, p) => t + p.vol * p.qty, 0) * s ** 3;
   $('figs').innerHTML = [
     [(c.L * s).toFixed(0) + ' mm', 'long, ' + (c.W * s).toFixed(0) + ' wide, ' + (c.H * s).toFixed(0) + ' tall'],
-    [[...new Set(R.map(r => r.toFixed(0)))].join(' / ') + ' mm', 'wheel diameter on a ' + (6 * s).toFixed(1) + ' mm axle'],
-    [c.parts.reduce((t, p) => t + p.qty, 0) + ' parts', 'no supports, one screw'],
-    [vol.toFixed(0) + ' cm³', 'solid volume, about ' + (vol * 1.27).toFixed(0) + ' g in PETG at 100% infill'],
+    [[...new Set(R.map(r => r.toFixed(0)))].join(' / ') + ' mm', 'wheel diameter on a ' + (9 * s).toFixed(1) + ' mm axle'],
+    [c.parts.reduce((t, p) => t + p.qty, 0) + ' parts', 'snap together: no supports, no screw, no glue'],
+    c.sliced && state.scale === 100
+      ? [c.sliced.car_g.toFixed(0) + ' g', 'of filament and about ' + Math.floor(c.sliced.car_min / 60) + ' h ' + String(c.sliced.car_min % 60).padStart(2, '0') + ' min of printing (slicer estimate, Prusa MINI, PLA)']
+      : [vol.toFixed(0) + ' cm³', 'solid volume, about ' + (vol * 1.27).toFixed(0) + ' g in PETG at 100% infill'],
   ].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
   $('partsh').textContent = c.name + ': parts and print check';
-  const label = f => f.includes('body') ? 'Body' : f.includes('base') ? 'Baseplate' : 'Wheelset' + (/_r(\d+)/.test(f) ? ' ' + 2 * RegExp.$1 + ' mm' : '');
+  const label = f => f.includes('body') ? 'Body' : 'Wheelset' + (/_r(\d+)/.test(f) ? ' ' + 2 * RegExp.$1 + ' mm' : '');
   $('parts').tBodies[0].innerHTML = c.parts.map(p => `<tr><td><b>${label(p.file)}</b></td><td class="n">× ${p.qty}</td><td class="n">${p.dims.map(d => d.toFixed(1)).join(' × ')}</td>` +
     `<td class="n">${p.wall.toFixed(2)} mm</td><td class="n">${p.overhang.toFixed(2)}%</td><td><span class="ok">${p.verdict === 'pass' ? 'Pass' : esc(p.verdict)}</span></td>` +
     `<td><button class="dl" data-file="${esc(pickFile(c, p.file))}">STL${pickFile(c, p.file) === p.file ? ', ' + (p.bytes / 1024).toFixed(0) + ' KB' : ', ' + esc(wname(ws))}</button></td></tr>`).join('') +
-    `<tr><td><b>All parts on one plate</b></td><td class="n">× 1</td><td colspan="4">Body, baseplate and wheelsets arranged for one print</td><td><button class="dl" data-file="${esc(c.plate.file)}">STL, ${(c.plate.bytes / 1024).toFixed(0)} KB</button></td></tr>` +
+    `<tr><td><b>All parts on one plate</b></td><td class="n">× 1</td><td colspan="4">Body and both wheelsets arranged for one print</td><td><button class="dl" data-file="${esc(c.plate.file)}">STL, ${(c.plate.bytes / 1024).toFixed(0)} KB</button></td></tr>` +
     (ad ? `<tr><td><b>Add-on: ${esc(ad.name)}</b></td><td class="n">× 1</td><td class="n">${ad.size_mm.map(d => d.toFixed(1)).join(' × ')}</td><td class="n">${ad.wall_min_mm.toFixed(2)} mm</td><td class="n">${ad.overhang_pct.toFixed(2)}%</td><td><span class="ok">${ad.print_check === 'pass' ? 'Pass' : esc(ad.print_check)}</span></td><td><button class="dl" data-addon-file="addon_${esc(ad.id)}.stl">STL, ${(ad.bytes / 1024).toFixed(0)} KB</button></td></tr>` : '');
 }
 
@@ -207,16 +209,14 @@ async function loadCar(c) {
   const P = await pack(c, got => { $('load').textContent = `Loading ${c.name}: ${(got / 1024).toFixed(0)} KB`; });
   const g = new THREE.Group(), body = new THREE.Group(), wheels = [];
   const views = c.view.map(v => stl(P[`view/${c.id}_${v}.stl`]));
-  const plate = stl(P[`stl/${c.id}_baseplate.stl`]);
   c.view.forEach((v, i) => body.add(mesh(views[i], v)));
-  const pl = mesh(plate, 'plate'); pl.position.z = c.zb - 2.4;
   c.axles.forEach(a => {
     const piv = new THREE.Group(); piv.position.set(a.x, 0, a.R); piv.userData.R = a.R; piv.userData.axle = a;
     wheels.push(piv); g.add(piv);
   });
-  g.add(body, pl);
+  g.add(body);
   const add = new THREE.Group(); add.position.set(c.mount[0], 0, c.mount[1]); g.add(add);
-  const m = (T.cache[c.id] = { g, body, pl, wheels, add, wheel: null });
+  const m = (T.cache[c.id] = { g, body, wheels, add, wheel: null });
   await setWheels(c, m, wheelStyle(c), P);
   return m;
 }
@@ -307,9 +307,9 @@ function pose() {
   const T = three; if (!T || !T.cur) return;
   const m = T.cur, e = T.ex, s = state.scale / 100;
   m.g.scale.setScalar(s);
-  m.body.position.z = 30 * e;
-  m.add.position.z = car().mount[1] + 37 * e;
-  m.wheels.forEach(w => { w.position.z = w.userData.R + 11 * e; w.rotation.y = T.roll / w.userData.R; });
+  m.body.position.z = 24 * e;                    // the body lifts off its two wheelsets
+  m.add.position.z = car().mount[1] + 31 * e;
+  m.wheels.forEach(w => { w.position.z = w.userData.R; w.rotation.y = T.roll / w.userData.R; });
   m.g.position.x = state.roll ? T.roll * s : 0;
   T.dirty = true;
 }

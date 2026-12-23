@@ -4,9 +4,9 @@
 Single source of truth for every fit value. Cars import this module and only describe their own shape.
 All clearances are CAD starting values until a row in shared/README.md says a print proved them.
 
-Architecture (same as a die-cast toy): BODY + BASEPLATE trap two one-piece WHEELSETS
-(axle + two wheels) in V-roof bearing channels. Nothing small can come loose once the
-baseplate is pinned and screwed/glued.
+Architecture: a car is three prints. One BODY and two one-piece WHEELSETS (a 9 mm axle with a wheel fused on
+each end). Each wheelset pushes into the body from below: the axle passes a spring clip that is part of the body
+and clicks into its bearing. No baseplate, no screw, no glue.
 
 x = length (front +x), y = width, z = up, millimetres.
 """
@@ -18,14 +18,29 @@ import trimesh
 M, CS = m3.Manifold, m3.CrossSection
 
 # ---- fit constants (FDM, 0.4 mm nozzle) ----
-AXLE_R = 3.0          # 6 mm printed axle
-BEARING_GAP = 0.35    # radial clearance axle <-> channel
+AXLE_R = 4.5          # 9 mm printed axle (was 6 mm: 3.4 times the bending strength)
+BEARING_GAP = 0.35    # radial clearance axle <-> bearing
 ARCH_GAP = 1.1        # radial clearance tyre <-> arch
 SIDE_GAP = 1.2        # axial clearance wheel <-> body
-PLATE_T = 2.4
-PEG_D, PEG_HOLE_D, PEG_H = 4.0, 4.15, 4.5
 CONE = 1.15           # wheel back-cone run per mm of radius (steeper than 45 deg, prints unsupported)
 TREAD = 8.0
+FILLET_R, FILLET_L = 0.8, 1.6     # the cone blends into the axle over this radius and length, so the joint has no notch
+
+# ---- snap-in bearing: a spring clip between two fixed saddles, all part of the body ----
+SNAP = 0.5            # the clip's throat is this much narrower than the axle on each side (untested)
+RING_TOP = 2.0        # the clip's flat crown. It is the spring, and it bends along the print layers
+RING_SIDE = 4.0       # clip wall at its sides and legs, which stay stiff: bending there would pull the layers apart
+CLIP_VAULT = 70.0     # inside the clip the bore's shoulders are this steep, which makes the flat crown longer
+CLIP_LIFT = 0.3       # the clip's roof stands this far above the saddles' roofs, so the saddles carry the car, not the spring
+SADDLE_L = 2.0        # length of the fixed saddle at each end of the axle, beside the wheel
+SLIT = 0.8            # gap that frees the clip from each saddle
+WEB_W = 1.6           # the rib that carries the clip and ties the two saddles together
+RIB_FILLET = 0.6      # radius where the rib meets the crown
+RELIEF = 1.0          # air kept round the clip so it can open
+
+# ---- printing ----
+VAULT = 50.0          # the bearing roof and the roof over each clip are at least this steep (degrees from the bed), so they print without supports
+POCKET_ROOF = 1.8     # body left above the air round a clip (the design rules ask for at least 1.6)
 
 
 def poly(pts):
@@ -62,12 +77,16 @@ def box(x0, x1, y0, y1, z0, z1):
     return M.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, y0, z0])
 
 
-def arch_basket(rc):             # low wheel arch for low bonnets: arc to 45 deg, 45 deg shoulders, ~0.83 rc flat bridge at rc
+BASKET_SHOULDER = 47.0           # degrees from the bed: clear of the 45 degree limit instead of exactly on it
+
+
+def arch_basket(rc):             # low wheel arch for low bonnets: arc, 47 deg tangent shoulders, ~0.87 rc flat bridge at rc
     n = 6
-    k = rc / math.cos(math.pi / 4 / (2 * n))
-    arc = [(rc, 0)] + [(k * math.cos(a), k * math.sin(a)) for a in np.linspace(math.pi / 4 / (2 * n), math.pi / 4 - math.pi / 4 / (2 * n), n)]
-    xa, za = rc * math.cos(math.pi / 4), rc * math.sin(math.pi / 4)
-    right = [(rc, -60)] + arc + [(xa, za), (xa - (rc - za), rc)]
+    t0 = math.radians(90 - BASKET_SHOULDER)           # the shoulder leaves the arc on a tangent here
+    k = rc / math.cos(t0 / (2 * n))
+    arc = [(rc, 0)] + [(k * math.cos(a), k * math.sin(a)) for a in np.linspace(t0 / (2 * n), t0 - t0 / (2 * n), n)]
+    xa, za = rc * math.cos(t0), rc * math.sin(t0)
+    right = [(rc, -60)] + arc + [(xa, za), (xa - (rc - za) / math.tan(math.radians(BASKET_SHOULDER)), rc)]
     return right + [(-x, z) for x, z in reversed(right)]
 
 
@@ -340,13 +359,18 @@ def shift(pts, dx, dz):
 
 # ---------------- wheelset ----------------
 def wheelset(R, W, style):
+    """One print: a 9 mm axle with a wheel fused on each end. The wheel backs are cones, so it prints standing on one
+    wheel with no supports, and each cone blends into the axle over a short fillet instead of meeting it in a notch."""
     yo = W / 2 + 2.0
     yi = yo - TREAD
-    run = (R - AXLE_R) * CONE
+    rf = AXLE_R + FILLET_R
+    run = (R - rf) * CONE
+    ye = yi - run - FILLET_L                          # the plain axle runs between -ye and +ye
     sh = 0.22 * R
-    prof = [(0, -yo), (0.78 * R, -yo), (R, -yo + sh), (R, -yi), (AXLE_R, -yi + run),
-            (AXLE_R, yi - run), (R, yi), (R, yo - sh), (0.78 * R, yo), (0, yo)]
+    prof = [(0, -yo), (0.78 * R, -yo), (R, -yo + sh), (R, -yi), (rf, -yi + run), (AXLE_R, -ye),
+            (AXLE_R, ye), (rf, yi - run), (R, yi), (R, yo - sh), (0.78 * R, yo), (0, yo)]
     ws = poly(prof).revolve(64)                       # axis = z
+    info = dict(yo=yo, yi=yi, run=run, ye=ye)
     k = R / 10.0
     r0, r1 = 2.8 * k, 7.2 * k
     dep = 0.6 * (r1 - r0)
@@ -354,7 +378,7 @@ def wheelset(R, W, style):
         groove = face_pockets(style, R)
         ws -= groove.translate([0, 0, -yo])
         ws -= groove.mirror([0, 0, 1]).translate([0, 0, yo])
-        return ws, dict(yo=yo, yi=yi, run=run)
+        return ws, info
     tri = poly([(r0, 0), (r1, 0), ((r0 + r1) / 2, dep)])
     if style == 'spoke':                              # retro 5-spoke, V-groove so it prints face-down
         groove = tri.revolve(40)
@@ -366,14 +390,16 @@ def wheelset(R, W, style):
         groove -= b
     ws -= groove.translate([0, 0, -yo])
     ws -= groove.mirror([0, 0, 1]).translate([0, 0, yo])
-    return ws, dict(yo=yo, yi=yi, run=run)          # z-axis, centred
+    return ws, info                                   # z-axis, centred
 
 
 def wheel_cavity(R, W, xa, za, info, roof='pointed'):
+    """The two wheel wells of one axle: the arch round each tyre and a cone that clears the wheel's back, ending where
+    the plain axle starts. Open to the bed, so the wheelset goes in from below."""
     rc = R + ARCH_GAP
     y0 = info['yi'] - SIDE_GAP
-    rs = AXLE_R + 1.6
-    y1 = y0 - (rc - rs) * CONE
+    y1 = info['ye']
+    rs = rc - (y0 - y1) / CONE
     out = None
     for s in (1, -1):
         a, b = (y0, W) if s > 0 else (-W, -y0)
@@ -384,8 +410,184 @@ def wheel_cavity(R, W, xa, za, info, roof='pointed'):
         cone = M.batch_hull([slab_big, slab_small])
         part = big + cone
         out = part if out is None else out + part
-    chan = ext_y(shift(arch(AXLE_R + BEARING_GAP), xa, za), -W, W)
-    return out + chan, y1
+    return out
+
+
+# ---------------- snap-in bearing ----------------
+def bore(throat=None, rim=None, gap=BEARING_GAP, vault=None, lift=0.0):
+    """The axle's bearing in side view (x, z) round (0, 0): a flat roof the axle rides on, shoulders at `vault`
+    degrees (VAULT unless given), the bore circle, and an opening to the bed. With `throat` (a half width) the
+    opening is narrower than the axle; `rim` is how far the bed is below the axle, where the throat gets a lead-in.
+    `lift` raises the roof above the circle. `gap` is only for test coupons."""
+    rb = AXLE_R + gap
+    a = math.radians(90 - (VAULT if vault is None else vault))           # the shoulder leaves the circle on a tangent here
+    xt, zt = rb * math.cos(a), rb * math.sin(a)
+    xf = xt - (rb + lift - zt) * math.tan(a)          # half width of the flat roof
+    h = rb if throat is None else throat
+    lo = -math.acos(h / rb)
+    n = 14
+    d = (a - lo) / n
+    k = rb / math.cos(d / 2)                          # circumscribed, so the chords never eat into the clearance
+    right = [(xf, rb + lift), (xt, zt)] + [(k * math.cos(t), k * math.sin(t)) for t in np.linspace(a - d / 2, lo + d / 2, n)]
+    right.append((h, rb * math.sin(lo)))
+    if throat is not None and rim is not None:
+        lead = max(0.0, min(0.8, rim + rb * math.sin(lo) - 0.1))          # a funnel for the axle, steeper than 45 degrees
+        right += [(h, -rim + lead), (h + 0.7 * lead, -rim)]
+        right.append((h + 0.7 * lead, -60))
+    else:
+        right.append((h, -60))
+    return right + [(-x, z) for x, z in reversed(right)]
+
+
+def clip_bore(snap=SNAP, rim=None):
+    """The bore inside the spring clip: a wider, slightly higher flat roof than the saddles', and the throat."""
+    return bore(AXLE_R - snap, rim, vault=CLIP_VAULT, lift=CLIP_LIFT)
+
+
+def _clip():
+    """The clip's outside: crown height, half width of its flat top, and the radius that rounds it down to the legs."""
+    rb = AXLE_R + BEARING_GAP
+    crown = rb + CLIP_LIFT + RING_TOP
+    xo = clip_bore()[0][0]                            # the flat top is as wide as the flat roof under it
+    return crown, xo, rb + RING_SIDE - xo
+
+
+def clip_outline():
+    """Outside of the spring clip in side view round (0, 0): a flat crown RING_TOP thick over the bore's flat roof,
+    rounded down into legs RING_SIDE thick that stand on the bed. Returns the outline and the height of its crown."""
+    crown, xo, rc = _clip()
+    right = [(xo + rc, -60)] + [(xo + rc * math.cos(t), crown - rc + rc * math.sin(t)) for t in np.linspace(0, math.pi / 2, 16)]
+    return right + [(-x, z) for x, z in reversed(right)], crown
+
+
+def _pocket_roof():
+    """The roof over a clip: where the VAULT slope leaves the rounded corner of the air round the clip, and the slope."""
+    crown, xo, rc = _clip()
+    a = math.radians(VAULT)
+    return xo + (rc + RELIEF) * math.sin(a), crown - rc + (rc + RELIEF) * math.cos(a), math.tan(a)
+
+
+def clip_pocket(caps=None):
+    """The air round one spring clip in side view round (0, 0): the clip's outline grown by RELIEF, under a roof that
+    climbs at VAULT degrees from both sides, so it prints without supports. `caps` (from pocket_ceiling) lowers the
+    roof where the body above is low. Each side of the rib then gets one flat cap, a short bridge from the rib to the
+    wall; only where a single cap would cut into the clip's own clearance does the roof follow the body in steps.
+    Returns the outline of the air, how high it reaches, and the clearance the caps cut off (it has to be none)."""
+    outline, crown = clip_outline()
+    xt, zt, k = _pocket_roof()
+    fat = poly(outline).offset(RELIEF, m3.JoinType.Round, 2.0, 24)
+    air = fat + poly([(-xt, zt), (xt, zt), (0.0, zt + xt * k)])
+    if caps is None:
+        return air, air.bounds()[3], 0.0
+    edges, tops = caps
+    rect = lambda x0, x1, z0, z1: CS.square([x1 - x0, z1 - z0]).translate([x0, z0])
+    under = None
+    for side in (-1, 1):
+        idx = [i for i in range(len(tops)) if (edges[i] + edges[i + 1]) * side > 0]
+        x0, x1 = min(edges[idx[0]], edges[idx[-1] + 1]), max(edges[idx[0]], edges[idx[-1] + 1])
+        need = [tops[i] for i in idx if (air ^ rect(edges[i], edges[i + 1], tops[i], tops[i] + 200)).area() > 1e-3]
+        part = rect(x0 - 0.001, x1 + 0.001, -100, min(need) if need else 300)
+        if need and (fat ^ rect(x0, x1, min(need), 300)).area() > 0.01:      # one flat cap would touch the clip's clearance
+            part = None
+            near = min(idx, key=lambda i: abs(edges[i] + edges[i + 1]))       # the strip the rib stands in leaves no slot beside the rib
+            for i in idx:
+                r = rect(edges[i] - 0.001, edges[i + 1] + 0.001, -100, min(tops[i], tops[near + side]) if i == near else tops[i])
+                part = r if part is None else part + r
+        under = part if under is None else under + part
+    return air ^ under, (air ^ under).bounds()[3], (fat - under).area()
+
+
+def pocket_ceiling(body, xa, za, y0, y1, step=0.25):
+    """How high the roof over a clip may go: POCKET_ROOF of body stays above it everywhere. Looks at the body in
+    strips across the car, so a bonnet that falls away towards the nose only lowers the part of the roof under it.
+    Returns the strip edges and, for each strip, the height above the axle that the air may reach."""
+    half = AXLE_R + BEARING_GAP + RING_SIDE + RELIEF + 0.05
+    edges = np.linspace(-half, half, 21)
+    strips = [CS.square([b - a, y1 - y0]).translate([xa + a, y0]) for a, b in zip(edges[:-1], edges[1:])]
+    solid_to = [za] * len(strips)                      # each strip is solid body up to here
+    live = list(range(len(strips)))
+    z = za + step
+    while live and z < za + 60:
+        sl = body.slice(z)
+        live = [i for i in live if (strips[i] - sl).area() < 0.02]
+        for i in live:
+            solid_to[i] = z
+        z += step
+    return edges, [h - za - POCKET_ROOF for h in solid_to]
+
+
+def bearing(body, xa, za, zb, ye, snap=SNAP):
+    """Snap-in bearing for one wheelset: (space to cut from the body, length of the clip).
+
+    Along the axle, between the two wheel wells: a fixed saddle beside each wheel, and between them a spring clip
+    whose throat is 2 x SNAP narrower than the axle (`snap` is only for test coupons). Slits free the clip from the
+    saddles and a pocket of air frees it from the body, so it hangs only from the rib across its crown. The crown
+    bends along the print layers; the thick sides and legs barely bend at all."""
+    outline, crown = clip_outline()
+    rim = za - zb
+    yc = ye - SADDLE_L - SLIT                         # half length of the clip
+    if yc < 3.0:
+        raise ValueError(f'no room for a spring clip on the axle at x={xa}: {2 * yc:.1f} mm between the saddles')
+    pocket, top, lost = clip_pocket(pocket_ceiling(body, xa, za, -yc - SLIT, yc + SLIT))
+    if lost > 0.01:
+        raise ValueError(f'the body is too low over the axle at x={xa}: {POCKET_ROOF} mm of roof over the clip would take '
+                         f'{lost:.2f} mm2 out of the air the clip needs to open')
+    ring = poly(outline)
+    w, f = WEB_W / 2, RIB_FILLET
+    arc = [(w + f - f * math.cos(t), crown + f - f * math.sin(t)) for t in np.linspace(0, math.pi / 2, 6)]
+    half = [(w, 80.0)] + arc + [(w + f, crown - 0.4), (0.0, crown - 0.4), (0.0, 80.0)]
+    rib2d = poly(half) + poly([(-x, z) for x, z in reversed(half)])
+    rib = _ext(rib2d.translate([xa, za]), 'y', -300, 300)
+    plain = box(xa - w, xa + w, -300, 300, za + crown - 0.4, 300)          # the rib without its fillets, where it crosses a slit
+    air = _ext((pocket - ring).translate([xa, za]), 'y', -yc, yc) - rib
+    cut = air + ext_y(shift(clip_bore(snap, rim), xa, za), -yc - 0.01, yc + 0.01)
+    open_bore = shift(bore(), xa, za)
+    for sg in (1, -1):
+        y0, y1 = (yc, ye + 1) if sg > 0 else (-ye - 1, -yc)
+        cut += ext_y(open_bore, y0, y1)               # the saddle, and on into the wheel well
+        s0, s1 = (yc, yc + SLIT) if sg > 0 else (-yc - SLIT, -yc)
+        cut += _ext(pocket.translate([xa, za]), 'y', s0, s1) - plain     # the slit: only the rib crosses it
+    return cut, 2 * yc, top
+
+
+def clip_estimate(length, E=3100.0, mu=0.3, snap=SNAP):
+    """Beam-theory figures for one spring clip of the given length: a calculation, not a measurement.
+
+    Half of the clip is a curved beam from the rib to the throat, loaded sideways at the throat by the axle going
+    through. Its wall is measured between the real inside and outside outlines. Returns its stiffness, the highest
+    bending strain while the axle passes, the part of the bending stress that pulls print layers apart, and the force
+    that pulls a seated axle straight out. E is the flexural modulus in MPa: data sheets for printed test bars give
+    about 3100 for PLA and 1700 for PETG."""
+    rb = AXLE_R + BEARING_GAP
+    h = AXLE_R - snap
+    dt = math.sqrt(rb * rb - h * h)                   # the throat is this far below the axle centre
+    inner = np.array(clip_bore(snap)[:17])            # right half: roof corner, shoulder, circle, throat
+    inner = np.vstack([[WEB_W / 2 + RIB_FILLET / 2, inner[0][1]], inner])      # the rib and its fillet hold the crown
+    outer = np.array([(0.0, clip_outline()[1])] + clip_outline()[0][:17][::-1])
+    seg = np.diff(inner, axis=0)
+    cum = np.concatenate([[0], np.cumsum(np.hypot(seg[:, 0], seg[:, 1]))])
+    u = np.linspace(0, cum[-1], 1500)
+    P = np.column_stack([np.interp(u, cum, inner[:, 0]), np.interp(u, cum, inner[:, 1])])
+    T = np.gradient(P, axis=0)
+    T /= np.hypot(T[:, 0], T[:, 1])[:, None]
+    N = np.column_stack([-T[:, 1], T[:, 0]])          # outward, away from the bore
+    A, B = outer[:-1], outer[1:] - outer[:-1]
+    den = N[:, None, 0] * B[None, :, 1] - N[:, None, 1] * B[None, :, 0]
+    den = np.where(np.abs(den) < 1e-12, 1e-12, den)
+    dx, dz = A[None, :, 0] - P[:, None, 0], A[None, :, 1] - P[:, None, 1]
+    tt = (dx * B[None, :, 1] - dz * B[None, :, 0]) / den
+    vv = (dx * N[:, None, 1] - dz * N[:, None, 0]) / den
+    t = np.where((tt > 0) & (vv >= -1e-9) & (vv <= 1 + 1e-9), tt, 1e9).min(axis=1)       # wall thickness along the normal
+    C = P + N * t[:, None] / 2
+    ds = np.hypot(np.gradient(C[:, 0]), np.gradient(C[:, 1]))
+    arm = C[:, 1] + dt
+    k = 1 / np.sum(arm ** 2 / (E * length * t ** 3 / 12) * ds)
+    sig = 6 * k * snap * arm / (length * t ** 2)
+    tz = np.abs(np.gradient(C[:, 1]) / ds)
+    th = np.radians(np.linspace(math.degrees(math.asin(h / AXLE_R)) + 0.1, 89.9, 400))
+    grip = ((AXLE_R * np.sin(th) - h) / np.tan(th - math.atan(mu))).max()
+    return dict(stiffness_n_per_mm=round(float(k), 1), peak_stress_mpa=round(float(sig.max()), 1), peak_strain_pct=round(float(sig.max() / E * 100), 2),
+                across_layers_mpa=round(float((sig * tz ** 2).max()), 1), pull_out_n=round(float(2 * k * grip), 1))
 
 
 # ---------------- engraving / inlays ----------------
@@ -570,13 +772,12 @@ class Car:
             else:
                 s.adds.append(s.clad)
         # wheels
-        sets, cav, ymin = [], None, 99
+        sets, cav = [], None
         for xa, R in s.axles:
             ws, info = wheelset(R, W, wheel_style)
-            c, y1 = wheel_cavity(R, W, xa, R, info, s.arch_roof)
-            ymin = min(ymin, y1)
+            c = wheel_cavity(R, W, xa, R, info, s.arch_roof)
             cav = c if cav is None else cav + c
-            sets.append(dict(mesh=ws, x=xa, R=R, len=2 * info['yo']))
+            sets.append(dict(mesh=ws, x=xa, R=R, len=2 * info['yo'], ye=info['ye']))
         # inlays first (on the uncut skin), then the functional cuts
         inl = {}
         body = solid
@@ -599,37 +800,13 @@ class Car:
         body = body - cav - skin_cut + (skin_fill ^ solid)
         if s.mount:
             body -= mount_socket(*s.mount)
-        # baseplate
-        foot = (solid ^ box(-200, 200, -200, 200, zb, zb + 0.5)).project().offset(-2.5, m3.JoinType.Miter)
-        strip = ymin - 0.7
-        mask = CS.square([400, 2 * (W / 2 - 3.0)], True)
-        for xa, R in s.axles:
-            rc = R + ARCH_GAP + 1.0
-            fb = foot.bounds()
-            x0 = fb[0] - 1 if xa - rc - fb[0] < 9 else xa - rc
-            x1 = fb[2] + 1 if fb[2] - xa - rc < 9 else xa + rc
-            mask -= CS.square([x1 - x0, 200]).translate([x0, strip])
-            mask -= CS.square([x1 - x0, 200]).translate([x0, -strip - 200])
-        plate = (foot ^ mask).extrude(PLATE_T).translate([0, 0, zb - PLATE_T])
-        for xa, R in s.axles:                         # axle retainer ribs
-            h = R - AXLE_R - BEARING_GAP - 0.05 - zb
-            if h > 0.3:
-                plate += box(xa - 2.9, xa + 2.9, -strip, strip, zb, zb + h)
-        xs = sorted(a[0] for a in s.axles)
-        Rm = max(a[1] for a in s.axles)
-        px = [xs[0] + Rm + ARCH_GAP + 5.5, xs[1] - Rm - ARCH_GAP - 5.5]
-        py = W / 2 - 8.5
-        for x in px:
-            for y in (py, -py):
-                peg = CS.circle(PEG_D / 2, 24).extrude(PEG_H - 0.6).translate([x, y, zb])
-                tip = M.cylinder(0.6, PEG_D / 2, PEG_D / 2 - 0.5, 24).translate([x, y, zb + PEG_H - 0.6])
-                plate += peg + tip
-                body -= M.cylinder(PEG_H + 0.4, PEG_HOLE_D / 2, PEG_HOLE_D / 2, 24).translate([x, y, zb - 0.01]) + M.cylinder(2.4, PEG_HOLE_D / 2, 0.05, 24).translate([x, y, zb + PEG_H + 0.38])
-        # M3 self-tapping screw: 3.4 clearance + countersink in plate, 2.6 pilot in body
-        plate -= M.cylinder(PLATE_T + 1, 1.7, 1.7, 24).translate([0, 0, zb - PLATE_T - 0.5])
-        plate -= M.cylinder(1.6, 3.3, 1.7, 24).translate([0, 0, zb - PLATE_T - 0.01])
-        body -= M.cylinder(9, 1.3, 1.3, 16).translate([0, 0, zb - 0.01]) + M.cylinder(1.5, 1.3, 0.05, 16).translate([0, 0, zb + 8.98])
-        s.body, s.plate, s.sets, s.inl, s.solid = body, plate, sets, inl, solid
+        # snap-in bearings: the bore, the slits and the air round each clip. The body stays solid everywhere else:
+        # the slicer hollows it (see docs/print-settings.md), which costs less filament than a modelled inner wall.
+        for (xa, R), ws in zip(s.axles, sets):
+            cut, ws['clip'], ws['pocket'] = bearing(body, xa, R, zb, ws['ye'])
+            body -= cut
+        body = drop_slivers(body)
+        s.body, s.sets, s.inl, s.solid = body, sets, inl, solid
         return s
 
 

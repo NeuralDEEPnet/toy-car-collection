@@ -31,7 +31,7 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
                           overhang=g['overhang']['area_pct'], watertight=g['watertight']['status'] == 'ok', sha=e['files'][0]['sha256'][:12]))
     cars.append(dict(id=k, name=cj['name'], style=cj['style'].capitalize(), kind=cj.get('kind', 'Car'), mount=v.get('mount'), plate=dict(file=f'{k}_printplate.stl', bytes=os.path.getsize(os.path.join(B, 'stl', f'{k}_printplate.stl')), layout=v['layout']), blurb=cj['summary'],
                      colors={c['part']: c['hex'] for c in cj['colours']}, L=v['bbox'][0], W=v['bbox'][1], H=v['bbox'][2], zb=v['zb'],
-                     axles=v['axles'], gap=min(v['min_gap_mm']), clash=v['clash_mm3'], parts=parts,
+                     axles=v['axles'], gap=min(v['min_gap_mm']), clash=v['clash_mm3'], parts=parts, sliced=cj['print_settings'].get('sliced'),
                      view=[s for s in ('paint', 'top', 'glass', 'accent', 'trim') if os.path.exists(os.path.join(B, 'view', f'{k}_{s}.stl'))],
                      wheel_style=v.get('wheel_style'), wheel_files=v.get('wheel_files', {})))
     pack = {}

@@ -8,31 +8,64 @@ Everything the cars have in common lives here, defined once. A car never carries
 | --- | --- |
 | Family constants | Scale, wheel diameters and widths, axle diameter, ground clearance, and the clearance values, as one parametric file every car includes |
 | Wheel module | The wheel shapes the collection uses, in retro and cyber flavours, all on the same hub |
-| Axle module | The captive one-piece wheelset and its bearing channel, so a wheel cannot be pulled off by hand |
-| [`test-prints/`](test-prints/) | `bearing-coupon.stl`: one block with three bearing channels at 0.25, 0.35 and 0.45 mm, marked with one, two or three notches. Print it with any wheelset before a batch |
+| Axle module | The one-piece wheelset and the snap-in bearing in the body that holds it, so no wheel can come off its axle |
+| [`test-prints/`](test-prints/) | `bearing-coupon.stl`: one block with three open bearings at 0.25, 0.35 and 0.45 mm. `snap-coupon.stl`: one block with three complete snap-in bearings whose clips are 0.35, 0.5 and 0.65 mm tight. One, two or three notches mark the stations. Print both with any wheelset before a batch |
+| [`print-profiles/`](print-profiles/) | The slicer settings for bodies and for wheelsets, as small PrusaSlicer override files |
 | [`addons/`](addons/) | Push-on roof parts and the one flush roof socket they share |
 | [`shell-kit.3dj.js`](shell-kit.3dj.js) | The 3DJ CAD kit for body shells: three-view bodies, the lower-body undercut, the lower cladding with its chin vents, and bumpers |
 
-## The system: captive one-piece wheelsets
+## The system: three prints, no fasteners
 
 [`garage.py`](garage.py) is the parametric source (Python with `manifold3d`). Every car imports it and only describes its own shape.
 
-A car is built like a die-cast toy: a **body**, a **baseplate**, and two **wheelsets**. A wheelset is one print, a 6 mm axle with a wheel fused on each end. It sits in a channel in the body with a pointed roof, so the axle rides on two contact lines, and the baseplate closes the channel from below. Once the baseplate is pegged, glued and screwed, the wheels cannot be pulled off.
+A car is three prints: one **body** and two **wheelsets**. There is no baseplate, no screw and no glue.
+
+**The wheelset** is one print, a 9 mm axle with a wheel fused on each end. Each wheel's back is a cone that blends into the axle over a short fillet, so the joint has no notch. The axle used to be 6 mm; at 9 mm it has 3.4 times the bending strength at the place the old ones broke. The tyres and wheel faces are unchanged.
+
+**The bearing** is cut into the underside of the body, so the wheelset goes in from below.
+
+- Beside each wheel sits a fixed **saddle**: an open bore with a short flat roof. The axle rides on that roof along one line, which by calculation keeps the bigger axle as free-running as the old 6 mm one was on its pointed roof. The saddles carry the car.
+- Between the saddles sits the **clip**: a spring that is part of the body, with a throat 1 mm narrower than the axle. Push the axle in and the clip opens, then closes under it with a click. Slits free the clip from the saddles and a pocket of air frees it from the body, so it hangs only from a rib across its crown.
+- The clip's spring is its **flat crown**. It bends along the print layers, the strong direction of a printed part. The legs and shoulders are thick and stay stiff, because bending there would pull layers apart.
+- The roof over each clip is a gable at 50°, so the body still prints without supports. Where a low bonnet leaves no room for the gable, the roof is capped with a short bridge on each side of the rib.
+
+**The body stays solid in CAD.** Only the bearings are cut out. A modelled inner wall costs more filament than it saves, because the slicer gives every surface its own walls and solid layers: a shelled Comet body with a self-supporting vaulted ceiling sliced no lighter and no faster than the solid one. Lightning infill does the hollowing instead. See [`../docs/print-settings.md`](../docs/print-settings.md).
 
 | Constant | Value | Status |
 | --- | --- | --- |
-| Axle diameter | 6.0 mm | CAD value |
-| Axle to channel, radial (`BEARING_GAP`) | 0.35 mm | **untested** |
+| Axle diameter (`AXLE_R`) | 9.0 mm | CAD value |
+| Axle to bearing, radial (`BEARING_GAP`) | 0.35 mm | **untested** |
 | Tyre to wheel arch, radial (`ARCH_GAP`) | 1.1 mm | **untested** |
 | Wheel to body, axial (`SIDE_GAP`) | 1.2 mm | **untested** |
 | Tread width (`TREAD`) | 8.0 mm | CAD value |
 | Wheel back cone (`CONE`) | 1.15 mm run per mm of radius, steeper than 45° so wheelsets print standing without supports | CAD value |
-| Baseplate thickness (`PLATE_T`) | 2.4 mm | CAD value |
-| Baseplate pegs | 4.0 mm peg in a 4.15 mm hole, 4.5 mm long, four per car | **untested** |
-| Fixing | one M3 × 8 self-tapping screw, 2.6 mm pilot, plus glue on the pegs | **untested** |
+| Cone to axle fillet (`FILLET_R`, `FILLET_L`) | 0.8 mm of radius over 1.6 mm of length | CAD value |
+| Snap (`SNAP`) | the clip's throat is 0.5 mm narrower than the axle on each side, 8.0 mm across | **untested** |
+| Clip crown (`RING_TOP`) | 2.0 mm thick: the spring | **untested** |
+| Clip legs (`RING_SIDE`) | 4.0 mm thick | CAD value |
+| Clip roof (`CLIP_VAULT`, `CLIP_LIFT`) | 6.6 mm flat bridge, 0.3 mm above the saddles' roofs so the saddles carry the load | **untested** |
+| Saddles and slits (`SADDLE_L`, `SLIT`) | 2.0 mm saddle beside each wheel, 0.8 mm slit | CAD value |
+| Rib (`WEB_W`, `RIB_FILLET`) | 1.6 mm wide with 0.6 mm fillets onto the crown | CAD value |
+| Air round the clip (`RELIEF`) | 1.0 mm | **untested** |
+| Body over a clip's pocket (`POCKET_ROOF`) | at least 1.8 mm | CAD value |
 | Wheel radii in use | 9, 10, 11 and 13 mm | CAD value |
 
-Wheel arches: cars with a low bonnet can set `c.arch_roof = 'basket'`: the cavity roof follows the arc to 45°, then 45° shoulders and a short flat bridge at the tyre radius plus `ARCH_GAP` (about 9 mm wide on a 20 mm wheel), and the visible opening follows that same outline. The default `pointed` roof needs about 26.6 mm of body over a 20 mm wheel.
+### What the clip is calculated to do
+
+`clip_estimate()` in `garage.py` treats half a clip as a curved beam and gives these figures. They are calculations with data-sheet stiffness for printed test bars (PLA about 3.1 GPa, PETG about 1.7 GPa), not measurements. The clips are between 9.5 mm and 16.7 mm long, depending on the car's width and wheel size, and a longer clip holds harder.
+
+| | PLA | PETG |
+| --- | --- | --- |
+| Straight pull that takes a seated axle out | 31 to 54 N | 17 to 30 N |
+| Bending strain in the crown while the axle passes | 1.6% (the data sheet's yield is about 2.9%) | 1.6% (yield about 5.1%) |
+| Stress that pulls layers apart, in the shoulders | about 10 MPa | about 6 MPa (layer adhesion on the data sheet: about 18 MPa) |
+
+Two things follow, and both need the snap coupon to settle them.
+
+- A pull on one wheel levers the axle against the far saddle, so it comes out at roughly a third to a half of the straight pull. An adult can take a wheelset out to swap it. A determined child probably can too, more easily in PETG than in PLA. A wheelset that comes out is one piece and too long to fit the small-parts cylinder (`scripts/build.py` checks every one), and it pushes back in.
+- If a print should never come apart, put a drop of thick glue into the slot on each side of a clip after the wheelset is in. The clip can then no longer open. Keep the glue out of the bore.
+
+Wheel arches: cars with a low bonnet can set `c.arch_roof = 'basket'`: the cavity roof follows the arc to 43°, then 47° shoulders and a short flat bridge at the tyre radius plus `ARCH_GAP` (about 9 mm wide on a 20 mm wheel), and the visible opening follows that same outline. The default `pointed` roof needs about 26.6 mm of body over a 20 mm wheel.
 
 Wheel arches: the visible opening in the body side is a true half circle (`round`) or a squared-off SUV shape (`suv`, used on Hexa and Mesa), framed by a flare 2.6 mm wide and 1.2 mm proud. Behind that 1.6 mm skin the cavity keeps a pointed roof, so the body still prints without supports.
 
@@ -59,14 +92,24 @@ Build everything with `python3 scripts/build.py` from the repository root. `scri
 - **One source of truth.** If a value appears in a car's source, it is included from here, not typed again.
 - **Change it here, re-check everywhere.** A change to a shared value means every car that uses it goes back through the print check.
 - **Tested means printed.** A clearance is only called tested after a coupon was printed and the wheel spun freely. Log it in the table below. Until then it is a starting value and is labelled that way.
-- **Captive wheels.** Whatever the axle type, the wheel must stay on under a firm pull. See [`../docs/design-rules.md`](../docs/design-rules.md).
+- **No loose wheels.** A wheel is always one piece with its axle and its twin, and that piece is too long for the small-parts cylinder. See [`../docs/design-rules.md`](../docs/design-rules.md).
 
 ## Clearance log
 
-Each row is one physical test print. A value with no row here is untested.
+Each row is one physical test print of `test-prints/bearing-coupon.stl` or of a car. A value with no row here is untested.
 
 | Date | Printer | Material | Nozzle (mm) | Layer (mm) | Axle type | Clearance (mm) | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | | |
 
 Result is one of `spins freely`, `spins after breaking in`, `fused`, or `too loose`.
+
+## Snap log
+
+Each row is one station of `test-prints/snap-coupon.stl`, or one car, tried with a real wheelset.
+
+| Date | Printer | Material | Snap (mm) | Goes in | Pull on one wheel | Clip after five times in and out |
+| --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | |
+
+Goes in: `thumb push`, `too hard`, or `falls in`. Pull on one wheel: `holds a firm pull`, `comes out with effort`, or `comes out easily`. Clip: `sound`, `white line`, or `cracked`.

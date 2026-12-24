@@ -59,10 +59,15 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
         m = trimesh.load(os.path.join(d, p['file']))
         m.merge_vertices()
         m.export(os.path.join(d, p['file'])[:-4] + '.3mf')
+    keep = {dash + '.md' for dash in packs} | {'evidence.json'}
+    for f in os.listdir(os.path.join(d, 'print-check')):        # a part the car no longer has leaves no report behind
+        if f.endswith('.md') and f not in keep:
+            os.remove(os.path.join(d, 'print-check', f))
     b = build[k]
     json.dump(dict(spec='3DJ Design Evidence Pack v1',
-                   note='One evidence pack per part, inspected in print orientation. Assembly clearance was measured on the CAD assembly by scripts/build.py.',
-                   assembly=dict(min_gap_wheelset_to_body_mm=min(b['min_gap_mm']), interference_mm3=b['clash_mm3']), parts=packs),
+                   note='One evidence pack per part, inspected in print orientation. Assembly clearance was measured on the CAD assembly by scripts/build.py. '
+                        'The snap figures are beam-theory calculations from shared/garage.py, not measurements.',
+                   assembly=dict(min_gap_wheelset_to_body_mm=min(b['min_gap_mm']), interference_mm3=b['clash_mm3'], snap=b['snap']), parts=packs),
               open(os.path.join(d, 'print-check', 'evidence.json'), 'w'), indent=1)
     verdict = 'fail' if 'fail' in verdicts else 'review' if 'review' in verdicts else 'pass'
     cj['print_check'].update(verdict=verdict, date=datetime.date.today().isoformat())

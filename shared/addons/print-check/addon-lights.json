@@ -1,15 +1,15 @@
 {
  "spec": "3DJ Design Evidence Pack v1",
- "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
- "generatedAt": "2026-12-19T01:06:58+00:00",
+ "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
+ "generatedAt": "2026-12-24T03:15:18+00:00",
  "provenance": "asset-inspection",
- "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
+ "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
  "files": [
   {
    "name": "addon-lights.stl",
    "format": "STL",
    "bytes": 5484,
-   "sha256": "b4b638799557ca4e4b4b0191652564f4b70e88e4db34c167e19dda6972766f6a",
+   "sha256": "ad2bccce5c785f7376c4bdc53ba8ee949f1ac6c57ea8140df131cb98f7b2da1e",
    "source": "file",
    "read_as": {
     "units": "mm",
@@ -18,31 +18,31 @@
   }
  ],
  "units": "mm",
- "orientation": "Z-up, as placed in the file (after up-axis conversion)",
+ "orientation": "Z-up, as placed in the file",
  "scope": "whole model",
  "gates": {
   "watertight": {
    "status": "ok",
    "open_edges": 0,
    "nonmanifold_edges": 0,
-   "inconsistent_edges": 0,
-   "failing_parts": [],
-   "rule": "every edge shared by exactly 2 triangles"
+   "shells": 1,
+   "rule": "every edge shared by exactly 2 triangles, one shell"
   },
   "wall": {
    "status": "ok",
-   "min_mm": 0.995,
-   "p5_mm": 10.4,
+   "min_mm": 5.0,
+   "p5_mm": 6.14,
    "area_below_0_8mm_pct": 0.0,
-   "area_below_1_2mm_pct": 0.29,
+   "area_below_1_2mm_pct": 0.0,
    "nozzle_safe_mm": 0.8,
-   "recommended_mm": 1.2
+   "recommended_mm": 1.6,
+   "note": "area-weighted ray samples; min_mm is the 1st percentile"
   },
   "overhang": {
    "status": "ok",
-   "area_pct": 0.5,
+   "area_pct": 0.36,
    "limit_deg": 45,
-   "suggested_up_axis": null
+   "layers_starting_in_air": 0
   },
   "bed": {
    "status": "ok",
@@ -52,47 +52,25 @@
     250
    ],
    "dims_mm": [
-    34.0,
-    44.0,
-    13.9
+    24.5,
+    31.7,
+    11.2
    ],
-   "fits_as_placed": true,
-   "fits_with_up_axis": "+X"
+   "fits_as_placed": true
   }
  },
  "totals": {
   "bbox_mm": [
-   34.0,
-   44.0,
-   13.9
+   24.5,
+   31.7,
+   11.2
   ],
-  "volume_mm3": 14633.0,
-  "surface_mm2": 4390.0,
-  "mass_g": 18.6,
+  "volume_mm3": 6361.8,
+  "surface_mm2": 2398.0,
+  "mass_g": 8.1,
   "mass_material": "PETG",
   "density_g_cm3": 1.27
  },
- "parts": [
-  {
-   "name": "addon_lights.stl",
-   "triangles": 108,
-   "bbox_mm": [
-    34.0,
-    44.0,
-    13.9
-   ],
-   "volume_mm3": 14633.0,
-   "area_mm2": 4390.0,
-   "shells": 1,
-   "open_edges": 0,
-   "nonmanifold_edges": 0,
-   "inverted_normals": false,
-   "overhang_pct": 0.5,
-   "wall_min_mm": 0.995,
-   "wall_p5_mm": 10.4,
-   "cmf": null
-  }
- ],
  "warnings": [],
  "verdict": "pass"
 }

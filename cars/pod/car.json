@@ -5,24 +5,24 @@
   "status": "print-checked",
   "summary": "One-box city shuttle with wraparound glass, a two-tone waist and hex-dish wheels.",
   "dimensions_mm": {
-    "length": 96.8,
-    "width": 50.0,
-    "height": 44.0
+    "length": 69.7,
+    "width": 35.9,
+    "height": 31.7
   },
   "wheels": {
-    "wheel": "20 mm hex-dish",
-    "axle": "captive one-piece wheelset, 6 mm axle (shared/garage.py)"
+    "wheel": "14 mm hex-dish",
+    "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
     {
-      "x_mm": 28,
-      "wheel_radius_mm": 10,
-      "wheelset_length_mm": 50.0
+      "x_mm": 20.16,
+      "wheel_radius_mm": 7.0,
+      "wheelset_length_mm": 35.92
     },
     {
-      "x_mm": -28,
-      "wheel_radius_mm": 10,
-      "wheelset_length_mm": 50.0
+      "x_mm": -20.16,
+      "wheel_radius_mm": 7.0,
+      "wheelset_length_mm": 35.92
     }
   ],
   "parts": [
@@ -39,18 +39,7 @@
       "file_3mf": "exports/pod-wheelset.3mf",
       "print_in_place": false,
       "quantity": 2
-    },
-    {
-      "name": "baseplate",
-      "file": "exports/pod-baseplate.stl",
-      "file_3mf": "exports/pod-baseplate.3mf",
-      "print_in_place": false,
-      "quantity": 1
     }
-  ],
-  "hardware": [
-    "1 x M3 x 8 self-tapping screw",
-    "glue for the four baseplate pegs"
   ],
   "print_settings": {
     "material": "PETG or PLA",
@@ -58,18 +47,31 @@
     "layer_height_mm": 0.2,
     "walls": 3,
     "infill_percent": 15,
+    "infill_pattern": "lightning",
     "supports": false,
-    "notes": "Body flat on its underside. Wheelsets stand on one wheel with 4 walls and 40% infill. Baseplate flat side down."
+    "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
+    "sliced": {
+      "slicer": "PrusaSlicer 2.7.2",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper 0.4 nozzle",
+      "filament_profile": "Prusament PLA @MINIIS",
+      "body_min": 62,
+      "body_g": 18.8,
+      "wheelsets_min": 38,
+      "wheelsets_g": 6.4,
+      "car_min": 100,
+      "car_g": 25.2,
+      "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
+    }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-20",
+    "date": "2026-12-24",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
     "printed": false,
     "wheels_spin": null,
-    "notes": "Not printed yet. The 0.35 mm axle clearance is an untested CAD value."
+    "notes": "Not printed yet at this size. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
   },
   "colours": [
     {
@@ -95,17 +97,13 @@
     {
       "part": "tire",
       "hex": "#19191c"
-    },
-    {
-      "part": "plate",
-      "hex": "#202024"
     }
   ],
   "kind": "Shuttle",
   "print_plate": "exports/pod-printplate.stl",
   "addon_mount": {
-    "x_mm": -6,
-    "roof_z_mm": 44,
+    "x_mm": -4.32,
+    "roof_z_mm": 31.68,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
   "body_shell": {
@@ -121,5 +119,17 @@
       "height": 6.4,
       "proud": 1.4
     }
+  },
+  "scale": {
+    "printed_over_master": 0.72,
+    "note": "Drawn at master size, about 100 mm long, and built at shared/garage.py SCALE. Every size in this file is the printed size, except under body_shell, which describes the 3DJ shell as it is drawn, at master size."
+  },
+  "ages": {
+    "from_years": 3,
+    "small_parts": [
+      "wheelset",
+      "roof add-ons"
+    ],
+    "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
   }
 }

@@ -39,8 +39,8 @@ def build():
     c.engrave('glass', 'x', [circle(14.4, 22.6, 2.7, 32), circle(-14.4, 22.6, 2.7, 32)], 1)   # the lamp lenses
     c.engrave('accent', 'x', [rect(-17.0, 17.0, 17.4, 19.8)], -1)                       # tail light bar
     c.engrave('glass', 'x', [rect(-12.0, 12.0, 12.8, 14.4)], 1)                         # front air slot
-    for i in range(6):                                                                 # engine-lid slats
-        c.engrave('glass', 'z', box(-44.0 + i * 1.9, -43.0 + i * 1.9, -7.0, 7.0, 20, 30), d=0.6)
+    for i in range(4):                                                                 # engine-lid slats: slot and rib each print 1 mm wide
+        c.engrave('glass', 'z', box(-44.0 + i * 2.8, -42.6 + i * 2.8, -7.0, 7.0, 20, 30), d=0.6)
     c.arch_roof = 'basket'
     c.lip_in = 1.2                 # the flank leans in under the crease: keep the rear arch lips joined to it
     c.mount = (RX, RZ + RR)

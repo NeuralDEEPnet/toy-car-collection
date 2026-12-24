@@ -5,24 +5,24 @@
   "status": "modelled",
   "summary": "Neo-retro grand tourer in flat planes: a long low bonnet, a shoulder crease, a low fastback, a charcoal lower band with squared flares, and warm light bars nose and tail.",
   "dimensions_mm": {
-    "length": 101.6,
-    "width": 48.0,
-    "height": 28.8
+    "length": 73.2,
+    "width": 34.5,
+    "height": 20.7
   },
   "wheels": {
-    "wheel": "18 mm and 20 mm five-spoke (any face from shared/garage.py WHEEL_STYLES fits)",
-    "axle": "captive one-piece wheelset, 6 mm axle (shared/garage.py)"
+    "wheel": "13 mm and 14 mm five-spoke (any face from shared/garage.py WHEEL_STYLES fits)",
+    "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
     {
-      "x_mm": 30,
-      "wheel_radius_mm": 9,
-      "wheelset_length_mm": 48.0
+      "x_mm": 21.6,
+      "wheel_radius_mm": 6.5,
+      "wheelset_length_mm": 34.48
     },
     {
-      "x_mm": -28,
-      "wheel_radius_mm": 10,
-      "wheelset_length_mm": 48.0
+      "x_mm": -20.16,
+      "wheel_radius_mm": 7.0,
+      "wheelset_length_mm": 34.48
     }
   ],
   "parts": [
@@ -34,30 +34,19 @@
       "quantity": 1
     },
     {
-      "name": "wheelset-r10",
-      "file": "exports/wangan-wheelset-r10.stl",
-      "file_3mf": "exports/wangan-wheelset-r10.3mf",
+      "name": "wheelset-14mm",
+      "file": "exports/wangan-wheelset-14mm.stl",
+      "file_3mf": "exports/wangan-wheelset-14mm.3mf",
       "print_in_place": false,
       "quantity": 1
     },
     {
-      "name": "wheelset-r9",
-      "file": "exports/wangan-wheelset-r9.stl",
-      "file_3mf": "exports/wangan-wheelset-r9.3mf",
-      "print_in_place": false,
-      "quantity": 1
-    },
-    {
-      "name": "baseplate",
-      "file": "exports/wangan-baseplate.stl",
-      "file_3mf": "exports/wangan-baseplate.3mf",
+      "name": "wheelset-13mm",
+      "file": "exports/wangan-wheelset-13mm.stl",
+      "file_3mf": "exports/wangan-wheelset-13mm.3mf",
       "print_in_place": false,
       "quantity": 1
     }
-  ],
-  "hardware": [
-    "1 x M3 x 8 self-tapping screw",
-    "glue for the four baseplate pegs"
   ],
   "print_settings": {
     "material": "PETG or PLA",
@@ -65,18 +54,31 @@
     "layer_height_mm": 0.2,
     "walls": 3,
     "infill_percent": 15,
+    "infill_pattern": "lightning",
     "supports": false,
-    "notes": "Body flat on its underside. Wheelsets stand on one wheel with 4 walls and 40% infill; add a brim on bed-slingers. Baseplate flat side down. Solid bodies print faster than hollowed ones on these shapes (sliced: 1 h 50 min solid vs 2 h 35 min hollow for the Boxer body)."
+    "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
+    "sliced": {
+      "slicer": "PrusaSlicer 2.7.2",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper 0.4 nozzle",
+      "filament_profile": "Prusament PLA @MINIIS",
+      "body_min": 50,
+      "body_g": 14.1,
+      "wheelsets_min": 34,
+      "wheelsets_g": 5.9,
+      "car_min": 85,
+      "car_g": 20.0,
+      "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
+    }
   },
   "print_check": {
-    "verdict": "pass",
-    "date": "2026-12-19",
+    "verdict": "review",
+    "date": "2026-12-24",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
     "printed": false,
     "wheels_spin": null,
-    "notes": "Not printed yet. The 0.35 mm axle clearance is an untested CAD value."
+    "notes": "Not printed yet at this size. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
   },
   "colours": [
     {
@@ -102,19 +104,27 @@
     {
       "part": "tire",
       "hex": "#1f1f21"
-    },
-    {
-      "part": "plate",
-      "hex": "#2a2a2d"
     }
   ],
   "kind": "Nineties grand tourer",
   "print_plate": "exports/wangan-printplate.stl",
   "addon_mount": {
-    "x_mm": -9.0,
-    "roof_z_mm": 35.0,
+    "x_mm": -3.6,
+    "roof_z_mm": 21.24,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
   "default_wheel": "turbo",
-  "design_note": "Original design inspired by an era and a genre, not a copy of any production model, logo or badge."
+  "design_note": "Original design inspired by an era and a genre, not a copy of any production model, logo or badge.",
+  "scale": {
+    "printed_over_master": 0.72,
+    "note": "Drawn at master size, about 100 mm long, and built at shared/garage.py SCALE. Every size in this file is the printed size."
+  },
+  "ages": {
+    "from_years": 3,
+    "small_parts": [
+      "wheelset",
+      "roof add-ons"
+    ],
+    "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
+  }
 }

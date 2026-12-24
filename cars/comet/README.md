@@ -5,37 +5,38 @@ Long hood, hood scoop, twin stripes and a fastback roof. Five-spoke wheels. A re
 | | |
 | --- | --- |
 | Style | retro |
-| Size | 101.1 × 48 × 38.6 mm |
-| Wheels | 20 mm five-spoke, captive one-piece wheelsets from [`shared/`](../../shared/) |
-| Parts | 4 printed pieces (body, baseplate, two wheelsets), plus one M3 × 8 screw. Nothing prints in place |
+| Size | 72.8 × 34.5 × 27.8 mm, the size of a common die-cast car |
+| Wheels | 14 mm five-spoke, one-piece wheelsets that snap into the body, from [`shared/`](../../shared/) |
+| Parts | 3 printed pieces: the body and two wheelsets. No screw, no glue. Nothing prints in place |
+| Ages | 3 and over: a loose wheelset and the roof add-ons are small parts |
 | Status | print-checked |
 
 ## Printing
 
-- Body: flat on its underside, no supports.
-- Wheelsets: standing on one wheel, 4 walls and 40% infill so the axle is nearly solid.
-- Baseplate: flat side down, pegs up.
-- Windows, lights and stripes are 0.7 mm recesses with sloped edges, ready for paint or a filament swap.
+- Body: flat on its underside, no supports, with lightning infill so it is hollow under a 3-wall skin.
+- Wheelsets: standing on one wheel, 4 walls and 40% infill, with small areas filled solid, so the 7 mm axle prints solid.
+- Windows, lights and stripes are 0.5 mm recesses with sloped edges, ready for paint or a filament swap.
 
-Assembly: drop both wheelsets into the body's channels, glue the four pegs, press the baseplate on, and drive the screw through the centre hole.
+Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 1 h 02 min and 16.9 g, both wheelsets together about 35 min and 6.2 g. These are slicer estimates, not timed prints.
+
+Assembly: turn the body over, lay a wheelset across its bearing and push the axle down with both thumbs until it clicks past the clip. Do the same with the other one. That is the whole car: no baseplate, no screw, no glue.
 
 `exports/comet-printplate.stl` has every part of this car arranged on one bed. The roof carries a flush socket for the push-on parts in [`shared/addons/`](../../shared/addons/).
 
 ## Print check
 
-Verdict **pass** on 2026-12-20, every part. Evidence is in [`print-check/`](print-check/).
+Verdict **pass** on 2026-12-24, every part. Evidence is in [`print-check/`](print-check/).
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 101.1 × 47.4 × 33.2 | 2.60 mm | 1.75% | pass |
-| wheelset | 2 | 20.0 × 20.0 × 48.0 | 2.40 mm | 0.00% | pass |
-| baseplate | 1 | 90.2 × 37.3 × 6.9 | 2.40 mm | 0.00% | pass |
+| body | 1 | 72.8 × 34.1 × 23.9 | 1.58 mm | 2.87% | pass |
+| wheelset | 2 | 14.0 × 14.0 × 34.5 | 1.68 mm | 0.00% | pass |
 
-CAD assembly: 0.35 mm minimum gap between wheelset and body, 0.0 mm³ interference. This clearance is **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
+CAD assembly: 0.35 mm of clearance round the 7 mm axle, 0.32 mm minimum gap anywhere between wheelset and body, 0.0 mm³ interference. Each clip is calculated to hold its axle against a straight pull of about 28 N in PLA and 15 N in PETG. A pull on one wheel levers the axle, so expect a third to a half of that. The clearance and the snap are **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 
 ## Notes
 
-- The body shell (lower body, cabin, cladding and bumpers) is modelled in 3DJ CAD: [`src/comet-shell.3dj.js`](src/comet-shell.3dj.js), with the solids it exports in `src/shell/` and an editable B-Rep copy in [`exports/comet-shell.step`](exports/comet-shell.step). [`src/comet.py`](src/comet.py) adds the wheel arches, axle channels and details; every fit value comes from `shared/garage.py`.
-- Below a sill line 3.8 mm above the underside the body leans in: 2.6 mm along the rockers and 3 mm under the nose and tail. Every one of those faces is steeper than 50° from the bed, so the body still prints without supports.
-- A band of lower cladding 5.6 mm tall and 1.4 mm proud runs right round the car as rocker panels, a chin and a rear valance, and the arch flares grow out of it. The bumper bars float 4 mm above the underside on a shadow line over the chin, with their undersides leaning out at about 52° from the bed. These surfaces were picked from SketchMonkey concept sketches of the car.
-- Loose wheelsets and baseplates are small parts. An adult assembles the car and checks the baseplate is fixed.
+- The body shell (lower body, cabin, cladding and bumpers) is modelled in 3DJ CAD: [`src/comet-shell.3dj.js`](src/comet-shell.3dj.js), with the solids it exports in `src/shell/` and an editable B-Rep copy in [`exports/comet-shell.step`](exports/comet-shell.step). The script, the solids and the STEP are at master size, 1.39 times the printed car; the build shrinks them. [`src/comet.py`](src/comet.py) adds the wheel arches, snap-in bearings and details; every fit value comes from `shared/garage.py`.
+- Below a sill line 2.7 mm above the underside the body leans in: 1.9 mm along the rockers and 2.2 mm under the nose and tail. Every one of those faces is steeper than 50° from the bed, so the body still prints without supports.
+- A band of lower cladding 4 mm tall and 1 mm proud runs right round the car as rocker panels, a chin and a rear valance, and the arch flares grow out of it. The bumper bars float 2.9 mm above the underside on a shadow line over the chin, with their undersides leaning out at about 52° from the bed. These surfaces were picked from SketchMonkey concept sketches of the car.
+- For children of three and over. A wheelset is one piece, so a wheel cannot come off its axle, but at this size a wheelset that is pulled out fits the small-parts cylinder, and so does every roof add-on. An adult snaps the wheelsets in and checks how hard a pull on one wheel it takes to get them out again. A drop of glue in the slot beside each clip fixes them for good: see [`shared/`](../../shared/).

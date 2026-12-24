@@ -1,5 +1,5 @@
 {
-  "note": "Add-on catalogue, kept apart from the cars so it can be offered separately. price is null until pricing exists. Every add-on fits every car through the shared roof socket.",
+  "note": "Add-on catalogue, kept apart from the cars so it can be offered separately. price is null until pricing exists. Every add-on fits every car through the shared roof socket. Sizes are printed sizes, peg included. At this size every add-on fits the small parts cylinder, so they are for children of three and over.",
   "addons": [
     {
       "id": "cargo",
@@ -7,17 +7,18 @@
       "summary": "Aero roof box for long trips.",
       "file": "exports/addon-cargo.stl",
       "size_mm": [
-        50.0,
-        34.0,
-        14.0
+        36.0,
+        24.5,
+        10.2
       ],
       "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 7.0,
+      "wall_min_mm": 4.84,
       "overhang_pct": 0.0,
       "tier": "add-on",
       "price": null,
-      "fit_tested": false
+      "fit_tested": false,
+      "small_part": true
     },
     {
       "id": "rack",
@@ -25,17 +26,18 @@
       "summary": "Slatted roof deck.",
       "file": "exports/addon-rack.stl",
       "size_mm": [
-        46.0,
-        34.0,
-        9.5
+        33.1,
+        24.5,
+        6.9
       ],
       "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 3.0,
+      "wall_min_mm": 2.16,
       "overhang_pct": 0.0,
       "tier": "add-on",
       "price": null,
-      "fit_tested": false
+      "fit_tested": false,
+      "small_part": true
     },
     {
       "id": "lights",
@@ -43,17 +45,18 @@
       "summary": "Four-lamp light pod for night stages.",
       "file": "exports/addon-lights.stl",
       "size_mm": [
-        34.0,
-        44.0,
-        13.9
+        24.5,
+        31.7,
+        11.2
       ],
       "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 0.995,
-      "overhang_pct": 0.5,
+      "wall_min_mm": 5.0,
+      "overhang_pct": 0.36,
       "tier": "add-on",
       "price": null,
-      "fit_tested": false
+      "fit_tested": false,
+      "small_part": true
     },
     {
       "id": "surf",
@@ -61,17 +64,18 @@
       "summary": "A longboard for the beach run.",
       "file": "exports/addon-surf.stl",
       "size_mm": [
-        71.0,
-        20.0,
-        6.9
+        51.1,
+        14.4,
+        5.0
       ],
       "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 2.024,
+      "wall_min_mm": 1.53,
       "overhang_pct": 0.0,
       "tier": "add-on",
       "price": null,
-      "fit_tested": false
+      "fit_tested": false,
+      "small_part": true
     }
   ]
 }

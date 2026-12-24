@@ -11,7 +11,8 @@ ROOF = 28.8
 
 def build():
     c = Car('wangan', 100, 44, ZB, [(30, 9), (-28, 10)])
-    side = [(50.0, ZB), (50.0, 13.4), (46.0, 16.8), (40.0, 20.4), (19.0, 21.0), (-36.0, 23.4), (-50.0, 22.4), (-50.0, ZB)]
+    # the bonnet line over the front axle is as low as the snap-in bearing under it allows at printed size
+    side = [(50.0, ZB), (50.0, 13.4), (46.0, 16.8), (40.0, 20.9), (19.0, 21.0), (-36.0, 23.4), (-50.0, 22.4), (-50.0, ZB)]
     plan = [(50.0, 18.4), (46.0, HW), (-46.6, HW), (-50.0, 19.4), (-50.0, -19.4), (-46.6, -HW), (46.0, -HW), (50.0, -18.4)]
     section = sym_section([(21.4, ZB), (HW, ZB + 1.6), (HW, 14.6), (20.4, 23.8)])
     lower = body3(side, plan, section, 1.4)

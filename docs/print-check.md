@@ -21,9 +21,9 @@ Run on the exported files, one part at a time.
 | Size | The part fits the build volume and matches the dimensions in `car.json` |
 | Wall thickness | No wall is thinner than the minimum in [`design-rules.md`](design-rules.md) |
 | Overhangs | Nothing needs supports in the exported orientation |
-| Moving clearances | The gaps around wheels and axles match the values in [`../shared/`](../shared/) |
+| Moving clearances | The gaps around wheels and axles match the values in [`../shared/`](../shared/), and each wheelset sits in its bearing with no interference |
 | Edges | No sharp outside edges or points |
-| Small parts | No part can come loose, and the car is too big for the small parts cylinder |
+| Small parts | No wheel can come off its axle, and the car itself is too big for the small parts cylinder. The build records whether a wheelset that is pulled out of its snap fits the cylinder. Where it does, as on every car at die-cast size, the car's page and `car.json` carry the age guidance from [`design-rules.md`](design-rules.md) |
 | Exports | STL and 3MF are present, named correctly, and listed in `car.json` |
 
 The verdict is `pass`, `review`, or `fail`.
@@ -42,13 +42,14 @@ Run on a real print, using the settings recorded for the car.
 
 | Test | Passes when |
 | --- | --- |
+| Snap | Each wheelset clicks into the body under a firm push of an adult's thumbs, and the clip shows no white line or crack afterwards |
 | Wheels free | All four wheels turn after a firm twist by hand, with no tools |
 | Roll | The car rolls down a gentle ramp on its own and runs straight |
-| Wheel pull | A firm pull and wiggle on each wheel does not remove it |
+| Wheel pull | A firm pull and wiggle on each wheel does not remove the wheelset, and never breaks a wheel off its axle. If the wheelset comes out, tighten `SNAP` in `shared/` after a coupon print, or use the glue lock described there |
 | Drop | The car survives several drops from table height onto a hard floor with nothing broken or loosened |
 | Touch | Running a finger over every edge and corner finds nothing sharp |
 
-Record the printer, material, and result under `physical_test` in `car.json`. If a wheel clearance was involved, add a row to the clearance log in [`../shared/README.md`](../shared/README.md).
+Record the printer, material, and result under `physical_test` in `car.json`. Add a row to the clearance log and to the snap log in [`../shared/README.md`](../shared/README.md). Print the two coupons in [`../shared/test-prints/`](../shared/test-prints/) first: they answer both questions in under an hour of printing, a wheelset to try them with included.
 
 ## When something changes
 

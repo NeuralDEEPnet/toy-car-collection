@@ -1,23 +1,69 @@
 {
  "spec": "3DJ Design Evidence Pack v1",
- "note": "One evidence pack per part, inspected in print orientation. Assembly clearance was measured on the CAD assembly by scripts/build.py.",
+ "note": "One evidence pack per part, inspected in print orientation. Assembly clearance was measured on the CAD assembly by scripts/build.py. The snap figures are beam-theory calculations from shared/garage.py, not measurements.",
  "assembly": {
-  "min_gap_wheelset_to_body_mm": 0.35,
-  "interference_mm3": 0.0
+  "min_gap_wheelset_to_body_mm": 0.322,
+  "interference_mm3": 0.0,
+  "snap": [
+   {
+    "x": 20.16,
+    "clip_length_mm": 10.4,
+    "throat_mm": 6.2,
+    "axle_mm": 7.0,
+    "roof_over_clip_mm": 13.5,
+    "pla": {
+     "stiffness_n_per_mm": 91.3,
+     "peak_stress_mpa": 46.8,
+     "peak_strain_pct": 1.51,
+     "across_layers_mpa": 10.2,
+     "pull_out_n": 32.4
+    },
+    "petg": {
+     "stiffness_n_per_mm": 50.1,
+     "peak_stress_mpa": 25.7,
+     "peak_strain_pct": 1.51,
+     "across_layers_mpa": 5.6,
+     "pull_out_n": 17.7
+    },
+    "loose_wheelset_fits_small_parts_cylinder": true
+   },
+   {
+    "x": -20.16,
+    "clip_length_mm": 10.4,
+    "throat_mm": 6.2,
+    "axle_mm": 7.0,
+    "roof_over_clip_mm": 13.5,
+    "pla": {
+     "stiffness_n_per_mm": 91.3,
+     "peak_stress_mpa": 46.8,
+     "peak_strain_pct": 1.51,
+     "across_layers_mpa": 10.2,
+     "pull_out_n": 32.4
+    },
+    "petg": {
+     "stiffness_n_per_mm": 50.1,
+     "peak_stress_mpa": 25.7,
+     "peak_strain_pct": 1.51,
+     "across_layers_mpa": 5.6,
+     "pull_out_n": 17.7
+    },
+    "loose_wheelset_fits_small_parts_cylinder": true
+   }
+  ]
  },
  "parts": {
   "pod-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T12:26:38+00:00",
+   "generatedAt": "2026-12-24T03:09:03+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "pod-body.stl",
      "format": "STL",
-     "bytes": 199784,
-     "sha256": "7b90976753897a36b30b3b1090efe2fb27fcde913ea3129d5e69e5cf7173ce5e",
+     "bytes": 219684,
+     "sha256": "49bcd7e9c2d73ddf7525261c4197a860d117d1c3497931f8e5f13d3b100452a5",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -38,17 +84,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 2.6,
-     "p5_mm": 7.18,
+     "min_mm": 1.58,
+     "p5_mm": 1.8,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.08,
+     "area_below_1_2mm_pct": 0.02,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.62,
+     "area_pct": 2.56,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -60,22 +106,22 @@
       250
      ],
      "dims_mm": [
-      96.8,
-      48.8,
-      38.6
+      69.7,
+      35.1,
+      27.8
      ],
      "fits_as_placed": true
     }
    },
    "totals": {
     "bbox_mm": [
-     96.8,
-     48.8,
-     38.6
+     69.7,
+     35.1,
+     27.8
     ],
-    "volume_mm3": 131371.1,
-    "surface_mm2": 19192.3,
-    "mass_g": 166.8,
+    "volume_mm3": 47378.6,
+    "surface_mm2": 12338.6,
+    "mass_g": 60.2,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -85,15 +131,15 @@
   "pod-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T12:26:40+00:00",
+   "generatedAt": "2026-12-24T03:09:04+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "pod-wheelset.stl",
      "format": "STL",
-     "bytes": 62084,
-     "sha256": "2f9bde5b1ba6f08411d2d532267dba7890e27afbc03595e36b2a0c1fa735c422",
+     "bytes": 74884,
+     "sha256": "73ed553cddb0cb260e1fc5b51a44eb804972d5ae39fe0d23d7823b4faaa1ee8f",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -114,8 +160,8 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.8,
-     "p5_mm": 4.52,
+     "min_mm": 1.26,
+     "p5_mm": 3.35,
      "area_below_0_8mm_pct": 0.0,
      "area_below_1_2mm_pct": 0.0,
      "nozzle_safe_mm": 0.8,
@@ -136,98 +182,22 @@
       250
      ],
      "dims_mm": [
-      20.0,
-      20.0,
-      50.0
+      14.0,
+      14.0,
+      35.9
      ],
      "fits_as_placed": true
     }
    },
    "totals": {
     "bbox_mm": [
-     20.0,
-     20.0,
-     50.0
+     14.0,
+     14.0,
+     35.9
     ],
-    "volume_mm3": 7389.0,
-    "surface_mm2": 2890.1,
-    "mass_g": 9.4,
-    "mass_material": "PETG",
-    "density_g_cm3": 1.27
-   },
-   "warnings": [],
-   "verdict": "pass"
-  },
-  "pod-baseplate": {
-   "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-20T12:26:40+00:00",
-   "provenance": "asset-inspection",
-   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
-   "files": [
-    {
-     "name": "pod-baseplate.stl",
-     "format": "STL",
-     "bytes": 40084,
-     "sha256": "cce826e18e907acdc6e7dd800921a95491aa17051c0439c98f06cbc06499cbdd",
-     "source": "file",
-     "read_as": {
-      "units": "mm",
-      "up": "z"
-     }
-    }
-   ],
-   "units": "mm",
-   "orientation": "Z-up, as placed in the file",
-   "scope": "whole model",
-   "gates": {
-    "watertight": {
-     "status": "ok",
-     "open_edges": 0,
-     "nonmanifold_edges": 0,
-     "shells": 1,
-     "rule": "every edge shared by exactly 2 triangles, one shell"
-    },
-    "wall": {
-     "status": "ok",
-     "min_mm": 2.4,
-     "p5_mm": 2.4,
-     "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.08,
-     "nozzle_safe_mm": 0.8,
-     "recommended_mm": 1.6,
-     "note": "area-weighted ray samples; min_mm is the 1st percentile"
-    },
-    "overhang": {
-     "status": "ok",
-     "area_pct": 0.0,
-     "limit_deg": 45,
-     "layers_starting_in_air": 0
-    },
-    "bed": {
-     "status": "ok",
-     "envelope_mm": [
-      220,
-      220,
-      250
-     ],
-     "dims_mm": [
-      86.6,
-      39.2,
-      6.9
-     ],
-     "fits_as_placed": true
-    }
-   },
-   "totals": {
-    "bbox_mm": [
-     86.6,
-     39.2,
-     6.9
-    ],
-    "volume_mm3": 5389.4,
-    "surface_mm2": 5080.0,
-    "mass_g": 6.8,
+    "volume_mm3": 2974.0,
+    "surface_mm2": 1549.1,
+    "mass_g": 3.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

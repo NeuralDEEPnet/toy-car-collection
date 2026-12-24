@@ -31,7 +31,6 @@ for n in sys.argv[1:]:
     add('Glass', c.inl.get('glass'), cols['glass'], 0.08, 0.4)
     add('Accent', c.inl.get('accent'), cols['accent'], 0.3, 0.0)
     add('Trim', trim, cols['hub'], 0.45, 0.6)
-    add('Baseplate', c.plate, cols.get('plate', '#2a2a2d'), 0.6, 0.0)
     for i, ws in enumerate(c.sets):
         t = tm(ws['mesh'].rotate([90, 0, 0]).translate([ws['x'], 0, ws['R']]))
         cen = t.triangles_center; r2 = (cen[:, 0] - ws['x']) ** 2 + (cen[:, 2] - ws['R']) ** 2

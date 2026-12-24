@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Build every car: print-orientation STLs, viewer pieces and assembly clearance checks.
+"""Build every car: print-orientation STLs, viewer pieces and assembly checks.
+
+A car is three prints: one body and two wheelsets. The checks are the fit of each wheelset in its bearing (clearance,
+no interference), the calculated forces of each snap clip, and whether a loose wheelset would fit the small-parts
+cylinder that toy standards use for choking hazards.
 
     pip install manifold3d trimesh numpy   # (bpy==5.3.1 only for the optional subd bodies in shared/subd.py)
     python3 scripts/build.py            # writes build/ and refreshes cars/<name>/exports/
@@ -8,11 +12,11 @@ Meshes land in build/stl (print parts) and build/view (coloured pieces for the s
 folder when a car loses a piece, so no stale mesh is packed into the showcase. Body shells that come from 3DJ CAD are
 read from cars/<name>/src/shell/ (see scripts/shell_3dj.py).
 """
-import importlib.util, json, os, shutil, sys
+import functools, importlib.util, json, os, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'shared'))
 from garage import *  # noqa: E402,F401,F403
-from garage import PLATE_T, save, wheelset, WHEEL_STYLES  # noqa: E402
+from garage import AXLE_R, SNAP, clip_estimate, save, wheelset, WHEEL_STYLES  # noqa: E402
 
 OUT = os.path.join(ROOT, 'build')
 CARS = sorted(d for d in os.listdir(os.path.join(ROOT, 'cars')) if not d.startswith('_') and os.path.isdir(os.path.join(ROOT, 'cars', d, 'src')))
@@ -25,6 +29,40 @@ def load(name):
     return mod
 
 
+# Small-parts cylinder (16 CFR 1501, EN 71-1): 31.7 mm across, its floor slanted from 25.4 mm deep to 57.1 mm deep.
+SPC_R, SPC_D0, SPC_D1 = 31.7 / 2, 25.4, 57.1
+
+
+@functools.lru_cache(maxsize=None)
+def fits_small_parts_cylinder(R, length):
+    """True if a wheelset (two wheels of radius R, `length` over both) can lie wholly inside the small-parts cylinder
+    in some position. The wheelset is turned through every tilt and heading and slid across the cylinder on a grid."""
+    ring = np.linspace(0, 2 * np.pi, 24, endpoint=False)
+    rim = np.array([(R * np.cos(a), R * np.sin(a), sg * (length / 2 - 0.22 * R)) for a in ring for sg in (1, -1)] +
+                   [(0.78 * R * np.cos(a), 0.78 * R * np.sin(a), sg * length / 2) for a in ring for sg in (1, -1)])
+    g = np.arange(-SPC_R, SPC_R + 0.01, 0.75)
+    tx, ty = [a.ravel() for a in np.meshgrid(g, g)]
+    for tilt in np.radians(np.arange(0, 90.1, 2.0)):
+        ct, st = np.cos(tilt), np.sin(tilt)
+        P = np.column_stack([rim[:, 0] * ct + rim[:, 2] * st, rim[:, 1], -rim[:, 0] * st + rim[:, 2] * ct])
+        for head in np.radians(np.arange(0, 360, 15.0)):
+            ch, sh = np.cos(head), np.sin(head)
+            x, y, z = P[:, 0] * ch - P[:, 1] * sh, P[:, 0] * sh + P[:, 1] * ch, P[:, 2]
+            X, Y = x[None, :] + tx[:, None], y[None, :] + ty[:, None]
+            inside = (X * X + Y * Y <= SPC_R ** 2).all(axis=1)
+            if not inside.any():
+                continue
+            depth = SPC_D0 + (SPC_D1 - SPC_D0) * (X[inside] + SPC_R) / (2 * SPC_R)
+            if ((depth + z[None, :]).min(axis=1) >= z.max()).any():      # room between the floor and the rim of the cylinder
+                return True
+    return False
+
+
+def wheelset_tag(c, ws):
+    """Part name of a wheelset: plain when both of a car's wheelsets are the same, else with the wheel diameter."""
+    return 'wheelset' if len({a[1] for a in c.axles}) == 1 else f"wheelset_{round(2 * ws['R'])}mm"
+
+
 def main():
     os.makedirs(f'{OUT}/stl', exist_ok=True)
     os.makedirs(f'{OUT}/view', exist_ok=True)
@@ -32,25 +70,24 @@ def main():
     for name in CARS:
         c = load(name).build()
         n, zb = c.name, c.zb
-        r = dict(L=c.L, W=c.W, zb=zb, mount=c.mount, axles=[], parts={}, files={})
-        # print-orientation STLs
+        r = dict(L=round(c.L, 2), W=round(c.W, 2), zb=round(zb, 3), mount=[round(v, 2) for v in c.mount] if c.mount else None, axles=[], parts={}, files={})
+        # print-orientation STLs: the body on its underside, each wheelset standing on one wheel
         save(c.body.translate([0, 0, -zb]), f'{OUT}/stl/{n}_body.stl')
-        save(c.plate.translate([0, 0, -(zb - PLATE_T)]), f'{OUT}/stl/{n}_baseplate.stl')
         uniq = {}
         for ws in c.sets:
             key = ws['R']
             if key not in uniq:
-                tag = 'wheelset' if len({a[1] for a in c.axles}) == 1 else f"wheelset_r{int(ws['R'])}"
+                tag = wheelset_tag(c, ws)
                 uniq[key] = tag
                 save(ws['mesh'].translate([0, 0, ws['len'] / 2]), f'{OUT}/stl/{n}_{tag}.stl')
-            r['axles'].append(dict(x=ws['x'], R=ws['R'], len=round(ws['len'], 2), file=f'{n}_{uniq[key]}.stl'))
-        # everything for one car arranged on one bed, 6 mm apart
-        layout = [(f'{n}_body.stl', 0, 0), (f'{n}_baseplate.stl', 0, c.W + 6)]
-        plate_all = c.body.translate([0, 0, -zb]) + c.plate.translate([0, c.W + 6, -(zb - PLATE_T)])
+            r['axles'].append(dict(x=round(ws['x'], 2), R=ws['R'], len=round(ws['len'], 2), file=f'{n}_{uniq[key]}.stl'))
+        # all three prints of one car arranged on one bed, 6 mm apart
+        layout = [(f'{n}_body.stl', 0, 0)]
+        plate_all = c.body.translate([0, 0, -zb])
         for i, ws in enumerate(c.sets):
             dx, dy = -c.L / 2 + ws['R'] + i * (2 * ws['R'] + 16), -c.W / 2 - 6 - ws['R']
             plate_all += ws['mesh'].translate([dx, dy, ws['len'] / 2])
-            layout.append((r['axles'][i]['file'], dx, dy))
+            layout.append((r['axles'][i]['file'], round(dx, 2), round(dy, 2)))
         r['layout'] = layout
         save(plate_all, f'{OUT}/stl/{n}_printplate.stl')
         # viewer pieces (assembled coordinates)
@@ -76,26 +113,25 @@ def main():
         for st in WHEEL_STYLES:
             files = []
             for ws in c.sets:
-                tag = 'wheelset' if len({a[1] for a in c.axles}) == 1 else f"wheelset_r{int(ws['R'])}"
-                f = f'{n}_{tag}_{st}.stl'
+                f = f'{n}_{wheelset_tag(c, ws)}_{st}.stl'
                 if f not in files:
                     save(wheelset(ws['R'], c.W, st)[0].translate([0, 0, ws['len'] / 2]), f'{OUT}/wheels/{f}')
                 files.append(f)
             r['wheel_files'][st] = files
-        # assembly checks
-        fixed = c.body + c.plate
-        gaps, clash = [], 0.0
+        # assembly checks: each wheelset seated in its bearing
+        gaps, clash, snaps = [], 0.0, []
         for ws in c.sets:
             placed = ws['mesh'].rotate([90, 0, 0]).translate([ws['x'], 0, ws['R']])
-            clash += (placed ^ fixed).volume()
-            gaps.append(round(placed.min_gap(fixed, 3.0), 3))
-        bb = (c.body + c.plate).bounding_box()
-        r.update(clash_mm3=round(clash, 4), min_gap_mm=gaps, plate_body_clash=round((c.plate ^ c.body).volume(), 3),
+            clash += (placed ^ c.body).volume()
+            gaps.append(round(placed.min_gap(c.body, 3.0), 3))
+            snaps.append(dict(x=round(ws['x'], 2), clip_length_mm=round(ws['clip'], 1), throat_mm=round(2 * (AXLE_R - SNAP), 2), axle_mm=2 * AXLE_R,
+                              roof_over_clip_mm=round(ws['pocket'], 1), pla=clip_estimate(ws['clip'], 3100.0), petg=clip_estimate(ws['clip'], 1700.0),
+                              loose_wheelset_fits_small_parts_cylinder=bool(fits_small_parts_cylinder(ws['R'], ws['len']))))
+        bb = c.body.bounding_box()
+        r.update(clash_mm3=round(clash, 4), min_gap_mm=gaps, snap=snaps,
                  bbox=[round(bb[3] - bb[0], 1), round(2 * max(a['len'] for a in r['axles']) / 2, 1), round(bb[5], 1)],
-                 vol_cm3=dict(body=round(c.body.volume() / 1000, 2), plate=round(c.plate.volume() / 1000, 2),
-                              wheelsets=round(sum(w['mesh'].volume() for w in c.sets) / 1000, 2)),
-                 genus=dict(body=c.body.genus(), plate=c.plate.genus()),
-                 pieces=dict(body=len(c.body.decompose()), plate=len(c.plate.decompose())))
+                 vol_cm3=dict(body=round(c.body.volume() / 1000, 2), wheelsets=round(sum(w['mesh'].volume() for w in c.sets) / 1000, 2)),
+                 genus=dict(body=c.body.genus()), pieces=dict(body=len(c.body.decompose())))
         report[n] = r
     json.dump(report, open(f'{OUT}/build.json', 'w'), indent=1)
     print(json.dumps(report, indent=1))

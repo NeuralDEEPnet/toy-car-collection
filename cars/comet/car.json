@@ -5,24 +5,24 @@
   "status": "print-checked",
   "summary": "Long hood, hood scoop, twin stripes and a fastback roof. Five-spoke wheels.",
   "dimensions_mm": {
-    "length": 101.1,
-    "width": 48.0,
-    "height": 38.6
+    "length": 72.8,
+    "width": 34.5,
+    "height": 27.8
   },
   "wheels": {
-    "wheel": "20 mm five-spoke",
-    "axle": "captive one-piece wheelset, 6 mm axle (shared/garage.py)"
+    "wheel": "14 mm five-spoke",
+    "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
     {
-      "x_mm": 29,
-      "wheel_radius_mm": 10,
-      "wheelset_length_mm": 48.0
+      "x_mm": 20.88,
+      "wheel_radius_mm": 7.0,
+      "wheelset_length_mm": 34.48
     },
     {
-      "x_mm": -29,
-      "wheel_radius_mm": 10,
-      "wheelset_length_mm": 48.0
+      "x_mm": -20.88,
+      "wheel_radius_mm": 7.0,
+      "wheelset_length_mm": 34.48
     }
   ],
   "parts": [
@@ -39,18 +39,7 @@
       "file_3mf": "exports/comet-wheelset.3mf",
       "print_in_place": false,
       "quantity": 2
-    },
-    {
-      "name": "baseplate",
-      "file": "exports/comet-baseplate.stl",
-      "file_3mf": "exports/comet-baseplate.3mf",
-      "print_in_place": false,
-      "quantity": 1
     }
-  ],
-  "hardware": [
-    "1 x M3 x 8 self-tapping screw",
-    "glue for the four baseplate pegs"
   ],
   "print_settings": {
     "material": "PETG or PLA",
@@ -58,18 +47,31 @@
     "layer_height_mm": 0.2,
     "walls": 3,
     "infill_percent": 15,
+    "infill_pattern": "lightning",
     "supports": false,
-    "notes": "Body flat on its underside. Wheelsets stand on one wheel with 4 walls and 40% infill. Baseplate flat side down."
+    "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
+    "sliced": {
+      "slicer": "PrusaSlicer 2.7.2",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper 0.4 nozzle",
+      "filament_profile": "Prusament PLA @MINIIS",
+      "body_min": 62,
+      "body_g": 16.9,
+      "wheelsets_min": 35,
+      "wheelsets_g": 6.2,
+      "car_min": 98,
+      "car_g": 23.1,
+      "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
+    }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-20",
+    "date": "2026-12-24",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
     "printed": false,
     "wheels_spin": null,
-    "notes": "Not printed yet. The 0.35 mm axle clearance is an untested CAD value."
+    "notes": "Not printed yet at this size. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
   },
   "colours": [
     {
@@ -95,17 +97,13 @@
     {
       "part": "tire",
       "hex": "#1f1f21"
-    },
-    {
-      "part": "plate",
-      "hex": "#2a2a2d"
     }
   ],
   "kind": "Fastback coupe",
   "print_plate": "exports/comet-printplate.stl",
   "addon_mount": {
-    "x_mm": -11.5,
-    "roof_z_mm": 38.6,
+    "x_mm": -8.28,
+    "roof_z_mm": 27.79,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
   "body_shell": {
@@ -126,5 +124,17 @@
       "lift": 4.0,
       "proud": 1.7
     }
+  },
+  "scale": {
+    "printed_over_master": 0.72,
+    "note": "Drawn at master size, about 100 mm long, and built at shared/garage.py SCALE. Every size in this file is the printed size, except under body_shell, which describes the 3DJ shell as it is drawn, at master size."
+  },
+  "ages": {
+    "from_years": 3,
+    "small_parts": [
+      "wheelset",
+      "roof add-ons"
+    ],
+    "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
   }
 }

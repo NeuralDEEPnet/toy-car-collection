@@ -5,7 +5,7 @@ This repo holds a collection of 3D-printable toy cars and their showcase app. Re
 ## Rules that always apply
 
 - **One wheel and axle system.** Cars use the one in `shared/`. Never redefine wheel, axle, or clearance values inside a car folder. If a car needs a different value, change it in `shared/` and re-check every car that uses it.
-- **Kid-safe by design.** Follow `docs/design-rules.md`: no sharp edges, no small detachable parts, sturdy walls.
+- **Kid-safe by design, for ages three and over.** Follow `docs/design-rules.md`: no sharp edges, sturdy walls, and no wheel that can come off its axle. At die-cast size a loose wheelset and every roof add-on is a small part, so every car page, `car.json` and the showcase say ages three and over. Nothing else small may come off, and the car itself stays at least 66 mm long.
 - **No car is done without a print check.** Follow `docs/print-check.md`, save the evidence in `cars/<name>/print-check/`, and only then set `status` to `print-checked` in `car.json`.
 - **Clearances are measured, not guessed.** A clearance counts as tested only after a physical test print, logged in `shared/README.md`. Until then, mark it as untested wherever it is written down.
 - **Every car ships with exports and settings.** STL and 3MF in `exports/`, print settings in `car.json`.

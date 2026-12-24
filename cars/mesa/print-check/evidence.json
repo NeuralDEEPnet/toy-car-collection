@@ -10,7 +10,7 @@
     "clip_length_mm": 9.0,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
-    "roof_over_clip_mm": 12.0,
+    "roof_over_clip_mm": 12.3,
     "pla": {
      "stiffness_n_per_mm": 78.7,
      "peak_stress_mpa": 46.8,
@@ -55,15 +55,15 @@
   "mesa-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T03:08:56+00:00",
+   "generatedAt": "2026-12-24T05:32:55+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "mesa-body.stl",
      "format": "STL",
-     "bytes": 163884,
-     "sha256": "bf21517bb72577d26a95ebdb536706f85b169cd5a35de79c20bcbd52bbba3e2f",
+     "bytes": 171184,
+     "sha256": "0c994fc056ce4ea7e217bf3e13574ef80817f143a70312263dff09da9821a1c8",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -85,16 +85,16 @@
     "wall": {
      "status": "ok",
      "min_mm": 1.35,
-     "p5_mm": 1.8,
-     "area_below_0_8mm_pct": 0.42,
-     "area_below_1_2mm_pct": 0.67,
+     "p5_mm": 1.79,
+     "area_below_0_8mm_pct": 0.33,
+     "area_below_1_2mm_pct": 0.77,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 2.68,
+     "area_pct": 2.45,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -119,9 +119,9 @@
      34.1,
      25.6
     ],
-    "volume_mm3": 31419.7,
-    "surface_mm2": 11679.4,
-    "mass_g": 39.9,
+    "volume_mm3": 32287.4,
+    "surface_mm2": 11914.8,
+    "mass_g": 41.0,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,15 +131,15 @@
   "mesa-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T03:08:57+00:00",
+   "generatedAt": "2026-12-24T05:32:56+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "mesa-wheelset.stl",
      "format": "STL",
-     "bytes": 85084,
-     "sha256": "a0daae3d80334b7beeb4fbd525816c8d4ae7e0c25b147309916f0a57e6392031",
+     "bytes": 74884,
+     "sha256": "33cc0b92ddce7760324ed75e5fa4d1126e864bc928610ad5e37e4ccdd0440a85",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -160,8 +160,8 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.68,
-     "p5_mm": 2.77,
+     "min_mm": 1.26,
+     "p5_mm": 3.32,
      "area_below_0_8mm_pct": 0.0,
      "area_below_1_2mm_pct": 0.0,
      "nozzle_safe_mm": 0.8,
@@ -195,8 +195,8 @@
      14.0,
      34.5
     ],
-    "volume_mm3": 2908.5,
-    "surface_mm2": 1512.9,
+    "volume_mm3": 2918.7,
+    "surface_mm2": 1517.4,
     "mass_g": 3.7,
     "mass_material": "PETG",
     "density_g_cm3": 1.27

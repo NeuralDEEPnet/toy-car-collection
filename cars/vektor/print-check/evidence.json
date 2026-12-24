@@ -10,7 +10,7 @@
     "clip_length_mm": 11.6,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
-    "roof_over_clip_mm": 9.8,
+    "roof_over_clip_mm": 10.0,
     "pla": {
      "stiffness_n_per_mm": 101.4,
      "peak_stress_mpa": 46.8,
@@ -55,15 +55,15 @@
   "vektor-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T03:11:56+00:00",
+   "generatedAt": "2026-12-24T05:33:09+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "vektor-body.stl",
      "format": "STL",
-     "bytes": 231484,
-     "sha256": "288a0d9cc4a21d7bf3bc11abc42c99526ad7c124155eb8d8682c5194c1f592bf",
+     "bytes": 163684,
+     "sha256": "c6ceeef09b82b463e92ab85d9731b67af1b00981926d9c9abf6341a5ba881cc9",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -86,15 +86,15 @@
      "status": "ok",
      "min_mm": 1.58,
      "p5_mm": 1.8,
-     "area_below_0_8mm_pct": 0.05,
-     "area_below_1_2mm_pct": 0.15,
+     "area_below_0_8mm_pct": 0.08,
+     "area_below_1_2mm_pct": 0.27,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 3.5,
+     "area_pct": 3.02,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -108,7 +108,7 @@
      "dims_mm": [
       74.0,
       35.1,
-      22.2
+      24.2
      ],
      "fits_as_placed": true
     }
@@ -117,87 +117,11 @@
     "bbox_mm": [
      74.0,
      35.1,
-     22.2
+     24.2
     ],
-    "volume_mm3": 32493.0,
-    "surface_mm2": 11447.6,
-    "mass_g": 41.3,
-    "mass_material": "PETG",
-    "density_g_cm3": 1.27
-   },
-   "warnings": [],
-   "verdict": "pass"
-  },
-  "vektor-wheelset-16mm": {
-   "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T03:11:57+00:00",
-   "provenance": "asset-inspection",
-   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
-   "files": [
-    {
-     "name": "vektor-wheelset-16mm.stl",
-     "format": "STL",
-     "bytes": 74884,
-     "sha256": "fe93a410af25af7b259d5d9dde6fba79e03929adbc16e1413650abfe83055482",
-     "source": "file",
-     "read_as": {
-      "units": "mm",
-      "up": "z"
-     }
-    }
-   ],
-   "units": "mm",
-   "orientation": "Z-up, as placed in the file",
-   "scope": "whole model",
-   "gates": {
-    "watertight": {
-     "status": "ok",
-     "open_edges": 0,
-     "nonmanifold_edges": 0,
-     "shells": 1,
-     "rule": "every edge shared by exactly 2 triangles, one shell"
-    },
-    "wall": {
-     "status": "ok",
-     "min_mm": 1.44,
-     "p5_mm": 3.69,
-     "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.0,
-     "nozzle_safe_mm": 0.8,
-     "recommended_mm": 1.6,
-     "note": "area-weighted ray samples; min_mm is the 1st percentile"
-    },
-    "overhang": {
-     "status": "ok",
-     "area_pct": 0.0,
-     "limit_deg": 45,
-     "layers_starting_in_air": 0
-    },
-    "bed": {
-     "status": "ok",
-     "envelope_mm": [
-      220,
-      220,
-      250
-     ],
-     "dims_mm": [
-      16.0,
-      16.0,
-      35.9
-     ],
-     "fits_as_placed": true
-    }
-   },
-   "totals": {
-    "bbox_mm": [
-     16.0,
-     16.0,
-     35.9
-    ],
-    "volume_mm3": 3757.6,
-    "surface_mm2": 1816.5,
-    "mass_g": 4.8,
+    "volume_mm3": 32560.8,
+    "surface_mm2": 11634.3,
+    "mass_g": 41.4,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -207,7 +131,7 @@
   "vektor-wheelset-13mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T03:11:58+00:00",
+   "generatedAt": "2026-12-24T05:33:11+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -274,6 +198,82 @@
     "volume_mm3": 2640.6,
     "surface_mm2": 1427.7,
     "mass_g": 3.4,
+    "mass_material": "PETG",
+    "density_g_cm3": 1.27
+   },
+   "warnings": [],
+   "verdict": "pass"
+  },
+  "vektor-wheelset-16mm": {
+   "spec": "3DJ Design Evidence Pack v1",
+   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
+   "generatedAt": "2026-12-24T05:33:12+00:00",
+   "provenance": "asset-inspection",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
+   "files": [
+    {
+     "name": "vektor-wheelset-16mm.stl",
+     "format": "STL",
+     "bytes": 74884,
+     "sha256": "fe93a410af25af7b259d5d9dde6fba79e03929adbc16e1413650abfe83055482",
+     "source": "file",
+     "read_as": {
+      "units": "mm",
+      "up": "z"
+     }
+    }
+   ],
+   "units": "mm",
+   "orientation": "Z-up, as placed in the file",
+   "scope": "whole model",
+   "gates": {
+    "watertight": {
+     "status": "ok",
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "shells": 1,
+     "rule": "every edge shared by exactly 2 triangles, one shell"
+    },
+    "wall": {
+     "status": "ok",
+     "min_mm": 1.44,
+     "p5_mm": 3.69,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.0,
+     "nozzle_safe_mm": 0.8,
+     "recommended_mm": 1.6,
+     "note": "area-weighted ray samples; min_mm is the 1st percentile"
+    },
+    "overhang": {
+     "status": "ok",
+     "area_pct": 0.0,
+     "limit_deg": 45,
+     "layers_starting_in_air": 0
+    },
+    "bed": {
+     "status": "ok",
+     "envelope_mm": [
+      220,
+      220,
+      250
+     ],
+     "dims_mm": [
+      16.0,
+      16.0,
+      35.9
+     ],
+     "fits_as_placed": true
+    }
+   },
+   "totals": {
+    "bbox_mm": [
+     16.0,
+     16.0,
+     35.9
+    ],
+    "volume_mm3": 3757.6,
+    "surface_mm2": 1816.5,
+    "mass_g": 4.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

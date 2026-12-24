@@ -32,7 +32,7 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
     cars.append(dict(id=k, name=cj['name'], style=cj['style'].capitalize(), kind=cj.get('kind', 'Car'), mount=v.get('mount'), plate=dict(file=f'{k}_printplate.stl', bytes=os.path.getsize(os.path.join(B, 'stl', f'{k}_printplate.stl')), layout=v['layout']), blurb=cj['summary'],
                      colors={c['part']: c['hex'] for c in cj['colours']}, L=v['bbox'][0], W=v['bbox'][1], H=v['bbox'][2], zb=v['zb'],
                      axles=v['axles'], gap=min(v['min_gap_mm']), clash=v['clash_mm3'], parts=parts, sliced=cj['print_settings'].get('sliced'),
-                     view=[s for s in ('paint', 'top', 'glass', 'accent', 'trim') if os.path.exists(os.path.join(B, 'view', f'{k}_{s}.stl'))],
+                     view=[s for s in ('paint', 'top', 'glass', 'accent', 'lamp', 'trim') if os.path.exists(os.path.join(B, 'view', f'{k}_{s}.stl'))],
                      wheel_style=v.get('wheel_style'), wheel_files=v.get('wheel_files', {})))
     pack = {}
     for sub in ('stl', 'view'):
@@ -50,7 +50,7 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
         wp = {f'wheels/{f}': base64.b64encode(open(os.path.join(B, 'wheels', f), 'rb').read()).decode() for f in sorted(set(files))}
         with open(os.path.join(ROOT, 'app', 'models', 'wheels', f'{k}-{st}.json'), 'w') as fh:
             fh.write('{\n' + ',\n'.join(json.dumps(x) + ': ' + json.dumps(y) for x, y in wp.items()) + '\n}\n')
-ORDER = ['comet', 'pebble', 'mesa', 'dart', 'boxer', 'origami', 'wangan', 'touge', 'vektor', 'hexa', 'pod']
+ORDER = ['touge', 'boxer', 'wangan', 'origami', 'comet', 'pebble', 'mesa', 'dart', 'vektor', 'hexa', 'pod']
 cars.sort(key=lambda c: ORDER.index(c['id']) if c['id'] in ORDER else 99)
 # add-on catalogue: its own data and its own mesh pack, so it can be gated separately later
 cat = json.load(open(os.path.join(ROOT, 'shared', 'addons', 'addons.json')))['addons']

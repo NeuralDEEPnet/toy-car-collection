@@ -2,11 +2,12 @@
 {
 const CARS = window.GARAGE, ADDONS = window.ADDONS || [], WHEELS = window.WHEELS || [];
 const $ = id => document.getElementById(id);
-const SLOTS = [['paint', 'Paint'], ['top', 'Roof'], ['accent', 'Trim'], ['glass', 'Glass'], ['hub', 'Hubs']];
+const SLOTS = [['paint', 'Paint'], ['top', 'Roof'], ['accent', 'Trim'], ['lamp', 'Lamps'], ['glass', 'Glass'], ['hub', 'Hubs']];
 const SWATCH = {
   paint: ['#8e2f2c', '#b5653a', '#c9a24a', '#7fa39a', '#3f5f7a', '#4f6b55', '#dedad1', '#3a3f49', '#c9a3a0'],
   top: ['#efe8d8', '#1d2024', '#8e2f2c', '#7fa39a', '#2b2e35', '#474a50', '#dedad1'],
-  accent: ['#ece5d6', '#e6c98a', '#a9d6dc', '#cf7a45', '#c9a3a0', '#8e2f2c', '#1d2024'],
+  accent: ['#ece5d6', '#e6c98a', '#a9d6dc', '#cf7a45', '#27e0e6', '#ff3d9a', '#d8f23a', '#1d2024'],
+  lamp: ['#c8322b', '#ff3b2f', '#f2a22c', '#ff2bd0', '#35e6ff', '#ece5d6'],
   glass: ['#1b242b', '#11181c', '#4a6878', '#5e4630', '#b9c4c8'],
   hub: ['#c9c7c1', '#efe8d8', '#c9a24a', '#cf7a45', '#a9d6dc', '#8d939c', '#1d2024'],
 };
@@ -51,7 +52,7 @@ function renderPage() {
   $('tname').textContent = c.name;
   $('tkind').textContent = c.style + ' ' + c.kind.toLowerCase();
   SLOTS.forEach(([k]) => {
-    const v = col(k).toLowerCase();
+    const v = (col(k) || col('accent')).toLowerCase();
     document.querySelectorAll(`[data-slot=${k}] button`).forEach(b => b.setAttribute('aria-pressed', b.dataset.c === v));
     $('c-' + k).value = v;
   });
@@ -278,13 +279,13 @@ function paint() {
   three.cur.g.traverse(o => {
     if (!o.isMesh) return;
     const s = o.userData.slot, m = o.material;
-    m.color.set(s === 'addon' ? col('accent') : s === 'trim' ? col('hub') : col(s) || c.colors[s]).convertSRGBToLinear();
+    m.color.set(s === 'addon' ? col('accent') : s === 'trim' ? c.colors.trim || col('hub') : col(s) || c.colors[s] || col('accent')).convertSRGBToLinear();
     const shell = s === 'paint' || s === 'top';
-    m.roughness = shell ? rough : s === 'glass' ? 0.08 : s === 'tire' ? 0.9 : s === 'accent' ? 0.3 : 0.45;
-    m.metalness = shell ? metal : s === 'hub' || s === 'trim' ? 0.6 : s === 'glass' ? 0.4 : 0;
+    m.roughness = shell ? rough : s === 'glass' ? 0.08 : s === 'tire' ? 0.9 : s === 'accent' || s === 'lamp' ? 0.3 : 0.45;
+    m.metalness = shell ? metal : s === 'hub' ? 0.6 : s === 'trim' ? (c.colors.trim ? 0.1 : 0.6) : s === 'glass' ? 0.4 : 0;
     m.envMapIntensity = shell ? env : 1;
-    const glow = s === 'accent' && c.style === 'Cyber';
-    m.emissive.set(glow ? col(s) : '#000000').convertSRGBToLinear(); m.emissiveIntensity = glow ? 0.3 : 0;
+    const glow = (s === 'accent' || s === 'lamp') && c.style === 'Cyber';      // light bars and tail lamps glow on the cyberpunk cars
+    m.emissive.set(glow ? col(s) || col('accent') : '#000000').convertSRGBToLinear(); m.emissiveIntensity = glow ? 0.55 : 0;
   });
   three.dirty = true;
 }

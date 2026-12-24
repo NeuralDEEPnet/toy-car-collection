@@ -49,9 +49,9 @@ A part is a choking hazard for children under three if it fits inside the small 
 ## Family look
 
 - **Low-poly.** Flat facets and clear planes, with as few faces as still read as the car.
-- **Two style lines.** Retro cars borrow rounded, friendly silhouettes from classic eras. Cyber cars use wedges, hard creases, and light bars.
+- **Two style lines.** Retro cars are tributes to well-known classics: each one has to be recognizable at 70 mm long from its silhouette, its proportions, its glasshouse and the shapes of its lamps, nose and tail, not from its colour. Cyberpunk cars keep their kind of car readable (fastback, bus, pickup, wedge, racer, rover, shuttle) and add armour cladding, slit glass, squared arches and light bars.
 - **Shared stance.** The same scale (`SCALE` in [`../shared/`](../shared/)), the same wheel family, and the same ride height logic, so any two cars look right side by side.
 - **Tucked underside.** The lower body leans in below a sill line, along the rockers and under the nose and tail, the way a real car's does. Keep every one of those faces steeper than 45° so the body still prints without supports.
 - **Cladding and floating bumpers.** A low band of cladding links the arch flares into rocker panels, a chin and a rear valance, and a slim bumper bar floats above the chin on a shadow line. Keep the band and the bars at least 1.0 mm proud with sloped tops, lean the underside of a floating bar steeper than 45°, and keep chin vents open to the bed with at least 1.7 mm of chin between them, so nothing is thin, sharp or needs supports.
-- **Original designs.** Cars are inspired by eras and genres, not copies of real production models, logos, or badges.
-- **Colour.** Each car lists suggested filament colours in its `car.json`, drawn from one collection palette.
+- **No names, no logos.** A retro car may echo the shape of a real classic closely enough to be recognized. It never carries a brand name, a model name, a logo or a badge: not on the model, and not in a file, a page or a commit. Car names stay generic. The cyberpunk cars are original designs.
+- **Colour.** Each car lists suggested filament colours in its `car.json`: paint, roof, trim, lamps, glass, hubs and tyres. Retro cars use the colours their classics are known for. Cyberpunk cars use dark or flat body colours with one neon trim colour and one lamp colour.

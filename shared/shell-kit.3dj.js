@@ -110,4 +110,9 @@ const bumpers = (side, plan, front, zb, height, lift = 0) => {
   const end = (cx) => bar.intersect(box(BUMPER_WRAP + 5, 200, 100).translate(cx, 0, zb - 10));
   return [end(x1 - BUMPER_WRAP + (BUMPER_WRAP + 5) / 2), end(x0 + BUMPER_WRAP - (BUMPER_WRAP + 5) / 2)];
 };
+// -- station bodies: cross-sections along the car, joined by flat facets, for a body that three flat views cannot make
+// (a roof that is one arc, wings that stand above a bonnet). A station is [x, half]: `half` is the right half of the
+// section, [[half-width, z], ...] from the sill up to the crown. Every station of one body has the same point count,
+// stations run from the tail to the nose, and no point sits on the centre line.
+const stations = (st) => loft(st.map((s) => polygon(mirrorU(s[1]))), st.map((s) => s[0])).rotate([1, 1, 1], 120);
 // ---- end of the shell kit ----

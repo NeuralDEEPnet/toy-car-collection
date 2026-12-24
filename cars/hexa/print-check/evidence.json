@@ -55,15 +55,15 @@
   "hexa-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T03:08:54+00:00",
+   "generatedAt": "2026-12-24T05:32:52+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "hexa-body.stl",
      "format": "STL",
-     "bytes": 161684,
-     "sha256": "03e001640bf1a48ac15bec33800d91f4e39b814900473d71e5e13c5548612cc7",
+     "bytes": 172784,
+     "sha256": "38030f3bf49dd8344d0f76a986f08d4a5e9a6ac11001db82ee90767560c48848",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -85,16 +85,16 @@
     "wall": {
      "status": "ok",
      "min_mm": 1.58,
-     "p5_mm": 1.87,
+     "p5_mm": 1.86,
      "area_below_0_8mm_pct": 0.02,
-     "area_below_1_2mm_pct": 0.15,
+     "area_below_1_2mm_pct": 0.28,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 2.37,
+     "area_pct": 2.4,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -108,7 +108,7 @@
      "dims_mm": [
       70.7,
       37.0,
-      28.7
+      28.9
      ],
      "fits_as_placed": true
     }
@@ -117,11 +117,11 @@
     "bbox_mm": [
      70.7,
      37.0,
-     28.7
+     28.9
     ],
-    "volume_mm3": 38772.9,
-    "surface_mm2": 11877.6,
-    "mass_g": 49.2,
+    "volume_mm3": 38983.6,
+    "surface_mm2": 11948.7,
+    "mass_g": 49.5,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,7 +131,7 @@
   "hexa-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T03:08:55+00:00",
+   "generatedAt": "2026-12-24T05:32:54+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [

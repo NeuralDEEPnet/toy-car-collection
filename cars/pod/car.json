@@ -3,14 +3,14 @@
   "slug": "pod",
   "style": "cyber",
   "status": "print-checked",
-  "summary": "One-box city shuttle with wraparound glass, a two-tone waist and hex-dish wheels.",
+  "summary": "Cyberpunk city shuttle: a symmetric capsule with a door module that wraps over the roof, pane windows and a ring of light on each end.",
   "dimensions_mm": {
     "length": 69.7,
     "width": 35.9,
-    "height": 31.7
+    "height": 32.1
   },
   "wheels": {
-    "wheel": "14 mm hex-dish",
+    "wheel": "14 mm deep dish (any face from shared/garage.py WHEEL_STYLES fits)",
     "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
@@ -52,14 +52,14 @@
     "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
     "sliced": {
       "slicer": "PrusaSlicer 2.7.2",
-      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper 0.4 nozzle",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 62,
-      "body_g": 18.8,
-      "wheelsets_min": 38,
-      "wheelsets_g": 6.4,
-      "car_min": 100,
-      "car_g": 25.2,
+      "body_min": 64,
+      "body_g": 19.2,
+      "wheelsets_min": 36,
+      "wheelsets_g": 6.3,
+      "car_min": 101,
+      "car_g": 25.5,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
@@ -71,54 +71,66 @@
   "physical_test": {
     "printed": false,
     "wheels_spin": null,
-    "notes": "Not printed yet at this size. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
+    "notes": "Not printed yet. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
   },
   "colours": [
     {
       "part": "paint",
-      "hex": "#3f5f7a"
+      "hex": "#27407a"
     },
     {
       "part": "top",
-      "hex": "#dedad1"
+      "hex": "#e4e6ea"
     },
     {
       "part": "accent",
-      "hex": "#a9d6dc"
+      "hex": "#3df2e6"
+    },
+    {
+      "part": "lamp",
+      "hex": "#ff5fa2"
     },
     {
       "part": "glass",
-      "hex": "#11181c"
+      "hex": "#0b1016"
     },
     {
       "part": "hub",
-      "hex": "#8d939c"
+      "hex": "#27407a"
     },
     {
       "part": "tire",
-      "hex": "#19191c"
+      "hex": "#141416"
+    },
+    {
+      "part": "trim",
+      "hex": "#1c2a4d"
     }
   ],
-  "kind": "Shuttle",
+  "kind": "City shuttle",
   "print_plate": "exports/pod-printplate.stl",
   "addon_mount": {
-    "x_mm": -4.32,
-    "roof_z_mm": 31.68,
+    "x_mm": 0.0,
+    "roof_z_mm": 32.11,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
   "body_shell": {
     "source": "src/pod-shell.3dj.js",
     "step": "exports/pod-shell.step",
-    "undercut_mm": {
-      "sill_height": 4,
-      "rocker_tuck": 2.6,
-      "nose_and_tail": 3
+    "solids": [
+      "base",
+      "cladding",
+      "top"
+    ],
+    "parameters": {
+      "Sill height": 4.0,
+      "Rocker tuck": 2.6,
+      "Nose undercut": 3.0,
+      "Tail undercut": 3.0,
+      "Cladding height": 6.4,
+      "Undercut": true
     },
-    "note": "Lower body, cabin and cladding modelled in 3DJ CAD (B-Rep). src/pod.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py.",
-    "cladding_mm": {
-      "height": 6.4,
-      "proud": 1.4
-    }
+    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/pod.py adds the wheel arches, axle bearings, roof socket and engraved details from shared/garage.py."
   },
   "scale": {
     "printed_over_master": 0.72,
@@ -131,5 +143,6 @@
       "roof add-ons"
     ],
     "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
-  }
+  },
+  "default_wheel": "dish"
 }

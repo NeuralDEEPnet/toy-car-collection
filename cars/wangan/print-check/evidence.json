@@ -6,11 +6,11 @@
   "interference_mm3": 0.0,
   "snap": [
    {
-    "x": 21.6,
+    "x": 20.52,
     "clip_length_mm": 10.2,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
-    "roof_over_clip_mm": 7.5,
+    "roof_over_clip_mm": 7.8,
     "pla": {
      "stiffness_n_per_mm": 88.8,
      "peak_stress_mpa": 46.8,
@@ -32,7 +32,7 @@
     "clip_length_mm": 9.0,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
-    "roof_over_clip_mm": 9.5,
+    "roof_over_clip_mm": 12.0,
     "pla": {
      "stiffness_n_per_mm": 78.7,
      "peak_stress_mpa": 46.8,
@@ -55,15 +55,15 @@
   "wangan-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T03:09:10+00:00",
+   "generatedAt": "2026-12-24T05:33:13+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "wangan-body.stl",
      "format": "STL",
-     "bytes": 184484,
-     "sha256": "2ed645e0638e8df88e4774b7cb6d8df483e767ff80c361250115fabf6212399f",
+     "bytes": 397284,
+     "sha256": "2fe270418daa2d511e75de5f9d2d83ad9bcbefcfc176f75e8a29649b2384c9eb",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -84,17 +84,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.28,
-     "p5_mm": 1.58,
-     "area_below_0_8mm_pct": 0.27,
-     "area_below_1_2mm_pct": 0.72,
+     "min_mm": 1.34,
+     "p5_mm": 1.6,
+     "area_below_0_8mm_pct": 0.33,
+     "area_below_1_2mm_pct": 0.8,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
-     "status": "review",
-     "area_pct": 5.72,
+     "status": "ok",
+     "area_pct": 4.67,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -106,100 +106,22 @@
       250
      ],
      "dims_mm": [
-      73.2,
-      33.7,
-      16.8
+      72.0,
+      33.2,
+      18.9
      ],
      "fits_as_placed": true
     }
    },
    "totals": {
     "bbox_mm": [
-     73.2,
-     33.7,
-     16.8
+     72.0,
+     33.2,
+     18.9
     ],
-    "volume_mm3": 22713.0,
-    "surface_mm2": 9925.0,
-    "mass_g": 28.8,
-    "mass_material": "PETG",
-    "density_g_cm3": 1.27
-   },
-   "warnings": [
-    "overhang: review"
-   ],
-   "verdict": "review"
-  },
-  "wangan-wheelset-14mm": {
-   "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T03:09:11+00:00",
-   "provenance": "asset-inspection",
-   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
-   "files": [
-    {
-     "name": "wangan-wheelset-14mm.stl",
-     "format": "STL",
-     "bytes": 85084,
-     "sha256": "a0daae3d80334b7beeb4fbd525816c8d4ae7e0c25b147309916f0a57e6392031",
-     "source": "file",
-     "read_as": {
-      "units": "mm",
-      "up": "z"
-     }
-    }
-   ],
-   "units": "mm",
-   "orientation": "Z-up, as placed in the file",
-   "scope": "whole model",
-   "gates": {
-    "watertight": {
-     "status": "ok",
-     "open_edges": 0,
-     "nonmanifold_edges": 0,
-     "shells": 1,
-     "rule": "every edge shared by exactly 2 triangles, one shell"
-    },
-    "wall": {
-     "status": "ok",
-     "min_mm": 1.68,
-     "p5_mm": 2.77,
-     "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.0,
-     "nozzle_safe_mm": 0.8,
-     "recommended_mm": 1.6,
-     "note": "area-weighted ray samples; min_mm is the 1st percentile"
-    },
-    "overhang": {
-     "status": "ok",
-     "area_pct": 0.0,
-     "limit_deg": 45,
-     "layers_starting_in_air": 0
-    },
-    "bed": {
-     "status": "ok",
-     "envelope_mm": [
-      220,
-      220,
-      250
-     ],
-     "dims_mm": [
-      14.0,
-      14.0,
-      34.5
-     ],
-     "fits_as_placed": true
-    }
-   },
-   "totals": {
-    "bbox_mm": [
-     14.0,
-     14.0,
-     34.5
-    ],
-    "volume_mm3": 2908.5,
-    "surface_mm2": 1512.9,
-    "mass_g": 3.7,
+    "volume_mm3": 24012.8,
+    "surface_mm2": 9971.6,
+    "mass_g": 30.5,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -209,7 +131,7 @@
   "wangan-wheelset-13mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T03:09:12+00:00",
+   "generatedAt": "2026-12-24T05:33:15+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -276,6 +198,82 @@
     "volume_mm3": 2577.2,
     "surface_mm2": 1392.1,
     "mass_g": 3.3,
+    "mass_material": "PETG",
+    "density_g_cm3": 1.27
+   },
+   "warnings": [],
+   "verdict": "pass"
+  },
+  "wangan-wheelset-14mm": {
+   "spec": "3DJ Design Evidence Pack v1",
+   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
+   "generatedAt": "2026-12-24T05:33:16+00:00",
+   "provenance": "asset-inspection",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
+   "files": [
+    {
+     "name": "wangan-wheelset-14mm.stl",
+     "format": "STL",
+     "bytes": 85084,
+     "sha256": "a0daae3d80334b7beeb4fbd525816c8d4ae7e0c25b147309916f0a57e6392031",
+     "source": "file",
+     "read_as": {
+      "units": "mm",
+      "up": "z"
+     }
+    }
+   ],
+   "units": "mm",
+   "orientation": "Z-up, as placed in the file",
+   "scope": "whole model",
+   "gates": {
+    "watertight": {
+     "status": "ok",
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "shells": 1,
+     "rule": "every edge shared by exactly 2 triangles, one shell"
+    },
+    "wall": {
+     "status": "ok",
+     "min_mm": 1.68,
+     "p5_mm": 2.77,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.0,
+     "nozzle_safe_mm": 0.8,
+     "recommended_mm": 1.6,
+     "note": "area-weighted ray samples; min_mm is the 1st percentile"
+    },
+    "overhang": {
+     "status": "ok",
+     "area_pct": 0.0,
+     "limit_deg": 45,
+     "layers_starting_in_air": 0
+    },
+    "bed": {
+     "status": "ok",
+     "envelope_mm": [
+      220,
+      220,
+      250
+     ],
+     "dims_mm": [
+      14.0,
+      14.0,
+      34.5
+     ],
+     "fits_as_placed": true
+    }
+   },
+   "totals": {
+    "bbox_mm": [
+     14.0,
+     14.0,
+     34.5
+    ],
+    "volume_mm3": 2908.5,
+    "surface_mm2": 1512.9,
+    "mass_g": 3.7,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

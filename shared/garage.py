@@ -142,6 +142,7 @@ def mount_socket(x, z):
 
 LIP_W, LIP_H = 2.6 * SCALE, 1.2 * SCALE     # fender flare (styling): width round the arch, height proud of the body side
 SKIN = 1.6                       # depth of body side that carries the visible arch opening
+ARCH_FACE = 1.0                  # the opening is cut in this much skin (plus the flare): the cavity behind keeps its own printable roof
 
 
 def opening(rc, style):
@@ -618,6 +619,15 @@ def band(solid, axis, d):
     return solid - (a ^ solid.translate(v))
 
 
+def lean_z(corners, lean):
+    """Plan outline for glass on a sloping surface (a screen, a fastback): a prism through the given corner points
+    (x, y, z) on the body, leaning `lean` degrees from the vertical towards the nose (negative: towards the tail).
+    Pass it to engrave(group, 'z', lean_z(...), lean): the recess is then cut square to the slope, so its lower
+    edge is a full wall and not a wedge that is too thin to print. Keep the lean under 40 degrees."""
+    t = math.tan(math.radians(lean))
+    return ext_z([(x - z * t, y) for x, y, z in corners], -40, 120).transform(np.array([[1, 0, t, 0], [0, 1, 0, 0], [0, 0, 1, 0]], float))
+
+
 def surface(solid, axis, sg, u, v):
     e = 0.01
     nd = box(u - e, u + e, -300, 300, v - e, v + e) if axis == 'y' else box(-300, 300, u - e, u + e, v - e, v + e)
@@ -719,6 +729,9 @@ def shell(name):
     return parts
 
 
+INLAYS = ('glass', 'accent', 'lamp')       # the recessed inlay groups of a car, each with its own colour in the showcase
+
+
 class Car:
     """One car, described at master size (see SCALE). build() takes it to printed size first, so after build() every
     attribute (L, W, zb, axles, mount, the solids) is in printed millimetres."""
@@ -727,14 +740,17 @@ class Car:
         s.name, s.L, s.W, s.zb, s.axles = name, L, W, zb, axles   # axles: [(x, R)]
         s.printed = False
         s.base = s.top = None
-        s.glass, s.accent = [], []
+        s.glass, s.accent, s.lamp = [], [], []   # recessed inlays: windows, the car's accent colour, and lamps in a second colour
         s.adds = []
         s.arch = 'round'             # 'round' or 'suv'
-        s.arch_roof = 'pointed'      # 'pointed' (tall cavity roof) or 'basket' (low bonnets: arc, 45 deg shoulders, short bridge)
+        s.arch_roof = 'pointed'      # 'pointed' (tall cavity roof) or 'basket' (low bonnets: arc, 47 deg shoulders, short bridge);
+                                     # one name for the car, or one per axle such as ('basket', 'pointed') for a low nose and a tall tail
+        s.arch_skin = False          # True with a 'basket' roof: the body side still shows the opening of s.arch, and the basket hides behind the skin
         s.mount = None               # (x, roof z) of the add-on socket
         s.trim = None                # bumpers, from the 3DJ shell: joined to the body, coloured like the hubs in the showcase
         s.clad = None                # lower cladding band, from the 3DJ shell: rockers, chin and rear valance in one piece
         s.clad_trim = False          # True: the cladding and the arch flares take the bumper colour, like an off-roader's
+        s.clad_top = False           # True: the cladding takes the 'top' colour, like the dark lower half of a two-tone body
         s.cuts = []                  # solids removed from the body before details (a pickup bed, a vent)
         s.fine = False               # dense recess sampling for smooth lofted bodies
         s.lip_in = 0.0               # extra inward depth of the arch lips, so they stay attached where the plan tapers
@@ -755,7 +771,7 @@ class Car:
         s.axles = [(x * k, wheel_radius(R)) for x, R in s.axles]
         if s.mount:
             s.mount = (s.mount[0] * k, s.mount[1] * k)
-        for g in ('glass', 'accent'):                                    # side and end views are point lists; plan shapes are solids
+        for g in INLAYS:                                                 # side and end views are point lists; plan shapes are solids
             setattr(s, g, [(axis, sc(shapes) if axis == 'z' else [[(u * k, v * k) for u, v in pts] for pts in shapes], sign, d * k)
                            for axis, shapes, sign, d in getattr(s, g)])
         s.printed = True
@@ -775,11 +791,12 @@ class Car:
         reach = solid + solid.translate([0, LIP_H, 0]) + solid.translate([0, -LIP_H, 0])
         lips, skin_cut, skin_fill = None, None, None
         foot = solid.slice(zb + 0.02)                # where the body meets the bed: a tucked rocker stands inboard of W/2
-        for xa, R in s.axles:
+        roofs = [s.arch_roof] * len(s.axles) if isinstance(s.arch_roof, str) else list(s.arch_roof)
+        for (xa, R), roof in zip(s.axles, roofs):
             rc = R + ARCH_GAP
-            hole = poly(shift(arch_basket(rc) if s.arch_roof == 'basket' else opening(rc, s.arch), xa, R))
+            hole = poly(shift(arch_basket(rc) if roof == 'basket' and not s.arch_skin else opening(rc, s.arch), xa, R))
             ring = hole.offset(LIP_W, m3.JoinType.Round if s.arch == 'round' else m3.JoinType.Miter, 2.0, 32) - hole
-            fill = poly(shift(arch(rc, s.arch_roof), xa, R)) - hole   # closes the cavity down to the visible opening
+            fill = poly(shift(arch(rc, roof), xa, R)) - hole          # closes the cavity down to the visible opening
             # a flare has to stay rooted in the body all the way down a tucked rocker, or it leaves a slot and a knife edge on the bed
             root = 0.0
             for x in np.linspace(xa - rc - LIP_W, xa + rc + LIP_W, 13):
@@ -797,6 +814,9 @@ class Car:
                     cut += cut.translate([0, SCALE if y1 > 0 else -SCALE, 0])
                 skin_cut = cut if skin_cut is None else skin_cut + cut
                 f = ex(fill) ^ reach
+                if s.arch_skin or roof != 'basket':   # the top of the opening is an overhang as deep as its skin: keep only the face of it
+                    t = LIP_H + ARCH_FACE
+                    f -= reach.translate([0, -t if y1 > 0 else t, 0])
                 skin_fill = f if skin_fill is None else skin_fill + f
         if s.trim is not None:                       # a flare stops at a bumper instead of climbing over or under it
             for bar in s.trim.decompose():
@@ -808,23 +828,27 @@ class Car:
             solid += s.clad
             if s.clad_trim:
                 s.trim = s.clad + lips if s.trim is None else s.trim + s.clad + lips
-            else:
+            elif not s.clad_top:
                 s.adds.append(s.clad)
         # wheels
         sets, cav = [], None
-        for xa, R in s.axles:
+        for (xa, R), roof in zip(s.axles, roofs):
             ws, info = wheelset(R, W, wheel_style)
-            c = wheel_cavity(R, W, xa, R, info, s.arch_roof)
+            c = wheel_cavity(R, W, xa, R, info, roof)
             cav = c if cav is None else cav + c
             sets.append(dict(mesh=ws, x=xa, R=R, len=2 * info['yo'], ye=info['ye']))
         # inlays first (on the uncut skin), then the functional cuts
         inl = {}
         body = solid
-        for g in ('glass', 'accent'):
+        for g in INLAYS:
             tot = None
             for axis, shapes, sign, d in getattr(s, g):
                 if axis == 'z':
-                    pieces = [band(solid, 'z', d) ^ shapes]
+                    if sign:                          # cut along a line that leans `sign` degrees from the vertical (see lean_z)
+                        t = math.radians(sign)
+                        pieces = [(solid - solid.translate([-d * math.sin(t), 0, -d * math.cos(t)])) ^ shapes]
+                    else:
+                        pieces = [band(solid, 'z', d) ^ shapes]
                     if s.mount:                       # keep roof graphics clear of the add-on post
                         mx = s.mount[0]
                         pieces = [p - box(mx - POST_L / 2 - 1.2, mx + POST_L / 2 + 1.2, -POST_W / 2 - 1.2, POST_W / 2 + 1.2, -300, 300) for p in pieces]

@@ -2,7 +2,7 @@
 """Body shells from 3DJ CAD (https://www.3dj.app).
 
     python3 scripts/shell_3dj.py mesa               # print the 3DJ script for one car: its shell with the shared kit folded in
-    python3 scripts/shell_3dj.py mesa --compact     # the same without comments, for a connector with a size limit
+    python3 scripts/shell_3dj.py mesa --compact     # the same without comments or unused kit functions, for a connector with a size limit
     python3 scripts/shell_3dj.py mesa export.zip    # unpack a 3DJ per-part ZIP export into cars/mesa/src/shell/
 
 A car's lower body, glasshouse, cladding and bumpers are modelled in 3DJ's B-Rep kernel from cars/<name>/src/<name>-shell.3dj.js
@@ -42,7 +42,7 @@ def unpack(car, zpath):
         print('  ', part + '.stl')
 
 
-def compact(js):
+def strip_comments(js):
     out = []
     for line in js.splitlines():
         line = re.sub(r'\s+//(?!\S).*$', '', line.rstrip())     # a trailing comment; "https://" has no space before it
@@ -51,10 +51,44 @@ def compact(js):
     return '\n'.join(out) + '\n'
 
 
+def statements(js):
+    """Top-level statements: a line that starts in column one opens one, indented lines and closing brackets continue it."""
+    out = []
+    for line in js.splitlines():
+        if out and line[:1] in ' \t})]':
+            out[-1].append(line)
+        else:
+            out.append([line])
+    return ['\n'.join(g) for g in out]
+
+
+def declared(stmt):
+    first = stmt.split('\n')[0]
+    if '\n' in stmt or '=>' in first:
+        m = re.match(r'const (\w+)', first)
+        return [m.group(1)] if m else []
+    return re.findall(r'(?:^const |, )(\w+) = ', first)
+
+
+def compact(car):
+    """The car's script without comments, without indentation, and without the kit functions this car never calls."""
+    kit = set(statements(strip_comments(open(os.path.join(ROOT, 'shared', 'shell-kit.3dj.js')).read())))
+    stmts = statements(strip_comments(script(car)))
+    keep = [st not in kit for st in stmts]
+    grew = True
+    while grew:                                       # a kept statement can need another kit function, and so on
+        grew = False
+        text = '\n'.join(st for st, k in zip(stmts, keep) if k)
+        for i, st in enumerate(stmts):
+            if not keep[i] and any(re.search(r'\b%s\b' % n, text) for n in declared(st)):
+                keep[i] = grew = True
+    return '\n'.join(line.lstrip() for st, k in zip(stmts, keep) if k for line in st.split('\n')) + '\n'
+
+
 if __name__ == '__main__':
     if len(sys.argv) == 2:
         sys.stdout.write(script(sys.argv[1]))
     elif sys.argv[2] == '--compact':
-        sys.stdout.write(compact(script(sys.argv[1])))
+        sys.stdout.write(compact(sys.argv[1]))
     else:
         unpack(sys.argv[1], sys.argv[2])

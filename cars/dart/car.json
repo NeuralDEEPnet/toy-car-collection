@@ -1,22 +1,22 @@
 {
   "name": "Dart",
   "slug": "dart",
-  "style": "retro",
+  "style": "cyber",
   "status": "print-checked",
-  "summary": "Low seventies wedge with a long nose, pop-up lamp covers and full-width light strips.",
+  "summary": "Cyberpunk wedge: a razor nose with twin light bars, a canopy cabin, engine-cover slats, a zigzag accent line down each flank and a bank of six tail lamps.",
   "dimensions_mm": {
-    "length": 71.6,
+    "length": 69.1,
     "width": 34.5,
-    "height": 26.2
+    "height": 25.5
   },
   "wheels": {
-    "wheel": "14 mm five-spoke",
+    "wheel": "13 mm and 14 mm deep dish (any face from shared/garage.py WHEEL_STYLES fits)",
     "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
     {
       "x_mm": 20.16,
-      "wheel_radius_mm": 7.0,
+      "wheel_radius_mm": 6.5,
       "wheelset_length_mm": 34.48
     },
     {
@@ -34,11 +34,18 @@
       "quantity": 1
     },
     {
-      "name": "wheelset",
-      "file": "exports/dart-wheelset.stl",
-      "file_3mf": "exports/dart-wheelset.3mf",
+      "name": "wheelset-13mm",
+      "file": "exports/dart-wheelset-13mm.stl",
+      "file_3mf": "exports/dart-wheelset-13mm.3mf",
       "print_in_place": false,
-      "quantity": 2
+      "quantity": 1
+    },
+    {
+      "name": "wheelset-14mm",
+      "file": "exports/dart-wheelset-14mm.stl",
+      "file_3mf": "exports/dart-wheelset-14mm.3mf",
+      "print_in_place": false,
+      "quantity": 1
     }
   ],
   "print_settings": {
@@ -52,14 +59,14 @@
     "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
     "sliced": {
       "slicer": "PrusaSlicer 2.7.2",
-      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper 0.4 nozzle",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 60,
-      "body_g": 16.4,
-      "wheelsets_min": 35,
-      "wheelsets_g": 6.2,
-      "car_min": 95,
-      "car_g": 22.6,
+      "body_min": 54,
+      "body_g": 14.7,
+      "wheelsets_min": 34,
+      "wheelsets_g": 5.8,
+      "car_min": 88,
+      "car_g": 20.5,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
@@ -71,64 +78,64 @@
   "physical_test": {
     "printed": false,
     "wheels_spin": null,
-    "notes": "Not printed yet at this size. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
+    "notes": "Not printed yet. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
   },
   "colours": [
     {
       "part": "paint",
-      "hex": "#c9a24a"
+      "hex": "#1d1e24"
     },
     {
       "part": "top",
-      "hex": "#1d2024"
+      "hex": "#101116"
     },
     {
       "part": "accent",
-      "hex": "#ece5d6"
+      "hex": "#ff3d9a"
+    },
+    {
+      "part": "lamp",
+      "hex": "#35e6ff"
     },
     {
       "part": "glass",
-      "hex": "#1b242b"
+      "hex": "#0d1a22"
     },
     {
       "part": "hub",
-      "hex": "#c9c7c1"
+      "hex": "#2a2c33"
     },
     {
       "part": "tire",
-      "hex": "#1f1f21"
+      "hex": "#141416"
+    },
+    {
+      "part": "trim",
+      "hex": "#101116"
     }
   ],
   "kind": "Wedge sports car",
   "print_plate": "exports/dart-printplate.stl",
   "addon_mount": {
-    "x_mm": -5.76,
-    "roof_z_mm": 26.21,
+    "x_mm": -6.48,
+    "roof_z_mm": 25.49,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
   "body_shell": {
     "source": "src/dart-shell.3dj.js",
     "step": "exports/dart-shell.step",
-    "undercut_mm": {
-      "sill_height": 3.6,
-      "rocker_tuck": 2.6,
-      "nose_and_tail": 2.8
+    "solids": [
+      "base",
+      "top"
+    ],
+    "parameters": {
+      "Sill height": 3.6,
+      "Rocker tuck": 2.6,
+      "Nose undercut": 2.8,
+      "Tail undercut": 2.8,
+      "Undercut": true
     },
-    "note": "Lower body, cabin, cladding and bumpers modelled in 3DJ CAD (B-Rep). src/dart.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py.",
-    "cladding_mm": {
-      "height": 5.0,
-      "proud": 1.4
-    },
-    "bumper_mm": {
-      "height": 8.2,
-      "lift": 3.4,
-      "proud": 1.7
-    },
-    "chin_vents": {
-      "count": 4,
-      "width_mm": 4.4,
-      "height_mm": 2.4
-    }
+    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/dart.py adds the wheel arches, axle bearings, roof socket and engraved details from shared/garage.py."
   },
   "scale": {
     "printed_over_master": 0.72,
@@ -141,5 +148,6 @@
       "roof add-ons"
     ],
     "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
-  }
+  },
+  "default_wheel": "dish"
 }

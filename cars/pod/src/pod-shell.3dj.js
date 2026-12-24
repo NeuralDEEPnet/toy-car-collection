@@ -9,16 +9,19 @@ const cladH = Param.number("Cladding height", 6.4, { min: 3, max: 10, step: 0.2,
 
 // @kit
 
+// A cyberpunk shuttle: a capsule that is the same at both ends, with a flat face at each end for a ring of light,
+// and a door module in a second colour that wraps over the roof in the middle.
 const ZB = 5.4;
-const side = [[-47, 5.4], [47, 5.4], [47, 18], [42, 31], [30, 41], [18, 44], [-30, 44], [-42, 40], [-47, 30]];
-const plan = [[-47, 18], [-43, 23], [41.5, 23], [45, 19.5], [47, 14]];
-const front = [[23, 5.4], [23, 30], [19.5, 42], [15, 44]];
+const side = [[-47, 5.4], [47, 5.4], [47, 30], [45, 38], [40, 42.6], [32, 44.6], [-32, 44.6], [-40, 42.6], [-45, 38], [-47, 30]];
+const plan = [[-47, 15], [-44.5, 20.5], [-41, 23], [41, 23], [44.5, 20.5], [47, 15]];
+const front = [[23, 5.4], [23, 30], [19.5, 42], [15, 44.6]];
 const full = lowerBody(side, plan, front, ZB);
-const base = full.intersect(box(400, 400, 29));                          // two-tone split at the waist
-const top = full.intersect(box(400, 400, 100).translateZ(29));
+const door = box(18, 400, 100).translateZ(ZB + cladH);
+const base = full.subtract(door);
+const top = full.intersect(door);
 const clad = cladding(side, plan, front, ZB, cladH);
 return [
-  { name: "base", shape: base, color: "#3f5f7a" },
-  { name: "top", shape: top, color: "#dedad1" },
-  { name: "cladding", shape: clad, color: "#3f5f7a" },
+  { name: "base", shape: base, color: "#27407a" },
+  { name: "top", shape: top, color: "#e4e6ea" },
+  { name: "cladding", shape: clad, color: "#1c2a4d" },
 ];

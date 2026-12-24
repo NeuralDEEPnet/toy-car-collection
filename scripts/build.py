@@ -103,9 +103,9 @@ def main():
             paint -= c.trim
             top -= c.trim
         save(paint, f'{OUT}/view/{n}_paint.stl')
-        save(top, f'{OUT}/view/{n}_top.stl')
-        for g, man in c.inl.items():
-            save(man, f'{OUT}/view/{n}_{g}.stl')
+        for g, man in [('top', top)] + list(c.inl.items()):    # a car without a second colour or a lamp has no such piece
+            if not man.is_empty():
+                save(man, f'{OUT}/view/{n}_{g}.stl')
         # every wheel face for the showcase wheel picker (same profile and fit, different face pocket)
         os.makedirs(f'{OUT}/wheels', exist_ok=True)
         r['wheel_style'] = c.wheel_style

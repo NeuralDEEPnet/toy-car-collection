@@ -2,12 +2,12 @@
   "name": "Wangan GT",
   "slug": "wangan",
   "style": "retro",
-  "status": "modelled",
-  "summary": "Neo-retro grand tourer in flat planes: a long low bonnet, a shoulder crease, a low fastback, a charcoal lower band with squared flares, and warm light bars nose and tail.",
+  "status": "print-checked",
+  "summary": "Nineties grand tourer: a long rounded bonnet, a bubble cabin, big swept nose lamps, four round tail lamps, wide rear haunches and a tall hoop wing.",
   "dimensions_mm": {
-    "length": 73.2,
+    "length": 72.0,
     "width": 34.5,
-    "height": 20.7
+    "height": 22.8
   },
   "wheels": {
     "wheel": "13 mm and 14 mm five-spoke (any face from shared/garage.py WHEEL_STYLES fits)",
@@ -15,7 +15,7 @@
   },
   "axles": [
     {
-      "x_mm": 21.6,
+      "x_mm": 20.52,
       "wheel_radius_mm": 6.5,
       "wheelset_length_mm": 34.48
     },
@@ -34,16 +34,16 @@
       "quantity": 1
     },
     {
-      "name": "wheelset-14mm",
-      "file": "exports/wangan-wheelset-14mm.stl",
-      "file_3mf": "exports/wangan-wheelset-14mm.3mf",
+      "name": "wheelset-13mm",
+      "file": "exports/wangan-wheelset-13mm.stl",
+      "file_3mf": "exports/wangan-wheelset-13mm.3mf",
       "print_in_place": false,
       "quantity": 1
     },
     {
-      "name": "wheelset-13mm",
-      "file": "exports/wangan-wheelset-13mm.stl",
-      "file_3mf": "exports/wangan-wheelset-13mm.3mf",
+      "name": "wheelset-14mm",
+      "file": "exports/wangan-wheelset-14mm.stl",
+      "file_3mf": "exports/wangan-wheelset-14mm.3mf",
       "print_in_place": false,
       "quantity": 1
     }
@@ -59,62 +59,66 @@
     "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
     "sliced": {
       "slicer": "PrusaSlicer 2.7.2",
-      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper 0.4 nozzle",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 50,
-      "body_g": 14.1,
+      "body_min": 55,
+      "body_g": 14.5,
       "wheelsets_min": 34,
       "wheelsets_g": 5.9,
-      "car_min": 85,
-      "car_g": 20.0,
+      "car_min": 89,
+      "car_g": 20.4,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
-    "verdict": "review",
+    "verdict": "pass",
     "date": "2026-12-24",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
     "printed": false,
     "wheels_spin": null,
-    "notes": "Not printed yet at this size. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
+    "notes": "Not printed yet. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
   },
   "colours": [
     {
       "part": "paint",
-      "hex": "#a35a30"
+      "hex": "#d9741f"
     },
     {
       "part": "top",
-      "hex": "#26282c"
+      "hex": "#1c1d20"
     },
     {
       "part": "accent",
-      "hex": "#ffe3a6"
+      "hex": "#f0a030"
+    },
+    {
+      "part": "lamp",
+      "hex": "#c8322b"
     },
     {
       "part": "glass",
-      "hex": "#1b242b"
+      "hex": "#161b20"
     },
     {
       "part": "hub",
-      "hex": "#7a3f22"
+      "hex": "#b9bcc0"
     },
     {
       "part": "tire",
-      "hex": "#1f1f21"
+      "hex": "#1a1a1c"
     }
   ],
   "kind": "Nineties grand tourer",
   "print_plate": "exports/wangan-printplate.stl",
   "addon_mount": {
-    "x_mm": -3.6,
-    "roof_z_mm": 21.24,
+    "x_mm": -5.76,
+    "roof_z_mm": 22.46,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
-  "default_wheel": "turbo",
-  "design_note": "Original design inspired by an era and a genre, not a copy of any production model, logo or badge.",
+  "default_wheel": "spoke",
+  "design_note": "A low-poly tribute to the shape of a classic nineties twin-turbo grand tourer. It carries no brand name, logo or badge.",
   "scale": {
     "printed_over_master": 0.72,
     "note": "Drawn at master size, about 100 mm long, and built at shared/garage.py SCALE. Every size in this file is the printed size."
@@ -126,5 +130,18 @@
       "roof add-ons"
     ],
     "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
+  },
+  "body_shell": {
+    "source": "src/wangan-shell.3dj.js",
+    "step": "exports/wangan-shell.step",
+    "solids": [
+      "base",
+      "cabin",
+      "wing"
+    ],
+    "parameters": {
+      "Hoop wing": true
+    },
+    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/wangan.py adds the wheel arches, axle bearings, roof socket and engraved details from shared/garage.py."
   }
 }

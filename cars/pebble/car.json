@@ -1,16 +1,16 @@
 {
   "name": "Pebble",
   "slug": "pebble",
-  "style": "retro",
+  "style": "cyber",
   "status": "print-checked",
-  "summary": "One-box bus with a split windscreen, V nose panel and a two-tone roof.",
+  "summary": "Cyberpunk microbus: a faceted one-box body with a visor windscreen, a three-pane glass band, a roof scanner pod, lime light bars and dark armour cladding.",
   "dimensions_mm": {
     "length": 68.7,
     "width": 34.5,
-    "height": 34.2
+    "height": 36.9
   },
   "wheels": {
-    "wheel": "14 mm five-spoke",
+    "wheel": "14 mm turbofan (any face from shared/garage.py WHEEL_STYLES fits)",
     "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
@@ -52,14 +52,14 @@
     "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
     "sliced": {
       "slicer": "PrusaSlicer 2.7.2",
-      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper 0.4 nozzle",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 63,
-      "body_g": 18.9,
-      "wheelsets_min": 35,
-      "wheelsets_g": 6.2,
-      "car_min": 98,
-      "car_g": 25.1,
+      "body_min": 66,
+      "body_g": 19.5,
+      "wheelsets_min": 34,
+      "wheelsets_g": 6.1,
+      "car_min": 100,
+      "car_g": 25.6,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
@@ -71,59 +71,70 @@
   "physical_test": {
     "printed": false,
     "wheels_spin": null,
-    "notes": "Not printed yet at this size. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
+    "notes": "Not printed yet. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
   },
   "colours": [
     {
       "part": "paint",
-      "hex": "#7fa39a"
+      "hex": "#1f4b52"
     },
     {
       "part": "top",
-      "hex": "#efe8d8"
+      "hex": "#12262a"
     },
     {
       "part": "accent",
-      "hex": "#e6c98a"
+      "hex": "#d8f23a"
+    },
+    {
+      "part": "lamp",
+      "hex": "#ff4d5e"
     },
     {
       "part": "glass",
-      "hex": "#1b242b"
+      "hex": "#0b1016"
     },
     {
       "part": "hub",
-      "hex": "#efe8d8"
+      "hex": "#2c5a61"
     },
     {
       "part": "tire",
-      "hex": "#1f1f21"
+      "hex": "#141416"
+    },
+    {
+      "part": "trim",
+      "hex": "#12262a"
     }
   ],
   "kind": "Microbus",
   "print_plate": "exports/pebble-printplate.stl",
   "addon_mount": {
-    "x_mm": -2.88,
-    "roof_z_mm": 34.2,
+    "x_mm": -10.08,
+    "roof_z_mm": 36.94,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
   "body_shell": {
     "source": "src/pebble-shell.3dj.js",
     "step": "exports/pebble-shell.step",
-    "undercut_mm": {
-      "sill_height": 4,
-      "rocker_tuck": 2.6,
-      "nose_and_tail": 3
+    "solids": [
+      "base",
+      "bumper-front",
+      "bumper-rear",
+      "cladding",
+      "pod"
+    ],
+    "parameters": {
+      "Sill height": 4.0,
+      "Rocker tuck": 2.6,
+      "Nose undercut": 3.0,
+      "Tail undercut": 3.0,
+      "Cladding height": 6.0,
+      "Bumper height": 10.0,
+      "Bumper lift": 4.4,
+      "Undercut": true
     },
-    "note": "Lower body, cabin, cladding and bumpers modelled in 3DJ CAD (B-Rep). src/pebble.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py.",
-    "cladding_mm": {
-      "height": 6.0,
-      "proud": 1.4
-    },
-    "bumper_mm": {
-      "height": 10.0,
-      "lift": 4.4,
-      "proud": 1.7
-    }
+    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/pebble.py adds the wheel arches, axle bearings, roof socket and engraved details from shared/garage.py."
   },
   "scale": {
     "printed_over_master": 0.72,
@@ -136,5 +147,6 @@
       "roof add-ons"
     ],
     "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
-  }
+  },
+  "default_wheel": "turbo"
 }

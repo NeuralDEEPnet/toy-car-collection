@@ -3,26 +3,26 @@
   "slug": "hexa",
   "style": "cyber",
   "status": "print-checked",
-  "summary": "Tall angular rover on 26 mm hex-dish wheels with a roof pod and quad lamps.",
+  "summary": "Tall angular rover on 19 mm hex-dish wheels with a roof pod and quad lamps.",
   "dimensions_mm": {
-    "length": 98.2,
-    "width": 52.0,
-    "height": 48.2
+    "length": 70.7,
+    "width": 37.4,
+    "height": 34.7
   },
   "wheels": {
-    "wheel": "26 mm hex-dish",
-    "axle": "one-piece wheelset on a 9 mm axle that snaps into the body from below (shared/garage.py)"
+    "wheel": "19 mm hex-dish",
+    "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
     {
-      "x_mm": 28,
-      "wheel_radius_mm": 13,
-      "wheelset_length_mm": 52.0
+      "x_mm": 20.16,
+      "wheel_radius_mm": 9.5,
+      "wheelset_length_mm": 37.36
     },
     {
-      "x_mm": -28,
-      "wheel_radius_mm": 13,
-      "wheelset_length_mm": 52.0
+      "x_mm": -20.16,
+      "wheel_radius_mm": 9.5,
+      "wheelset_length_mm": 37.36
     }
   ],
   "parts": [
@@ -49,29 +49,29 @@
     "infill_percent": 15,
     "infill_pattern": "lightning",
     "supports": false,
-    "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, so the axle is nearly solid.",
+    "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
     "sliced": {
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper 0.4 nozzle",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 120,
-      "body_g": 36.3,
-      "wheelsets_min": 97,
-      "wheelsets_g": 23.6,
-      "car_min": 217,
-      "car_g": 59.9,
+      "body_min": 66,
+      "body_g": 18.2,
+      "wheelsets_min": 51,
+      "wheelsets_g": 10.5,
+      "car_min": 117,
+      "car_g": 28.7,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
     "printed": false,
     "wheels_spin": null,
-    "notes": "Not printed yet in the three-part design. The 9 mm axle, its 0.35 mm bearing clearance and the 0.5 mm snap are untested CAD values."
+    "notes": "Not printed yet at this size. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
   },
   "colours": [
     {
@@ -102,8 +102,8 @@
   "kind": "Rover",
   "print_plate": "exports/hexa-printplate.stl",
   "addon_mount": {
-    "x_mm": -11,
-    "roof_z_mm": 48.2,
+    "x_mm": -7.92,
+    "roof_z_mm": 34.7,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
   "body_shell": {
@@ -129,5 +129,17 @@
       "width_mm": 6,
       "height_mm": 3.4
     }
+  },
+  "scale": {
+    "printed_over_master": 0.72,
+    "note": "Drawn at master size, about 100 mm long, and built at shared/garage.py SCALE. Every size in this file is the printed size, except under body_shell, which describes the 3DJ shell as it is drawn, at master size."
+  },
+  "ages": {
+    "from_years": 3,
+    "small_parts": [
+      "wheelset",
+      "roof add-ons"
+    ],
+    "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
   }
 }

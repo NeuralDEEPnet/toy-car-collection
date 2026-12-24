@@ -1,15 +1,15 @@
 {
  "spec": "3DJ Design Evidence Pack v1",
- "generator": "Turntable print-confirm 1.0.0 (python, numpy)",
- "generatedAt": "2026-12-19T01:06:58+00:00",
+ "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
+ "generatedAt": "2026-12-24T03:15:18+00:00",
  "provenance": "asset-inspection",
- "note": "Measured from the mesh file. Wall thickness is ray-sampled from face centroids along inward face normals (walls thicker than 25 mm are reported as 25 mm). Operator review is still required before manufacturing.",
+ "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
  "files": [
   {
    "name": "addon-cargo.stl",
    "format": "STL",
    "bytes": 3484,
-   "sha256": "5627ff106c45fb17b6db6916d6a14466f68d2e094895013f62796a779d13d72b",
+   "sha256": "08a4860b732b40bae02da44477d8ad95d96949a6d325b3536698b6d940d65f25",
    "source": "file",
    "read_as": {
     "units": "mm",
@@ -18,31 +18,31 @@
   }
  ],
  "units": "mm",
- "orientation": "Z-up, as placed in the file (after up-axis conversion)",
+ "orientation": "Z-up, as placed in the file",
  "scope": "whole model",
  "gates": {
   "watertight": {
    "status": "ok",
    "open_edges": 0,
    "nonmanifold_edges": 0,
-   "inconsistent_edges": 0,
-   "failing_parts": [],
-   "rule": "every edge shared by exactly 2 triangles"
+   "shells": 1,
+   "rule": "every edge shared by exactly 2 triangles, one shell"
   },
   "wall": {
    "status": "ok",
-   "min_mm": 7.0,
-   "p5_mm": 9.1,
+   "min_mm": 4.84,
+   "p5_mm": 5.67,
    "area_below_0_8mm_pct": 0.0,
    "area_below_1_2mm_pct": 0.0,
    "nozzle_safe_mm": 0.8,
-   "recommended_mm": 1.2
+   "recommended_mm": 1.6,
+   "note": "area-weighted ray samples; min_mm is the 1st percentile"
   },
   "overhang": {
    "status": "ok",
    "area_pct": 0.0,
    "limit_deg": 45,
-   "suggested_up_axis": null
+   "layers_starting_in_air": 0
   },
   "bed": {
    "status": "ok",
@@ -52,47 +52,25 @@
     250
    ],
    "dims_mm": [
-    50.0,
-    34.0,
-    14.0
+    36.0,
+    24.5,
+    10.2
    ],
-   "fits_as_placed": true,
-   "fits_with_up_axis": "+X"
+   "fits_as_placed": true
   }
  },
  "totals": {
   "bbox_mm": [
-   50.0,
-   34.0,
-   14.0
+   36.0,
+   24.5,
+   10.2
   ],
-  "volume_mm3": 16416.1,
-  "surface_mm2": 4642.8,
-  "mass_g": 20.8,
+  "volume_mm3": 6121.4,
+  "surface_mm2": 2405.6,
+  "mass_g": 7.8,
   "mass_material": "PETG",
   "density_g_cm3": 1.27
  },
- "parts": [
-  {
-   "name": "addon_cargo.stl",
-   "triangles": 68,
-   "bbox_mm": [
-    50.0,
-    34.0,
-    14.0
-   ],
-   "volume_mm3": 16416.1,
-   "area_mm2": 4642.8,
-   "shells": 1,
-   "open_edges": 0,
-   "nonmanifold_edges": 0,
-   "inverted_normals": false,
-   "overhang_pct": 0.0,
-   "wall_min_mm": 7.0,
-   "wall_p5_mm": 9.1,
-   "cmf": null
-  }
- ],
  "warnings": [],
  "verdict": "pass"
 }

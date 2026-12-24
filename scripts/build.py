@@ -58,6 +58,11 @@ def fits_small_parts_cylinder(R, length):
     return False
 
 
+def wheelset_tag(c, ws):
+    """Part name of a wheelset: plain when both of a car's wheelsets are the same, else with the wheel diameter."""
+    return 'wheelset' if len({a[1] for a in c.axles}) == 1 else f"wheelset_{round(2 * ws['R'])}mm"
+
+
 def main():
     os.makedirs(f'{OUT}/stl', exist_ok=True)
     os.makedirs(f'{OUT}/view', exist_ok=True)
@@ -65,24 +70,24 @@ def main():
     for name in CARS:
         c = load(name).build()
         n, zb = c.name, c.zb
-        r = dict(L=c.L, W=c.W, zb=zb, mount=c.mount, axles=[], parts={}, files={})
+        r = dict(L=round(c.L, 2), W=round(c.W, 2), zb=round(zb, 3), mount=[round(v, 2) for v in c.mount] if c.mount else None, axles=[], parts={}, files={})
         # print-orientation STLs: the body on its underside, each wheelset standing on one wheel
         save(c.body.translate([0, 0, -zb]), f'{OUT}/stl/{n}_body.stl')
         uniq = {}
         for ws in c.sets:
             key = ws['R']
             if key not in uniq:
-                tag = 'wheelset' if len({a[1] for a in c.axles}) == 1 else f"wheelset_r{int(ws['R'])}"
+                tag = wheelset_tag(c, ws)
                 uniq[key] = tag
                 save(ws['mesh'].translate([0, 0, ws['len'] / 2]), f'{OUT}/stl/{n}_{tag}.stl')
-            r['axles'].append(dict(x=ws['x'], R=ws['R'], len=round(ws['len'], 2), file=f'{n}_{uniq[key]}.stl'))
+            r['axles'].append(dict(x=round(ws['x'], 2), R=ws['R'], len=round(ws['len'], 2), file=f'{n}_{uniq[key]}.stl'))
         # all three prints of one car arranged on one bed, 6 mm apart
         layout = [(f'{n}_body.stl', 0, 0)]
         plate_all = c.body.translate([0, 0, -zb])
         for i, ws in enumerate(c.sets):
             dx, dy = -c.L / 2 + ws['R'] + i * (2 * ws['R'] + 16), -c.W / 2 - 6 - ws['R']
             plate_all += ws['mesh'].translate([dx, dy, ws['len'] / 2])
-            layout.append((r['axles'][i]['file'], dx, dy))
+            layout.append((r['axles'][i]['file'], round(dx, 2), round(dy, 2)))
         r['layout'] = layout
         save(plate_all, f'{OUT}/stl/{n}_printplate.stl')
         # viewer pieces (assembled coordinates)
@@ -108,8 +113,7 @@ def main():
         for st in WHEEL_STYLES:
             files = []
             for ws in c.sets:
-                tag = 'wheelset' if len({a[1] for a in c.axles}) == 1 else f"wheelset_r{int(ws['R'])}"
-                f = f'{n}_{tag}_{st}.stl'
+                f = f'{n}_{wheelset_tag(c, ws)}_{st}.stl'
                 if f not in files:
                     save(wheelset(ws['R'], c.W, st)[0].translate([0, 0, ws['len'] / 2]), f'{OUT}/wheels/{f}')
                 files.append(f)
@@ -120,7 +124,7 @@ def main():
             placed = ws['mesh'].rotate([90, 0, 0]).translate([ws['x'], 0, ws['R']])
             clash += (placed ^ c.body).volume()
             gaps.append(round(placed.min_gap(c.body, 3.0), 3))
-            snaps.append(dict(x=ws['x'], clip_length_mm=round(ws['clip'], 1), throat_mm=round(2 * (AXLE_R - SNAP), 2), axle_mm=2 * AXLE_R,
+            snaps.append(dict(x=round(ws['x'], 2), clip_length_mm=round(ws['clip'], 1), throat_mm=round(2 * (AXLE_R - SNAP), 2), axle_mm=2 * AXLE_R,
                               roof_over_clip_mm=round(ws['pocket'], 1), pla=clip_estimate(ws['clip'], 3100.0), petg=clip_estimate(ws['clip'], 1700.0),
                               loose_wheelset_fits_small_parts_cylinder=bool(fits_small_parts_cylinder(ws['R'], ws['len']))))
         bb = c.body.bounding_box()

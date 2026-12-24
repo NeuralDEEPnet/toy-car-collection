@@ -10,7 +10,8 @@ HW = 23.0
 
 def build():
     c = Car('origami', 100, 46, ZB, [(30, 9), (-27, 11)])
-    side = [(48.6, ZB), (48.6, 15.0), (40.0, 18.8), (30.0, 20.6), (16.0, 21.6), (-38.0, 22.8), (-50.0, 22.2), (-50.0, ZB)]
+    # the bonnet line over the front axle is as low as the snap-in bearing under it allows at printed size
+    side = [(48.6, ZB), (48.6, 15.8), (40.0, 20.6), (30.0, 21.8), (16.0, 21.8), (-38.0, 22.8), (-50.0, 22.2), (-50.0, ZB)]
     plan = [(48.6, 18.6), (45.0, HW), (-46.5, HW), (-50.0, 19.6), (-50.0, -19.6), (-46.5, -HW), (45.0, -HW), (48.6, -18.6)]
     section = sym_section([(21.4, ZB), (HW, ZB + 1.6), (HW, 15.6), (20.8, 23.4)])
     lower = body3(side, plan, section, 1.4)

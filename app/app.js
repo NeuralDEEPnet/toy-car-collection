@@ -72,7 +72,7 @@ function renderPage() {
   const vol = c.parts.reduce((t, p) => t + p.vol * p.qty, 0) * s ** 3;
   $('figs').innerHTML = [
     [(c.L * s).toFixed(0) + ' mm', 'long, ' + (c.W * s).toFixed(0) + ' wide, ' + (c.H * s).toFixed(0) + ' tall'],
-    [[...new Set(R.map(r => r.toFixed(0)))].join(' / ') + ' mm', 'wheel diameter on a ' + (9 * s).toFixed(1) + ' mm axle'],
+    [[...new Set(R.map(r => r.toFixed(0)))].join(' / ') + ' mm', 'wheel diameter on a ' + (7 * s).toFixed(1) + ' mm axle'],
     [c.parts.reduce((t, p) => t + p.qty, 0) + ' parts', 'snap together: no supports, no screw, no glue'],
     c.sliced && state.scale === 100
       ? [c.sliced.car_g.toFixed(0) + ' g', 'of filament and about ' + Math.floor(c.sliced.car_min / 60) + ' h ' + String(c.sliced.car_min % 60).padStart(2, '0') + ' min of printing (slicer estimate, Prusa MINI, PLA)']
@@ -108,15 +108,15 @@ function initThree() {
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(studio, 0.04).texture;
   const cam = new THREE.PerspectiveCamera(32, 1, 5, 2000);
-  cam.position.set(150, 85, 170);
+  cam.position.set(108, 61, 122);
   const ctl = new THREE.OrbitControls(cam, canvas);
-  ctl.enableDamping = true; ctl.enablePan = false; ctl.minDistance = 110; ctl.maxDistance = 520; ctl.maxPolarAngle = Math.PI * 0.6; ctl.autoRotateSpeed = 1.6;
-  ctl.target.set(0, 20, 0);
+  ctl.enableDamping = true; ctl.enablePan = false; ctl.minDistance = 80; ctl.maxDistance = 380; ctl.maxPolarAngle = Math.PI * 0.6; ctl.autoRotateSpeed = 1.6;
+  ctl.target.set(0, 14, 0);
   const sun = new THREE.DirectionalLight(0xffffff, 1.7);
-  sun.position.set(90, 190, 110); sun.castShadow = true;
+  sun.position.set(65, 137, 79); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);        // fine map + normal bias: clean shadow edges on curved bodies, no acne
-  Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 10, far: 500 });
-  sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.35; sun.shadow.radius = 3;
+  Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 10, far: 400 });
+  sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.25; sun.shadow.radius = 3;
   scene.add(sun, new THREE.HemisphereLight(0xffffff, 0xe9e4d8, 0.5));
   const floor = new THREE.Mesh(new THREE.CircleGeometry(400, 48), new THREE.ShadowMaterial({ opacity: 0.28 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
@@ -307,8 +307,8 @@ function pose() {
   const T = three; if (!T || !T.cur) return;
   const m = T.cur, e = T.ex, s = state.scale / 100;
   m.g.scale.setScalar(s);
-  m.body.position.z = 24 * e;                    // the body lifts off its two wheelsets
-  m.add.position.z = car().mount[1] + 31 * e;
+  m.body.position.z = 17 * e;                    // the body lifts off its two wheelsets
+  m.add.position.z = car().mount[1] + 22 * e;
   m.wheels.forEach(w => { w.position.z = w.userData.R; w.rotation.y = T.roll / w.userData.R; });
   m.g.position.x = state.roll ? T.roll * s : 0;
   T.dirty = true;

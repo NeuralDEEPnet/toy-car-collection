@@ -40,5 +40,14 @@
     "wheels_spin": null,
     "notes": ""
   },
-  "colours": []
+  "colours": [],
+  "scale": {
+    "printed_over_master": 0.72,
+    "note": "Drawn at master size, about 100 mm long, and built at shared/garage.py SCALE. Every size in this file is the printed size."
+  },
+  "ages": {
+    "from_years": 3,
+    "small_parts": [],
+    "note": "List every part that fits the small parts cylinder when it is loose. See docs/design-rules.md."
+  }
 }

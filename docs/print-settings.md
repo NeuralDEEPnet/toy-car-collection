@@ -11,9 +11,9 @@ This baseline is a starting point for filament printers. It has not yet been pro
 | Process | Filament (FDM) | Filament (FDM) | The cars are designed around it |
 | Nozzle | 0.4 mm | 0.4 mm | Clearances and wall rules assume it |
 | Layer height | 0.2 mm | 0.2 mm | Good balance of speed and facet quality. Use 0.16 mm for a cleaner finish |
-| Walls | 3 | 4 | A tough skin on the body. On a wheelset, 4 walls leave the 9 mm axle nearly solid |
+| Walls | 3 | 4 | A tough skin on the body. On a wheelset, the walls are most of the 7 mm axle |
 | Top and bottom layers | 5 | 5 | Closes flat low-poly facets cleanly |
-| Infill | 15 % lightning | 40 % gyroid | Lightning infill only grows where a roof needs holding up, so the body is hollow inside |
+| Infill | 15 % lightning | 40 % gyroid, and any infill area under 20 mm² printed solid | Lightning infill only grows where a roof needs holding up, so the body is hollow inside. The solid rule fills the core of the axle and its fillets, and leaves the wheels at 40 % |
 | Supports | Off | Off | Every part is designed to print without them |
 | Bed adhesion | Skirt only | Skirt, or a brim on a bed-slinger | A wheelset is tall and stands on one wheel |
 | Orientation | As exported | As exported | Bodies sit on their underside. Wheelsets stand on one wheel |
@@ -24,13 +24,13 @@ The two columns are in [`../shared/print-profiles/`](../shared/print-profiles/) 
 prusa-slicer --export-gcode --load my-printer.ini --load shared/print-profiles/body.ini cars/comet/exports/comet-body.stl
 ```
 
-In the PrusaSlicer window, set the same five values by hand under Print Settings. Other slicers have the same options under the same names.
+In the PrusaSlicer window, set the same values by hand under Print Settings; the solid rule is "Solid infill threshold area" under Infill. Other slicers have the same options under similar names ("minimum sparse infill threshold" or "minimum infill area"). If yours has no such option, print the wheelsets at 100 % infill instead: it costs 1 to 3 g a car.
 
 ## Hollow bodies come from the slicer
 
 The bodies are solid in CAD on purpose. A shell modelled in CAD needs an inner wall, and the slicer gives that wall its own perimeters and solid layers, which costs as much as the infill it replaces. Lightning infill leaves the inside empty except for thin branches under the roof.
 
-Measured on the Comet body with PrusaSlicer 2.7.2 (Prusa MINI with input shaper, 0.20 mm SPEED profile, Prusament PLA, 3 walls, 5 top and bottom layers):
+Measured on the first Comet body, which was 101 mm long, with PrusaSlicer 2.7.2 (Prusa MINI with input shaper, 0.20 mm SPEED profile, Prusament PLA, 3 walls, 5 top and bottom layers):
 
 | Body | Infill | Print time | Filament |
 | --- | --- | --- | --- |
@@ -39,26 +39,34 @@ Measured on the Comet body with PrusaSlicer 2.7.2 (Prusa MINI with input shaper,
 | Solid model with the snap bearings | 15 % gyroid | 2 h 18 | 43.3 g |
 | **Solid model with the snap bearings** | **15 % lightning** | **1 h 56** | **33.6 g** |
 
-A lightning body is a skin about 1.3 mm thick with very little behind it. If a car has to take rougher play, slice the body with 15 % gyroid instead: it costs about 10 g and 20 minutes more.
+The comparison holds at die-cast size, where the Comet body takes 1 h 02 and 16.9 g with lightning infill.
 
-## Print time and filament, before and after
+A lightning body is a skin about 1.3 mm thick with very little behind it. If a car has to take rougher play, slice the body with 15 % gyroid instead: at this size it costs 2 to 4 g and 4 to 10 minutes more.
 
-Every car sliced as the print jobs it needs, with the settings above. "Before" is the four-part design (body and baseplate in one job with 15 % gyroid, both wheelsets in another, plus a screw). "After" is the three-part design (the body with lightning infill, both wheelsets in another job).
+## Print time and filament: three designs
 
-| Car | Before: time | Before: filament | After: time | After: filament | Time | Filament |
-| --- | --- | --- | --- | --- | --- | --- |
-| Comet | 3 h 22 | 59.4 g | 3 h 00 | 48.1 g | -11% | -19% |
-| Pebble | 3 h 47 | 71.3 g | 2 h 58 | 51.5 g | -21% | -28% |
-| Mesa | 3 h 19 | 59.8 g | 2 h 56 | 48.5 g | -11% | -19% |
-| Dart | 3 h 12 | 57.0 g | 2 h 53 | 47.0 g | -9% | -18% |
-| Vektor | 3 h 27 | 60.5 g | 3 h 08 | 49.4 g | -9% | -18% |
-| Hexa | 4 h 09 | 74.1 g | 3 h 37 | 59.9 g | -13% | -19% |
-| Pod | 3 h 43 | 69.4 g | 2 h 59 | 51.2 g | -20% | -26% |
-| Boxer 73 | 3 h 10 | 55.0 g | 2 h 47 | 45.2 g | -12% | -18% |
-| Origami | 2 h 52 | 49.4 g | 2 h 37 | 41.7 g | -9% | -16% |
-| Wangan GT | 2 h 52 | 50.0 g | 2 h 38 | 41.9 g | -8% | -16% |
-| Touge | 3 h 27 | 63.2 g | 2 h 53 | 48.8 g | -16% | -23% |
-| **All eleven** | 37 h 25 | 669 g | 32 h 32 | 533 g | -13% | -20% |
+Every car sliced as the print jobs it needs, with the settings above.
+
+- **Four parts, 100 mm.** The first design: body and baseplate in one job with 15 % gyroid, both wheelsets in another, plus a screw.
+- **Three parts, 100 mm.** The snap-in design at the first size: the body with lightning infill, both wheelsets in another job.
+- **Three parts, die-cast size.** The same design at 0.72 of that size, which is what the repository builds now.
+
+| Car | Four parts, 100 mm | Three parts, 100 mm | Three parts, die-cast size | Against the first design |
+| --- | --- | --- | --- | --- |
+| Comet | 3 h 22, 59.4 g | 3 h 00, 48.1 g | 1 h 38, 23.1 g | -51% time, -61% filament |
+| Pebble | 3 h 47, 71.3 g | 2 h 58, 51.5 g | 1 h 38, 25.1 g | -57% time, -65% filament |
+| Mesa | 3 h 19, 59.8 g | 2 h 56, 48.5 g | 1 h 37, 23.4 g | -51% time, -61% filament |
+| Dart | 3 h 12, 57.0 g | 2 h 53, 47.0 g | 1 h 35, 22.6 g | -51% time, -60% filament |
+| Vektor | 3 h 27, 60.5 g | 3 h 08, 49.4 g | 1 h 41, 24.0 g | -51% time, -60% filament |
+| Hexa | 4 h 09, 74.1 g | 3 h 37, 59.9 g | 1 h 57, 28.7 g | -53% time, -61% filament |
+| Pod | 3 h 43, 69.4 g | 2 h 59, 51.2 g | 1 h 40, 25.2 g | -55% time, -64% filament |
+| Boxer 73 | 3 h 10, 55.0 g | 2 h 47, 45.2 g | 1 h 31, 21.4 g | -52% time, -61% filament |
+| Origami | 2 h 52, 49.4 g | 2 h 37, 41.7 g | 1 h 23, 20.0 g | -52% time, -60% filament |
+| Wangan GT | 2 h 52, 50.0 g | 2 h 38, 41.9 g | 1 h 25, 20.0 g | -51% time, -60% filament |
+| Touge | 3 h 27, 63.2 g | 2 h 53, 48.8 g | 1 h 37, 24.0 g | -53% time, -62% filament |
+| **All eleven** | 37 h 25, 669 g | 32 h 32, 533 g | **17 h 42, 258 g** | **-53% time, -62% filament** |
+
+Shrinking the three-part cars from 100 mm to die-cast size took 46% off the print time and 52% off the filament. The time falls less than the volume does, because walls and solid layers, which a small car is mostly made of, take as long per gram as before.
 
 These are slicer estimates from `scripts/slice_times.py`, not timed prints, and they depend on the printer profile. Run the script with your own profile to get your own figures; it writes them into each `car.json` under `print_settings.sliced`.
 
@@ -66,8 +74,8 @@ These are slicer estimates from `scripts/slice_times.py`, not timed prints, and 
 
 A wheelset prints standing, so its layers run across the axle, and a printed part is weakest between layers. Three things make the axle hold.
 
-- **A 9 mm axle.** It has 3.4 times the bending strength of the old 6 mm one, and the wheel's cone runs into it through a fillet instead of a corner.
-- **4 walls.** They fill almost all of the axle with continuous rings.
+- **A 7 mm axle on a small car.** The 6 mm axles that broke were on cars of about 100 mm. With a lever arm 0.72 times as long and a thicker axle, the same push on a wheel loads the joint about 0.45 times as hard, and the wheel's cone runs into the axle through a fillet instead of a corner. A calculation, not a test.
+- **4 walls and a solid core.** The slicer fits three rings into a 7 mm axle, and the profile's 20 mm² rule fills the rest solid. Without that rule the core is 40 % infill and only about 70 % of the axle's section is plastic.
 - **Good layer bonding.** Print wheelsets at the warm end of the filament's range and do not over-cool them. PETG bonds between layers better than PLA and bends before it breaks.
 
 ## Material

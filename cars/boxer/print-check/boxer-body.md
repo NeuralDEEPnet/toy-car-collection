@@ -3,8 +3,8 @@
 | Gate | Result | Detail |
 |---|---|---|
 | Watertight | PASS | closed, one shell |
-| Wall thickness | REVIEW | min 0.17 mm, p5 1.98 mm; 1.67% of area under 0.8 mm, 2.32% under 1.2 mm |
-| Overhang | REVIEW | 5.09% of area past 45° |
-| Build envelope | PASS | 101.2 × 46.4 × 30.6 mm in a 220 × 220 × 250 mm volume |
+| Wall thickness | REVIEW | min 1.01 mm, p5 1.58 mm; 0.55% of area under 0.8 mm, 1.13% under 1.2 mm |
+| Overhang | REVIEW | 5.28% of area past 45° |
+| Build envelope | PASS | 72.9 × 33.4 × 22.0 mm in a 220 × 220 × 250 mm volume |
 
-Size 101.2 × 46.4 × 30.6 mm · volume 68.06 cm³ · ≈86.4 g of PETG (solid)
+Size 72.9 × 33.4 × 22.0 mm · volume 24.98 cm³ · ≈31.7 g of PETG (solid)

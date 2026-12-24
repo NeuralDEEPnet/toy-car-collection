@@ -4,9 +4,12 @@
 Single source of truth for every fit value. Cars import this module and only describe their own shape.
 All clearances are CAD starting values until a row in shared/README.md says a print proved them.
 
-Architecture: a car is three prints. One BODY and two one-piece WHEELSETS (a 9 mm axle with a wheel fused on
+Architecture: a car is three prints. One BODY and two one-piece WHEELSETS (a 7 mm axle with a wheel fused on
 each end). Each wheelset pushes into the body from below: the axle passes a spring clip that is part of the body
 and clicks into its bearing. No baseplate, no screw, no glue.
+
+Size: cars are drawn at master size, about 100 mm long, and built at SCALE, about 72 mm: the size of common
+die-cast cars. Only the styling shrinks. Every fit value in this file is a real printed millimetre.
 
 x = length (front +x), y = width, z = up, millimetres.
 """
@@ -17,30 +20,40 @@ import trimesh
 
 M, CS = m3.Manifold, m3.CrossSection
 
-# ---- fit constants (FDM, 0.4 mm nozzle) ----
-AXLE_R = 4.5          # 9 mm printed axle (was 6 mm: 3.4 times the bending strength)
+# ---- family scale ----
+SCALE = 0.72          # printed size over master size. Car files, 3DJ shells and add-ons are drawn at master size
+
+
+def wheel_radius(R):
+    """Printed radius of a wheel drawn with radius R at master size: whole millimetres of diameter."""
+    return round(2 * R * SCALE) / 2
+
+
+# ---- fit constants (FDM, 0.4 mm nozzle), in printed millimetres ----
+AXLE_R = 3.5          # 7 mm printed axle
 BEARING_GAP = 0.35    # radial clearance axle <-> bearing
-ARCH_GAP = 1.1        # radial clearance tyre <-> arch
-SIDE_GAP = 1.2        # axial clearance wheel <-> body
+ARCH_GAP = 0.8        # radial clearance tyre <-> arch
+SIDE_GAP = 0.9        # axial clearance wheel <-> body
 CONE = 1.15           # wheel back-cone run per mm of radius (steeper than 45 deg, prints unsupported)
-TREAD = 8.0
-FILLET_R, FILLET_L = 0.8, 1.6     # the cone blends into the axle over this radius and length, so the joint has no notch
+TREAD = 5.8           # width of a tyre
+STICK = 1.4           # each wheel face stands this far outside the body side
+FILLET_R, FILLET_L = 0.6, 1.2     # the cone blends into the axle over this radius and length, so the joint has no notch
 
 # ---- snap-in bearing: a spring clip between two fixed saddles, all part of the body ----
-SNAP = 0.5            # the clip's throat is this much narrower than the axle on each side (untested)
-RING_TOP = 2.0        # the clip's flat crown. It is the spring, and it bends along the print layers
+SNAP = 0.4            # the clip's throat is this much narrower than the axle on each side (untested)
+RING_TOP = 1.8        # the clip's flat crown. It is the spring, and it bends along the print layers
 RING_SIDE = 4.0       # clip wall at its sides and legs, which stay stiff: bending there would pull the layers apart
-CLIP_VAULT = 70.0     # inside the clip the bore's shoulders are this steep, which makes the flat crown longer
-CLIP_LIFT = 0.3       # the clip's roof stands this far above the saddles' roofs, so the saddles carry the car, not the spring
-SADDLE_L = 2.0        # length of the fixed saddle at each end of the axle, beside the wheel
+CLIP_VAULT = 80.0     # inside the clip the bore's shoulders are this steep, which makes the flat crown longer
+CLIP_LIFT = 0.2       # the clip's roof stands this far above the saddles' roofs, so the saddles carry the car, not the spring
+SADDLE_L = 1.6        # length of the fixed saddle at each end of the axle, beside the wheel
 SLIT = 0.8            # gap that frees the clip from each saddle
 WEB_W = 1.6           # the rib that carries the clip and ties the two saddles together
-RIB_FILLET = 0.6      # radius where the rib meets the crown
-RELIEF = 1.0          # air kept round the clip so it can open
+RIB_FILLET = 0.5      # radius where the rib meets the crown
+RELIEF = 0.8          # air kept round the clip so it can open
 
 # ---- printing ----
 VAULT = 50.0          # the bearing roof and the roof over each clip are at least this steep (degrees from the bed), so they print without supports
-POCKET_ROOF = 1.8     # body left above the air round a clip (the design rules ask for at least 1.6)
+POCKET_ROOF = 1.2     # body left above the air round a clip: six layers, a little more than the top skin a slicer puts on the rest of the body
 
 
 def poly(pts):
@@ -103,15 +116,15 @@ def arch(rc, roof='pointed'):    # wheel arch outline around (0,0): true arc, 42
 
 
 # roof mount for add-on parts: one flush socket in every roof, one peg under every add-on
-POST_L, POST_W, POST_H = 12.0, 7.0, 3.5     # post footprint and height
+POST_L, POST_W, POST_H = 8.0, 5.0, 2.6      # post footprint and height
 SOCKET_GAP = 0.2                             # clearance per side, post <-> socket (untested)
 SOCKET_RIB = 0.3                             # crush ribs stand this far into the socket, so the fit is a light press
-SOCKET_DEPTH = 3.9
+SOCKET_DEPTH = 3.0
 
 
 def mount_peg():
     """Peg under an add-on: hangs below z=0, chamfered tip, overlaps 1 mm into the part above."""
-    a, b, t = POST_L / 2, POST_W / 2, 0.8
+    a, b, t = POST_L / 2, POST_W / 2, 0.6
     return M.hull_points([(sx * a, sy * b, 1) for sx in (1, -1) for sy in (1, -1)] +
                          [(sx * a, sy * b, -POST_H + t) for sx in (1, -1) for sy in (1, -1)] +
                          [(sx * (a - t), sy * (b - t), -POST_H) for sx in (1, -1) for sy in (1, -1)])
@@ -121,13 +134,13 @@ def mount_socket(x, z):
     """Flush pocket in a car roof at (x, roof z): an open-topped recess with four crush ribs, nothing to bridge."""
     a, b, h = POST_L / 2 + SOCKET_GAP, POST_W / 2 + SOCKET_GAP, SOCKET_DEPTH
     cav = box(-a, a, -b, b, -h, 0.5)
-    for sx in (-3.2, 3.2):
+    for sx in (-0.27 * POST_L, 0.27 * POST_L):
         for sy in (1, -1):
             cav -= box(sx - 0.5, sx + 0.5, sy * b - (SOCKET_RIB if sy > 0 else 0), sy * b + (SOCKET_RIB if sy < 0 else 0), -h - 1, 1)
     return cav.translate([x, 0, z])
 
 
-LIP_W, LIP_H = 2.6, 1.2          # fender flare: width round the arch, height proud of the body side
+LIP_W, LIP_H = 2.6 * SCALE, 1.2 * SCALE     # fender flare (styling): width round the arch, height proud of the body side
 SKIN = 1.6                       # depth of body side that carries the visible arch opening
 
 
@@ -150,8 +163,9 @@ POCKET_LEAN = 0.84            # inset per mm of depth (tan 40 deg): walls lean ~
 
 
 def taper(pts, d):
-    """convex pocket: outline at the face (z<=0), shrunk by d*POCKET_LEAN at depth d"""
+    """convex pocket: outline at the face (z<=0), shrunk by d*POCKET_LEAN at depth d (d is drawn at master size)"""
     p = np.asarray(pts, float)
+    d *= SCALE
     top = poly(p)
     while True:
         inner = top.offset(-d * POCKET_LEAN, m3.JoinType.Miter)
@@ -359,9 +373,10 @@ def shift(pts, dx, dz):
 
 # ---------------- wheelset ----------------
 def wheelset(R, W, style):
-    """One print: a 9 mm axle with a wheel fused on each end. The wheel backs are cones, so it prints standing on one
-    wheel with no supports, and each cone blends into the axle over a short fillet instead of meeting it in a notch."""
-    yo = W / 2 + 2.0
+    """One print: a 7 mm axle with a wheel fused on each end. The wheel backs are cones, so it prints standing on one
+    wheel with no supports, and each cone blends into the axle over a short fillet instead of meeting it in a notch.
+    R and W are printed sizes: the wheel radius and the width of the body."""
+    yo = W / 2 + STICK
     yi = yo - TREAD
     rf = AXLE_R + FILLET_R
     run = (R - rf) * CONE
@@ -622,10 +637,10 @@ def surface(solid, axis, sg, u, v):
 def pocket(solid, axis, sg, pts, d, fine=False):
     """Chamfered recess: walls lean ~51 deg so no face overhangs and no lip is thinner than the skin.
     fine: sample the skin densely, so the recess edge follows a curved (lofted) body cleanly."""
-    es, gs = (0.6, 1.2) if fine else (2.0, 2.4)
+    es, gs = (0.6 * SCALE, 1.2 * SCALE) if fine else (2.0 * SCALE, 2.4 * SCALE)
     outer = poly(pts)
     for _ in range(40):
-        inner = outer.offset(-1.25 * (d + 0.4), m3.JoinType.Miter)
+        inner = outer.offset(-1.25 * (d + POCKET_PROUD), m3.JoinType.Miter)
         if not inner.is_empty():
             break
         d *= 0.7
@@ -647,12 +662,13 @@ def pocket(solid, axis, sg, pts, d, fine=False):
     return _pocket_hull(solid, axis, sg, outer, inner, d, es, gs) ^ solid
 
 
-POCKET_CHUNK = 6.0       # mm, longest stretch of a fine recess built as one hull
+POCKET_CHUNK = 6.0 * SCALE       # mm, longest stretch of a fine recess built as one hull
+POCKET_PROUD = 0.4 * SCALE       # a recess is cut from this far outside the skin, so its rim is clean
 
 
 def _pocket_hull(solid, axis, sg, outer, inner, d, es, gs):
     P = []
-    for ring, off in ((outer.to_polygons()[0], 0.4 * sg), (inner.to_polygons()[0], -d * sg)):
+    for ring, off in ((outer.to_polygons()[0], POCKET_PROUD * sg), (inner.to_polygons()[0], -d * sg)):
         ring = np.asarray(ring, float)
         pts2 = []
         for p, q in zip(ring, np.roll(ring, -1, axis=0)):          # dense edge samples so the hull follows creases
@@ -704,8 +720,12 @@ def shell(name):
 
 
 class Car:
+    """One car, described at master size (see SCALE). build() takes it to printed size first, so after build() every
+    attribute (L, W, zb, axles, mount, the solids) is in printed millimetres."""
+
     def __init__(s, name, L, W, zb, axles):
         s.name, s.L, s.W, s.zb, s.axles = name, L, W, zb, axles   # axles: [(x, R)]
+        s.printed = False
         s.base = s.top = None
         s.glass, s.accent = [], []
         s.adds = []
@@ -722,8 +742,27 @@ class Car:
     def engrave(s, group, axis, shapes, sign=0, d=0.7):
         getattr(s, group).append((axis, shapes, sign, d))
 
+    def to_print_size(s):
+        """Master drawing to printed size, once: the styling solids, positions and engravings shrink by SCALE, and each
+        wheel gets its printed radius. Fit values are not touched: they are cut in at their real size by build()."""
+        if s.printed:
+            return
+        k = SCALE
+        sc = lambda man: None if man is None else man.scale([k, k, k])
+        s.base, s.top, s.trim, s.clad = sc(s.base), sc(s.top), sc(s.trim), sc(s.clad)
+        s.adds, s.cuts = [sc(a) for a in s.adds], [sc(a) for a in s.cuts]
+        s.L, s.W, s.zb, s.lip_in = s.L * k, s.W * k, s.zb * k, s.lip_in * k
+        s.axles = [(x * k, wheel_radius(R)) for x, R in s.axles]
+        if s.mount:
+            s.mount = (s.mount[0] * k, s.mount[1] * k)
+        for g in ('glass', 'accent'):                                    # side and end views are point lists; plan shapes are solids
+            setattr(s, g, [(axis, sc(shapes) if axis == 'z' else [[(u * k, v * k) for u, v in pts] for pts in shapes], sign, d * k)
+                           for axis, shapes, sign, d in getattr(s, g)])
+        s.printed = True
+
     def build(s, wheel_style):
         s.wheel_style = wheel_style
+        s.to_print_size()
         solid = s.base + s.top if s.top is not None else s.base
         for a in s.adds:
             solid += a
@@ -755,7 +794,7 @@ class Car:
                 lips = lip if lips is None else lips + lip
                 cut = ex(hole)
                 if s.clad is not None:                # the cladding stands a little prouder than the flares: open the arch through it too
-                    cut += cut.translate([0, 1.0 if y1 > 0 else -1.0, 0])
+                    cut += cut.translate([0, SCALE if y1 > 0 else -SCALE, 0])
                 skin_cut = cut if skin_cut is None else skin_cut + cut
                 f = ex(fill) ^ reach
                 skin_fill = f if skin_fill is None else skin_fill + f

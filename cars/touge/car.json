@@ -5,24 +5,24 @@
   "status": "modelled",
   "summary": "Neo-retro boxy hatch in flat planes: a shoulder crease nose to tail, dark squared flares, bumpers, sills and roof spoiler, and a cyan tail light bar.",
   "dimensions_mm": {
-    "length": 101.2,
-    "width": 48.0,
-    "height": 41.8
+    "length": 72.9,
+    "width": 34.5,
+    "height": 30.1
   },
   "wheels": {
-    "wheel": "20 mm cross-mesh (any face from shared/garage.py WHEEL_STYLES fits)",
-    "axle": "one-piece wheelset on a 9 mm axle that snaps into the body from below (shared/garage.py)"
+    "wheel": "14 mm cross-mesh (any face from shared/garage.py WHEEL_STYLES fits)",
+    "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
     {
-      "x_mm": 28.5,
-      "wheel_radius_mm": 10,
-      "wheelset_length_mm": 48.0
+      "x_mm": 20.88,
+      "wheel_radius_mm": 7.0,
+      "wheelset_length_mm": 34.48
     },
     {
-      "x_mm": -27,
-      "wheel_radius_mm": 10,
-      "wheelset_length_mm": 48.0
+      "x_mm": -20.16,
+      "wheel_radius_mm": 7.0,
+      "wheelset_length_mm": 34.48
     }
   ],
   "parts": [
@@ -49,29 +49,29 @@
     "infill_percent": 15,
     "infill_pattern": "lightning",
     "supports": false,
-    "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, so the axle is nearly solid. Add a brim on bed-slingers.",
+    "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
     "sliced": {
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper 0.4 nozzle",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 111,
-      "body_g": 34.7,
-      "wheelsets_min": 62,
-      "wheelsets_g": 14.1,
-      "car_min": 173,
-      "car_g": 48.8,
+      "body_min": 63,
+      "body_g": 17.9,
+      "wheelsets_min": 34,
+      "wheelsets_g": 6.1,
+      "car_min": 97,
+      "car_g": 24.0,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
     "printed": false,
     "wheels_spin": null,
-    "notes": "Not printed yet in the three-part design. The 9 mm axle, its 0.35 mm bearing clearance and the 0.5 mm snap are untested CAD values."
+    "notes": "Not printed yet at this size. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
   },
   "colours": [
     {
@@ -102,10 +102,22 @@
   "kind": "Eighties hatch coupe",
   "print_plate": "exports/touge-printplate.stl",
   "addon_mount": {
-    "x_mm": -7.0,
-    "roof_z_mm": 34.3,
+    "x_mm": -10.08,
+    "roof_z_mm": 29.09,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
   "default_wheel": "mesh",
-  "design_note": "Original design inspired by an era and a genre, not a copy of any production model, logo or badge."
+  "design_note": "Original design inspired by an era and a genre, not a copy of any production model, logo or badge.",
+  "scale": {
+    "printed_over_master": 0.72,
+    "note": "Drawn at master size, about 100 mm long, and built at shared/garage.py SCALE. Every size in this file is the printed size."
+  },
+  "ages": {
+    "from_years": 3,
+    "small_parts": [
+      "wheelset",
+      "roof add-ons"
+    ],
+    "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
+  }
 }

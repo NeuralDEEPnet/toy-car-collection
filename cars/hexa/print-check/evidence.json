@@ -6,48 +6,48 @@
   "interference_mm3": 0.0,
   "snap": [
    {
-    "x": 28,
-    "clip_length_mm": 9.5,
-    "throat_mm": 8.0,
-    "axle_mm": 9.0,
-    "roof_over_clip_mm": 15.7,
+    "x": 20.16,
+    "clip_length_mm": 6.1,
+    "throat_mm": 6.2,
+    "axle_mm": 7.0,
+    "roof_over_clip_mm": 13.5,
     "pla": {
-     "stiffness_n_per_mm": 70.1,
-     "peak_stress_mpa": 49.3,
-     "peak_strain_pct": 1.59,
-     "across_layers_mpa": 10.3,
-     "pull_out_n": 30.8
+     "stiffness_n_per_mm": 53.7,
+     "peak_stress_mpa": 46.8,
+     "peak_strain_pct": 1.51,
+     "across_layers_mpa": 10.2,
+     "pull_out_n": 19.0
     },
     "petg": {
-     "stiffness_n_per_mm": 38.4,
-     "peak_stress_mpa": 27.0,
-     "peak_strain_pct": 1.59,
-     "across_layers_mpa": 5.7,
-     "pull_out_n": 16.9
+     "stiffness_n_per_mm": 29.4,
+     "peak_stress_mpa": 25.7,
+     "peak_strain_pct": 1.51,
+     "across_layers_mpa": 5.6,
+     "pull_out_n": 10.4
     },
-    "loose_wheelset_fits_small_parts_cylinder": false
+    "loose_wheelset_fits_small_parts_cylinder": true
    },
    {
-    "x": -28,
-    "clip_length_mm": 9.5,
-    "throat_mm": 8.0,
-    "axle_mm": 9.0,
-    "roof_over_clip_mm": 15.7,
+    "x": -20.16,
+    "clip_length_mm": 6.1,
+    "throat_mm": 6.2,
+    "axle_mm": 7.0,
+    "roof_over_clip_mm": 13.5,
     "pla": {
-     "stiffness_n_per_mm": 70.1,
-     "peak_stress_mpa": 49.3,
-     "peak_strain_pct": 1.59,
-     "across_layers_mpa": 10.3,
-     "pull_out_n": 30.8
+     "stiffness_n_per_mm": 53.7,
+     "peak_stress_mpa": 46.8,
+     "peak_strain_pct": 1.51,
+     "across_layers_mpa": 10.2,
+     "pull_out_n": 19.0
     },
     "petg": {
-     "stiffness_n_per_mm": 38.4,
-     "peak_stress_mpa": 27.0,
-     "peak_strain_pct": 1.59,
-     "across_layers_mpa": 5.7,
-     "pull_out_n": 16.9
+     "stiffness_n_per_mm": 29.4,
+     "peak_stress_mpa": 25.7,
+     "peak_strain_pct": 1.51,
+     "across_layers_mpa": 5.6,
+     "pull_out_n": 10.4
     },
-    "loose_wheelset_fits_small_parts_cylinder": false
+    "loose_wheelset_fits_small_parts_cylinder": true
    }
   ]
  },
@@ -55,15 +55,15 @@
   "hexa-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-23T11:25:14+00:00",
+   "generatedAt": "2026-12-24T03:08:54+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "hexa-body.stl",
      "format": "STL",
-     "bytes": 160884,
-     "sha256": "0b49f5fb185accf24afd71d70a05b41813c87988ef3014e233c845b74a61a4c6",
+     "bytes": 161684,
+     "sha256": "03e001640bf1a48ac15bec33800d91f4e39b814900473d71e5e13c5548612cc7",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -84,17 +84,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.6,
-     "p5_mm": 2.6,
-     "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.13,
+     "min_mm": 1.58,
+     "p5_mm": 1.87,
+     "area_below_0_8mm_pct": 0.02,
+     "area_below_1_2mm_pct": 0.15,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 2.1,
+     "area_pct": 2.37,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -106,22 +106,22 @@
       250
      ],
      "dims_mm": [
-      98.2,
-      51.4,
-      39.8
+      70.7,
+      37.0,
+      28.7
      ],
      "fits_as_placed": true
     }
    },
    "totals": {
     "bbox_mm": [
-     98.2,
-     51.4,
-     39.8
+     70.7,
+     37.0,
+     28.7
     ],
-    "volume_mm3": 106613.5,
-    "surface_mm2": 22175.3,
-    "mass_g": 135.4,
+    "volume_mm3": 38772.9,
+    "surface_mm2": 11877.6,
+    "mass_g": 49.2,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,7 +131,7 @@
   "hexa-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-23T11:25:16+00:00",
+   "generatedAt": "2026-12-24T03:08:55+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -139,7 +139,7 @@
      "name": "hexa-wheelset.stl",
      "format": "STL",
      "bytes": 74884,
-     "sha256": "3ef55ad9f63e8d1452b727454ba3d7bedaf169494ac20e99353748d8015df3d0",
+     "sha256": "1b1ff7c8ceaeafc46c35ef37a3516fe93b4341a954fa89217de0fe1bdbead7e1",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -160,8 +160,8 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 2.34,
-     "p5_mm": 5.1,
+     "min_mm": 1.71,
+     "p5_mm": 3.85,
      "area_below_0_8mm_pct": 0.0,
      "area_below_1_2mm_pct": 0.0,
      "nozzle_safe_mm": 0.8,
@@ -182,22 +182,22 @@
       250
      ],
      "dims_mm": [
-      26.0,
-      26.0,
-      52.0
+      19.0,
+      19.0,
+      37.4
      ],
      "fits_as_placed": true
     }
    },
    "totals": {
     "bbox_mm": [
-     26.0,
-     26.0,
-     52.0
+     19.0,
+     19.0,
+     37.4
     ],
-    "volume_mm3": 13563.8,
-    "surface_mm2": 4335.7,
-    "mass_g": 17.2,
+    "volume_mm3": 5302.1,
+    "surface_mm2": 2310.5,
+    "mass_g": 6.7,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

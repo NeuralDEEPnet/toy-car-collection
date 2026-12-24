@@ -3,15 +3,16 @@
 
     python3 shared/addons/addons.py        # writes build/addons/*.stl and shared/addons/exports/
 
-Rules for an add-on: one peg from garage.mount_peg(), a flat top so it prints upside down with no supports,
-no edge thinner than 2 mm, and too big to be a small part (over 57 mm long, or over 32 mm in two directions).
+Rules for an add-on: one peg from garage.mount_peg(), a flat top so it prints upside down with no supports, and no
+edge thinner than 1.4 mm as printed. Like the cars, add-ons are drawn at master size and built at garage.SCALE. At that size
+every one of them fits the small-parts cylinder, so they are for children of three and over (docs/design-rules.md).
 Coordinates: peg centred on the origin, z=0 is the car roof, +x is the front of the car.
 """
 import json, os, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'shared'))
 from garage import *  # noqa: E402,F401,F403
-from garage import CS, M, box, mount_peg, save  # noqa: E402
+from garage import CS, M, SCALE, box, mount_peg, save  # noqa: E402
 
 
 def slab(pts_lo, pts_hi, z0, z1):
@@ -38,9 +39,9 @@ def rack():         # slatted roof deck
 
 
 def lights():       # rally light bar, four lamps facing forward
-    pod = slab(r4(13.5, 18.5), r4(17, 22), 0, 4.4) + slab(r4(17, 22), r4(17, 22), 4.4, 10.4)
-    for y in (-15, -5, 5, 15):                                 # diamond lamp dishes: every face is steeper than 45 degrees
-        pod -= M.cylinder(1.6, 3.6, 2.4, 4).rotate([0, 0, 45]).rotate([0, -90, 0]).translate([17.4, y, 7.4])
+    pod = slab(r4(13.5, 18.5), r4(17, 22), 0, 4.4) + slab(r4(17, 22), r4(17, 22), 4.4, 12.0)
+    for y in (-15, -5, 5, 15):                                 # square lamp dishes under a brow and over a chin that print 1.4 mm thick
+        pod -= M.cylinder(1.6, 2.9, 1.7, 4).rotate([0, 0, 45]).rotate([0, -90, 0]).translate([17.4, y, 8.2])
     return pod
 
 
@@ -61,7 +62,7 @@ def main():
     os.makedirs(exp, exist_ok=True)
     info = {}
     for name, fn in ADDONS:
-        man = fn() + mount_peg()
+        man = fn().scale([SCALE, SCALE, SCALE]) + mount_peg()
         bb = man.bounding_box()
         save(man, f'{out}/addon_{name}_view.stl')                       # as mounted, for the showcase
         save(man.mirror([0, 0, 1]).translate([0, 0, bb[5]]), f'{out}/addon_{name}.stl')   # as printed: flat top down, peg up

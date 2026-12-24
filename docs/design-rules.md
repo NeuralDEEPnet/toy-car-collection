@@ -2,29 +2,32 @@
 
 The rules every car follows. They keep the collection safe for kids, reliable to print, and recognisable as one family.
 
-The numbers here are starting targets for a 0.4 mm nozzle. They are design guidance, not a safety certification. Tighten them when test prints show the need.
+The numbers here are starting targets for a 0.4 mm nozzle, and they are printed sizes. The cars are drawn at a master size of about 100 mm and printed at 0.72 of it, so a styling feature on the drawing has to be 1.4 times the number given here. They are design guidance, not a safety certification. Tighten them when test prints show the need.
+
+**The cars are for children of three and over.** They are the size of common die-cast cars, and at that size some parts are small parts. The section on small parts below says which, and what to do about it.
 
 ## Kid safety
 
 ### No sharp edges
 
-- Break every outside edge and corner with a chamfer or fillet of at least 0.8 mm. Low-poly facets are welcome, knife edges and points are not.
-- No spikes, fins, spoilers, or antennas thinner than 3 mm. Thin features snap and leave a sharp stub.
+- Break every outside edge and corner with a chamfer or fillet. The target is 0.6 mm or more, which is 0.8 mm on the master drawing. Low-poly facets are welcome, knife edges and points are not. The smallest trim pieces, such as sills and roof rails, carry chamfers of 0.3 to 0.4 mm at this size, about what a 0.4 mm nozzle rounds off by itself, so the touch test in the print check decides.
+- No spikes, fins, spoilers, or antennas thinner than 3 mm. Thin features snap and leave a sharp stub. A fin is drawn 4.2 mm thick or more on the master drawing.
 - Check the underside too. The first layer can leave a hard lip, so chamfer the bottom edge.
 
-### No small detachable parts
+### Small parts
 
-- A part is a choking hazard for children under three if it fits inside the small parts test cylinder, which is 31.7 mm across and up to 57.1 mm deep. A toy car wheel always fits, so **a wheel never comes off on its own**: it is one piece with its axle and with the wheel on the other end.
-- Wheelsets snap into the body from below, with the snap-in bearing from [`../shared/`](../shared/). A snap is a spring, and a spring can be undone, so three things have to hold:
-  - a loose wheelset does not fit the small parts cylinder in any position (`scripts/build.py` checks this for every car and writes it into the evidence),
-  - the axle is thick enough that a wheel does not break off it: 9 mm, with a filleted joint,
-  - the snap survives a firm pull on one wheel in the physical check. If a child can pull it out, tighten `SNAP` in `shared/` or glue the clip shut as described there.
-- No glued-on details, no loose accessories, no removable drivers or cargo.
-- The finished car must not fit inside that cylinder either, in any orientation. The simple way to guarantee it is a car at least 66 mm long, which is longer than the cylinder's longest diagonal.
+A part is a choking hazard for children under three if it fits inside the small parts test cylinder, which is 31.7 mm across and 25.4 to 57.1 mm deep.
+
+- **A wheel never comes off on its own.** It is one piece with its axle and with the wheel on the other end. The axle is 7 mm thick with a filleted joint, as thick as the lowest bonnet allows, so that a wheel does not break off it.
+- **The car is not a small part.** The finished car must not fit inside the cylinder in any orientation. The simple way to guarantee it is a car at least 66 mm long, which is longer than the cylinder's longest diagonal. The shortest car here is 68.7 mm.
+- **A wheelset is a small part at this size.** Wheelsets snap into the body from below, with the snap-in bearing from [`../shared/`](../shared/). A snap is a spring, and a spring can be undone. On the first cars, at about 100 mm, a loose wheelset was too long for the cylinder. At die-cast size it is 34 to 37 mm long and fits. `scripts/build.py` checks this for every car and writes the answer into the evidence.
+- **So is every roof add-on.** The four add-ons are between 25 and 51 mm long and all fit the cylinder.
+- **What follows.** The cars are for children of three and over, like shop-bought die-cast cars, and every car page and the showcase say so. An adult snaps the wheelsets in and checks in the physical check how hard they are to pull out. For a car that a child under three could get hold of, glue the wheelsets in as described in [`../shared/`](../shared/) and leave the add-ons off.
+- No glued-on details, no loose accessories other than the roof add-ons, no removable drivers or cargo.
 
 ### Sturdy walls
 
-- Body walls are at least 1.6 mm thick, and at least 2 mm around axles and wheel arches.
+- Body walls are at least 1.6 mm thick. Two places are thinner because a low bonnet leaves no more room, and both are set in [`../shared/`](../shared/): the body over a clip's air pocket is at least 1.2 mm, which is six layers, and the skin that carries a wheel-arch opening is 1.6 mm.
 - Fill windows in as solid facets instead of leaving thin pillars. If a pillar is part of the look, make it at least 3 mm thick.
 - Model bodies solid and let the slicer hollow them with lightning infill under a 3-wall skin ([`print-settings.md`](print-settings.md)). Do not model thin shells: an inner wall costs more filament than it saves and leaves edges to crack. The car should survive a drop from table height onto a hard floor.
 
@@ -39,16 +42,16 @@ The numbers here are starting targets for a 0.4 mm nozzle. They are design guida
 ## Printability
 
 - Every car prints without supports, flat side down.
-- Keep overhangs steeper than 45° from horizontal. A face at exactly 45° reads as an overhang in the print check, so aim for 47° or more. Keep bridges under 10 mm and anchored on both sides.
-- No feature thinner than two nozzle widths.
+- Keep overhangs steeper than 45° from horizontal. A face at exactly 45° reads as an overhang in the print check, so aim for 47° or more. Keep bridges under 10 mm and anchored on both sides. The print check counts a bridge as overhang, so a low car with capped clip pockets reads `review` until a test print shows its bridges are clean.
+- No feature thinner than two nozzle widths, 0.8 mm. A detail on the master drawing has to be at least 1.1 mm wide to print: slots, ribs and recess edges are the ones to watch.
 - The car fits a 180 × 180 mm bed with room to spare.
 
 ## Family look
 
 - **Low-poly.** Flat facets and clear planes, with as few faces as still read as the car.
 - **Two style lines.** Retro cars borrow rounded, friendly silhouettes from classic eras. Cyber cars use wedges, hard creases, and light bars.
-- **Shared stance.** The same scale, the same wheel family, and the same ride height logic, so any two cars look right side by side.
+- **Shared stance.** The same scale (`SCALE` in [`../shared/`](../shared/)), the same wheel family, and the same ride height logic, so any two cars look right side by side.
 - **Tucked underside.** The lower body leans in below a sill line, along the rockers and under the nose and tail, the way a real car's does. Keep every one of those faces steeper than 45° so the body still prints without supports.
-- **Cladding and floating bumpers.** A low band of cladding links the arch flares into rocker panels, a chin and a rear valance, and a slim bumper bar floats above the chin on a shadow line. Keep the band and the bars at least 1.4 mm proud with sloped tops, lean the underside of a floating bar steeper than 45°, and keep chin vents open to the bed with at least 2.4 mm of chin between them, so nothing is thin, sharp or needs supports.
+- **Cladding and floating bumpers.** A low band of cladding links the arch flares into rocker panels, a chin and a rear valance, and a slim bumper bar floats above the chin on a shadow line. Keep the band and the bars at least 1.0 mm proud with sloped tops, lean the underside of a floating bar steeper than 45°, and keep chin vents open to the bed with at least 1.7 mm of chin between them, so nothing is thin, sharp or needs supports.
 - **Original designs.** Cars are inspired by eras and genres, not copies of real production models, logos, or badges.
 - **Colour.** Each car lists suggested filament colours in its `car.json`, drawn from one collection palette.

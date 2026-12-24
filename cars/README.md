@@ -44,6 +44,8 @@ The fields are shown in [`_template/car.json`](_template/car.json). The showcase
 | `status` | `concept`, `modelled`, `print-checked`, or `printed` |
 | `summary` | One line for the showcase |
 | `dimensions_mm` | Overall length, width, and height |
+| `scale` | The printed size over the master drawing, from `SCALE` in `shared/garage.py` |
+| `ages` | The youngest age the car is for, and which of its parts are small parts when loose |
 | `wheels` | Which wheel from `shared/` the car uses and how the axle is held |
 | `parts` | Every printable file, and whether it prints in place |
 | `print_settings` | Settings for this car. Anything left out falls back to [`../docs/print-settings.md`](../docs/print-settings.md) |

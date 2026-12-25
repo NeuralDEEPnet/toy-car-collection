@@ -54,16 +54,16 @@
  "parts": {
   "dart-body": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-25T13:49:32+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
+   "generatedAt": "2026-12-25T16:02:16+00:00",
    "provenance": "asset-inspection",
-   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "dart-body.stl",
      "format": "STL",
-     "bytes": 214484,
-     "sha256": "89048b35564e3b466227692cb3229903206e3e30ee7024e5167e01fa7d4d2e67",
+     "bytes": 315684,
+     "sha256": "55263d03f39eb6d9854912bfa54cd0caee481b30a3427fccfc5bed203fccfd8d",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -87,14 +87,14 @@
      "min_mm": 1.37,
      "p5_mm": 1.6,
      "area_below_0_8mm_pct": 0.14,
-     "area_below_1_2mm_pct": 0.6,
+     "area_below_1_2mm_pct": 0.55,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 4.08,
+     "area_pct": 4.06,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -119,8 +119,8 @@
      35.0,
      21.6
     ],
-    "volume_mm3": 26777.8,
-    "surface_mm2": 11053.4,
+    "volume_mm3": 26759.3,
+    "surface_mm2": 11123.8,
     "mass_g": 34.0,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
@@ -130,8 +130,8 @@
   },
   "dart-wheelset-13mm": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-25T13:49:42+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
+   "generatedAt": "2026-12-25T16:02:23+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -206,8 +206,8 @@
   },
   "dart-wheelset-14mm": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-25T13:49:49+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
+   "generatedAt": "2026-12-25T16:02:31+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [

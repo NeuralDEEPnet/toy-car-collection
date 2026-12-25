@@ -11,7 +11,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "touge_printplate.stl",
-   "bytes": 430784,
+   "bytes": 531684,
    "layout": [
     [
      "touge_body.stl",
@@ -65,7 +65,7 @@ window.GARAGE = [
    {
     "file": "touge_body.stl",
     "qty": 1,
-    "bytes": 260784,
+    "bytes": 361684,
     "verdict": "pass",
     "dims": [
      74.5,
@@ -73,10 +73,10 @@ window.GARAGE = [
      20.7
     ],
     "vol": 28.9,
-    "wall": 1.4,
-    "overhang": 4.65,
+    "wall": 1.41,
+    "overhang": 4.62,
     "watertight": true,
-    "sha": "8b92013a781a"
+    "sha": "dc2d3d1b498f"
    },
    {
     "file": "touge_wheelset.stl",
@@ -116,6 +116,13 @@ window.GARAGE = [
    "trim",
    "line"
   ],
+  "swap": {
+   "z": 6.8,
+   "dark_below": true,
+   "match": 0.895,
+   "dark_share": 0.227,
+   "h": 20.74
+  },
   "wheel_style": "spoke",
   "wheel_files": {
    "spoke": [
@@ -155,7 +162,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "boxer_printplate.stl",
-   "bytes": 729584,
+   "bytes": 830384,
    "layout": [
     [
      "boxer_body.stl",
@@ -209,7 +216,7 @@ window.GARAGE = [
    {
     "file": "boxer_body.stl",
     "qty": 1,
-    "bytes": 561584,
+    "bytes": 662384,
     "verdict": "pass",
     "dims": [
      74.4,
@@ -217,10 +224,10 @@ window.GARAGE = [
      22.5
     ],
     "vol": 26.7,
-    "wall": 1.13,
-    "overhang": 4.45,
+    "wall": 1.14,
+    "overhang": 4.42,
     "watertight": true,
-    "sha": "a4a59366eb45"
+    "sha": "36ce8ae674e6"
    },
    {
     "file": "boxer_wheelset_13mm.stl",
@@ -275,6 +282,13 @@ window.GARAGE = [
    "lamp",
    "line"
   ],
+  "swap": {
+   "z": 6.8,
+   "dark_below": true,
+   "match": null,
+   "dark_share": 0.025,
+   "h": 22.54
+  },
   "wheel_style": "petal",
   "wheel_files": {
    "spoke": [
@@ -314,7 +328,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "wangan_printplate.stl",
-   "bytes": 661384,
+   "bytes": 762584,
    "layout": [
     [
      "wangan_body.stl",
@@ -368,7 +382,7 @@ window.GARAGE = [
    {
     "file": "wangan_body.stl",
     "qty": 1,
-    "bytes": 491384,
+    "bytes": 592584,
     "verdict": "pass",
     "dims": [
      74.2,
@@ -376,10 +390,10 @@ window.GARAGE = [
      18.9
     ],
     "vol": 24.3,
-    "wall": 1.22,
-    "overhang": 4.46,
+    "wall": 1.15,
+    "overhang": 4.43,
     "watertight": true,
-    "sha": "44576891ee2a"
+    "sha": "b3f4fc028118"
    },
    {
     "file": "wangan_wheelset_13mm.stl",
@@ -435,6 +449,13 @@ window.GARAGE = [
    "trim",
    "line"
   ],
+  "swap": {
+   "z": 5.6,
+   "dark_below": true,
+   "match": null,
+   "dark_share": 0.064,
+   "h": 18.86
+  },
   "wheel_style": "spoke",
   "wheel_files": {
    "spoke": [
@@ -474,7 +495,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "origami_printplate.stl",
-   "bytes": 620284,
+   "bytes": 721584,
    "layout": [
     [
      "origami_body.stl",
@@ -528,7 +549,7 @@ window.GARAGE = [
    {
     "file": "origami_body.stl",
     "qty": 1,
-    "bytes": 388284,
+    "bytes": 489584,
     "verdict": "pass",
     "dims": [
      74.3,
@@ -536,10 +557,10 @@ window.GARAGE = [
      17.3
     ],
     "vol": 22.1,
-    "wall": 1.23,
-    "overhang": 4.82,
+    "wall": 1.24,
+    "overhang": 4.78,
     "watertight": true,
-    "sha": "eb8add32449f"
+    "sha": "bfa4959b4f28"
    },
    {
     "file": "origami_wheelset_13mm.stl",
@@ -594,6 +615,13 @@ window.GARAGE = [
    "trim",
    "line"
   ],
+  "swap": {
+   "z": 5.2,
+   "dark_below": true,
+   "match": null,
+   "dark_share": 0.052,
+   "h": 17.28
+  },
   "wheel_style": "dish",
   "wheel_files": {
    "spoke": [
@@ -633,7 +661,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "comet_printplate.stl",
-   "bytes": 403884,
+   "bytes": 504784,
    "layout": [
     [
      "comet_body.stl",
@@ -687,7 +715,7 @@ window.GARAGE = [
    {
     "file": "comet_body.stl",
     "qty": 1,
-    "bytes": 203884,
+    "bytes": 304784,
     "verdict": "pass",
     "dims": [
      74.3,
@@ -696,9 +724,9 @@ window.GARAGE = [
     ],
     "vol": 32.6,
     "wall": 1.58,
-    "overhang": 2.61,
+    "overhang": 2.6,
     "watertight": true,
-    "sha": "872d17e34813"
+    "sha": "77074b2bf4e7"
    },
    {
     "file": "comet_wheelset.stl",
@@ -738,6 +766,13 @@ window.GARAGE = [
    "trim",
    "line"
   ],
+  "swap": {
+   "z": 17.8,
+   "dark_below": false,
+   "match": 0.744,
+   "dark_share": 0.421,
+   "h": 23.18
+  },
   "wheel_style": "turbo",
   "wheel_files": {
    "spoke": [
@@ -777,7 +812,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "pebble_printplate.stl",
-   "bytes": 413784,
+   "bytes": 514784,
    "layout": [
     [
      "pebble_body.stl",
@@ -831,7 +866,7 @@ window.GARAGE = [
    {
     "file": "pebble_body.stl",
     "qty": 1,
-    "bytes": 213784,
+    "bytes": 314784,
     "verdict": "pass",
     "dims": [
      71.6,
@@ -840,9 +875,9 @@ window.GARAGE = [
     ],
     "vol": 52.9,
     "wall": 1.58,
-    "overhang": 2.21,
+    "overhang": 2.2,
     "watertight": true,
-    "sha": "0120be2bf3d6"
+    "sha": "3e3876e3566e"
    },
    {
     "file": "pebble_wheelset.stl",
@@ -882,6 +917,13 @@ window.GARAGE = [
    "trim",
    "line"
   ],
+  "swap": {
+   "z": 30.4,
+   "dark_below": false,
+   "match": 0.787,
+   "dark_share": 0.34,
+   "h": 33.05
+  },
   "wheel_style": "turbo",
   "wheel_files": {
    "spoke": [
@@ -921,7 +963,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "mesa_printplate.stl",
-   "bytes": 381284,
+   "bytes": 482084,
    "layout": [
     [
      "mesa_body.stl",
@@ -975,18 +1017,18 @@ window.GARAGE = [
    {
     "file": "mesa_body.stl",
     "qty": 1,
-    "bytes": 231684,
+    "bytes": 332484,
     "verdict": "pass",
     "dims": [
      74.7,
      34.7,
      25.6
     ],
-    "vol": 34.3,
-    "wall": 1.42,
-    "overhang": 2.56,
+    "vol": 34.2,
+    "wall": 1.4,
+    "overhang": 2.54,
     "watertight": true,
-    "sha": "85b6bde2dd22"
+    "sha": "e197040655af"
    },
    {
     "file": "mesa_wheelset.stl",
@@ -1026,6 +1068,13 @@ window.GARAGE = [
    "trim",
    "line"
   ],
+  "swap": {
+   "z": 17.6,
+   "dark_below": false,
+   "match": 0.761,
+   "dark_share": 0.499,
+   "h": 25.63
+  },
   "wheel_style": "hex",
   "wheel_files": {
    "spoke": [
@@ -1065,7 +1114,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "dart_printplate.stl",
-   "bytes": 446484,
+   "bytes": 547684,
    "layout": [
     [
      "dart_body.stl",
@@ -1119,7 +1168,7 @@ window.GARAGE = [
    {
     "file": "dart_body.stl",
     "qty": 1,
-    "bytes": 214484,
+    "bytes": 315684,
     "verdict": "pass",
     "dims": [
      73.7,
@@ -1128,9 +1177,9 @@ window.GARAGE = [
     ],
     "vol": 26.8,
     "wall": 1.37,
-    "overhang": 4.08,
+    "overhang": 4.06,
     "watertight": true,
-    "sha": "89048b35564e"
+    "sha": "55263d03f39e"
    },
    {
     "file": "dart_wheelset_13mm.stl",
@@ -1185,6 +1234,13 @@ window.GARAGE = [
    "lamp",
    "line"
   ],
+  "swap": {
+   "z": 16.4,
+   "dark_below": false,
+   "match": 0.818,
+   "dark_share": 0.288,
+   "h": 21.6
+  },
   "wheel_style": "dish",
   "wheel_files": {
    "spoke": [
@@ -1224,7 +1280,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "vektor_printplate.stl",
-   "bytes": 345584,
+   "bytes": 446384,
    "layout": [
     [
      "vektor_body.stl",
@@ -1278,7 +1334,7 @@ window.GARAGE = [
    {
     "file": "vektor_body.stl",
     "qty": 1,
-    "bytes": 195984,
+    "bytes": 296784,
     "verdict": "pass",
     "dims": [
      74.6,
@@ -1286,10 +1342,10 @@ window.GARAGE = [
      24.2
     ],
     "vol": 33.1,
-    "wall": 1.47,
-    "overhang": 3.0,
+    "wall": 1.41,
+    "overhang": 2.98,
     "watertight": true,
-    "sha": "fb3b456e7a37"
+    "sha": "a93e5fa35154"
    },
    {
     "file": "vektor_wheelset_13mm.stl",
@@ -1345,6 +1401,13 @@ window.GARAGE = [
    "trim",
    "line"
   ],
+  "swap": {
+   "z": 4.0,
+   "dark_below": true,
+   "match": 0.726,
+   "dark_share": 0.378,
+   "h": 24.19
+  },
   "wheel_style": "hex",
   "wheel_files": {
    "spoke": [
@@ -1384,7 +1447,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "hexa_printplate.stl",
-   "bytes": 376584,
+   "bytes": 477384,
    "layout": [
     [
      "hexa_body.stl",
@@ -1438,7 +1501,7 @@ window.GARAGE = [
    {
     "file": "hexa_body.stl",
     "qty": 1,
-    "bytes": 226984,
+    "bytes": 327784,
     "verdict": "pass",
     "dims": [
      74.6,
@@ -1447,9 +1510,9 @@ window.GARAGE = [
     ],
     "vol": 40.8,
     "wall": 1.58,
-    "overhang": 2.52,
+    "overhang": 2.5,
     "watertight": true,
-    "sha": "4aacad060053"
+    "sha": "399589369cbb"
    },
    {
     "file": "hexa_wheelset.stl",
@@ -1489,6 +1552,13 @@ window.GARAGE = [
    "trim",
    "line"
   ],
+  "swap": {
+   "z": 21.4,
+   "dark_below": false,
+   "match": 0.629,
+   "dark_share": 0.557,
+   "h": 28.94
+  },
   "wheel_style": "hex",
   "wheel_files": {
    "spoke": [
@@ -1528,7 +1598,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "pod_printplate.stl",
-   "bytes": 541984,
+   "bytes": 642984,
    "layout": [
     [
      "pod_body.stl",
@@ -1582,7 +1652,7 @@ window.GARAGE = [
    {
     "file": "pod_body.stl",
     "qty": 1,
-    "bytes": 309984,
+    "bytes": 410984,
     "verdict": "pass",
     "dims": [
      70.1,
@@ -1591,9 +1661,9 @@ window.GARAGE = [
     ],
     "vol": 51.1,
     "wall": 1.58,
-    "overhang": 2.24,
+    "overhang": 2.23,
     "watertight": true,
-    "sha": "72e27b40a602"
+    "sha": "25d7a117657a"
    },
    {
     "file": "pod_wheelset.stl",
@@ -1632,6 +1702,13 @@ window.GARAGE = [
    "lamp",
    "trim"
   ],
+  "swap": {
+   "z": 7.2,
+   "dark_below": true,
+   "match": 0.747,
+   "dark_share": 0.392,
+   "h": 30.24
+  },
   "wheel_style": "dish",
   "wheel_files": {
    "spoke": [

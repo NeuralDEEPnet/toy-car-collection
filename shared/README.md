@@ -127,3 +127,7 @@ Each row is one station of `test-prints/snap-coupon.stl`, or one car, tried with
 | | | | | | | |
 
 Goes in: `thumb push`, `too hard`, or `falls in`. Pull on one wheel: `holds a firm pull`, `comes out with effort`, or `comes out easily`. Clip: `sound`, `white line`, or `cracked`.
+
+## Maker's mark
+
+Every body carries "designed by neuralDEEP.net" in its underside, 0.4 mm deep, between the axles. `Car.build()` in [`garage.py`](garage.py) cuts it from the outlines in [`mark.json`](mark.json), which [`../scripts/make_mark.py`](../scripts/make_mark.py) draws from Poppins Bold (SIL Open Font License). The print check leaves the mark out of its wall and overhang figures and says so in each evidence file.

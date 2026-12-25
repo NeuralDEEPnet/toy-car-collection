@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the showcase data from the cars: app/data.js and app/models/<car>.json.
 
-Run scripts/build.py first. Reads each cars/<name>/car.json and print-check/evidence.json,
+Run scripts/build.py and scripts/two_colour.py first. Reads each cars/<name>/car.json and print-check/evidence.json,
 and packs the meshes from build/ as base64 binary STL so the page can be hosted anywhere
 that serves only web file types.
 """
@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(ROOT, 'shared'))
 from garage import WHEEL_STYLES  # noqa: E402
 B = os.path.join(ROOT, 'build')
 build = json.load(open(os.path.join(B, 'build.json')))
+swap = json.load(open(os.path.join(B, 'swap.json')))      # from scripts/two_colour.py
 cars = []
 os.makedirs(os.path.join(ROOT, 'app', 'models'), exist_ok=True)
 for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
@@ -33,7 +34,7 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
                      colors={c['part']: c['hex'] for c in cj['colours']}, L=v['bbox'][0], W=v['bbox'][1], H=v['bbox'][2], zb=v['zb'],
                      axles=v['axles'], gap=min(v['min_gap_mm']), clash=v['clash_mm3'], parts=parts, sliced=cj['print_settings'].get('sliced'),
                      view=[s for s in ('paint', 'top', 'glass', 'accent', 'lamp', 'trim', 'line') if os.path.exists(os.path.join(B, 'view', f'{k}_{s}.stl'))],
-                     wheel_style=v.get('wheel_style'), wheel_files=v.get('wheel_files', {})))
+                     swap=swap[k], wheel_style=v.get('wheel_style'), wheel_files=v.get('wheel_files', {})))
     pack = {}
     for sub in ('stl', 'view'):
         for f in sorted(glob.glob(os.path.join(B, sub, f'{k}_*.stl'))):

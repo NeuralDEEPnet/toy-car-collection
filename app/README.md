@@ -16,6 +16,8 @@ Regenerate the data after changing a car:
 
 ```
 python3 scripts/build.py
+python3 shared/addons/addons.py
+python3 scripts/two_colour.py
 python3 scripts/build_app.py
 ```
 

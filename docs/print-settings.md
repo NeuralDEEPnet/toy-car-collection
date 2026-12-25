@@ -103,3 +103,9 @@ Print the two coupons from [`../shared/test-prints/`](../shared/test-prints/) be
 ## Per-car settings
 
 Each car records its settings in `cars/<car-name>/car.json` under `print_settings`, and explains anything unusual in its own README.
+
+## Two colours with one nozzle
+
+A body can be printed in two filaments with a single filament change at a layer height. [`../scripts/two_colour.py`](../scripts/two_colour.py) finds the height that agrees best with each car's own two-tone paint, and the showcase offers it as **Two filaments** in the paint shop, with a 3MF that already holds the change for PrusaSlicer (`M600`). On Touge the change sits at 6.8 mm, where the bumpers and the dark lower half end. Print the wheelsets as their own job, or the change would stripe them too.
+
+Checked in PrusaSlicer: the change lands between the 6.8 mm and 7.0 mm layers. No two-colour car is logged as printed yet.

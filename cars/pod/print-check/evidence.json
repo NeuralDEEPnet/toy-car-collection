@@ -54,16 +54,16 @@
  "parts": {
   "pod-body": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-25T13:49:14+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
+   "generatedAt": "2026-12-25T16:03:34+00:00",
    "provenance": "asset-inspection",
-   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "pod-body.stl",
      "format": "STL",
-     "bytes": 309984,
-     "sha256": "72e27b40a60279e08d838c1477cecdb1e701d311922fcedcd9d860cdad12323f",
+     "bytes": 410984,
+     "sha256": "25d7a117657acc9d85f755b1b271bb2224e2f9bc1e71d194c652f25ca847199e",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -86,7 +86,7 @@
      "status": "ok",
      "min_mm": 1.58,
      "p5_mm": 1.8,
-     "area_below_0_8mm_pct": 0.13,
+     "area_below_0_8mm_pct": 0.14,
      "area_below_1_2mm_pct": 0.36,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
@@ -94,7 +94,7 @@
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 2.24,
+     "area_pct": 2.23,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -119,8 +119,8 @@
      35.7,
      30.2
     ],
-    "volume_mm3": 51137.4,
-    "surface_mm2": 13064.1,
+    "volume_mm3": 51118.9,
+    "surface_mm2": 13134.4,
     "mass_g": 64.9,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
@@ -130,8 +130,8 @@
   },
   "pod-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-25T13:49:24+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
+   "generatedAt": "2026-12-25T16:03:42+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [

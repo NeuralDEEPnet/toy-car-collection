@@ -53,6 +53,7 @@ RELIEF = 0.8          # air kept round the clip so it can open
 
 # ---- printing ----
 VAULT = 50.0          # the bearing roof and the roof over each clip are at least this steep (degrees from the bed), so they print without supports
+MARK_D = 0.4          # depth of the maker's mark in the underside: two layers, so its small ceilings bridge
 POCKET_ROOF = 1.2     # body left above the air round a clip: six layers, a little more than the top skin a slicer puts on the rest of the body
 
 
@@ -729,6 +730,14 @@ def shell(name):
     return parts
 
 
+def makers_mark(x, zb):
+    """The mark in shared/mark.json (scripts/make_mark.py), sunk MARK_D into an underside at height zb and centred on x.
+    It runs across the car, mirrored in plan so that it reads the right way round when the car is turned over."""
+    rings = json.load(open(os.path.join(ROOT, 'shared', 'mark.json')))['rings']
+    cs = CS([[(v, u) for u, v in reversed(r)] for r in rings])
+    return cs.extrude(MARK_D + 1.0).translate([x, 0, zb - 1.0])
+
+
 INLAYS = ('glass', 'accent', 'lamp')       # the recessed inlay groups of a car, each with its own colour in the showcase
 SEAM_W, SEAM_D = 1.5, 0.75                 # shut lines on the master drawing: 1.1 mm wide and 0.5 mm deep in print
 SEAM_LEAN = 50.0                           # on a side or an end the upper wall of a level shut line slopes this steeply (degrees from the bed)
@@ -925,6 +934,8 @@ class Car:
         for (xa, R), ws in zip(s.axles, sets):
             cut, ws['clip'], ws['pocket'] = bearing(body, xa, R, zb, ws['ye'])
             body -= cut
+        s.mark_x = sum(x for x, _ in s.axles) / len(s.axles)
+        body -= makers_mark(s.mark_x, zb)
         body = drop_slivers(body)
         if s.line is not None:
             s.line = s.line - cav - skin_cut

@@ -54,16 +54,16 @@
  "parts": {
   "vektor-body": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-25T13:49:41+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
+   "generatedAt": "2026-12-25T16:03:56+00:00",
    "provenance": "asset-inspection",
-   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "vektor-body.stl",
      "format": "STL",
-     "bytes": 195984,
-     "sha256": "fb3b456e7a37621956d1b0ddea0fc7fe7d2a8e2b8397fd5c0d720a3c30dfa68c",
+     "bytes": 296784,
+     "sha256": "a93e5fa35154d9eea2ad8ad68df2f3bc5f075e74eab7bee6005f2bcba0ec94bd",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -84,9 +84,9 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.47,
-     "p5_mm": 1.73,
-     "area_below_0_8mm_pct": 0.2,
+     "min_mm": 1.41,
+     "p5_mm": 1.74,
+     "area_below_0_8mm_pct": 0.23,
      "area_below_1_2mm_pct": 0.51,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
@@ -94,7 +94,7 @@
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 3.0,
+     "area_pct": 2.98,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -119,8 +119,8 @@
      35.7,
      24.2
     ],
-    "volume_mm3": 33106.4,
-    "surface_mm2": 12165.6,
+    "volume_mm3": 33088.0,
+    "surface_mm2": 12236.0,
     "mass_g": 42.0,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
@@ -130,8 +130,8 @@
   },
   "vektor-wheelset-13mm": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-25T13:49:46+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
+   "generatedAt": "2026-12-25T16:04:02+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -206,8 +206,8 @@
   },
   "vektor-wheelset-16mm": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-25T13:49:52+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
+   "generatedAt": "2026-12-25T16:04:08+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [

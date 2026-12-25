@@ -19,7 +19,7 @@ Cyberpunk endurance racer: a raked wedge on staggered wheels, a canopy cabin wit
 - Wheelsets: standing on one wheel, 4 walls and 40% infill, with small areas filled solid, so the 7 mm axle prints solid.
 - Windows and dark intakes are recesses about 0.5 mm deep with sloped edges, and lamps and light bars stand proud of the body, so both are easy to paint or to print as a filament swap. Glass, trim and lamps are three separate groups, so each can take its own colour.
 
-Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 1 h 07 min and 17.9 g, both wheelsets together about 39 min and 6.8 g. These are slicer estimates, not timed prints.
+Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 1 h 08 min and 17.9 g, both wheelsets together about 39 min and 6.8 g. These are slicer estimates, not timed prints.
 
 Assembly: turn the body over, lay a wheelset across its bearing and push the axle down with both thumbs until it clicks past the clip. Do the same with the other one. That is the whole car: no baseplate, no screw, no glue.
 
@@ -31,7 +31,7 @@ Verdict **pass** on 2026-12-25, every part. Evidence is in [`print-check/`](prin
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 74.6 × 35.7 × 24.2 | 1.58 mm | 2.98% | pass |
+| body | 1 | 74.6 × 35.7 × 24.2 | 1.58 mm | 2.97% | pass |
 | wheelset-13mm | 1 | 13.0 × 13.0 × 35.9 | 1.17 mm | 0.00% | pass |
 | wheelset-16mm | 1 | 16.0 × 16.0 × 35.9 | 1.44 mm | 0.00% | pass |
 

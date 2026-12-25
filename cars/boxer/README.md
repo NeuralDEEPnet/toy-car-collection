@@ -19,7 +19,7 @@ Seventies rear-engined coupe: round lamps standing proud on raised wings, one ro
 - Wheelsets: standing on one wheel, 4 walls and 40% infill, with small areas filled solid, so the 7 mm axle prints solid.
 - Windows and dark intakes are recesses about 0.5 mm deep with sloped edges, and lamps and light bars stand proud of the body, so both are easy to paint or to print as a filament swap. Glass, trim and lamps are three separate groups, so each can take its own colour.
 
-Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 1 h 00 min and 15.2 g, both wheelsets together about 34 min and 5.8 g. These are slicer estimates, not timed prints.
+Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 1 h 01 min and 15.3 g, both wheelsets together about 34 min and 5.8 g. These are slicer estimates, not timed prints.
 
 Assembly: turn the body over, lay a wheelset across its bearing and push the axle down with both thumbs until it clicks past the clip. Do the same with the other one. That is the whole car: no baseplate, no screw, no glue.
 
@@ -31,7 +31,7 @@ Verdict **pass** on 2026-12-25, every part. Evidence is in [`print-check/`](prin
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 74.4 × 33.3 × 22.5 | 1.35 mm | 4.51% | pass |
+| body | 1 | 74.4 × 33.3 × 22.5 | 1.41 mm | 4.48% | pass |
 | wheelset-13mm | 1 | 13.0 × 13.0 × 34.5 | 4.03 mm | 0.02% | pass |
 | wheelset-14mm | 1 | 14.0 × 14.0 × 34.5 | 4.30 mm | 0.05% | pass |
 

@@ -16,7 +16,7 @@ import functools, importlib.util, json, os, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'shared'))
 from garage import *  # noqa: E402,F401,F403
-from garage import AXLE_R, SNAP, clip_estimate, save, wheelset, WHEEL_STYLES  # noqa: E402
+from garage import MARK_D, AXLE_R, SNAP, clip_estimate, save, wheelset, WHEEL_STYLES  # noqa: E402
 
 OUT = os.path.join(ROOT, 'build')
 CARS = sorted(d for d in os.listdir(os.path.join(ROOT, 'cars')) if not d.startswith('_') and os.path.isdir(os.path.join(ROOT, 'cars', d, 'src')))
@@ -71,6 +71,8 @@ def main():
         c = load(name).build()
         n, zb = c.name, c.zb
         r = dict(L=round(c.L, 2), W=round(c.W, 2), zb=round(zb, 3), mount=[round(v, 2) for v in c.mount] if c.mount else None, axles=[], parts={}, files={})
+        mk = makers_mark(c.mark_x, 0).bounding_box()              # where the engraved mark sits, for the print check
+        r['mark'] = dict(x=[round(mk[0], 2), round(mk[3], 2)], y=[round(mk[1], 2), round(mk[4], 2)], depth=MARK_D)
         # print-orientation STLs: the body on its underside, each wheelset standing on one wheel
         save(c.body.translate([0, 0, -zb]), f'{OUT}/stl/{n}_body.stl')
         uniq = {}

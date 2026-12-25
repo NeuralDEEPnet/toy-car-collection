@@ -54,16 +54,16 @@
  "parts": {
   "touge-body": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-25T18:58:32+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
+   "generatedAt": "2026-12-25T19:10:35+00:00",
    "provenance": "asset-inspection",
-   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "touge-body.stl",
      "format": "STL",
-     "bytes": 228684,
-     "sha256": "73823415a7ede7c854e9e8a6decf01f45f8d07780df8590c3d23055bc6adfef3",
+     "bytes": 329584,
+     "sha256": "200d903419cc68cf223984678500c5d980a87a723b69465ea009239093fcc655",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -85,16 +85,16 @@
     "wall": {
      "status": "ok",
      "min_mm": 1.42,
-     "p5_mm": 1.69,
-     "area_below_0_8mm_pct": 0.26,
-     "area_below_1_2mm_pct": 0.57,
+     "p5_mm": 1.7,
+     "area_below_0_8mm_pct": 0.31,
+     "area_below_1_2mm_pct": 0.6,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 4.58,
+     "area_pct": 4.55,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -119,9 +119,9 @@
      35.1,
      20.7
     ],
-    "volume_mm3": 29024.9,
-    "surface_mm2": 10942.8,
-    "mass_g": 36.9,
+    "volume_mm3": 29006.4,
+    "surface_mm2": 11013.2,
+    "mass_g": 36.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -130,8 +130,8 @@
   },
   "touge-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-25T18:58:41+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
+   "generatedAt": "2026-12-25T19:10:46+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [

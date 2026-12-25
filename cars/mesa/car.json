@@ -54,12 +54,12 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 70,
-      "body_g": 19.0,
+      "body_min": 71,
+      "body_g": 19.1,
       "wheelsets_min": 37,
       "wheelsets_g": 6.2,
-      "car_min": 107,
-      "car_g": 25.2,
+      "car_min": 108,
+      "car_g": 25.3,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },

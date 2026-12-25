@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pocket Garage</title>
-<meta name="claude:search" content="Pocket Garage is an interactive showcase of eleven 3D-printable low-poly toy cars, retro and cyber, including retro icons such as a rear-engined coupe, a wedge supercar, a nineties grand tourer and an eighties hatch coupe, each made of three prints: a body and two one-piece wheelsets that snap in from below and spin freely. Pick a car, orbit it in a 3D viewer, recolour the paint, roof, trim, glass and wheels, pick one of six wheel faces, push on one of twelve roof add-ons such as a scout drone, jet boosters, a race wing or a surfboard, explode the parts, roll the wheels and change print scale. It lists sizes, print-check results, print settings, assembly steps and STL downloads. A toy car configurator and print catalogue on a quiet warm-paper page.">
+<meta name="claude:search" content="Pocket Garage is an interactive showcase of eleven 3D-printable low-poly toy cars, retro and cyber, including retro icons such as a rear-engined coupe, a wedge supercar, a nineties grand tourer and an eighties hatch coupe, each made of three prints: a body and two one-piece wheelsets that snap in from below and spin freely. Pick a car, orbit it in a 3D viewer, recolour the paint, roof, trim, glass and wheels, pick one of six wheel faces, preview a two-filament print with one colour change and download it as a 3MF, push on one of twelve roof add-ons such as a scout drone, jet boosters, a race wing or a surfboard, explode the parts, roll the wheels and change print scale. It lists sizes, print-check results, print settings, assembly steps and STL downloads. A toy car configurator and print catalogue on a quiet warm-paper page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
 <style>
 :root{color-scheme:light;--y:#eeeae1;--ink:#1d2024;--paper:#faf8f3;--red:#8e2f2c;--mute:#6a665c}
@@ -39,6 +39,8 @@ button{cursor:pointer}
 #panel{background:var(--ink);color:var(--paper);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
 #panel h2{font-size:22px;margin:0}
 .slot{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:center}
+#slots{display:flex;flex-direction:column;gap:8px}
+[hidden]{display:none!important}
 .slot>span{font-size:14px;font-weight:700}
 .sw{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .sw button{width:30px;height:30px;border-radius:50%;border:2px solid #fff3;padding:0;position:relative}
@@ -50,7 +52,7 @@ button{cursor:pointer}
 #panel .pill[aria-pressed=true]{background:var(--y);color:var(--ink);border-color:var(--y)}
 #panel label{font-size:14px;font-weight:700;display:block}
 input[type=range]{width:100%;accent-color:var(--y);height:32px}
-#scaleout{font-size:14px;color:#e9e4d2}
+#scaleout,#swapout{font-size:14px;color:#e9e4d2}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
 .figs div{border-top:1px solid var(--ink);padding-top:8px}
 .figs b{display:block;font:600 clamp(22px,3.2vw,30px)/1.1 Archivo,system-ui,sans-serif}
@@ -73,8 +75,8 @@ li{margin-bottom:8px;max-width:64ch}
 .ink .note{color:#cfc9b4}
 .scroll{overflow-x:auto}
 @media(min-width:861px){#stage{align-self:start;position:sticky;top:14px;height:clamp(420px,calc(100vh - 28px),680px)}}
-@media(max-width:860px){.work,.two{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}#stage{aspect-ratio:4/3}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #16181d22}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}}
+@media(max-width:860px){.work,.two{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}#stage{min-height:0;height:clamp(320px,78vw,560px)}}
+@media(max-width:600px){#views{top:auto;bottom:10px;left:10px;justify-content:center}#load{bottom:62px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #16181d22}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}}
 </style>
 </head>
 <body>
@@ -98,7 +100,20 @@ li{margin-bottom:8px;max-width:64ch}
     </div>
     <div id="panel">
       <h2>Paint shop</h2>
+      <div class="row" role="group" aria-label="Paint mode">
+        <button class="pill" id="b-full">Full paint</button>
+        <button class="pill" id="b-two">Two filaments</button>
+      </div>
       <div id="slots"></div>
+      <div id="twobox" hidden>
+        <label for="swap">Colour change at <span id="swapv"></span></label>
+        <input id="swap" type="range" step="0.2">
+        <div id="swapout"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="pill" id="b-flip">Flip colours</button>
+          <button class="pill" id="b-best">Best height</button>
+        </div>
+      </div>
       <div>
         <label>Wheels <span id="wheelnote" style="font-weight:400"></span></label>
         <div class="row" id="wheels" role="group" aria-label="Wheel face" style="margin-top:6px"></div>
@@ -159,7 +174,7 @@ li{margin-bottom:8px;max-width:64ch}
   <h2 id="partsh">Parts and print check</h2>
   <div class="scroll"><table class="stack" id="parts"><thead><tr><th>Part</th><th>Print</th><th>Size as printed, mm</th><th>Thinnest wall</th><th>Overhang area</th><th>Check</th><th>File</th></tr></thead><tbody></tbody></table></div>
   <div id="dlmsg" role="status"></div>
-  <p class="note">Checked with the repository's print check: watertight mesh, almost no surface under 0.8 mm thick, under 5% of area steeper than 45° with no layer starting in mid-air, fits a 220 × 220 × 250 mm bed. This is a geometry inspection, not a toy-safety certification. Slice and print one before a batch.</p>
+  <p class="note">Checked with the repository's print check: watertight mesh, almost no surface under 0.8 mm thick, under 5% of area steeper than 45° with no layer starting in mid-air, fits a 220 × 220 × 250 mm bed. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures. This is a geometry inspection, not a toy-safety certification. Slice and print one before a batch.</p>
 </div></section>
 
 <section class="band ink"><div class="in two">
@@ -169,6 +184,7 @@ li{margin-bottom:8px;max-width:64ch}
       <li><b>Body:</b> flat on its underside, 0.2 mm layers, 3 walls, 15% lightning infill, which leaves it hollow inside. No supports.</li>
       <li><b>Wheelsets:</b> standing on one wheel, 4 walls and 40% infill with small areas filled solid, which prints the 7 mm axle solid. PETG bends before it breaks, rolls quieter and wears longer than PLA.</li>
       <li><b>Add-ons:</b> flat top down, peg up. No supports.</li>
+      <li><b>Two colours on a one-nozzle printer:</b> choose Two filaments in the paint shop and download the 3MF. The printer stops once and asks for the second filament. It needs a printer that supports filament change (M600), such as a Prusa MINI+ or MK4S.</li>
       <li>Windows are 0.5 mm recesses with sloped edges, and lights, stripes and slats stand proud of the body: go over them with a brush or a paint pen.</li>
     </ol>
   </div>
@@ -184,6 +200,8 @@ li{margin-bottom:8px;max-width:64ch}
     <p class="note">These cars are for children of three and over, like shop-bought die-cast cars. A wheel cannot come off its axle, but at this size a wheelset that is pulled out is a small part, and so is every roof add-on. An adult should snap the wheelsets in and check how hard they are to pull out. A drop of glue in the slot beside each clip fixes them for good.</p>
   </div>
 </div></section>
+
+<footer class="band note"><div class="in">designed by neuralDEEP.net. The same mark is on the underside of every car.</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>

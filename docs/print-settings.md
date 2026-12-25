@@ -53,18 +53,18 @@ Every car sliced as the print jobs it needs, with the settings above.
 
 | Car | Four parts, 100 mm | Three parts, 100 mm | Three parts, die-cast size | Against the first design |
 | --- | --- | --- | --- | --- |
-| Comet | 3 h 22, 59.4 g | 3 h 00, 48.1 g | 1 h 39, 23.6 g | -51% time, -60% filament |
-| Pebble | 3 h 47, 71.3 g | 2 h 58, 51.5 g | 1 h 46, 26.7 g | -53% time, -63% filament |
-| Mesa | 3 h 19, 59.8 g | 2 h 56, 48.5 g | 1 h 47, 25.2 g | -46% time, -58% filament |
-| Dart | 3 h 12, 57.0 g | 2 h 53, 47.0 g | 1 h 34, 21.6 g | -51% time, -62% filament |
-| Vektor | 3 h 27, 60.5 g | 3 h 08, 49.4 g | 1 h 47, 24.7 g | -48% time, -59% filament |
-| Hexa | 4 h 09, 74.1 g | 3 h 37, 59.9 g | 2 h 06, 29.9 g | -49% time, -60% filament |
-| Pod | 3 h 43, 69.4 g | 2 h 59, 51.2 g | 1 h 46, 26.2 g | -52% time, -62% filament |
-| Boxer 73 | 3 h 10, 55.0 g | 2 h 47, 45.2 g | 1 h 35, 21.0 g | -50% time, -62% filament |
-| Origami | 2 h 52, 49.4 g | 2 h 37, 41.7 g | 1 h 29, 19.9 g | -48% time, -60% filament |
-| Wangan GT | 2 h 52, 50.0 g | 2 h 38, 41.9 g | 1 h 32, 20.6 g | -47% time, -59% filament |
-| Touge | 3 h 27, 63.2 g | 2 h 53, 48.8 g | 1 h 32, 21.7 g | -56% time, -66% filament |
-| **All eleven** | 37 h 25, 669 g | 32 h 32, 533 g | **18 h 33, 261 g** | **-50% time, -61% filament** |
+| Comet | 3 h 22, 59.4 g | 3 h 00, 48.1 g | 1 h 40, 23.7 g | -50% time, -60% filament |
+| Pebble | 3 h 47, 71.3 g | 2 h 58, 51.5 g | 1 h 47, 26.7 g | -53% time, -63% filament |
+| Mesa | 3 h 19, 59.8 g | 2 h 56, 48.5 g | 1 h 48, 25.3 g | -46% time, -58% filament |
+| Dart | 3 h 12, 57.0 g | 2 h 53, 47.0 g | 1 h 35, 21.6 g | -51% time, -62% filament |
+| Vektor | 3 h 27, 60.5 g | 3 h 08, 49.4 g | 1 h 48, 24.7 g | -48% time, -59% filament |
+| Hexa | 4 h 09, 74.1 g | 3 h 37, 59.9 g | 2 h 07, 30.0 g | -49% time, -60% filament |
+| Pod | 3 h 43, 69.4 g | 2 h 59, 51.2 g | 1 h 47, 26.2 g | -52% time, -62% filament |
+| Boxer 73 | 3 h 10, 55.0 g | 2 h 47, 45.2 g | 1 h 35, 21.1 g | -50% time, -62% filament |
+| Origami | 2 h 52, 49.4 g | 2 h 37, 41.7 g | 1 h 30, 20.0 g | -48% time, -60% filament |
+| Wangan GT | 2 h 52, 50.0 g | 2 h 38, 41.9 g | 1 h 33, 20.7 g | -46% time, -59% filament |
+| Touge | 3 h 27, 63.2 g | 2 h 53, 48.8 g | 1 h 33, 21.8 g | -55% time, -66% filament |
+| **All eleven** | 37 h 25, 669 g | 32 h 32, 533 g | **18 h 43, 262 g** | **-50% time, -61% filament** |
 
 The die-cast cars, with the body details they carry now, take 43% less print time and 51% less filament than the three-part cars at 100 mm. The time falls less than the volume does, because walls and solid layers, which a small car is mostly made of, take as long per gram as before.
 
@@ -103,3 +103,9 @@ Print the two coupons from [`../shared/test-prints/`](../shared/test-prints/) be
 ## Per-car settings
 
 Each car records its settings in `cars/<car-name>/car.json` under `print_settings`, and explains anything unusual in its own README.
+
+## Two colours with one nozzle
+
+A body can be printed in two filaments with a single filament change at a layer height. [`../scripts/two_colour.py`](../scripts/two_colour.py) finds the height that agrees best with each car's own two-tone paint, and the showcase offers it as **Two filaments** in the paint shop, with a 3MF that already holds the change for PrusaSlicer (`M600`). On Touge the change sits at 6.8 mm, where the bumpers and the dark lower half end. Print the wheelsets as their own job, or the change would stripe them too.
+
+Checked in PrusaSlicer: the change lands between the 6.8 mm and 7.0 mm layers. No two-colour car is logged as printed yet.

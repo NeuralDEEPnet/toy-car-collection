@@ -53,20 +53,20 @@ Every car sliced as the print jobs it needs, with the settings above.
 
 | Car | Four parts, 100 mm | Three parts, 100 mm | Three parts, die-cast size | Against the first design |
 | --- | --- | --- | --- | --- |
-| Comet | 3 h 22, 59.4 g | 3 h 00, 48.1 g | 1 h 38, 23.1 g | -51% time, -61% filament |
-| Pebble | 3 h 47, 71.3 g | 2 h 58, 51.5 g | 1 h 38, 25.1 g | -57% time, -65% filament |
-| Mesa | 3 h 19, 59.8 g | 2 h 56, 48.5 g | 1 h 37, 23.4 g | -51% time, -61% filament |
-| Dart | 3 h 12, 57.0 g | 2 h 53, 47.0 g | 1 h 35, 22.6 g | -51% time, -60% filament |
-| Vektor | 3 h 27, 60.5 g | 3 h 08, 49.4 g | 1 h 41, 24.0 g | -51% time, -60% filament |
-| Hexa | 4 h 09, 74.1 g | 3 h 37, 59.9 g | 1 h 57, 28.7 g | -53% time, -61% filament |
-| Pod | 3 h 43, 69.4 g | 2 h 59, 51.2 g | 1 h 40, 25.2 g | -55% time, -64% filament |
-| Boxer 73 | 3 h 10, 55.0 g | 2 h 47, 45.2 g | 1 h 31, 21.4 g | -52% time, -61% filament |
-| Origami | 2 h 52, 49.4 g | 2 h 37, 41.7 g | 1 h 23, 20.0 g | -52% time, -60% filament |
-| Wangan GT | 2 h 52, 50.0 g | 2 h 38, 41.9 g | 1 h 25, 20.0 g | -51% time, -60% filament |
-| Touge | 3 h 27, 63.2 g | 2 h 53, 48.8 g | 1 h 37, 24.0 g | -53% time, -62% filament |
-| **All eleven** | 37 h 25, 669 g | 32 h 32, 533 g | **17 h 42, 258 g** | **-53% time, -62% filament** |
+| Comet | 3 h 22, 59.4 g | 3 h 00, 48.1 g | 1 h 40, 23.6 g | -50% time, -60% filament |
+| Pebble | 3 h 47, 71.3 g | 2 h 58, 51.5 g | 1 h 44, 26.3 g | -54% time, -63% filament |
+| Mesa | 3 h 19, 59.8 g | 2 h 56, 48.5 g | 1 h 49, 25.2 g | -45% time, -58% filament |
+| Dart | 3 h 12, 57.0 g | 2 h 53, 47.0 g | 1 h 34, 21.5 g | -51% time, -62% filament |
+| Vektor | 3 h 27, 60.5 g | 3 h 08, 49.4 g | 1 h 48, 24.6 g | -48% time, -59% filament |
+| Hexa | 4 h 09, 74.1 g | 3 h 37, 59.9 g | 2 h 08, 30.0 g | -49% time, -60% filament |
+| Pod | 3 h 43, 69.4 g | 2 h 59, 51.2 g | 1 h 46, 26.1 g | -52% time, -62% filament |
+| Boxer 73 | 3 h 10, 55.0 g | 2 h 47, 45.2 g | 1 h 36, 21.0 g | -49% time, -62% filament |
+| Origami | 2 h 52, 49.4 g | 2 h 37, 41.7 g | 1 h 29, 19.8 g | -48% time, -60% filament |
+| Wangan GT | 2 h 52, 50.0 g | 2 h 38, 41.9 g | 1 h 34, 20.7 g | -45% time, -59% filament |
+| Touge | 3 h 27, 63.2 g | 2 h 53, 48.8 g | 1 h 33, 21.8 g | -55% time, -66% filament |
+| **All eleven** | 37 h 25, 669 g | 32 h 32, 533 g | **18 h 41, 261 g** | **-50% time, -61% filament** |
 
-Shrinking the three-part cars from 100 mm to die-cast size took 46% off the print time and 52% off the filament. The time falls less than the volume does, because walls and solid layers, which a small car is mostly made of, take as long per gram as before.
+The die-cast cars, with the body details they carry now, take 43% less print time and 51% less filament than the three-part cars at 100 mm. The time falls less than the volume does, because walls and solid layers, which a small car is mostly made of, take as long per gram as before.
 
 These are slicer estimates from `scripts/slice_times.py`, not timed prints, and they depend on the printer profile. Run the script with your own profile to get your own figures; it writes them into each `car.json` under `print_settings.sliced`.
 

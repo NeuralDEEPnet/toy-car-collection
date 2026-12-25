@@ -16,7 +16,7 @@ import functools, importlib.util, json, os, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'shared'))
 from garage import *  # noqa: E402,F401,F403
-from garage import AXLE_R, SNAP, clip_estimate, save, wheelset, WHEEL_STYLES  # noqa: E402
+from garage import MARK_D, AXLE_R, SNAP, clip_estimate, save, wheelset, WHEEL_STYLES  # noqa: E402
 
 OUT = os.path.join(ROOT, 'build')
 CARS = sorted(d for d in os.listdir(os.path.join(ROOT, 'cars')) if not d.startswith('_') and os.path.isdir(os.path.join(ROOT, 'cars', d, 'src')))
@@ -71,6 +71,8 @@ def main():
         c = load(name).build()
         n, zb = c.name, c.zb
         r = dict(L=round(c.L, 2), W=round(c.W, 2), zb=round(zb, 3), mount=[round(v, 2) for v in c.mount] if c.mount else None, axles=[], parts={}, files={})
+        mk = makers_mark(c.mark_x, 0).bounding_box()              # where the engraved mark sits, for the print check
+        r['mark'] = dict(x=[round(mk[0], 2), round(mk[3], 2)], y=[round(mk[1], 2), round(mk[4], 2)], depth=MARK_D)
         # print-orientation STLs: the body on its underside, each wheelset standing on one wheel
         save(c.body.translate([0, 0, -zb]), f'{OUT}/stl/{n}_body.stl')
         uniq = {}
@@ -102,10 +104,16 @@ def main():
             save(vb ^ c.trim, f'{OUT}/view/{n}_trim.stl')
             paint -= c.trim
             top -= c.trim
+        if c.dark is not None:                       # details in the second colour, wherever they sit
+            paint -= c.dark
+            top += vb ^ c.dark
+        if c.lit is not None:                        # raised lamps and light bars keep their own colours
+            paint -= c.lit
+            top -= c.lit
         save(paint, f'{OUT}/view/{n}_paint.stl')
-        save(top, f'{OUT}/view/{n}_top.stl')
-        for g, man in c.inl.items():
-            save(man, f'{OUT}/view/{n}_{g}.stl')
+        for g, man in [('top', top)] + list(c.inl.items()):    # a car without a second colour or a lamp has no such piece
+            if man is not None and not man.is_empty():
+                save(man, f'{OUT}/view/{n}_{g}.stl')
         # every wheel face for the showcase wheel picker (same profile and fit, different face pocket)
         os.makedirs(f'{OUT}/wheels', exist_ok=True)
         r['wheel_style'] = c.wheel_style
@@ -129,7 +137,7 @@ def main():
                               loose_wheelset_fits_small_parts_cylinder=bool(fits_small_parts_cylinder(ws['R'], ws['len']))))
         bb = c.body.bounding_box()
         r.update(clash_mm3=round(clash, 4), min_gap_mm=gaps, snap=snaps,
-                 bbox=[round(bb[3] - bb[0], 1), round(2 * max(a['len'] for a in r['axles']) / 2, 1), round(bb[5], 1)],
+                 bbox=[round(bb[3] - bb[0], 1), round(max([bb[4] - bb[1]] + [a['len'] for a in r['axles']]), 1), round(bb[5], 1)],
                  vol_cm3=dict(body=round(c.body.volume() / 1000, 2), wheelsets=round(sum(w['mesh'].volume() for w in c.sets) / 1000, 2)),
                  genus=dict(body=c.body.genus()), pieces=dict(body=len(c.body.decompose())))
         report[n] = r

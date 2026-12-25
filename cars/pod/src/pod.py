@@ -1,4 +1,4 @@
-"""Pod: details on the 3DJ body shell. Fit values come from shared/garage.py."""
+"""Pod: a cyberpunk shuttle. Details on the 3DJ body shell; fit values come from shared/garage.py."""
 import math
 import numpy as np
 from garage import *  # noqa: F401,F403
@@ -6,13 +6,22 @@ from garage import *  # noqa: F401,F403
 
 def build():
     c = Car('pod', 94, 46, 5.4, [(28, 10), (-28, 10)])
-    s = shell('pod')                                     # one body split at the waist, and cladding: pod-shell.3dj.js, built in 3DJ
-    c.base, c.top, c.clad = s['base'], s['top'], s['cladding']
-    c.engrave('glass', 'y', [[(26, 31.6), (17.4, 39.8), (-2, 39.8), (-2, 31.6)], [(-5, 31.6), (-5, 39.8), (-28, 39.8), (-35, 31.6)]])
-    c.engrave('glass', 'x', [symq((16, 32.6), (13.5, 39.8))], 1)
-    c.engrave('glass', 'x', [symq((15, 32.2), (14, 39.4))], -1)
-    c.engrave('accent', 'x', [rect(-13, 13, 21.8, 23.6)], 1)                                 # light bar
-    c.engrave('accent', 'x', [rect(-14, 14, 23.8, 25.6)], -1)
-    c.engrave('accent', 'y', [rect(-13, 13, 25.6, 27.2)])                                    # waist line
-    c.mount = (-6, 44)
-    return c.build('hex')
+    s = shell('pod')                                     # capsule, door module and cladding: pod-shell.3dj.js, built in 3DJ
+    c.base, c.top, c.trim, c.clad = s['base'], s['top'], s['bumper'], s['cladding']
+    c.clad_trim = True                                   # skirt and arch flares in the dark trim colour
+    c.engrave('glass', 'y', [rect(11.0, 36.0, 31.2, 39.6), rect(-7.2, -2.2, 31.2, 39.6), rect(2.2, 7.2, 31.2, 39.6), rect(-36.0, -11.0, 31.2, 39.6)])   # glass band
+    ring = [[(r * math.cos(a), 26.6 + r * math.sin(a)) for r, a in ((9.2, a0 - 0.27), (11.0, a0 - 0.29), (11.0, a0 + 0.29), (9.2, a0 + 0.27))]
+            for a0 in np.linspace(0, 2 * math.pi, 8, endpoint=False)]
+    c.raised('accent', 'x', ring, 1)                                             # a ring of light on each end: one colour
+    c.raised('lamp', 'x', ring, -1)                                              # leads, the other follows
+    c.engrave('glass', 'x', [circle(0, 26.6, 7.2, 20)], 1)                                     # round end windows
+    c.engrave('glass', 'x', [circle(0, 26.6, 7.2, 20)], -1)
+    c.raised('accent', 'y', [rect(-35.4, -11.6, 27.0, 28.4), rect(11.6, 35.4, 27.0, 28.4)], h=0.8)  # waist line
+    # details: the parts from the shell
+    for part, colour in (('sensors', 'trim'), ('steps', 'trim')):
+        c.detail(s[part], colour)
+    lenses = [rect(sy * 11.6 - 1.9, sy * 11.6 + 1.9, 42.6, 45.8) for sy in (1, -1)]
+    c.engrave('accent', 'x', lenses, 1, over=s['sensors'])
+    c.engrave('lamp', 'x', lenses, -1, over=s['sensors'])
+    c.mount = (0, 44.6)
+    return c.build('dish')

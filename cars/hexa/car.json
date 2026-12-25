@@ -3,14 +3,14 @@
   "slug": "hexa",
   "style": "cyber",
   "status": "print-checked",
-  "summary": "Tall angular rover on 19 mm hex-dish wheels with a roof pod and quad lamps.",
+  "summary": "Cyberpunk rover: a tall angular body on 19 mm wheels with hexagonal door armour, a slatted bonnet, a bull bar with a winch slot, a snorkel, roof rails, side steps and a spare wheel on the tail.",
   "dimensions_mm": {
-    "length": 70.7,
+    "length": 75.2,
     "width": 37.4,
-    "height": 34.7
+    "height": 35.0
   },
   "wheels": {
-    "wheel": "19 mm hex-dish",
+    "wheel": "19 mm hex dish (any face from shared/garage.py WHEEL_STYLES fits)",
     "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
@@ -52,39 +52,43 @@
     "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
     "sliced": {
       "slicer": "PrusaSlicer 2.7.2",
-      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper 0.4 nozzle",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 66,
-      "body_g": 18.2,
+      "body_min": 76,
+      "body_g": 19.5,
       "wheelsets_min": 51,
       "wheelsets_g": 10.5,
-      "car_min": 117,
-      "car_g": 28.7,
+      "car_min": 127,
+      "car_g": 30.0,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
     "printed": false,
     "wheels_spin": null,
-    "notes": "Not printed yet at this size. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
+    "notes": "Not printed yet. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
   },
   "colours": [
     {
       "part": "paint",
-      "hex": "#dedad1"
+      "hex": "#d9d6cc"
     },
     {
       "part": "top",
-      "hex": "#474a50"
+      "hex": "#3b3e45"
     },
     {
       "part": "accent",
-      "hex": "#cf7a45"
+      "hex": "#ff7a1a"
+    },
+    {
+      "part": "lamp",
+      "hex": "#ff3b2f"
     },
     {
       "part": "glass",
@@ -92,43 +96,55 @@
     },
     {
       "part": "hub",
-      "hex": "#8d939c"
+      "hex": "#3b3e45"
     },
     {
       "part": "tire",
-      "hex": "#1f1f21"
+      "hex": "#141416"
+    },
+    {
+      "part": "trim",
+      "hex": "#3b3e45"
     }
   ],
   "kind": "Rover",
   "print_plate": "exports/hexa-printplate.stl",
   "addon_mount": {
     "x_mm": -7.92,
-    "roof_z_mm": 34.7,
+    "roof_z_mm": 34.99,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
   "body_shell": {
     "source": "src/hexa-shell.3dj.js",
     "step": "exports/hexa-shell.step",
-    "undercut_mm": {
-      "sill_height": 4.6,
-      "rocker_tuck": 3,
-      "nose_and_tail": 3.4
+    "solids": [
+      "armour",
+      "base",
+      "bull",
+      "bumper-front",
+      "bumper-rear",
+      "cladding",
+      "mirrors",
+      "plates",
+      "pod",
+      "rails",
+      "snorkel",
+      "spare",
+      "steps",
+      "top"
+    ],
+    "parameters": {
+      "Sill height": 4.6,
+      "Rocker tuck": 3.0,
+      "Nose undercut": 3.4,
+      "Tail undercut": 3.4,
+      "Cladding height": 7.6,
+      "Bumper height": 11.0,
+      "Bumper lift": 6.0,
+      "Undercut": true,
+      "Chin vents": true
     },
-    "note": "Lower body, cabin, cladding and bumpers modelled in 3DJ CAD (B-Rep). src/hexa.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py.",
-    "cladding_mm": {
-      "height": 7.6,
-      "proud": 1.4
-    },
-    "bumper_mm": {
-      "height": 11.0,
-      "lift": 6.0,
-      "proud": 1.7
-    },
-    "chin_vents": {
-      "count": 3,
-      "width_mm": 6,
-      "height_mm": 3.4
-    }
+    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/hexa.py adds the wheel arches, axle bearings, roof socket, windows, lamps and light bars from shared/garage.py."
   },
   "scale": {
     "printed_over_master": 0.72,
@@ -141,5 +157,6 @@
       "roof add-ons"
     ],
     "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
-  }
+  },
+  "default_wheel": "hex"
 }

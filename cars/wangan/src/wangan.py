@@ -1,45 +1,35 @@
-"""Wangan GT: a neo-retro grand tourer in flat planes. Shape definition only; fit values come from shared/garage.py.
-Three views make the lower body (a long low bonnet over smaller front wheels, a flat nose, a shoulder crease
-nose to tail), a low fastback glasshouse sits on top, and a charcoal lower band wraps it: a front lip, sills,
-a rear diffuser and squared flares. Warm light bars cross the nose and the tail."""
+"""Wangan GT: a nineties grand tourer. Details on the 3DJ body shell; fit values come from shared/garage.py.
+The shell (wangan-shell.3dj.js, built in 3DJ CAD) is the long rounded nose, the bubble cabin and the hoop wing.
+This file adds the glass, the swept lamps, the round tail lamps and the wheels."""
 from garage import *  # noqa: F401,F403
 
 ZB = 5.4
-HW = 22.6
-ROOF = 28.8
 
 
 def build():
-    c = Car('wangan', 100, 44, ZB, [(30, 9), (-28, 10)])
-    # the bonnet line over the front axle is as low as the snap-in bearing under it allows at printed size
-    side = [(50.0, ZB), (50.0, 13.4), (46.0, 16.8), (40.0, 20.9), (19.0, 21.0), (-36.0, 23.4), (-50.0, 22.4), (-50.0, ZB)]
-    plan = [(50.0, 18.4), (46.0, HW), (-46.6, HW), (-50.0, 19.4), (-50.0, -19.4), (-46.6, -HW), (46.0, -HW), (50.0, -18.4)]
-    section = sym_section([(21.4, ZB), (HW, ZB + 1.6), (HW, 14.6), (20.4, 23.8)])
-    lower = body3(side, plan, section, 1.4)
-    house = (cprism([(16.0, 20.0), (16.0, 21.0), (2.0, ROOF), (-12.0, ROOF), (-40.0, 22.8), (-40.0, 20.0)], 'y', -30, 30, 1.2)
-             ^ cprism(sym_section([(19.6, 20.0), (14.4, ROOF + 0.2)]), 'x', -60, 60, 1.0))
-    c.base = lower + house
-    # charcoal lower band (the 'top' colour): front lip, sills between the arches, rear diffuser, and the flares
-    dark = [cprism([(44.0, ZB), (50.8, ZB), (50.8, 8.8), (46.0, 9.6)], 'y', -20.4, 20.4, 0.6),
-            cprism([(-44.0, ZB), (-50.8, ZB), (-50.8, 9.4), (-46.0, 10.2)], 'y', -20.4, 20.4, 0.6)]
-    for s in (1, -1):
-        dark.append(cprism([(s * 19.6, ZB), (s * 23.4, ZB), (s * 23.4, 8.4), (s * 21.6, 9.8)], 'x', -13.4, 16.4, 0.6))
-    c.top = dark[0]
-    for d in dark[1:]:
-        c.top += d
+    c = Car('wangan', 100, 44, ZB, [(28.5, 9), (-28, 10)])
+    sh = shell('wangan')
+    c.base = sh['base'] + sh['cabin'] + sh['wing']
     c.fine = True
-    c.engrave('glass', 'y', [[(13.0, 21.6), (1.6, 27.0), (-9.6, 27.1), (-9.6, 21.8)], [(-11.4, 21.8), (-11.4, 27.1), (-31.0, 22.8)]])
-    c.engrave('glass', 'z', box(3.6, 15.0, -13.0, 13.0, 20.6, 29.0))                     # windscreen
-    c.engrave('glass', 'z', box(-36.0, -14.0, -11.6, 11.6, 22.0, 29.5))                   # fastback glass
-    c.engrave('accent', 'x', [rect(-18.0, 18.0, 10.4, 12.8)], 1)                          # front light bar
-    c.engrave('accent', 'x', [rect(-18.4, 18.4, 17.0, 19.4)], -1)                         # tail light bar
-    c.engrave('glass', 'x', [rect(-15.0, 15.0, 11.6, 15.2)], -1)                          # dark tail panel
-    for i in range(3):                                                                  # three slim bonnet vents
-        c.engrave('glass', 'z', box(30.0 + i * 2.6, 31.2 + i * 2.6, -8.0, 8.0, 15, 23), d=0.6)
-    c.arch = 'suv'
-    c.arch_roof = 'basket'
-    c.mount = (-5.0, ROOF)
+    c.engrave('glass', 'y', [[(11.6, 24.6), (0.4, 28.8), (-7.4, 29.2), (-7.4, 24.9)],
+                             [(-9.4, 25.4), (-9.4, 29.2), (-16.0, 28.8), (-23.0, 27.0), (-19.0, 25.4)]])
+    c.engrave('glass', 'z', lean_z([(13.4, 14.2, 24.3), (5.4, 12.0, 27.7), (5.4, -12.0, 27.7), (13.4, -14.2, 24.3)], 40), 40, d=0.56)        # windscreen
+    c.engrave('glass', 'z', lean_z([(-17.0, 11.2, 30.6), (-34.5, 11.8, 26.8), (-34.5, -11.8, 26.8), (-17.0, -11.2, 30.6)], -14), -14, d=0.56)  # hatch glass
+    for s in (1, -1):                                                                                      # big swept lamps on the nose
+        c.raised('glass', 'z', [[(46.4, s * 7.2), (45.4, s * 13.6), (39.8, s * 15.8), (41.6, s * 10.2)][::s]], 35, h=1.4)
+        c.raised('accent', 'z', [[(43.7 + 1.4 * math.cos(t), s * 11.3 + 1.7 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 8, endpoint=False)]], 35, h=2.2)
+    c.engrave('glass', 'x', [[(-14.0, 7.4), (14.0, 7.4), (12.2, 11.4), (-12.2, 11.4)]], 1, d=1.2)              # one wide intake
+    c.raised('lamp', 'x', [circle(sy * y, 15.6, 2.0, 16) for sy in (1, -1) for y in (8.6, 14.2)], -1)      # four round tail lamps
+    c.engrave('glass', 'x', [rect(-5.2, 5.2, 13.6, 17.2)], -1)                                              # dark panel between them
+    c.engrave('glass', 'x', [[(-13.4, 24.6), (13.4, 24.6), (12.0, 27.6), (-12.0, 27.6)]], -1)               # the opening under the wing, from behind
+    c.engrave('glass', 'z', lean_z([(-40.2, 12.6, 25.1), (-42.2, 12.6, 30.1), (-42.2, -12.6, 30.1), (-40.2, -12.6, 25.1)], 40), 40, d=1.6)  # and from the front
+    # details: the parts from the shell
+    for part, colour in (('mirrors', 'paint'), ('handles', 'paint'), ('splitter', 'top'), ('skirts', 'top'), ('diffuser', 'top'), ('tips', 'trim')):
+        c.detail(sh[part], colour)
+    c.engrave('glass', 'x', [circle(12.4, 7.84, 1.8, 14)], -1, over=sh['tips'])                                    # exhaust bore
+    c.arch_roof, c.arch_skin = ('basket', 'pointed'), True   # round arches; a low cavity under the bonnet, a tall one under the haunch
+    c.lip_in = 1.2
+    c.mount = (-8.0, 31.2)
     c.build('spoke')
-    c.adds.pop()                       # the arch lips the build added: show them in the charcoal 'top' colour too
     c.body = drop_slivers(c.body)
     return c

@@ -2,11 +2,12 @@
 {
 const CARS = window.GARAGE, ADDONS = window.ADDONS || [], WHEELS = window.WHEELS || [];
 const $ = id => document.getElementById(id);
-const SLOTS = [['paint', 'Paint'], ['top', 'Roof'], ['accent', 'Trim'], ['glass', 'Glass'], ['hub', 'Hubs']];
+const SLOTS = [['paint', 'Paint'], ['top', 'Roof'], ['accent', 'Trim'], ['lamp', 'Lamps'], ['glass', 'Glass'], ['hub', 'Hubs']];
 const SWATCH = {
   paint: ['#8e2f2c', '#b5653a', '#c9a24a', '#7fa39a', '#3f5f7a', '#4f6b55', '#dedad1', '#3a3f49', '#c9a3a0'],
   top: ['#efe8d8', '#1d2024', '#8e2f2c', '#7fa39a', '#2b2e35', '#474a50', '#dedad1'],
-  accent: ['#ece5d6', '#e6c98a', '#a9d6dc', '#cf7a45', '#c9a3a0', '#8e2f2c', '#1d2024'],
+  accent: ['#ece5d6', '#e6c98a', '#a9d6dc', '#cf7a45', '#27e0e6', '#ff3d9a', '#d8f23a', '#1d2024'],
+  lamp: ['#c8322b', '#ff3b2f', '#f2a22c', '#ff2bd0', '#35e6ff', '#ece5d6'],
   glass: ['#1b242b', '#11181c', '#4a6878', '#5e4630', '#b9c4c8'],
   hub: ['#c9c7c1', '#efe8d8', '#c9a24a', '#cf7a45', '#a9d6dc', '#8d939c', '#1d2024'],
 };
@@ -14,7 +15,7 @@ const FINISH = { gloss: [0.22, 0.05, 1], satin: [0.45, 0.0, 0.5], metal: [0.3, 0
 const KEY = 'pocket-garage-v2';
 
 // ---- state (remembered per viewer; survives a republish through claude.hot) ----
-let state = { car: CARS[0].id, colors: {}, addon: {}, wheel: {}, finish: 'satin', scale: 100, explode: false, roll: false, spin: false };
+let state = { car: CARS[0].id, colors: {}, addon: {}, wheel: {}, finish: 'satin', scale: 100, two: false, swap: {}, flip: {}, explode: false, roll: false, spin: false };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const hot = window.claude && window.claude.hot;
@@ -27,11 +28,18 @@ const addon = () => ADDONS.find(a => a.id === (state.addon || {})[state.car]);
 const wheelStyle = (c = car()) => { const w = (state.wheel || {})[c.id]; return c.wheel_files && c.wheel_files[w] ? w : c.wheel_style; };
 const wheelFile = (c, a, st) => { const i = c.axles.indexOf(a); return st === c.wheel_style ? a.file : c.wheel_files[st][i]; };
 const col = slot => (state.colors[state.car] || {})[slot] || car().colors[slot];
+// two-filament print: one filament change at a layer height. Everything below it takes one colour, everything above the other
+const LAYER = 0.2;
+const swapAt = (c = car()) => {                 // height of the change above the bed on the printed body, snapped to whole layers
+  const s = state.scale / 100, want = ((state.swap || {})[c.id] ?? c.swap.z) * s;
+  return Math.max(1, Math.min(Math.floor(c.swap.h * s / LAYER) - 1, Math.round(want / LAYER))) * LAYER;
+};
+const darkBelow = (c = car()) => c.swap.dark_below !== !!(state.flip || {})[c.id];
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
 // ---- page (works without WebGL) ----
 $('cars').innerHTML = CARS.map(c => `<button data-car="${c.id}"><b>${esc(c.name)}</b><span>${esc(c.style)} ${esc(c.kind.toLowerCase())}</span></button>`).join('');
-$('slots').innerHTML = SLOTS.map(([k, label]) => `<div class="slot" style="margin-bottom:8px"><span>${label}</span><div class="sw" data-slot="${k}">` +
+$('slots').innerHTML = SLOTS.map(([k, label]) => `<div class="slot" data-row="${k}"><span>${label}</span><div class="sw" data-slot="${k}">` +
   SWATCH[k].map(h => `<button data-c="${h}" style="background:${h}" aria-label="${label} ${h}"></button>`).join('') +
   `<input type="color" id="c-${k}" aria-label="${label} custom colour"></div></div>`).join('');
 
@@ -51,10 +59,23 @@ function renderPage() {
   $('tname').textContent = c.name;
   $('tkind').textContent = c.style + ' ' + c.kind.toLowerCase();
   SLOTS.forEach(([k]) => {
-    const v = col(k).toLowerCase();
+    const v = (col(k) || col('accent')).toLowerCase();
     document.querySelectorAll(`[data-slot=${k}] button`).forEach(b => b.setAttribute('aria-pressed', b.dataset.c === v));
     $('c-' + k).value = v;
   });
+  const two = !!state.two, h = swapAt(c), below = darkBelow(c);
+  $('b-two').setAttribute('aria-pressed', two); $('b-full').setAttribute('aria-pressed', !two);
+  $('twobox').hidden = !two;
+  SLOTS.forEach(([k, label]) => {
+    const row = document.querySelector(`[data-row=${k}]`), pair = k === 'paint' || k === 'top';
+    row.hidden = two && !pair;
+    row.firstChild.textContent = !two ? label : (k === 'top') === below ? 'Lower' : 'Upper';
+    row.style.order = two && row.firstChild.textContent === 'Lower' ? 1 : 0;
+  });
+  $('swap').min = LAYER; $('swap').max = (Math.floor(c.swap.h * s / LAYER) - 1) * LAYER; $('swap').value = h;
+  $('swapv').textContent = h.toFixed(1) + ' mm';
+  $('swapout').textContent = `Change filament after layer ${Math.round(h / LAYER)}. ` + ((state.swap || {})[c.id] == null && c.swap.match
+    ? `This height puts ${Math.round(c.swap.match * 100)}% of the two-tone paint in the right colour.` : 'Print the wheelsets on their own plate, in either colour.');
   document.querySelectorAll('[data-finish]').forEach(b => b.setAttribute('aria-pressed', b.dataset.finish === state.finish));
   const ws = wheelStyle(c);
   document.querySelectorAll('[data-wheel]').forEach(b => b.setAttribute('aria-pressed', b.dataset.wheel === ws));
@@ -84,6 +105,8 @@ function renderPage() {
     `<td class="n">${p.wall.toFixed(2)} mm</td><td class="n">${p.overhang.toFixed(2)}%</td><td><span class="ok">${p.verdict === 'pass' ? 'Pass' : esc(p.verdict)}</span></td>` +
     `<td><button class="dl" data-file="${esc(pickFile(c, p.file))}">STL${pickFile(c, p.file) === p.file ? ', ' + (p.bytes / 1024).toFixed(0) + ' KB' : ', ' + esc(wname(ws))}</button></td></tr>`).join('') +
     `<tr><td><b>All parts on one plate</b></td><td class="n">× 1</td><td colspan="4">Body and both wheelsets arranged for one print</td><td><button class="dl" data-file="${esc(c.plate.file)}">STL, ${(c.plate.bytes / 1024).toFixed(0)} KB</button></td></tr>` +
+    (two ? `<tr><td><b>Body in two colours</b></td><td class="n">× 1</td><td colspan="4">PrusaSlicer project with the filament change at ${h.toFixed(1)} mm built in, at ${state.scale}% scale</td><td><button class="dl" data-two="body">3MF</button></td></tr>` +
+      `<tr><td><b>Both wheelsets on one plate</b></td><td class="n">× 1</td><td colspan="4">One colour, at ${state.scale}% scale. Add a brim</td><td><button class="dl" data-two="wheels">3MF</button></td></tr>` : '') +
     (ad ? `<tr><td><b>Add-on: ${esc(ad.name)}</b></td><td class="n">× 1</td><td class="n">${ad.size_mm.map(d => d.toFixed(1)).join(' × ')}</td><td class="n">${ad.wall_min_mm.toFixed(2)} mm</td><td class="n">${ad.overhang_pct.toFixed(2)}%</td><td><span class="ok">${ad.print_check === 'pass' ? 'Pass' : esc(ad.print_check)}</span></td><td><button class="dl" data-addon-file="addon_${esc(ad.id)}.stl">STL, ${(ad.bytes / 1024).toFixed(0)} KB</button></td></tr>` : '');
 }
 
@@ -112,12 +135,12 @@ function initThree() {
   const ctl = new THREE.OrbitControls(cam, canvas);
   ctl.enableDamping = true; ctl.enablePan = false; ctl.minDistance = 80; ctl.maxDistance = 380; ctl.maxPolarAngle = Math.PI * 0.6; ctl.autoRotateSpeed = 1.6;
   ctl.target.set(0, 14, 0);
-  const sun = new THREE.DirectionalLight(0xffffff, 1.7);
+  const sun = new THREE.DirectionalLight(0xffffff, 0.86);        // low enough that white paint keeps its facets
   sun.position.set(65, 137, 79); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);        // fine map + normal bias: clean shadow edges on curved bodies, no acne
   Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 10, far: 400 });
   sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.25; sun.shadow.radius = 3;
-  scene.add(sun, new THREE.HemisphereLight(0xffffff, 0xe9e4d8, 0.5));
+  scene.add(sun, new THREE.HemisphereLight(0xffffff, 0x8a857a, 0.32));
   const floor = new THREE.Mesh(new THREE.CircleGeometry(400, 48), new THREE.ShadowMaterial({ opacity: 0.28 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);   // CAD is z-up
@@ -166,6 +189,59 @@ function plateStl(P, layout) {                 // join the part STLs into one, e
   }
   return out;
 }
+function crc32(u) {
+  let c = ~0;
+  for (let i = 0; i < u.length; i++) { c ^= u[i]; for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1)); }
+  return ~c >>> 0;
+}
+function zip(files) {                          // an uncompressed zip: [[name, text]] -> Uint8Array
+  const enc = new TextEncoder(), out = [], dir = [];
+  let at = 0;
+  const head = (sig, name, data, crc, extra) => {
+    const u = new Uint8Array((extra ? 46 : 30) + name.length), d = new DataView(u.buffer), o = extra ? 2 : 0;
+    d.setUint32(0, sig, true); if (extra) d.setUint16(4, 20, true);
+    d.setUint16(4 + o, 20, true); d.setUint16(12 + o, 0x5c21, true);                      // a fixed date: the same car gives the same file
+    d.setUint32(14 + o, crc, true); d.setUint32(18 + o, data.length, true); d.setUint32(22 + o, data.length, true); d.setUint16(26 + o, name.length, true);
+    if (extra) d.setUint32(42, extra.at, true);
+    u.set(name, extra ? 46 : 30);
+    return u;
+  };
+  for (const [n, text] of files) {
+    const name = enc.encode(n), data = enc.encode(text), crc = crc32(data);
+    const h = head(0x04034b50, name, data, crc);
+    out.push(h, data); dir.push(head(0x02014b50, name, data, crc, { at })); at += h.length + data.length;
+  }
+  const size = dir.reduce((t, u) => t + u.length, 0), end = new Uint8Array(22), d = new DataView(end.buffer);
+  d.setUint32(0, 0x06054b50, true); d.setUint16(8, files.length, true); d.setUint16(10, files.length, true); d.setUint32(12, size, true); d.setUint32(16, at, true);
+  const all = [...out, ...dir, end], u = new Uint8Array(at + size + 22);
+  let o = 0;
+  for (const p of all) { u.set(p, o); o += p.length; }
+  return u;
+}
+function threeMF(title, parts, scale, swap) {  // parts: [{name, pos, x, y}] on a 180 mm bed. swap: {z, colour} adds a filament change for PrusaSlicer
+  const num = v => +v.toFixed(5), objects = [], items = [];
+  parts.forEach((p, i) => {
+    const ids = new Map(), V = [], T = [];
+    for (let k = 0; k < p.pos.length; k += 9) {
+      const t = [0, 3, 6].map(j => {
+        const v = [num(p.pos[k + j]), num(p.pos[k + j + 1]), num(p.pos[k + j + 2])], key = v.join();
+        if (!ids.has(key)) { ids.set(key, V.length); V.push(`<vertex x="${v[0]}" y="${v[1]}" z="${v[2]}"/>`); }
+        return ids.get(key);
+      });
+      if (t[0] !== t[1] && t[1] !== t[2] && t[2] !== t[0]) T.push(`<triangle v1="${t[0]}" v2="${t[1]}" v3="${t[2]}"/>`);
+    }
+    objects.push(`<object id="${i + 1}" name="${esc(p.name)}" type="model"><mesh><vertices>${V.join('')}</vertices><triangles>${T.join('')}</triangles></mesh></object>`);
+    items.push(`<item objectid="${i + 1}" transform="${scale} 0 0 0 ${scale} 0 0 0 ${scale} ${num(90 + p.x)} ${num(90 + p.y)} 0" printable="1"/>`);
+  });
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
+  const files = [
+    ['[Content_Types].xml', xml + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/><Default Extension="xml" ContentType="application/xml"/></Types>'],
+    ['_rels/.rels', xml + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel-1" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>'],
+    ['3D/3dmodel.model', xml + `<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:slic3rpe="http://schemas.slic3r.org/3mf/2017/06"><metadata name="slic3rpe:Version3mf">1</metadata><metadata name="Title">${esc(title)}</metadata><metadata name="Designer">designed by neuralDEEP.net</metadata><resources>${objects.join('')}</resources><build>${items.join('')}</build></model>`],
+  ];
+  if (swap) files.push(['Metadata/Prusa_Slicer_custom_gcode_per_print_z.xml', xml + `<custom_gcodes_per_print_z><code print_z="${swap.z.toFixed(2)}" type="0" extruder="1" color="${swap.colour.toUpperCase()}" extra="" gcode="M600"/><mode value="SingleExtruder"/></custom_gcodes_per_print_z>`]);
+  return zip(files);
+}
 function creaseNormals(pos, deg = 32) {        // smooth shading across gentle bends, crisp edges where faces meet sharply
   const n = pos.length / 9, fn = new Float32Array(n * 3), cos = Math.cos(deg * Math.PI / 180), groups = new Map();
   for (let f = 0; f < n; f++) {
@@ -203,13 +279,25 @@ function mesh(pos, slot) {
   return m;
 }
 
+// the body in two filaments: one shader switch shared by every body piece, so the slider moves the colour line live
+const TWO = window.THREE ? { on: { value: 0 }, z: { value: 0 }, lo: { value: new THREE.Color() }, hi: { value: new THREE.Color() } } : null;
+function twoTone(m) {
+  m.material.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, { twoOn: TWO.on, twoZ: TWO.z, twoLo: TWO.lo, twoHi: TWO.hi });
+    sh.vertexShader = 'varying float vCarZ;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vCarZ = position.z;');
+    sh.fragmentShader = 'uniform float twoOn, twoZ;\nuniform vec3 twoLo, twoHi;\nvarying float vCarZ;\n' +
+      sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n  if (twoOn > 0.5) diffuseColor.rgb = vCarZ < twoZ ? twoLo : twoHi;');
+  };
+  return m;
+}
+
 async function loadCar(c) {
   const T = three;
   if (T.cache[c.id]) return T.cache[c.id];
   const P = await pack(c, got => { $('load').textContent = `Loading ${c.name}: ${(got / 1024).toFixed(0)} KB`; });
   const g = new THREE.Group(), body = new THREE.Group(), wheels = [];
   const views = c.view.map(v => stl(P[`view/${c.id}_${v}.stl`]));
-  c.view.forEach((v, i) => body.add(mesh(views[i], v)));
+  c.view.forEach((v, i) => body.add(twoTone(mesh(views[i], v))));
   c.axles.forEach(a => {
     const piv = new THREE.Group(); piv.position.set(a.x, 0, a.R); piv.userData.R = a.R; piv.userData.axle = a;
     wheels.push(piv); g.add(piv);
@@ -264,9 +352,9 @@ async function showAddon() {
       const P = await pack({ id: 'addons' });
       if (id !== state.car || addon() !== ad) return;
       T.addGeo = T.addGeo || {};
-      const pos = T.addGeo[ad.id] || (T.addGeo[ad.id] = stl(P[`addon_${ad.id}_view.stl`]));
+      const geo = T.addGeo[ad.id] || (T.addGeo[ad.id] = ['view', 'lit'].map(k => P[`addon_${ad.id}_${k}.stl`]).filter(Boolean).map(stl));
       while (m.add.children.length) m.add.remove(m.add.children[0]);
-      m.add.add(mesh(pos, 'addon'));
+      geo.forEach((pos, i) => m.add.add(mesh(pos, i ? 'addonlit' : 'addon')));     // the part, and its second colour
     } catch (e) { $('load').textContent = 'Could not load the add-on.'; }
   }
   paint(); pose();
@@ -274,17 +362,28 @@ async function showAddon() {
 
 function paint() {
   if (!three || !three.cur) return;
-  const [rough, metal, env] = FINISH[state.finish], c = car();
+  const [rough, metal, env] = FINISH[state.finish], c = car(), ad = addon(), adc = (ad && ad.colours) || {};
+  const named = v => v && v[0] === '#' ? v : col(v) || c.colors[v] || col('accent');       // an add-on colour is a hex or one of the car's own colours
+  const two = !!state.two, below = darkBelow(c);
+  TWO.on.value = two ? 1 : 0;
+  TWO.z.value = c.zb + swapAt(c) / (state.scale / 100);
+  TWO.lo.value.set(col(below ? 'top' : 'paint')).convertSRGBToLinear();
+  TWO.hi.value.set(col(below ? 'paint' : 'top')).convertSRGBToLinear();
   three.cur.g.traverse(o => {
     if (!o.isMesh) return;
-    const s = o.userData.slot, m = o.material;
-    m.color.set(s === 'addon' ? col('accent') : s === 'trim' ? col('hub') : col(s) || c.colors[s]).convertSRGBToLinear();
+    const m = o.material;
+    let s = o.userData.slot;
+    if (two && (s === 'tire' || s === 'hub')) s = 'top';                                      // wheelsets are printed in the dark filament
+    else if (two && s !== 'addon' && s !== 'addonlit') s = 'paint';
+    m.color.set(s === 'addon' ? named(adc.body || 'accent') : s === 'addonlit' ? named(adc.lit || 'accent') :
+      s === 'trim' ? c.colors.trim || col('hub') : col(s) || c.colors[s] || col('accent')).convertSRGBToLinear();
     const shell = s === 'paint' || s === 'top';
-    m.roughness = shell ? rough : s === 'glass' ? 0.08 : s === 'tire' ? 0.9 : s === 'accent' ? 0.3 : 0.45;
-    m.metalness = shell ? metal : s === 'hub' || s === 'trim' ? 0.6 : s === 'glass' ? 0.4 : 0;
+    m.roughness = shell ? rough : s === 'glass' ? 0.08 : s === 'tire' ? 0.9 : s === 'accent' || s === 'lamp' ? 0.3 : 0.45;
+    m.metalness = shell ? metal : s === 'hub' ? 0.6 : s === 'trim' ? (c.colors.trim ? 0.1 : 0.6) : s === 'glass' ? 0.4 : 0;
     m.envMapIntensity = shell ? env : 1;
-    const glow = s === 'accent' && c.style === 'Cyber';
-    m.emissive.set(glow ? col(s) : '#000000').convertSRGBToLinear(); m.emissiveIntensity = glow ? 0.3 : 0;
+    const glow = (s === 'accent' || s === 'lamp') && c.style === 'Cyber';      // light bars and tail lamps glow on the cyberpunk cars
+    const lit = s === 'addonlit' && adc.glow;                                                // lamps on an add-on glow on every car
+    m.emissive.set(glow ? col(s) || col('accent') : lit ? named(adc.lit) : '#000000').convertSRGBToLinear(); m.emissiveIntensity = glow || lit ? 0.55 : 0;
   });
   three.dirty = true;
 }
@@ -336,16 +435,21 @@ $('wheels').addEventListener('click', e => { const b = e.target.closest('button'
 $('addons').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; (state.addon = state.addon || {})[state.car] = b.dataset.addon; save(); renderPage(); showAddon(); });
 document.querySelectorAll('[data-finish]').forEach(b => b.addEventListener('click', () => { state.finish = b.dataset.finish; save(); renderPage(); paint(); }));
 [['explode', 'b-explode'], ['roll', 'b-roll'], ['spin', 'b-spin']].forEach(([k, id]) => $(id).addEventListener('click', () => { state[k] = !state[k]; if (three && k === 'roll') three.t = 0; save(); renderPage(); if (three) three.dirty = true; }));
-$('scale').addEventListener('input', e => { state.scale = +e.target.value; save(); renderPage(); pose(); });
+$('scale').addEventListener('input', e => { state.scale = +e.target.value; save(); renderPage(); paint(); pose(); });
+[['b-full', false], ['b-two', true]].forEach(([id, v]) => $(id).addEventListener('click', () => { state.two = v; save(); renderPage(); paint(); }));
+$('swap').addEventListener('input', e => { (state.swap = state.swap || {})[state.car] = +e.target.value / (state.scale / 100); save(); renderPage(); paint(); });
+$('b-flip').addEventListener('click', () => { (state.flip = state.flip || {})[state.car] = !(state.flip || {})[state.car]; save(); renderPage(); paint(); });
+$('b-best').addEventListener('click', () => { delete (state.swap || {})[state.car]; delete (state.flip || {})[state.car]; save(); renderPage(); paint(); });
 $('b-reset').addEventListener('click', () => { delete state.colors[state.car]; state.finish = 'satin'; save(); renderPage(); paint(); });
 $('b-copy').addEventListener('click', async () => {
-  const txt = `${car().name} at ${state.scale}%, ${state.finish}: ` + SLOTS.map(([k, l]) => `${l} ${col(k)}`).join(', ') + ', wheels ' + wname(wheelStyle()) + (addon() ? ', add-on ' + addon().name : '');
+  const txt = `${car().name} at ${state.scale}%, ` + (state.two ? `two filaments: lower ${col(darkBelow() ? 'top' : 'paint')}, upper ${col(darkBelow() ? 'paint' : 'top')}, change at ${swapAt().toFixed(1)} mm` : `${state.finish}: ` + SLOTS.map(([k, l]) => `${l} ${col(k)}`).join(', ')) + ', wheels ' + wname(wheelStyle()) + (addon() ? ', add-on ' + addon().name : '');
   try { await navigator.clipboard.writeText(txt); $('b-copy').textContent = 'Copied'; } catch (e) { $('b-copy').textContent = 'Copy blocked'; }
   setTimeout(() => { $('b-copy').textContent = 'Copy colour recipe'; }, 1600);
 });
 $('parts').addEventListener('click', async e => {
   const b = e.target.closest('.dl'); if (!b) return;
-  const isAddon = !b.dataset.file, file = b.dataset.file || b.dataset.addonFile, msg = $('dlmsg');
+  const kind = b.dataset.two, isAddon = !b.dataset.file && !kind, msg = $('dlmsg');
+  const file = kind ? `${state.car}-${kind === 'body' ? 'body-two-colour' : 'wheelsets'}${state.scale === 100 ? '' : '-' + state.scale + 'pct'}.3mf` : b.dataset.file || b.dataset.addonFile;
   b.disabled = true; msg.textContent = 'Preparing ' + file;
   try {
     const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
@@ -353,6 +457,15 @@ $('parts').addEventListener('click', async e => {
     const c = car(), st = wheelStyle(c);
     const wp = st === c.wheel_style ? {} : Object.fromEntries(Object.entries(await pack({ id: 'wheels/' + c.id + '-' + st })).map(([k, v]) => ['stl/' + k.slice(7), v]));
     const P = Object.assign({}, isAddon ? {} : await pack(c), wp);
+    if (kind) {
+      const s = state.scale / 100, h = swapAt(c), pos = f => stl(P['stl/' + f]);
+      const made = kind === 'body'
+        ? threeMF(c.name + ' body, two colours', [{ name: c.name + ' body', pos: pos(c.id + '_body.stl'), x: 0, y: 0 }], s, { z: h + LAYER, colour: col(darkBelow(c) ? 'paint' : 'top') })
+        : threeMF(c.name + ' wheelsets', c.axles.map((a, i) => ({ name: c.name + ' wheelset ' + (i + 1), pos: pos(pickFile(c, a.file)), x: (i ? 16 : -16) * s, y: 0 })), s);
+      await dl.save({ filename: file, data: new Blob([made], { type: 'model/3mf' }) });
+      msg.textContent = 'Saved ' + file + (kind === 'body' ? '. Open it in PrusaSlicer with File, Open Project: the filament change is already on the layer slider.' : '');
+      return;
+    }
     const layout = c.plate.layout.map(([f, dx, dy]) => [pickFile(c, f), dx, dy]);
     const data = new Blob([isAddon ? bytes((await pack({ id: 'addons' }))[file]) : file.endsWith('_printplate.stl') ? plateStl(P, layout) : bytes(P['stl/' + file])], { type: 'model/stl' });
     await dl.save({ filename: file, data });

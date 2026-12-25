@@ -1,49 +1,38 @@
-"""Boxer 73: rear-engined coupe in flat planes and one circle. Shape definition only; fit values come from
-shared/garage.py. Three views make the lower body (a sloping bonnet, corners cut back in plan, a cross-section
-with a crisp shoulder crease), one circle makes the whole roof from screen to tail, two round lamp pods stand
-on the front wings, and a light bar spans the engine lid."""
+"""Boxer 73: a seventies rear-engined coupe. Details on the 3DJ body shell; fit values come from shared/garage.py.
+The shell (boxer-shell.3dj.js, built in 3DJ CAD) is the lower body with its raised front wings, the roof arc and
+the ducktail. This file adds the glass, the round lamps, the side stripe and the wheels."""
 from garage import *  # noqa: F401,F403
 
 ZB = 5.4
-HW = 22.0
-RX, RZ, RR = -9.0, 12.0, 24.0     # the roof circle: centre and radius in side view
 
 
 def build():
-    c = Car('boxer', 100, 44, ZB, [(30, 10), (-25, 11)])
-    side = [(49.0, ZB), (49.0, 16.6), (44.0, 21.6), (30.0, 22.6), (-40.0, 23.4), (-50.0, 23.0), (-50.0, ZB)]
-    plan = [(49.0, 17.6), (44.6, HW), (-46.0, HW), (-50.0, 18.6), (-50.0, -18.6), (-46.0, -HW), (44.6, -HW), (49.0, -17.6)]
-    section = sym_section([(20.4, ZB), (HW, ZB + 1.6), (HW, 15.6), (20.0, 23.8)])
-    lower = body3(side, plan, section, 1.4)
-    roof = (ccyl('y', RR, -30, 30, RX, RZ, 0.01, 120) ^ cprism(sym_section([(18.6, 18.0), (13.2, 36.4)]), 'x', -60, 60, 1.2)
-            ^ box(-60, 60, -30, 30, 20.0, 60))
-    c.base = lower + roof
-    for s in (1, -1):                                            # raised front wings that grow into the round lamps
-        pod = ccyl('x', 3.8, 38.0, 48.4, s * 14.4, 22.6, 1.0, 64)
-        tail = ccyl('x', 3.2, 14.0, 16.0, s * 15.2, 21.0, 0.6, 64)
-        c.adds.append(M.batch_hull([pod, tail, pod.translate([-1.6, 0, -6.0])]))
-    c.adds.append(cprism([(-44.5, 22.6), (-50.6, 22.6), (-50.6, 25.4), (-45.5, 25.8)], 'y', -17.6, 17.6, 0.6))   # ducktail
-    # charcoal bumpers and sills (the 'top' colour)
-    dark = [cprism([(44.4, ZB), (50.2, ZB), (50.2, 11.0), (46.4, 12.0)], 'y', -18.6, 18.6, 0.6),
-            cprism([(-44.0, ZB), (-51.0, ZB), (-51.0, 12.0), (-46.0, 13.0)], 'y', -18.6, 18.6, 0.6)]
-    for s in (1, -1):
-        dark.append(cprism([(s * 18.4, ZB), (s * 22.6, ZB), (s * 22.6, 8.4), (s * 20.8, 9.8)], 'x', -9.4, 15.4, 0.6))
-    c.top = dark[0]
-    for d in dark[1:]:
-        c.top += d
+    c = Car('boxer', 100, 44, ZB, [(30, 9), (-25, 10)])
+    sh = shell('boxer')
+    c.base = sh['base'] + sh['cabin'] + sh['ducktail'] + sh['lamps']
     c.fine = True
-    for x0, x1 in ((-25.6, -10.4), (-8.4, 7.6)):                   # two side windows under the roof circle
-        c.engrave('glass', 'y', [arc_window(RX, RZ, RR - 3.4, 24.0, x0, x1)])
-    c.engrave('glass', 'z', box(4.0, 13.4, -10.6, 10.6, 24.0, 36.0))                    # windscreen
-    c.engrave('glass', 'z', box(-31.0, -24.0, -9.0, 9.0, 23.0, 36.0))                   # rear glass on the circle
-    c.engrave('glass', 'x', [circle(14.4, 22.6, 2.7, 32), circle(-14.4, 22.6, 2.7, 32)], 1)   # the lamp lenses
-    c.engrave('accent', 'x', [rect(-17.0, 17.0, 17.4, 19.8)], -1)                       # tail light bar
-    c.engrave('glass', 'x', [rect(-12.0, 12.0, 12.8, 14.4)], 1)                         # front air slot
-    for i in range(4):                                                                 # engine-lid slats: slot and rib each print 1 mm wide
-        c.engrave('glass', 'z', box(-44.0 + i * 2.8, -42.6 + i * 2.8, -7.0, 7.0, 20, 30), d=0.6)
-    c.arch_roof = 'basket'
-    c.lip_in = 1.2                 # the flank leans in under the crease: keep the rear arch lips joined to it
-    c.mount = (RX, RZ + RR)
+    # the teardrop side glass: door window and a quarter window that ends in a point
+    c.engrave('glass', 'y', [[(15.4, 26.2), (9.0, 32.6), (2.0, 33.2), (-4.0, 33.0), (-4.0, 26.2)],
+                             [(-6.2, 26.3), (-6.2, 32.9), (-14.0, 31.2), (-24.0, 28.4), (-28.4, 27.2)]])
+    c.engrave('glass', 'z', lean_z([(19.6, 14.2, 25.8), (11.6, 12.2, 33.9), (11.6, -12.2, 33.9), (19.6, -14.2, 25.8)], 38), 38)       # windscreen
+    c.engrave('glass', 'z', lean_z([(-11.0, 10.8, 35.2), (-27.0, 11.8, 30.3), (-27.0, -11.8, 30.3), (-11.0, -10.8, 35.2)], -17), -17)  # rear window
+    c.raised('glass', 'z', [[(x, -6.4), (x, 6.4), (x - 1.6, 6.4), (x - 1.6, -6.4)] for x in (-30.0, -34.0)], -22)      # engine-lid grille: two slats
+    LEAN = math.sin(math.radians(52))
+    lens = lambda sy, r: [(sy * 14.9 + r * math.cos(t), 19.0 + r * math.sin(t) * LEAN) for t in np.linspace(0, 2 * math.pi, 28, endpoint=False)]
+    c.engrave('glass', 'x', [lens(1, 3.5), lens(-1, 3.5)], 1)                                              # round lenses on the leaning lamp faces
+    c.raised('lamp', 'x', [rect(12.0, 17.0, 10.2, 12.0), rect(-17.0, -12.0, 10.2, 12.0)], 1)                  # indicators on the bumper
+    c.raised('glass', 'x', [rect(-9.4, 9.4, 10.4, 11.8)], 1)                                                 # bumper strip
+    c.raised('lamp', 'x', [rect(5.8, 16.2, 14.2, 16.6), rect(-16.2, -5.8, 14.2, 16.6)], -1)                 # tail lamps: one band across the tail
+    c.engrave('glass', 'x', [rect(-4.2, 4.2, 13.6, 16.8)], -1)
+    c.raised('glass', 'x', [rect(-14.6, 14.6, 9.6, 11.0)], -1)                                              # rear bumper strip
+    c.raised('accent', 'y', [rect(-11.6, 17.0, 12.0, 14.4)], h=0.7)                                                # side stripe between the wheels
+    # details: the parts from the shell
+    for part, colour in (('mirrors', 'paint'), ('handles', 'top'), ('lip', 'paint'), ('blocks', 'top'), ('cap', 'top'), ('tips', 'top')):
+        c.detail(sh[part], colour)
+    c.engrave('glass', 'x', [circle(-12.6, 7.4, 1.4, 12)], -1, over=sh['tips'])                                    # exhaust bore
+    c.arch_roof, c.arch_skin = ('basket', 'pointed'), True   # round arches; a low cavity under the bonnet, a tall one under the haunch
+    c.lip_in = 1.4                 # the flank leans in above the waist and the body is narrower at the front: keep the arch lips joined to it
+    c.mount = (-1.0, 36.7)
     c.build('petal')
     c.body = drop_slivers(c.body)
     return c

@@ -1,23 +1,25 @@
 # Origami
 
-Neo-retro wedge coupe in flat planes: a long falling bonnet, a crisp shoulder crease, lime light bars across the nose and tail, a splitter lip and a fastback glasshouse. Built from three views in flat planes: a wedge side with a long falling bonnet, a plan cut back at the corners and a cross-section with a crisp shoulder crease, plus a separate chamfered glasshouse, lime light bars and a splitter lip, designed by Neural Deep Net.
+Seventies wedge supercar: one line from the nose to the roof, squared wheel arches, pop-up lamp lids, raised intakes behind the doors, engine-deck slats, a chin spoiler, a wide flat tail with amber lamps and four tail pipes.
+
+![Origami](renders/origami-hero.png)
 
 | | |
 | --- | --- |
-| Style | retro |
-| Size | 72.0 × 35.9 × 19.7 mm, the size of a common die-cast car |
-| Wheels | 13 mm and 16 mm deep-dish by default, one-piece wheelsets that snap into the body, from [`shared/`](../../shared/). Every face in `WHEEL_STYLES` fits |
+| Style | retro wedge supercar |
+| Size | 74.3 × 34.5 × 21.2 mm, the size of a common die-cast car |
+| Wheels | 13 mm and 14 mm deep dish by default, one-piece wheelsets that snap into the body, from [`shared/`](../../shared/). Every face in `WHEEL_STYLES` fits |
 | Parts | 3 printed pieces: the body and two wheelsets. No screw, no glue. Nothing prints in place |
 | Ages | 3 and over: a loose wheelset and the roof add-ons are small parts |
-| Status | modelled |
+| Status | print-checked |
 
 ## Printing
 
-- Body: flat on its underside, no supports, with lightning infill so it is hollow under a 3-wall skin. Low bonnet over the wheels, so the arches use the `basket` roof from `shared/`.
-- Wheelsets: standing on one wheel, 4 walls and 40% infill, with small areas filled solid, so the 7 mm axle prints solid. Add a brim on a bed-slinger.
-- Windows, lights and stripes are 0.5 mm recesses with sloped edges, ready for paint or a filament swap.
+- Body: flat on its underside, no supports, with lightning infill so it is hollow under a 3-wall skin.
+- Wheelsets: standing on one wheel, 4 walls and 40% infill, with small areas filled solid, so the 7 mm axle prints solid.
+- Windows and dark intakes are recesses about 0.5 mm deep with sloped edges, and lamps and light bars stand proud of the body, so both are easy to paint or to print as a filament swap. Glass, trim and lamps are three separate groups, so each can take its own colour.
 
-Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 46 min and 13.4 g, both wheelsets together about 37 min and 6.6 g. These are slicer estimates, not timed prints.
+Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 56 min and 14.2 g, both wheelsets together about 34 min and 5.8 g. These are slicer estimates, not timed prints.
 
 Assembly: turn the body over, lay a wheelset across its bearing and push the axle down with both thumbs until it clicks past the clip. Do the same with the other one. That is the whole car: no baseplate, no screw, no glue.
 
@@ -25,20 +27,22 @@ Assembly: turn the body over, lay a wheelset across its bearing and push the axl
 
 ## Print check
 
+Verdict **pass** on 2026-12-25, every part. Evidence is in [`print-check/`](print-check/).
+
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 72.0 × 34.8 × 15.8 | 0.70 mm | 5.87% | review |
-| wheelset-16mm | 1 | 16.0 × 16.0 × 35.9 | 3.42 mm | 0.25% | pass |
-| wheelset-13mm | 1 | 13.0 × 13.0 × 35.9 | 2.83 mm | 0.22% | pass |
+| body | 1 | 74.3 × 33.1 × 17.3 | 1.26 mm | 4.68% | pass |
+| wheelset-13mm | 1 | 13.0 × 13.0 × 34.5 | 2.80 mm | 0.23% | pass |
+| wheelset-14mm | 1 | 14.0 × 14.0 × 34.5 | 2.99 mm | 0.11% | pass |
 
-Design pass: the glasshouse sits on the crease line, the bonnet line over the front axle is as low as the snap-in bearing under it allows at this size, and the rear glass is a 0.5 mm recess on the fastback slope, so no layer starts in mid-air.
-
-Why **review**: two gates need a look on a real print before this car moves to `print-checked`. Overhang: 5.87% of the surface counts as overhang, against a limit of 5%. Three quarters of it is short flat bridges, each under 8 mm long and anchored at both ends: the caps over the two clip pockets with the bearing roofs (3.6%), and the flat tops of the `basket` wheel-arch roofs (0.9%). This is the lowest car in the collection, so nearly all of each clip pocket is capped flat. No layer starts in mid-air. Wall: 1.13% of the surface measures under 0.8 mm, against a limit of 0.5%, at the edges of the glasshouse recesses and the nose light bar.
-
-CAD assembly: 0.35 mm of clearance round the 7 mm axle, 0.32 mm minimum gap anywhere between wheelset and body, 0.0 mm³ interference. Each clip is calculated to hold its axle against a straight pull of about 25 to 36 N in PLA and 14 to 20 N in PETG. A pull on one wheel levers the axle, so expect a third to a half of that. The clearance and the snap are **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
+CAD assembly: 0.35 mm of clearance round the 7 mm axle, 0.32 mm minimum gap anywhere between wheelset and body, 0.0 mm³ interference. Each clip is calculated to hold its axle against a straight pull of about 28 to 32 N in PLA and about 15 to 17 N in PETG. A pull on one wheel levers the axle, so expect a third to a half of that. The clearance and the snap are **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 
 ## Notes
 
-- Shape lives in [`src/origami.py`](src/origami.py): chamfered three-view solids from the kit in `shared/garage.py` (`body3`, `cprism`, `ccyl`), every fit value from `shared/garage.py`.
-- An original design inspired by an era, not a copy of a production car, logo or badge.
+- The body solids (`base`, `cabin`, `chin`, `intakes`, `mirrors`, `skirts`, `tips`) are modelled in 3DJ CAD: [`src/origami-shell.3dj.js`](src/origami-shell.3dj.js), with the solids it exports in `src/shell/` and an editable B-Rep copy in [`exports/origami-shell.step`](exports/origami-shell.step). The script, the solids and the STEP are at master size, 1.39 times the printed car; the build shrinks them. [`src/origami.py`](src/origami.py) adds the wheel arches, snap-in bearings and details; every fit value comes from `shared/garage.py`.
+- What makes it read: one straight line from the nose to the roof peak, squared wheel arches, raised intake shoulders behind the doors and a wide flat tail with amber and red lamps.
+- Two print check gates pass with little to spare: overhang area is 4.68% against a limit of 5%, and 0.31% of the surface measures under 0.8 mm against a limit of 0.5%. The overhang is the short flat caps over the clip pockets under a very low bonnet. Watch the first print of this one.
+- Details: high mirrors, raised pop-up lamp lids, four engine-deck slats, a duct in each flank, open intake mouths, a chin spoiler, side skirts and four tail pipes.
+- The details are part of the body, not separate pieces. Their edges are broken, and each one stands on the bed or leans out of the body at an angle that prints without supports. Lamps, light bars and slats are raised blocks. There are no thin cut lines for doors or bonnets: at this size they close up or print ragged.
+- A low-poly tribute to the shape of a classic seventies wedge supercar. It carries no brand name, logo or badge. See the design rules in [`docs/design-rules.md`](../../docs/design-rules.md).
 - For children of three and over. A wheelset is one piece, so a wheel cannot come off its axle, but at this size a wheelset that is pulled out fits the small-parts cylinder, and so does every roof add-on. An adult snaps the wheelsets in and checks how hard a pull on one wheel it takes to get them out again. A drop of glue in the slot beside each clip fixes them for good: see [`shared/`](../../shared/).

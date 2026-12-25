@@ -1,16 +1,16 @@
 {
   "name": "Comet",
   "slug": "comet",
-  "style": "retro",
+  "style": "cyber",
   "status": "print-checked",
-  "summary": "Long hood, hood scoop, twin stripes and a fastback roof. Five-spoke wheels.",
+  "summary": "Cyberpunk muscle fastback: a chisel nose with a cyan light bar, a deep splitter, a bonnet scoop, camera mirrors, light strips along the sills, side pipes, stepped louvres down the rear glass, a magenta tail light bar and twin lit thrusters.",
   "dimensions_mm": {
-    "length": 72.8,
-    "width": 34.5,
-    "height": 27.8
+    "length": 74.3,
+    "width": 35.7,
+    "height": 27.1
   },
   "wheels": {
-    "wheel": "14 mm five-spoke",
+    "wheel": "14 mm turbofan (any face from shared/garage.py WHEEL_STYLES fits)",
     "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
@@ -52,78 +52,93 @@
     "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
     "sliced": {
       "slicer": "PrusaSlicer 2.7.2",
-      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper 0.4 nozzle",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 62,
-      "body_g": 16.9,
-      "wheelsets_min": 35,
-      "wheelsets_g": 6.2,
-      "car_min": 98,
-      "car_g": 23.1,
+      "body_min": 66,
+      "body_g": 17.6,
+      "wheelsets_min": 34,
+      "wheelsets_g": 6.1,
+      "car_min": 100,
+      "car_g": 23.7,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
     "printed": false,
     "wheels_spin": null,
-    "notes": "Not printed yet at this size. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
+    "notes": "Not printed yet. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
   },
   "colours": [
     {
       "part": "paint",
-      "hex": "#8e2f2c"
+      "hex": "#4a4f58"
     },
     {
       "part": "top",
-      "hex": "#8e2f2c"
+      "hex": "#1b1d22"
     },
     {
       "part": "accent",
-      "hex": "#ece5d6"
+      "hex": "#27e0e6"
+    },
+    {
+      "part": "lamp",
+      "hex": "#ff2bd0"
     },
     {
       "part": "glass",
-      "hex": "#1b242b"
+      "hex": "#0b1016"
     },
     {
       "part": "hub",
-      "hex": "#c9c7c1"
+      "hex": "#8d939c"
     },
     {
       "part": "tire",
-      "hex": "#1f1f21"
+      "hex": "#141416"
+    },
+    {
+      "part": "trim",
+      "hex": "#1b1d22"
     }
   ],
-  "kind": "Fastback coupe",
+  "kind": "Muscle fastback",
   "print_plate": "exports/comet-printplate.stl",
   "addon_mount": {
-    "x_mm": -8.28,
-    "roof_z_mm": 27.79,
+    "x_mm": -6.12,
+    "roof_z_mm": 27.07,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
   "body_shell": {
     "source": "src/comet-shell.3dj.js",
     "step": "exports/comet-shell.step",
-    "undercut_mm": {
-      "sill_height": 3.8,
-      "rocker_tuck": 2.6,
-      "nose_and_tail": 3
+    "solids": [
+      "base",
+      "cladding",
+      "handles",
+      "lip",
+      "louvres",
+      "mirrors",
+      "pipes",
+      "scoop",
+      "splitter",
+      "thrusters",
+      "top"
+    ],
+    "parameters": {
+      "Sill height": 3.8,
+      "Rocker tuck": 2.6,
+      "Nose undercut": 3.0,
+      "Tail undercut": 3.0,
+      "Cladding height": 4.4,
+      "Undercut": true
     },
-    "note": "Lower body, cabin, cladding and bumpers modelled in 3DJ CAD (B-Rep). src/comet.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py.",
-    "cladding_mm": {
-      "height": 5.6,
-      "proud": 1.4
-    },
-    "bumper_mm": {
-      "height": 9.0,
-      "lift": 4.0,
-      "proud": 1.7
-    }
+    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/comet.py adds the wheel arches, axle bearings, roof socket, windows, lamps and light bars from shared/garage.py."
   },
   "scale": {
     "printed_over_master": 0.72,
@@ -136,5 +151,6 @@
       "roof add-ons"
     ],
     "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
-  }
+  },
+  "default_wheel": "turbo"
 }

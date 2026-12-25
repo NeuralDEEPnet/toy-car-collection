@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the showcase data from the cars: app/data.js and app/models/<car>.json.
 
-Run scripts/build.py first. Reads each cars/<name>/car.json and print-check/evidence.json,
+Run scripts/build.py and scripts/two_colour.py first. Reads each cars/<name>/car.json and print-check/evidence.json,
 and packs the meshes from build/ as base64 binary STL so the page can be hosted anywhere
 that serves only web file types.
 """
@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(ROOT, 'shared'))
 from garage import WHEEL_STYLES  # noqa: E402
 B = os.path.join(ROOT, 'build')
 build = json.load(open(os.path.join(B, 'build.json')))
+swap = json.load(open(os.path.join(B, 'swap.json')))      # from scripts/two_colour.py
 cars = []
 os.makedirs(os.path.join(ROOT, 'app', 'models'), exist_ok=True)
 for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
@@ -32,8 +33,8 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
     cars.append(dict(id=k, name=cj['name'], style=cj['style'].capitalize(), kind=cj.get('kind', 'Car'), mount=v.get('mount'), plate=dict(file=f'{k}_printplate.stl', bytes=os.path.getsize(os.path.join(B, 'stl', f'{k}_printplate.stl')), layout=v['layout']), blurb=cj['summary'],
                      colors={c['part']: c['hex'] for c in cj['colours']}, L=v['bbox'][0], W=v['bbox'][1], H=v['bbox'][2], zb=v['zb'],
                      axles=v['axles'], gap=min(v['min_gap_mm']), clash=v['clash_mm3'], parts=parts, sliced=cj['print_settings'].get('sliced'),
-                     view=[s for s in ('paint', 'top', 'glass', 'accent', 'trim') if os.path.exists(os.path.join(B, 'view', f'{k}_{s}.stl'))],
-                     wheel_style=v.get('wheel_style'), wheel_files=v.get('wheel_files', {})))
+                     view=[s for s in ('paint', 'top', 'glass', 'accent', 'lamp', 'trim') if os.path.exists(os.path.join(B, 'view', f'{k}_{s}.stl'))],
+                     swap=swap[k], wheel_style=v.get('wheel_style'), wheel_files=v.get('wheel_files', {})))
     pack = {}
     for sub in ('stl', 'view'):
         for f in sorted(glob.glob(os.path.join(B, sub, f'{k}_*.stl'))):
@@ -50,14 +51,16 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
         wp = {f'wheels/{f}': base64.b64encode(open(os.path.join(B, 'wheels', f), 'rb').read()).decode() for f in sorted(set(files))}
         with open(os.path.join(ROOT, 'app', 'models', 'wheels', f'{k}-{st}.json'), 'w') as fh:
             fh.write('{\n' + ',\n'.join(json.dumps(x) + ': ' + json.dumps(y) for x, y in wp.items()) + '\n}\n')
-ORDER = ['comet', 'pebble', 'mesa', 'dart', 'boxer', 'origami', 'wangan', 'touge', 'vektor', 'hexa', 'pod']
+ORDER = ['touge', 'boxer', 'wangan', 'origami', 'comet', 'pebble', 'mesa', 'dart', 'vektor', 'hexa', 'pod']
 cars.sort(key=lambda c: ORDER.index(c['id']) if c['id'] in ORDER else 99)
 # add-on catalogue: its own data and its own mesh pack, so it can be gated separately later
 cat = json.load(open(os.path.join(ROOT, 'shared', 'addons', 'addons.json')))['addons']
 pack = {}
 for a in cat:
-    for suffix in ('', '_view'):
+    for suffix in ('', '_view', '_lit'):          # as printed, as mounted, and the recesses filled with the second colour
         f = os.path.join(B, 'addons', f"addon_{a['id']}{suffix}.stl")
+        if suffix == '_lit' and not os.path.exists(f):
+            continue
         pack[os.path.basename(f)] = base64.b64encode(open(f, 'rb').read()).decode()
     a['bytes'] = os.path.getsize(os.path.join(B, 'addons', f"addon_{a['id']}.stl"))
 with open(os.path.join(ROOT, 'app', 'models', 'addons.json'), 'w') as fh:

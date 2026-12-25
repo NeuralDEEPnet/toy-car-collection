@@ -3,14 +3,14 @@
   "slug": "vektor",
   "style": "cyber",
   "status": "print-checked",
-  "summary": "Raked stance on staggered wheels, canopy cabin, light blades and twin fins.",
+  "summary": "Cyberpunk endurance racer: a raked wedge on staggered wheels, a canopy cabin with a spine behind it, a V of light across the nose, swept twin fins, shoulder intakes, wheel louvres and a jet exhaust under the tail light blade.",
   "dimensions_mm": {
-    "length": 74.0,
+    "length": 74.6,
     "width": 35.9,
-    "height": 26.1
+    "height": 28.1
   },
   "wheels": {
-    "wheel": "13 mm and 16 mm hex-dish",
+    "wheel": "13 mm and 16 mm hex dish (any face from shared/garage.py WHEEL_STYLES fits)",
     "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
@@ -34,16 +34,16 @@
       "quantity": 1
     },
     {
-      "name": "wheelset-16mm",
-      "file": "exports/vektor-wheelset-16mm.stl",
-      "file_3mf": "exports/vektor-wheelset-16mm.3mf",
+      "name": "wheelset-13mm",
+      "file": "exports/vektor-wheelset-13mm.stl",
+      "file_3mf": "exports/vektor-wheelset-13mm.3mf",
       "print_in_place": false,
       "quantity": 1
     },
     {
-      "name": "wheelset-13mm",
-      "file": "exports/vektor-wheelset-13mm.stl",
-      "file_3mf": "exports/vektor-wheelset-13mm.3mf",
+      "name": "wheelset-16mm",
+      "file": "exports/vektor-wheelset-16mm.stl",
+      "file_3mf": "exports/vektor-wheelset-16mm.3mf",
       "print_in_place": false,
       "quantity": 1
     }
@@ -59,54 +59,62 @@
     "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
     "sliced": {
       "slicer": "PrusaSlicer 2.7.2",
-      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper 0.4 nozzle",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 61,
-      "body_g": 17.2,
+      "body_min": 68,
+      "body_g": 17.9,
       "wheelsets_min": 39,
       "wheelsets_g": 6.8,
-      "car_min": 101,
-      "car_g": 24.0,
+      "car_min": 108,
+      "car_g": 24.7,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
     "printed": false,
     "wheels_spin": null,
-    "notes": "Not printed yet at this size. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
+    "notes": "Not printed yet. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
   },
   "colours": [
     {
       "part": "paint",
-      "hex": "#3a3f49"
+      "hex": "#39414f"
     },
     {
       "part": "top",
-      "hex": "#2b2e35"
+      "hex": "#1c2029"
     },
     {
       "part": "accent",
-      "hex": "#a9d6dc"
+      "hex": "#3df2e6"
+    },
+    {
+      "part": "lamp",
+      "hex": "#ff3b3b"
     },
     {
       "part": "glass",
-      "hex": "#11181c"
+      "hex": "#0b1016"
     },
     {
       "part": "hub",
-      "hex": "#8d939c"
+      "hex": "#5c6470"
     },
     {
       "part": "tire",
-      "hex": "#19191c"
+      "hex": "#141416"
+    },
+    {
+      "part": "trim",
+      "hex": "#1c2029"
     }
   ],
-  "kind": "Wedge racer",
+  "kind": "Endurance racer",
   "print_plate": "exports/vektor-printplate.stl",
   "addon_mount": {
     "x_mm": -7.2,
@@ -116,21 +124,28 @@
   "body_shell": {
     "source": "src/vektor-shell.3dj.js",
     "step": "exports/vektor-shell.step",
-    "undercut_mm": {
-      "sill_height": 3.4,
-      "rocker_tuck": 2.6,
-      "nose_and_tail": 2.8
+    "solids": [
+      "base",
+      "cladding",
+      "fins",
+      "handles",
+      "jet",
+      "mirrors",
+      "pods",
+      "spine",
+      "splitter",
+      "top"
+    ],
+    "parameters": {
+      "Sill height": 3.4,
+      "Rocker tuck": 2.6,
+      "Nose undercut": 2.8,
+      "Tail undercut": 2.8,
+      "Cladding height": 5.4,
+      "Undercut": true,
+      "Chin vents": true
     },
-    "note": "Lower body, cabin and cladding modelled in 3DJ CAD (B-Rep). src/vektor.py adds the wheel arches, axle channels, roof socket and engraved details from shared/garage.py.",
-    "cladding_mm": {
-      "height": 5.4,
-      "proud": 1.4
-    },
-    "chin_vents": {
-      "count": 3,
-      "width_mm": 5,
-      "height_mm": 2.4
-    }
+    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/vektor.py adds the wheel arches, axle bearings, roof socket, windows, lamps and light bars from shared/garage.py."
   },
   "scale": {
     "printed_over_master": 0.72,
@@ -143,5 +158,6 @@
       "roof add-ons"
     ],
     "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
-  }
+  },
+  "default_wheel": "hex"
 }

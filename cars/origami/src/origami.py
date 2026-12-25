@@ -12,18 +12,14 @@ def build():
     c.base = sh['base'] + sh['cabin']
     c.fine = True
     c.engrave('glass', 'y', [[(16.6, 23.8), (4.6, 28.0), (-8.8, 28.0), (-12.2, 24.9)]])                    # side glass
-    c.engrave('glass', 'y', [[(1.0, 14.6), (-15.0, 12.6), (-15.0, 19.4)]])                                 # the duct cut into the flank
+    c.engrave('glass', 'y', [[(1.0, 14.6), (-15.0, 12.6), (-15.0, 19.4)]], d=1.1)                                 # the duct cut into the flank
     c.engrave('glass', 'z', ext_z([(18.6, 13.9), (5.4, 10.0), (5.4, -10.0), (18.6, -13.9)], 21, 40))       # windscreen
-    for i in range(4):                                                                                    # engine-deck louvres
-        c.engrave('glass', 'z', box(-24.0 - i * 4.0, -22.2 - i * 4.0, -8.6, 8.6, 20, 40), d=0.6)
-    c.engrave('lamp', 'x', [rect(9.2, 16.8, 8.6, 10.5), rect(-16.8, -9.2, 8.6, 10.5)], 1)                  # lamp strips in the nose
-    c.engrave('lamp', 'x', [[(8.0, 14.6), (17.8, 14.6), (16.8, 18.6), (9.2, 18.6)], [(-8.0, 14.6), (-17.8, 14.6), (-16.8, 18.6), (-9.2, 18.6)]], -1)
+    c.raised('glass', 'z', [[(x, -8.4), (x, 8.4), (x - 1.8, 8.4), (x - 1.8, -8.4)] for x in (-22.0, -26.4, -30.8, -35.2)], -8, h=0.9)   # engine-deck louvres: slats
+    c.raised('lamp', 'x', [rect(9.6, 16.0, 9.2, 10.6), rect(-16.0, -9.6, 9.2, 10.6)], 1, h=0.8)              # lamp strips on the nose
+    c.raised('lamp', 'x', [[(8.6, 15.4), (17.0, 15.4), (16.2, 18.4), (9.6, 18.4)], [(-8.6, 15.4), (-17.0, 15.4), (-16.2, 18.4), (-9.6, 18.4)]], -1)
     c.engrave('glass', 'x', [rect(-6.2, 6.2, 14.6, 18.6)], -1)                                             # dark tail panel between the lamps
-    c.engrave('glass', 'x', [rect(-12.0, 12.0, 10.8, 12.4)], -1)
-    # details: the door that swings up, the pop-up lamp lids, and the parts from the shell
-    c.seam('y', [(14.8, 21.8), (8.6, 10.2), (-9.8, 10.2), (-9.8, 11.4)])
-    c.seam('y', [(-9.8, 20.4), (-9.8, 23.6)])
-    c.seam('z', [(43.4, 7.6), (38.0, 7.6), (38.0, 15.8), (43.4, 15.8), (43.4, 7.6)])
+    # details: the pop-up lamp lids, and the parts from the shell
+    c.raised('paint', 'z', [[(43.0, s * 8.0), (43.0, s * 15.2), (38.4, s * 15.6), (38.4, s * 8.0)][::s] for s in (1, -1)], 24, h=1.1)
     for part, colour in (('intakes', 'paint'), ('mirrors', 'paint'), ('chin', 'top'), ('skirts', 'top'), ('tips', 'trim')):
         c.detail(sh[part], colour)
     c.engrave('glass', 'x', [rect(13.4, 17.4, 25.2, 28.0), rect(-17.4, -13.4, 25.2, 28.0)], 1, over=sh['intakes'])     # intake mouths

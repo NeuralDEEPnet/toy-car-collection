@@ -3,7 +3,7 @@
   "slug": "boxer",
   "style": "retro",
   "status": "print-checked",
-  "summary": "Seventies rear-engined coupe: round lamps standing proud on raised wings, one roof arc from windscreen to tail, wide rear haunches, a ducktail, bumper overriders, door mirrors, a tail pipe and a side stripe with wheels to match.",
+  "summary": "Seventies rear-engined coupe: round lamps standing proud on raised wings, one roof arc from windscreen to tail, wide rear haunches, a ducktail, bumper overriders, door mirrors, a tail pipe and a raised side stripe with wheels to match.",
   "dimensions_mm": {
     "length": 74.4,
     "width": 34.5,
@@ -61,11 +61,11 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 62,
+      "body_min": 60,
       "body_g": 15.2,
       "wheelsets_min": 34,
       "wheelsets_g": 5.8,
-      "car_min": 96,
+      "car_min": 95,
       "car_g": 21.0,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
@@ -153,6 +153,6 @@
     "parameters": {
       "Ducktail": true
     },
-    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/boxer.py adds the wheel arches, axle bearings, roof socket and engraved details from shared/garage.py."
+    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/boxer.py adds the wheel arches, axle bearings, roof socket, windows, lamps and light bars from shared/garage.py."
   }
 }

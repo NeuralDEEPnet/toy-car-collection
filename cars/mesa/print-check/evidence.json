@@ -55,15 +55,15 @@
   "mesa-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-25T13:50:06+00:00",
+   "generatedAt": "2026-12-25T18:58:29+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "mesa-body.stl",
      "format": "STL",
-     "bytes": 231684,
-     "sha256": "85b6bde2dd2266c37c7b38393a05a9df564834ad144d54421a5fb32aefac14cf",
+     "bytes": 223484,
+     "sha256": "37800d73892b63520833ddcf7fc07801ca16dd5c50531d559dbc5b312beeab7c",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -84,17 +84,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.42,
+     "min_mm": 1.48,
      "p5_mm": 1.8,
-     "area_below_0_8mm_pct": 0.25,
-     "area_below_1_2mm_pct": 0.72,
+     "area_below_0_8mm_pct": 0.21,
+     "area_below_1_2mm_pct": 0.63,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 2.56,
+     "area_pct": 2.54,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -119,9 +119,9 @@
      34.7,
      25.6
     ],
-    "volume_mm3": 34265.6,
-    "surface_mm2": 12976.5,
-    "mass_g": 43.5,
+    "volume_mm3": 34471.8,
+    "surface_mm2": 12984.8,
+    "mass_g": 43.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,7 +131,7 @@
   "mesa-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-25T13:50:13+00:00",
+   "generatedAt": "2026-12-25T18:58:39+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [

@@ -1,6 +1,6 @@
 # Dart
 
-Cyberpunk wedge: a razor nose with twin light bars over a splitter, a canopy cabin, camera mirrors, a shark fin, a zigzag accent line down each flank, six tail lamps and two square thrusters.
+Cyberpunk wedge: a razor nose with twin light bars over a splitter, a canopy cabin, camera mirrors, a shark fin, a kinked light strip up each flank, six tail lamps and two square thrusters.
 
 ![Dart](renders/dart-hero.png)
 
@@ -17,9 +17,9 @@ Cyberpunk wedge: a razor nose with twin light bars over a splitter, a canopy cab
 
 - Body: flat on its underside, no supports, with lightning infill so it is hollow under a 3-wall skin.
 - Wheelsets: standing on one wheel, 4 walls and 40% infill, with small areas filled solid, so the 7 mm axle prints solid.
-- Windows, trim and lamps are recesses 0.4 to 0.5 mm deep with sloped edges, ready for paint or a filament swap. Glass, trim and lamps are three separate groups, so each can take its own colour.
+- Windows and dark intakes are recesses about 0.5 mm deep with sloped edges, and lamps and light bars stand proud of the body, so both are easy to paint or to print as a filament swap. Glass, trim and lamps are three separate groups, so each can take its own colour.
 
-Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 1 h 00 min and 15.7 g, both wheelsets together about 34 min and 5.8 g. These are slicer estimates, not timed prints.
+Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 59 min and 15.8 g, both wheelsets together about 34 min and 5.8 g. These are slicer estimates, not timed prints.
 
 Assembly: turn the body over, lay a wheelset across its bearing and push the axle down with both thumbs until it clicks past the clip. Do the same with the other one. That is the whole car: no baseplate, no screw, no glue.
 
@@ -31,7 +31,7 @@ Verdict **pass** on 2026-12-25, every part. Evidence is in [`print-check/`](prin
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 73.7 × 35.0 × 21.6 | 1.37 mm | 4.08% | pass |
+| body | 1 | 73.7 × 35.0 × 21.6 | 1.41 mm | 4.09% | pass |
 | wheelset-13mm | 1 | 13.0 × 13.0 × 34.5 | 2.80 mm | 0.23% | pass |
 | wheelset-14mm | 1 | 14.0 × 14.0 × 34.5 | 2.99 mm | 0.11% | pass |
 
@@ -40,7 +40,7 @@ CAD assembly: 0.35 mm of clearance round the 7 mm axle, 0.32 mm minimum gap anyw
 ## Notes
 
 - The body solids (`base`, `fin`, `mirrors`, `skirts`, `splitter`, `thrusters`, `top`) are modelled in 3DJ CAD: [`src/dart-shell.3dj.js`](src/dart-shell.3dj.js), with the solids it exports in `src/shell/` and an editable B-Rep copy in [`exports/dart-shell.step`](exports/dart-shell.step). The script, the solids and the STEP are at master size, 1.39 times the printed car; the build shrinks them. [`src/dart.py`](src/dart.py) adds the wheel arches, snap-in bearings and details; every fit value comes from `shared/garage.py`.
-- Styling: a razor wedge with twin light bars on the nose, a canopy cabin, three engine-cover slats, a zigzag accent line down each flank and a bank of six tail lamps. No cladding and no bumpers: the wedge is one clean solid. The front wheels are 13 mm so the nose stays low, and the rear arches use the pointed cavity.
-- Details: camera mirrors, door lines, a side intake, bonnet vents, a splitter, side skirts, a shark fin and two square thrusters with lit cores.
-- The details are part of the body, not separate pieces. Their edges are broken, and each one stands on the bed or leans out of the body at an angle that prints without supports. Shut lines are grooves 1.1 mm wide and 0.5 mm deep.
+- Styling: a razor wedge with twin light bars on the nose, a canopy cabin, three engine-cover slats, a kinked light strip up each flank and a bank of six tail lamps. No cladding and no bumpers: the wedge is one clean solid. The front wheels are 13 mm so the nose stays low, and the rear arches use the pointed cavity.
+- Details: camera mirrors, a splitter, side skirts, a shark fin and two square thrusters with lit cores.
+- The details are part of the body, not separate pieces. Their edges are broken, and each one stands on the bed or leans out of the body at an angle that prints without supports. Lamps, light bars and slats are raised blocks. There are no thin cut lines for doors or bonnets: at this size they close up or print ragged.
 - For children of three and over. A wheelset is one piece, so a wheel cannot come off its axle, but at this size a wheelset that is pulled out fits the small-parts cylinder, and so does every roof add-on. An adult snaps the wheelsets in and checks how hard a pull on one wheel it takes to get them out again. A drop of glue in the slot beside each clip fixes them for good: see [`shared/`](../../shared/).

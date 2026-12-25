@@ -14,7 +14,7 @@
       "prints": "flat top down, peg up",
       "print_check": "pass",
       "wall_min_mm": 5.0,
-      "overhang_pct": 1.2,
+      "overhang_pct": 3.1,
       "colours": {
         "body": "top",
         "lit": "accent",
@@ -71,8 +71,8 @@
       ],
       "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 2.91,
-      "overhang_pct": 1.89,
+      "wall_min_mm": 2.59,
+      "overhang_pct": 0.81,
       "colours": {
         "body": "#1c1d22",
         "lit": "#fff1c4",
@@ -102,7 +102,7 @@
       "prints": "flat top down, peg up",
       "print_check": "pass",
       "wall_min_mm": 1.54,
-      "overhang_pct": 1.66,
+      "overhang_pct": 4.2,
       "colours": {
         "body": "#f3efe4",
         "lit": "accent",
@@ -131,8 +131,8 @@
       ],
       "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 1.16,
-      "overhang_pct": 0.32,
+      "wall_min_mm": 1.17,
+      "overhang_pct": 0.39,
       "colours": {
         "body": "#1c1d22",
         "lit": "accent",
@@ -146,7 +146,7 @@
         "slicer": "PrusaSlicer 2.7.2",
         "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
         "min": 14,
-        "g": 2.3
+        "g": 2.4
       }
     },
     {
@@ -161,8 +161,8 @@
       ],
       "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 2.11,
-      "overhang_pct": 2.55,
+      "wall_min_mm": 2.06,
+      "overhang_pct": 3.41,
       "colours": {
         "body": "#2b2e35",
         "lit": "lamp",
@@ -176,7 +176,7 @@
         "slicer": "PrusaSlicer 2.7.2",
         "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
         "min": 12,
-        "g": 2.8
+        "g": 2.7
       }
     },
     {
@@ -191,8 +191,8 @@
       ],
       "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 2.49,
-      "overhang_pct": 1.56,
+      "wall_min_mm": 2.47,
+      "overhang_pct": 2.5,
       "colours": {
         "body": "#1c1d22",
         "lit": "accent",
@@ -221,8 +221,8 @@
       ],
       "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 3.26,
-      "overhang_pct": 1.2,
+      "wall_min_mm": 3.53,
+      "overhang_pct": 2.02,
       "colours": {
         "body": "#2b2e35",
         "lit": "accent",
@@ -251,8 +251,8 @@
       ],
       "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 2.57,
-      "overhang_pct": 1.78,
+      "wall_min_mm": 2.85,
+      "overhang_pct": 4.2,
       "colours": {
         "body": "#1c1d22",
         "lit": "accent",
@@ -281,8 +281,8 @@
       ],
       "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 1.53,
-      "overhang_pct": 1.67,
+      "wall_min_mm": 1.47,
+      "overhang_pct": 4.3,
       "colours": {
         "body": "#1c1d22",
         "lit": "accent",
@@ -311,8 +311,8 @@
       ],
       "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 2.95,
-      "overhang_pct": 0.24,
+      "wall_min_mm": 3.54,
+      "overhang_pct": 1.06,
       "colours": {
         "body": "tire",
         "lit": "hub",
@@ -342,7 +342,7 @@
       "prints": "flat top down, peg up",
       "print_check": "pass",
       "wall_min_mm": 3.02,
-      "overhang_pct": 1.16,
+      "overhang_pct": 0.86,
       "colours": {
         "body": "accent",
         "lit": "#17181b",
@@ -355,7 +355,7 @@
       "sliced": {
         "slicer": "PrusaSlicer 2.7.2",
         "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
-        "min": 9,
+        "min": 8,
         "g": 1.9
       }
     }

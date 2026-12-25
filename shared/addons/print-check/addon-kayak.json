@@ -1,15 +1,15 @@
 {
  "spec": "3DJ Design Evidence Pack v1",
  "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
- "generatedAt": "2026-12-25T13:51:56+00:00",
+ "generatedAt": "2026-12-25T18:58:30+00:00",
  "provenance": "asset-inspection",
  "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
  "files": [
   {
    "name": "addon-kayak.stl",
    "format": "STL",
-   "bytes": 13684,
-   "sha256": "6f1141ac38196e2331f0479ecad40b83ec9b2b966a663791b1f53f09924d7e0d",
+   "bytes": 12284,
+   "sha256": "4a75eed600b0de1c9d6934aa95e2dd20ea8d7f80d046778f036c4287d5a0b59b",
    "source": "file",
    "read_as": {
     "units": "mm",
@@ -40,7 +40,7 @@
   },
   "overhang": {
    "status": "ok",
-   "area_pct": 1.16,
+   "area_pct": 0.86,
    "limit_deg": 45,
    "layers_starting_in_air": 0
   },
@@ -65,8 +65,8 @@
    12.4,
    8.5
   ],
-  "volume_mm3": 1948.4,
-  "surface_mm2": 1280.4,
+  "volume_mm3": 1954.6,
+  "surface_mm2": 1274.3,
   "mass_g": 2.5,
   "mass_material": "PETG",
   "density_g_cm3": 1.27

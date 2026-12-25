@@ -16,21 +16,17 @@ def build():
                              [(-6.2, 26.3), (-6.2, 32.9), (-14.0, 31.2), (-24.0, 28.4), (-28.4, 27.2)]])
     c.engrave('glass', 'z', lean_z([(19.6, 14.2, 25.8), (11.6, 12.2, 33.9), (11.6, -12.2, 33.9), (19.6, -14.2, 25.8)], 38), 38)       # windscreen
     c.engrave('glass', 'z', lean_z([(-11.0, 10.8, 35.2), (-27.0, 11.8, 30.3), (-27.0, -11.8, 30.3), (-11.0, -10.8, 35.2)], -17), -17)  # rear window
-    for i in range(3):                                                                                     # engine-lid grille
-        x = -31.0 - i * 2.8
-        c.engrave('glass', 'z', lean_z([(x, 6.6, 28.6 - i), (x - 1.5, 6.6, 28.0 - i), (x - 1.5, -6.6, 28.0 - i), (x, -6.6, 28.6 - i)], -22), -22, d=0.6)
+    c.raised('glass', 'z', [[(x, -6.4), (x, 6.4), (x - 1.6, 6.4), (x - 1.6, -6.4)] for x in (-30.0, -34.0)], -22)      # engine-lid grille: two slats
     LEAN = math.sin(math.radians(52))
     lens = lambda sy, r: [(sy * 14.9 + r * math.cos(t), 19.0 + r * math.sin(t) * LEAN) for t in np.linspace(0, 2 * math.pi, 28, endpoint=False)]
     c.engrave('glass', 'x', [lens(1, 3.5), lens(-1, 3.5)], 1)                                              # round lenses on the leaning lamp faces
-    c.engrave('lamp', 'x', [rect(11.6, 17.6, 9.8, 12.0), rect(-17.6, -11.6, 9.8, 12.0)], 1)                  # indicators in the bumper
-    c.engrave('glass', 'x', [rect(-9.4, 9.4, 9.8, 12.0)], 1)                                                 # bumper strip
-    c.engrave('lamp', 'x', [rect(5.4, 16.6, 13.6, 16.8), rect(-16.6, -5.4, 13.6, 16.8)], -1)                 # tail lamps: one band across the tail
+    c.raised('lamp', 'x', [rect(12.0, 17.0, 10.2, 12.0), rect(-17.0, -12.0, 10.2, 12.0)], 1)                  # indicators on the bumper
+    c.raised('glass', 'x', [rect(-9.4, 9.4, 10.4, 11.8)], 1)                                                 # bumper strip
+    c.raised('lamp', 'x', [rect(5.8, 16.2, 14.2, 16.6), rect(-16.2, -5.8, 14.2, 16.6)], -1)                 # tail lamps: one band across the tail
     c.engrave('glass', 'x', [rect(-4.2, 4.2, 13.6, 16.8)], -1)
-    c.engrave('glass', 'x', [rect(-14.6, 14.6, 9.6, 11.2)], -1)                                              # rear bumper strip
-    c.engrave('accent', 'y', [rect(-12.6, 18.0, 11.6, 14.8)])                                                # side stripe between the wheels
-    # details: shut lines round the doors and the front lid, and the parts from the shell
-    c.seam('y', [(13.2, 24.4), (13.4, 9.9), (-5.6, 9.9), (-5.2, 18.0), (-5.1, 25.2)])
-    c.seam('z', [(23.4, 0), (23.4, 10.8), (42.2, 9.8), (44.4, 7.4), (44.4, 0)])
+    c.raised('glass', 'x', [rect(-14.6, 14.6, 9.6, 11.0)], -1)                                              # rear bumper strip
+    c.raised('accent', 'y', [rect(-11.6, 17.0, 12.0, 14.4)], h=0.7)                                                # side stripe between the wheels
+    # details: the parts from the shell
     for part, colour in (('mirrors', 'paint'), ('handles', 'top'), ('lip', 'paint'), ('blocks', 'top'), ('cap', 'top'), ('tips', 'top')):
         c.detail(sh[part], colour)
     c.engrave('glass', 'x', [circle(-12.6, 7.4, 1.4, 12)], -1, over=sh['tips'])                                    # exhaust bore

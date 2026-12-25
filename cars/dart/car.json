@@ -3,7 +3,7 @@
   "slug": "dart",
   "style": "cyber",
   "status": "print-checked",
-  "summary": "Cyberpunk wedge: a razor nose with twin light bars over a splitter, a canopy cabin, camera mirrors, a shark fin, a zigzag accent line down each flank, six tail lamps and two square thrusters.",
+  "summary": "Cyberpunk wedge: a razor nose with twin light bars over a splitter, a canopy cabin, camera mirrors, a shark fin, a kinked light strip up each flank, six tail lamps and two square thrusters.",
   "dimensions_mm": {
     "length": 73.7,
     "width": 35.0,
@@ -61,12 +61,12 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 60,
-      "body_g": 15.7,
+      "body_min": 59,
+      "body_g": 15.8,
       "wheelsets_min": 34,
       "wheelsets_g": 5.8,
       "car_min": 94,
-      "car_g": 21.5,
+      "car_g": 21.6,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
@@ -140,7 +140,7 @@
       "Tail undercut": 2.8,
       "Undercut": true
     },
-    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/dart.py adds the wheel arches, axle bearings, roof socket and engraved details from shared/garage.py."
+    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/dart.py adds the wheel arches, axle bearings, roof socket, windows, lamps and light bars from shared/garage.py."
   },
   "scale": {
     "printed_over_master": 0.72,

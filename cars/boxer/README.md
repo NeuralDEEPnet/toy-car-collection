@@ -1,6 +1,6 @@
 # Boxer 73
 
-Seventies rear-engined coupe: round lamps standing proud on raised wings, one roof arc from windscreen to tail, wide rear haunches, a ducktail, bumper overriders, door mirrors, a tail pipe and a side stripe with wheels to match.
+Seventies rear-engined coupe: round lamps standing proud on raised wings, one roof arc from windscreen to tail, wide rear haunches, a ducktail, bumper overriders, door mirrors, a tail pipe and a raised side stripe with wheels to match.
 
 ![Boxer 73](renders/boxer-hero.png)
 
@@ -17,9 +17,9 @@ Seventies rear-engined coupe: round lamps standing proud on raised wings, one ro
 
 - Body: flat on its underside, no supports, with lightning infill so it is hollow under a 3-wall skin.
 - Wheelsets: standing on one wheel, 4 walls and 40% infill, with small areas filled solid, so the 7 mm axle prints solid.
-- Windows, trim and lamps are recesses 0.4 to 0.5 mm deep with sloped edges, ready for paint or a filament swap. Glass, trim and lamps are three separate groups, so each can take its own colour.
+- Windows and dark intakes are recesses about 0.5 mm deep with sloped edges, and lamps and light bars stand proud of the body, so both are easy to paint or to print as a filament swap. Glass, trim and lamps are three separate groups, so each can take its own colour.
 
-Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 1 h 02 min and 15.2 g, both wheelsets together about 34 min and 5.8 g. These are slicer estimates, not timed prints.
+Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 1 h 00 min and 15.2 g, both wheelsets together about 34 min and 5.8 g. These are slicer estimates, not timed prints.
 
 Assembly: turn the body over, lay a wheelset across its bearing and push the axle down with both thumbs until it clicks past the clip. Do the same with the other one. That is the whole car: no baseplate, no screw, no glue.
 
@@ -31,7 +31,7 @@ Verdict **pass** on 2026-12-25, every part. Evidence is in [`print-check/`](prin
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 74.4 × 33.3 × 22.5 | 1.13 mm | 4.45% | pass |
+| body | 1 | 74.4 × 33.3 × 22.5 | 1.35 mm | 4.51% | pass |
 | wheelset-13mm | 1 | 13.0 × 13.0 × 34.5 | 4.03 mm | 0.02% | pass |
 | wheelset-14mm | 1 | 14.0 × 14.0 × 34.5 | 4.30 mm | 0.05% | pass |
 
@@ -42,7 +42,7 @@ CAD assembly: 0.35 mm of clearance round the 7 mm axle, 0.32 mm minimum gap anyw
 - The body solids (`base`, `blocks`, `cabin`, `cap`, `ducktail`, `handles`, `lamps`, `lip`, `mirrors`, `tips`) are modelled in 3DJ CAD: [`src/boxer-shell.3dj.js`](src/boxer-shell.3dj.js), with the solids it exports in `src/shell/` and an editable B-Rep copy in [`exports/boxer-shell.step`](exports/boxer-shell.step). The script, the solids and the STEP are at master size, 1.39 times the printed car; the build shrinks them. [`src/boxer.py`](src/boxer.py) adds the wheel arches, snap-in bearings and details; every fit value comes from `shared/garage.py`.
 - What makes it read: round lamps on drums that stand proud of raised front wings, with the bonnet dropping between them; one roof arc from the windscreen to the tail; rear haunches wider and higher than the doors; a ducktail; a three-slat engine grille; and a side stripe with the wheels in the same colour.
 - The body is a loft through cross-sections (`stations` in the shell kit), so the wings, the waist and the haunches are one continuous surface. The rear arches use the pointed cavity behind a 1 mm skin, so the haunch carries no flat roof over the wheel.
-- Details: door mirrors, handles, shut lines for the doors and the front lid, overriders on both bumpers, a black filler cap on the front wing, a front lip and one tail pipe.
-- The details are part of the body, not separate pieces. Their edges are broken, and each one stands on the bed or leans out of the body at an angle that prints without supports. Shut lines are grooves 1.1 mm wide and 0.5 mm deep.
+- Details: door mirrors, handles, a raised side stripe, two engine-lid slats, overriders on both bumpers, a black filler cap on the front wing, a front lip and one tail pipe.
+- The details are part of the body, not separate pieces. Their edges are broken, and each one stands on the bed or leans out of the body at an angle that prints without supports. Lamps, light bars and slats are raised blocks. There are no thin cut lines for doors or bonnets: at this size they close up or print ragged.
 - A low-poly tribute to the shape of a classic seventies rear-engined sports coupe. It carries no brand name, logo or badge. See the design rules in [`docs/design-rules.md`](../../docs/design-rules.md).
 - For children of three and over. A wheelset is one piece, so a wheel cannot come off its axle, but at this size a wheelset that is pulled out fits the small-parts cylinder, and so does every roof add-on. An adult snaps the wheelsets in and checks how hard a pull on one wheel it takes to get them out again. A drop of glue in the slot beside each clip fixes them for good: see [`shared/`](../../shared/).

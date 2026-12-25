@@ -3,7 +3,7 @@
   "slug": "comet",
   "style": "cyber",
   "status": "print-checked",
-  "summary": "Cyberpunk muscle fastback: a chisel nose with a cyan light bar, a deep splitter, a bonnet scoop, camera mirrors, slanted door lines, side pipes, stepped louvres down the rear glass, a magenta tail light bar and twin lit thrusters.",
+  "summary": "Cyberpunk muscle fastback: a chisel nose with a cyan light bar, a deep splitter, a bonnet scoop, camera mirrors, light strips along the sills, side pipes, stepped louvres down the rear glass, a magenta tail light bar and twin lit thrusters.",
   "dimensions_mm": {
     "length": 74.3,
     "width": 35.7,
@@ -54,11 +54,11 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 65,
+      "body_min": 64,
       "body_g": 17.5,
       "wheelsets_min": 34,
       "wheelsets_g": 6.1,
-      "car_min": 100,
+      "car_min": 99,
       "car_g": 23.6,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
@@ -138,7 +138,7 @@
       "Cladding height": 4.4,
       "Undercut": true
     },
-    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/comet.py adds the wheel arches, axle bearings, roof socket and engraved details from shared/garage.py."
+    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/comet.py adds the wheel arches, axle bearings, roof socket, windows, lamps and light bars from shared/garage.py."
   },
   "scale": {
     "printed_over_master": 0.72,

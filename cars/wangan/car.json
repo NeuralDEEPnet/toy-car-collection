@@ -3,7 +3,7 @@
   "slug": "wangan",
   "style": "retro",
   "status": "print-checked",
-  "summary": "Nineties grand tourer: a long rounded bonnet with a shut line and vents, a bubble cabin, big swept nose lamps, four round tail lamps, wide rear haunches, a front splitter, a rear diffuser, one big tail pipe and a tall hoop wing.",
+  "summary": "Nineties grand tourer: a long smooth bonnet, a bubble cabin, big swept nose lamps, four round tail lamps, wide rear haunches, a front splitter, a rear diffuser, one big tail pipe and a tall hoop wing.",
   "dimensions_mm": {
     "length": 74.2,
     "width": 34.5,
@@ -61,12 +61,12 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 59,
-      "body_g": 14.8,
+      "body_min": 57,
+      "body_g": 14.7,
       "wheelsets_min": 34,
       "wheelsets_g": 5.9,
-      "car_min": 94,
-      "car_g": 20.7,
+      "car_min": 92,
+      "car_g": 20.6,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
@@ -152,6 +152,6 @@
     "parameters": {
       "Hoop wing": true
     },
-    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/wangan.py adds the wheel arches, axle bearings, roof socket and engraved details from shared/garage.py."
+    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/wangan.py adds the wheel arches, axle bearings, roof socket, windows, lamps and light bars from shared/garage.py."
   }
 }

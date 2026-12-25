@@ -22,7 +22,7 @@ Every car in the collection follows the same rules, so they look and play like o
 - **Hollow from the slicer.** Bodies are solid in CAD and printed with lightning infill, which is what saves time and filament. The profiles are in [`shared/print-profiles/`](shared/print-profiles/).
 - **Kid-safe by design.** No sharp edges, sturdy walls, and no wheel that can come off its axle. At die-cast size a whole wheelset and every roof add-on is a small part, so the cars are for children of three and over, and a wheelset can be glued in for good. See [`docs/design-rules.md`](docs/design-rules.md).
 - **Print checked.** A car is not done until it passes the print check and has STL/3MF exports and print settings. See [`docs/print-check.md`](docs/print-check.md).
-- **Style language.** Low-poly facets in two lines: retro tributes that are recognizable as the classic they echo, with no names or logos on them, and cyberpunk cars with armour cladding, squared arches and light bars. Mirrors, handles, splitters, vents, shut lines and exhausts are all part of the one-piece body, so nothing small can come off. See [`docs/design-rules.md`](docs/design-rules.md).
+- **Style language.** Low-poly facets in two lines: retro tributes that are recognizable as the classic they echo, with no names or logos on them, and cyberpunk cars with armour cladding, squared arches and light bars. Mirrors, handles, splitters, lamps, light bars and exhausts are raised shapes that print without supports, all part of the one-piece body, so nothing small can come off. See [`docs/design-rules.md`](docs/design-rules.md).
 
 ## Cars
 
@@ -61,7 +61,7 @@ The full walkthrough is in [`cars/README.md`](cars/README.md).
 ## Tools
 
 - **SketchMonkey** for concepts and colour, material, and finish direction. The lower cladding, floating bumpers and chin vents were picked from its concept sketches, and the cyberpunk look of seven cars, the body details and the newer add-ons started from its concept renders.
-- **[3DJ](https://www.3dj.app) CAD** for the body shells of all eleven cars (B-Rep solids with STEP exports), and Python with `manifold3d` in [`shared/garage.py`](shared/garage.py) for the wheel and axle system and the details cut into them.
+- **[3DJ](https://www.3dj.app) CAD** for the body shells of all eleven cars (B-Rep solids with STEP exports), and Python with `manifold3d` in [`shared/garage.py`](shared/garage.py) for the wheel and axle system and the windows, lamps and light bars.
 - **Turntable** for 3D viewing and renders.
 - **Print confirm** for the print check on every car, or `scripts/print_check.py` for the same evidence pack from the repo.
 

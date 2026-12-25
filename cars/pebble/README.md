@@ -1,13 +1,13 @@
 # Pebble
 
-Cyberpunk microbus: a faceted one-box body with a visor windscreen, a three-pane glass band, a roof scanner pod between roof rails, a sliding door with its rail, a charge port, tall overriders with fog lamps and dark armour cladding.
+Cyberpunk microbus: a faceted one-box body with a visor windscreen, a three-pane glass band, a roof scanner pod between roof rails, a sliding-door rail, light strips along the sills, tall overriders with fog lamps and dark armour cladding.
 
 ![Pebble](renders/pebble-hero.png)
 
 | | |
 | --- | --- |
 | Style | cyberpunk microbus |
-| Size | 71.6 × 34.7 × 36.9 mm, the size of a common die-cast car |
+| Size | 72.1 × 34.7 × 36.9 mm, the size of a common die-cast car |
 | Wheels | 14 mm turbofan by default, one-piece wheelsets that snap into the body, from [`shared/`](../../shared/). Every face in `WHEEL_STYLES` fits |
 | Parts | 3 printed pieces: the body and two wheelsets. No screw, no glue. Nothing prints in place |
 | Ages | 3 and over: a loose wheelset and the roof add-ons are small parts |
@@ -17,9 +17,9 @@ Cyberpunk microbus: a faceted one-box body with a visor windscreen, a three-pane
 
 - Body: flat on its underside, no supports, with lightning infill so it is hollow under a 3-wall skin.
 - Wheelsets: standing on one wheel, 4 walls and 40% infill, with small areas filled solid, so the 7 mm axle prints solid.
-- Windows, trim and lamps are recesses 0.4 to 0.5 mm deep with sloped edges, ready for paint or a filament swap. Glass, trim and lamps are three separate groups, so each can take its own colour.
+- Windows and dark intakes are recesses about 0.5 mm deep with sloped edges, and lamps and light bars stand proud of the body, so both are easy to paint or to print as a filament swap. Glass, trim and lamps are three separate groups, so each can take its own colour.
 
-Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 1 h 10 min and 20.2 g, both wheelsets together about 34 min and 6.1 g. These are slicer estimates, not timed prints.
+Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 1 h 11 min and 20.6 g, both wheelsets together about 34 min and 6.1 g. These are slicer estimates, not timed prints.
 
 Assembly: turn the body over, lay a wheelset across its bearing and push the axle down with both thumbs until it clicks past the clip. Do the same with the other one. That is the whole car: no baseplate, no screw, no glue.
 
@@ -31,7 +31,7 @@ Verdict **pass** on 2026-12-25, every part. Evidence is in [`print-check/`](prin
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 71.6 × 34.7 × 33.0 | 1.58 mm | 2.21% | pass |
+| body | 1 | 72.1 × 34.7 × 33.0 | 1.58 mm | 2.17% | pass |
 | wheelset | 2 | 14.0 × 14.0 × 34.5 | 4.00 mm | 0.18% | pass |
 
 CAD assembly: 0.35 mm of clearance round the 7 mm axle, 0.32 mm minimum gap anywhere between wheelset and body, 0.0 mm³ interference. Each clip is calculated to hold its axle against a straight pull of about 28 N in PLA and about 15 N in PETG. A pull on one wheel levers the axle, so expect a third to a half of that. The clearance and the snap are **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
@@ -40,6 +40,6 @@ CAD assembly: 0.35 mm of clearance round the 7 mm axle, 0.32 mm minimum gap anyw
 
 - The body solids (`base`, `bumper-front`, `bumper-rear`, `cladding`, `handles`, `mirrors`, `overriders`, `pod`, `rails`, `steps`) are modelled in 3DJ CAD: [`src/pebble-shell.3dj.js`](src/pebble-shell.3dj.js), with the solids it exports in `src/shell/` and an editable B-Rep copy in [`exports/pebble-shell.step`](exports/pebble-shell.step). The script, the solids and the STEP are at master size, 1.39 times the printed car; the build shrinks them. [`src/pebble.py`](src/pebble.py) adds the wheel arches, snap-in bearings and details; every fit value comes from `shared/garage.py`.
 - Styling: a faceted one-box body, a visor windscreen, a three-pane glass band, a roof scanner pod that carries the add-on socket, light bars on the face and tall tail lamps, with dark armour cladding and floating bumper bars.
-- Details: camera mirrors, handles, roof rails, tall overriders with fog lamps, side steps, a sliding door with its rail, a charge port and engine louvres in the tail.
-- The details are part of the body, not separate pieces. Their edges are broken, and each one stands on the bed or leans out of the body at an angle that prints without supports. Shut lines are grooves 1.1 mm wide and 0.5 mm deep.
+- Details: camera mirrors, handles, roof rails, tall overriders with fog lamps, side steps, a sliding-door rail, a light strip along each sill and engine slats in the tail.
+- The details are part of the body, not separate pieces. Their edges are broken, and each one stands on the bed or leans out of the body at an angle that prints without supports. Lamps, light bars and slats are raised blocks. There are no thin cut lines for doors or bonnets: at this size they close up or print ragged.
 - For children of three and over. A wheelset is one piece, so a wheel cannot come off its axle, but at this size a wheelset that is pulled out fits the small-parts cylinder, and so does every roof add-on. An adult snaps the wheelsets in and checks how hard a pull on one wheel it takes to get them out again. A drop of glue in the slot beside each clip fixes them for good: see [`shared/`](../../shared/).

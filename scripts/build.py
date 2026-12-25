@@ -105,8 +105,11 @@ def main():
         if c.dark is not None:                       # details in the second colour, wherever they sit
             paint -= c.dark
             top += vb ^ c.dark
+        if c.lit is not None:                        # raised lamps and light bars keep their own colours
+            paint -= c.lit
+            top -= c.lit
         save(paint, f'{OUT}/view/{n}_paint.stl')
-        for g, man in [('top', top), ('line', c.line)] + list(c.inl.items()):    # a car without a second colour or a lamp has no such piece
+        for g, man in [('top', top)] + list(c.inl.items()):    # a car without a second colour or a lamp has no such piece
             if man is not None and not man.is_empty():
                 save(man, f'{OUT}/view/{n}_{g}.stl')
         # every wheel face for the showcase wheel picker (same profile and fit, different face pocket)

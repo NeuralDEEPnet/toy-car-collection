@@ -3,9 +3,9 @@
   "slug": "touge",
   "style": "retro",
   "status": "print-checked",
-  "summary": "Eighties three-door hatch in panda two-tone: pop-up lamp pods on a flat wedge nose, a long sloping hatch glass, black bumpers and sills, door mirrors, bonnet vents, a tail spoiler, a front lip and twin tail pipes.",
+  "summary": "Eighties three-door hatch in panda two-tone: pop-up lamp pods on a flat wedge nose, a long sloping hatch glass, black bumpers and sills, door mirrors, raised lamps, a tail spoiler, a front lip and twin tail pipes.",
   "dimensions_mm": {
-    "length": 74.5,
+    "length": 74.7,
     "width": 35.1,
     "height": 24.6
   },
@@ -54,12 +54,12 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 59,
-      "body_g": 16.2,
+      "body_min": 58,
+      "body_g": 16.1,
       "wheelsets_min": 33,
       "wheelsets_g": 5.6,
-      "car_min": 93,
-      "car_g": 21.8,
+      "car_min": 92,
+      "car_g": 21.7,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
@@ -154,6 +154,6 @@
       "Undercut": true,
       "Pop-up lamps raised": true
     },
-    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/touge.py adds the wheel arches, axle bearings, roof socket and engraved details from shared/garage.py."
+    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/touge.py adds the wheel arches, axle bearings, roof socket, windows, lamps and light bars from shared/garage.py."
   }
 }

@@ -1,15 +1,15 @@
 {
  "spec": "3DJ Design Evidence Pack v1",
  "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
- "generatedAt": "2026-12-25T13:51:52+00:00",
+ "generatedAt": "2026-12-25T18:58:23+00:00",
  "provenance": "asset-inspection",
  "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
  "files": [
   {
    "name": "addon-cooler.stl",
    "format": "STL",
-   "bytes": 14484,
-   "sha256": "4b4cbde9cbefd793af4f9f6448dfa3d5f1770873d90c539da1e62c14c28428ba",
+   "bytes": 10884,
+   "sha256": "21eb735494451da13e9dd8045d8ef46f4bc0701af423a15a4bd955b2129867b6",
    "source": "file",
    "read_as": {
     "units": "mm",
@@ -30,8 +30,8 @@
   },
   "wall": {
    "status": "ok",
-   "min_mm": 3.26,
-   "p5_mm": 5.09,
+   "min_mm": 3.53,
+   "p5_mm": 5.0,
    "area_below_0_8mm_pct": 0.0,
    "area_below_1_2mm_pct": 0.0,
    "nozzle_safe_mm": 0.8,
@@ -40,7 +40,7 @@
   },
   "overhang": {
    "status": "ok",
-   "area_pct": 1.2,
+   "area_pct": 2.02,
    "limit_deg": 45,
    "layers_starting_in_air": 0
   },
@@ -65,8 +65,8 @@
    18.7,
    10.5
   ],
-  "volume_mm3": 3108.4,
-  "surface_mm2": 1414.1,
+  "volume_mm3": 3080.5,
+  "surface_mm2": 1406.6,
   "mass_g": 3.9,
   "mass_material": "PETG",
   "density_g_cm3": 1.27

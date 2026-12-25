@@ -4,8 +4,10 @@
     python3 shared/addons/addons.py        # writes build/addons/*.stl and shared/addons/exports/
 
 Rules for an add-on: one peg from garage.mount_peg(), a flat top so it prints upside down with no supports, and no
-edge thinner than 1.4 mm as printed. Like the cars, add-ons are drawn at master size and built at garage.SCALE. At that size
-every one of them fits the small-parts cylinder, so they are for children of three and over (docs/design-rules.md).
+edge thinner than 1.4 mm as printed. The flat top lies on the print bed, so its details are recesses: few and wide, none
+under 3.2 mm on the master drawing (2.3 mm printed), because a narrow cut closes up. Like the cars, add-ons are drawn at
+master size and built at garage.SCALE. At that size every one of them fits the small-parts cylinder, so they are for
+children of three and over (docs/design-rules.md).
 Coordinates: peg centred on the origin, z=0 is the car roof, +x is the front of the car.
 """
 import json, math, os, shutil, sys
@@ -72,7 +74,7 @@ def join(parts):
 # Each add-on returns (solid, lit): lit is the set of recesses that take the second colour, or None.
 def cargo():        # roof box: a tub that widens to a flat lid
     box_ = slab(oct4(22, 14, 5), oct4(25, 17, 6), 0, 4.2) + cap(oct4(25, 17, 6), 4.2, 10.5)
-    return box_, join([dent(rect(-17, 17, y - 1.3, y + 1.3), 10.5) for y in (-8.5, 0, 8.5)] + [side_dent(rect(y - 2, y + 2, 5.6, 8.8), 25) for y in (-5.5, 5.5)])
+    return box_, join([dent(rect(-17.5, 17.5, y - 2.1, y + 2.1), 10.5) for y in (-7.4, 7.4)] + [side_dent(rect(y - 2, y + 2, 5.6, 8.8), 25) for y in (-5.5, 5.5)])
 
 
 def rack():         # slatted roof deck
@@ -85,21 +87,21 @@ def rack():         # slatted roof deck
 def lights():       # rally light bar, four lamps facing forward
     pod = slab(oct4(12.5, 18.5, 2), oct4(15, 22, 3), 0, 4.4) + cap(oct4(15, 22, 3), 4.4, 12.0)
     for y in (-10.4, 0, 10.4):                                 # grooves over the top set the lamps apart
-        pod -= dent(rect(-20, 20, y - 1.2, y + 1.2), 12.0, 1.6)
+        pod -= dent(rect(-20, 20, y - 1.7, y + 1.7), 12.0, 1.8)
     lit = [side_dent(ring(3.7, 6, y, 7.6), 15, 1.8) for y in (-15.4, -5.2, 5.2, 15.4)]
-    return pod, join(lit + [dent(rect(-9, 9, y - 1.3, y + 1.3), 12.0, 1.0) for y in (-15.4, -5.2, 5.2, 15.4)])
+    return pod, join(lit)
 
 
 def surf():         # surfboard
     def plan(d):
         return outline(CS.batch_hull([CS.circle(10 - d, 24).translate([-25, 0]), CS.circle(8 - d, 20).translate([28, 0])]))
-    return slab(plan(1.2), plan(0), 0, 1.5) + slab(plan(0), plan(0), 1.5, 3.4), dent([(-32, -1.3), (33, -1.0), (33, 1.0), (-32, 1.3)], 3.4, 0.9)
+    return slab(plan(1.2), plan(0), 0, 1.5) + slab(plan(0), plan(0), 1.5, 3.4), dent([(-31, -2.0), (31, -1.6), (31, 1.6), (-31, 2.0)], 3.4, 0.9)
 
 
 def drone():        # quadcopter: four guarded rotors round a flat hull, all flush on top
     zt, arm = 10.0, 15.0
     hull = slab(oct4(8, 5.6, 2), oct4(13, 7, 3), 0, 4.6) + cap(oct4(13, 7, 3), 4.6, zt)
-    lit = [dent(ring(2.7, 6), zt, 1.0), side_dent(rect(-3, 3, 5.2, 8.4), 13)]
+    lit = [dent(ring(3.6, 6), zt, 1.0), side_dent(rect(-3, 3, 5.0, 8.6), 13)]
     for sx in (1, -1):
         for sy in (1, -1):
             cx, cy = sx * arm, sy * 13.4
@@ -110,7 +112,6 @@ def drone():        # quadcopter: four guarded rotors round a flat hull, all flu
             hole = poly(ring(5.8, 16, cx, cy)).extrude(30).translate([0, 0, -10])
             blades = join([cap(outline(poly(r4(7.0, 1.2)).rotate(math.degrees(a) + q).translate([cx, cy])), 6.0, zt) for q in (0, 90)] + [cap(ring(2.8, 8, cx, cy), 5.4, zt)])
             hull = hull - hole + (guard - hole) + blades
-            lit.append(dent(ring(1.7, 8, cx, cy), zt, 1.0))
     return hull, join(lit)
 
 
@@ -123,7 +124,7 @@ def boosters():     # twin jet pods, side by side
         body = M.hull_points(cut(7.4, 0.6, -15) + cut(7.4, 0.6, 15)) + M.hull_points(cut(7.4, 0.6, 15) + cut(6.2, 2.4, 16.4, zt - 1.8)) \
             + M.hull_points(cut(7.4, 0.6, -15) + cut(6.2, 2.4, -16.6, zt - 2.0)) + M.hull_points(cut(6.2, 2.4, -16.6, zt - 2.0) + cut(6.2, 2.4, -19.6, zt - 2.0))
         pods.append(body.translate([0, s * 6.9, 0]))
-        lit += [side_dent(ring(3.4, 6, s * 6.9, 6.8), -19.6, 2.2), dent([(-11, s * 6.9 - 1.5), (9, s * 6.9 - 1.5), (11, s * 6.9), (9, s * 6.9 + 1.5), (-11, s * 6.9 + 1.5)], zt, 1.0)]
+        lit += [side_dent(ring(3.4, 6, s * 6.9, 6.8), -19.6, 2.2), dent(rect(-10.5, 10.5, s * 6.9 - 1.9, s * 6.9 + 1.9), zt, 1.0)]
         lit += [side_dent(ring(3.8, 6, s * 6.9, 7.0), 16.4, 2.2)]
     return join(pods) + slab(r4(9, 6.4), r4(9, 6.4), 0, 6), join(lit)
 
@@ -131,8 +132,8 @@ def boosters():     # twin jet pods, side by side
 def radar():        # a flat radar disc on a short mast
     zt = 10.0
     disc = slab(oct4(9, 5.6, 2), oct4(9, 5.6, 2), 0, 5) + slab(ring(10, 24), ring(17, 24), 3.4, 7.0) + cap(ring(17, 24), 7.0, zt)
-    seg = [(a, a + math.pi / 6 - 0.16) for a in [i * math.pi / 6 for i in range(12)]]
-    lit = [dent([(13.4 * math.cos(a), 13.4 * math.sin(a)), (13.4 * math.cos(b), 13.4 * math.sin(b)), (10.8 * math.cos(b), 10.8 * math.sin(b)), (10.8 * math.cos(a), 10.8 * math.sin(a))], zt) for a, b in seg]
+    seg = [(a + d * 0.3, a + (d + 1) * 0.3) for a in [i * math.pi / 3 for i in range(6)] for d in (0, 1)]      # six lit arcs, each from two straight pieces
+    lit = [dent([(14.0 * math.cos(a), 14.0 * math.sin(a)), (14.0 * math.cos(b), 14.0 * math.sin(b)), (9.8 * math.cos(b), 9.8 * math.sin(b)), (9.8 * math.cos(a), 9.8 * math.sin(a))], zt) for a, b in seg]
     return disc, join(lit + [dent(ring(4, 6), zt, 1.0)])
 
 
@@ -140,20 +141,20 @@ def cooler():       # battery cooler with a big fan
     zt = 11.0
     unit = slab(oct4(13, 9.6, 3), oct4(16, 13, 4), 0, 3.0) + cap(oct4(16, 13, 4), 3.0, zt)
     lit = []
-    for i in range(7):                                         # seven swept fan blades
-        c = i * 2 * math.pi / 7
-        p = [(r * math.cos(c + a), r * math.sin(c + a)) for r, a in ((3.6, -0.34), (6.6, -0.30), (9.8, -0.18), (9.8, 0.36), (6.6, 0.26), (3.6, 0.34))]
+    for i in range(5):                                         # five swept fan blades
+        c = i * 2 * math.pi / 5
+        p = [(r * math.cos(c + a), r * math.sin(c + a)) for r, a in ((3.4, -0.46), (6.6, -0.44), (10.2, -0.30), (10.2, 0.48), (6.6, 0.38), (3.4, 0.46))]
         lit.append(dent(outline(CS.batch_hull([poly(p)])), zt, 1.6))
-    lit += [side_dent(rect(-8, 8, z, z + 2.0), x) for z in (4.0, 6.8) for x in (16, -16)]
+    lit += [side_dent(rect(-8, 8, 4.0, 8.4), x) for x in (16, -16)]
     return unit, join(lit)
 
 
-def beacon():       # rescue light bar: two ribbed lamps either side of a control box
+def beacon():       # rescue light bar: two big lamps either side of a control box
     zt = 9.6
     bar = slab(oct4(6.6, 16, 2), oct4(8.4, 20, 2.4), 0, 2.8) + cap(oct4(8.4, 20, 2.4), 2.8, zt)
     for y in (-5.6, 5.6):
-        bar -= dent(rect(-12, 12, y - 1.5, y + 1.5), zt, 1.8)
-    lit = [dent(rect(x - 1.4, x + 1.4, *sorted((s * 8.4, s * 17.4))), zt) for s in (1, -1) for x in (-4.2, 0, 4.2)]
+        bar -= dent(rect(-12, 12, y - 1.7, y + 1.7), zt, 1.8)
+    lit = [dent(rect(-5.0, 5.0, *sorted((s * 9.4, s * 16.8))), zt) for s in (1, -1)]
     lit += [side_dent(rect(*sorted((s * 8.0, s * 17.0)), 3.6, 7.4), x) for s in (1, -1) for x in (8.4, -8.4)]
     return bar, join(lit)
 
@@ -164,7 +165,7 @@ def wing():         # race wing on a swept post
     blade = join([M.hull_points([(x, y, z) for x, z in ((8, 9.6), (8, 10.8), (7.2, zt), (-9.2, zt), (-10, 11.0), (-10, 8.8), (-2, 7.6), (3, 7.8)) for y in (-22, 22)])])
     ends = join(M.hull_points([(x, s * 21.6, z) for x, z in ((9, 8), (9, 11), (8.2, zt), (-11.2, zt), (-12, 11), (-12, 6.4), (-9.6, 4.6), (2, 4.6))]
                               + [(x, s * 23.8, z) for x, z in ((9, 8), (9, 11), (8.2, zt), (-11.2, zt), (-12, 11), (-12, 6.4), (-9.6, 4.6), (2, 4.6))]) for s in (1, -1))
-    return post + blade + ends, join(dent(rect(x - 1.4, x + 1.4, -18, 18), zt) for x in (2.4, -5.0))
+    return post + blade + ends, dent(rect(-4.2, 1.8, -18, 18), zt)
 
 
 def spare():        # spare wheel lying flat in a tray
@@ -173,12 +174,11 @@ def spare():        # spare wheel lying flat in a tray
     for i in range(8):                                         # tread blocks
         a = i * math.pi / 4 + math.pi / 8
         tyre -= poly([(11.6, 0.7), (11.6, -0.7), (13.4, -2.5), (13.4, 2.5)]).rotate(math.degrees(a)).extrude(30)
-    groove = [dent([(r * math.cos(a), r * math.sin(a)) for r, a in ((9.4, c + 0.05), (9.4, c + 0.47), (7.6, c + 0.47), (7.6, c + 0.05))], zt) for c in [i * math.pi / 6 for i in range(12)]]
     lit = []
     for i in range(5):
         c = i * 2 * math.pi / 5
-        lit.append(dent([(r * math.cos(c + a), r * math.sin(c + a)) for r, a in ((2.0, 0), (5.6, -0.42), (6.0, 0), (5.6, 0.42))], zt, 1.6))
-    return tyre - join(groove), join(lit)
+        lit.append(dent([(r * math.cos(c + a), r * math.sin(c + a)) for r, a in ((2.2, 0), (8.2, -0.42), (8.8, 0), (8.2, 0.42))], zt, 1.6))
+    return tyre, join(lit)
 
 
 def kayak():        # two-seat kayak, hull down
@@ -186,8 +186,7 @@ def kayak():        # two-seat kayak, hull down
     plan = lambda l, b, t: [(l, t), (l * 0.62, b * 0.78), (l * 0.2, b), (-l * 0.2, b), (-l * 0.62, b * 0.78), (-l, t), (-l, -t), (-l * 0.62, -b * 0.78), (-l * 0.2, -b), (l * 0.2, -b), (l * 0.62, -b * 0.78), (l, -t)]
     hull = slab(plan(20, 5, 2.6), plan(31, 8.6, 1.7), 0, 5.0) + cap(plan(31, 8.6, 1.7), 5.0, zt)
     seats = [dent([(x + 6.6 * math.cos(t), 4.6 * math.sin(t)) for t in [i * math.pi / 8 for i in range(16)]], zt, 4.0) for x in (-9.4, 9.4)]
-    bows = [dent([(s * 25.5, 0), (s * 20, 2.6), (s * 20, -2.6)][::s], zt, 1.0) for s in (1, -1)]
-    return hull, join(seats + bows)
+    return hull, join(seats)
 
 
 ADDONS = [('cargo', cargo), ('rack', rack), ('lights', lights), ('surf', surf), ('drone', drone), ('boosters', boosters),

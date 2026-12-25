@@ -280,11 +280,10 @@ function paint() {
   three.cur.g.traverse(o => {
     if (!o.isMesh) return;
     const s = o.userData.slot, m = o.material;
-    m.color.set(s === 'addon' ? named(adc.body || 'accent') : s === 'addonlit' ? named(adc.lit || 'accent') : s === 'line' ? col('paint') :
+    m.color.set(s === 'addon' ? named(adc.body || 'accent') : s === 'addonlit' ? named(adc.lit || 'accent') : 
       s === 'trim' ? c.colors.trim || col('hub') : col(s) || c.colors[s] || col('accent')).convertSRGBToLinear();
-    if (s === 'line') m.color.multiplyScalar(0.16);                                          // shut lines: the paint in its own shadow
     const shell = s === 'paint' || s === 'top';
-    m.roughness = shell ? rough : s === 'glass' ? 0.08 : s === 'tire' || s === 'line' ? 0.9 : s === 'accent' || s === 'lamp' ? 0.3 : 0.45;
+    m.roughness = shell ? rough : s === 'glass' ? 0.08 : s === 'tire' ? 0.9 : s === 'accent' || s === 'lamp' ? 0.3 : 0.45;
     m.metalness = shell ? metal : s === 'hub' ? 0.6 : s === 'trim' ? (c.colors.trim ? 0.1 : 0.6) : s === 'glass' ? 0.4 : 0;
     m.envMapIntensity = shell ? env : 1;
     const glow = (s === 'accent' || s === 'lamp') && c.style === 'Cyber';      // light bars and tail lamps glow on the cyberpunk cars

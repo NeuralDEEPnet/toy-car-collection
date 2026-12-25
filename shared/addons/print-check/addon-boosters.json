@@ -1,15 +1,15 @@
 {
  "spec": "3DJ Design Evidence Pack v1",
  "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
- "generatedAt": "2026-12-25T13:51:49+00:00",
+ "generatedAt": "2026-12-25T18:58:20+00:00",
  "provenance": "asset-inspection",
  "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
  "files": [
   {
    "name": "addon-boosters.stl",
    "format": "STL",
-   "bytes": 16084,
-   "sha256": "497fd106d9c7997c217d2240434f2ffec3e824912890b6b4a693be22a1a4f70e",
+   "bytes": 15684,
+   "sha256": "b0fe9e9b98ebae2c21125582043b0036690398bf29d70765fa9f84c671c03093",
    "source": "file",
    "read_as": {
     "units": "mm",
@@ -30,17 +30,17 @@
   },
   "wall": {
    "status": "ok",
-   "min_mm": 2.11,
-   "p5_mm": 4.38,
+   "min_mm": 2.06,
+   "p5_mm": 4.08,
    "area_below_0_8mm_pct": 0.0,
-   "area_below_1_2mm_pct": 0.03,
+   "area_below_1_2mm_pct": 0.04,
    "nozzle_safe_mm": 0.8,
    "recommended_mm": 1.6,
    "note": "area-weighted ray samples; min_mm is the 1st percentile"
   },
   "overhang": {
    "status": "ok",
-   "area_pct": 2.55,
+   "area_pct": 3.41,
    "limit_deg": 45,
    "layers_starting_in_air": 0
   },
@@ -65,8 +65,8 @@
    20.6,
    12.2
   ],
-  "volume_mm3": 3808.8,
-  "surface_mm2": 1853.3,
+  "volume_mm3": 3796.8,
+  "surface_mm2": 1854.1,
   "mass_g": 4.8,
   "mass_material": "PETG",
   "density_g_cm3": 1.27

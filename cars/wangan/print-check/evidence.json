@@ -55,15 +55,15 @@
   "wangan-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T05:33:13+00:00",
+   "generatedAt": "2026-12-25T13:49:58+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "wangan-body.stl",
      "format": "STL",
-     "bytes": 397284,
-     "sha256": "2fe270418daa2d511e75de5f9d2d83ad9bcbefcfc176f75e8a29649b2384c9eb",
+     "bytes": 491384,
+     "sha256": "44576891ee2aaac10d90c36855fc761f24d8c464e96e14c209951fc615783060",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -84,17 +84,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.34,
+     "min_mm": 1.22,
      "p5_mm": 1.6,
-     "area_below_0_8mm_pct": 0.33,
-     "area_below_1_2mm_pct": 0.8,
+     "area_below_0_8mm_pct": 0.45,
+     "area_below_1_2mm_pct": 0.98,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 4.67,
+     "area_pct": 4.46,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -106,7 +106,7 @@
       250
      ],
      "dims_mm": [
-      72.0,
+      74.2,
       33.2,
       18.9
      ],
@@ -115,13 +115,13 @@
    },
    "totals": {
     "bbox_mm": [
-     72.0,
+     74.2,
      33.2,
      18.9
     ],
-    "volume_mm3": 24012.8,
-    "surface_mm2": 9971.6,
-    "mass_g": 30.5,
+    "volume_mm3": 24286.2,
+    "surface_mm2": 10447.7,
+    "mass_g": 30.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,7 +131,7 @@
   "wangan-wheelset-13mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T05:33:15+00:00",
+   "generatedAt": "2026-12-25T13:50:05+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -207,7 +207,7 @@
   "wangan-wheelset-14mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T05:33:16+00:00",
+   "generatedAt": "2026-12-25T13:50:13+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -237,7 +237,7 @@
     "wall": {
      "status": "ok",
      "min_mm": 1.68,
-     "p5_mm": 2.77,
+     "p5_mm": 2.84,
      "area_below_0_8mm_pct": 0.0,
      "area_below_1_2mm_pct": 0.0,
      "nozzle_safe_mm": 0.8,

@@ -3,10 +3,10 @@
   "slug": "mesa",
   "style": "cyber",
   "status": "print-checked",
-  "summary": "Cyberpunk pickup: a faceted cab with a visor windscreen, an open load bed with sail panels, a cyan light bar across the nose and dark armour cladding.",
+  "summary": "Cyberpunk pickup: a faceted cab, a power dome with a lit intake, a bull bar with an orange tow hook, camera mirrors, and an open load bed with sail panels, bed rails, a toolbox and a spare wheel.",
   "dimensions_mm": {
-    "length": 73.0,
-    "width": 34.5,
+    "length": 74.7,
+    "width": 34.7,
     "height": 29.5
   },
   "wheels": {
@@ -54,18 +54,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 63,
-      "body_g": 17.6,
+      "body_min": 71,
+      "body_g": 19.0,
       "wheelsets_min": 37,
       "wheelsets_g": 6.2,
-      "car_min": 100,
-      "car_g": 23.8,
+      "car_min": 109,
+      "car_g": 25.2,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -119,10 +119,19 @@
     "step": "exports/mesa-shell.step",
     "solids": [
       "base",
+      "bull",
       "bumper-front",
       "bumper-rear",
       "cladding",
+      "dome",
+      "handles",
+      "hook",
+      "mirrors",
+      "rails",
       "sails",
+      "spare",
+      "steps",
+      "toolbox",
       "top"
     ],
     "parameters": {

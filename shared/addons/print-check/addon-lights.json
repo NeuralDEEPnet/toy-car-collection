@@ -1,15 +1,15 @@
 {
  "spec": "3DJ Design Evidence Pack v1",
  "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
- "generatedAt": "2026-12-24T03:15:18+00:00",
+ "generatedAt": "2026-12-25T13:51:44+00:00",
  "provenance": "asset-inspection",
  "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
  "files": [
   {
    "name": "addon-lights.stl",
    "format": "STL",
-   "bytes": 5484,
-   "sha256": "ad2bccce5c785f7376c4bdc53ba8ee949f1ac6c57ea8140df131cb98f7b2da1e",
+   "bytes": 17084,
+   "sha256": "95acbeda72462f19dda60cd6ecf70098cb8562e7f07506e68412920bc7efdff1",
    "source": "file",
    "read_as": {
     "units": "mm",
@@ -30,8 +30,8 @@
   },
   "wall": {
    "status": "ok",
-   "min_mm": 5.0,
-   "p5_mm": 6.14,
+   "min_mm": 2.91,
+   "p5_mm": 5.64,
    "area_below_0_8mm_pct": 0.0,
    "area_below_1_2mm_pct": 0.0,
    "nozzle_safe_mm": 0.8,
@@ -40,7 +40,7 @@
   },
   "overhang": {
    "status": "ok",
-   "area_pct": 0.36,
+   "area_pct": 1.89,
    "limit_deg": 45,
    "layers_starting_in_air": 0
   },
@@ -52,7 +52,7 @@
     250
    ],
    "dims_mm": [
-    24.5,
+    21.6,
     31.7,
     11.2
    ],
@@ -61,13 +61,13 @@
  },
  "totals": {
   "bbox_mm": [
-   24.5,
+   21.6,
    31.7,
    11.2
   ],
-  "volume_mm3": 6361.8,
-  "surface_mm2": 2398.0,
-  "mass_g": 8.1,
+  "volume_mm3": 5440.2,
+  "surface_mm2": 2191.6,
+  "mass_g": 6.9,
   "mass_material": "PETG",
   "density_g_cm3": 1.27
  },

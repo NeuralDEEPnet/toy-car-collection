@@ -3,10 +3,10 @@
   "slug": "comet",
   "style": "cyber",
   "status": "print-checked",
-  "summary": "Cyberpunk muscle fastback: a chisel nose with a cyan light bar, slit side glass, a bonnet scoop, stepped louvres down the rear glass, a kicked-up tail and a magenta tail light bar.",
+  "summary": "Cyberpunk muscle fastback: a chisel nose with a cyan light bar, a deep splitter, a bonnet scoop, camera mirrors, slanted door lines, side pipes, stepped louvres down the rear glass, a magenta tail light bar and twin lit thrusters.",
   "dimensions_mm": {
-    "length": 72.0,
-    "width": 34.5,
+    "length": 74.3,
+    "width": 35.7,
     "height": 27.1
   },
   "wheels": {
@@ -54,18 +54,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 62,
-      "body_g": 17.1,
+      "body_min": 65,
+      "body_g": 17.5,
       "wheelsets_min": 34,
       "wheelsets_g": 6.1,
-      "car_min": 96,
-      "car_g": 23.2,
+      "car_min": 100,
+      "car_g": 23.6,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -120,9 +120,14 @@
     "solids": [
       "base",
       "cladding",
+      "handles",
       "lip",
       "louvres",
+      "mirrors",
+      "pipes",
       "scoop",
+      "splitter",
+      "thrusters",
       "top"
     ],
     "parameters": {

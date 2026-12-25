@@ -55,15 +55,15 @@
   "comet-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T05:32:45+00:00",
+   "generatedAt": "2026-12-25T13:49:20+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "comet-body.stl",
      "format": "STL",
-     "bytes": 164284,
-     "sha256": "bce56e42432aa82278ff2bc5fde3abb1ad7fc777f00a5f0b8f3b21612e9f778b",
+     "bytes": 203884,
+     "sha256": "872d17e348136c7eb92af0929964dc8568bfe015801507c6ccb49926913673f1",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -87,14 +87,14 @@
      "min_mm": 1.58,
      "p5_mm": 1.8,
      "area_below_0_8mm_pct": 0.02,
-     "area_below_1_2mm_pct": 0.1,
+     "area_below_1_2mm_pct": 0.14,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 2.68,
+     "area_pct": 2.61,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -106,8 +106,8 @@
       250
      ],
      "dims_mm": [
-      72.0,
-      33.4,
+      74.3,
+      35.7,
       23.2
      ],
      "fits_as_placed": true
@@ -115,13 +115,13 @@
    },
    "totals": {
     "bbox_mm": [
-     72.0,
-     33.4,
+     74.3,
+     35.7,
      23.2
     ],
-    "volume_mm3": 32216.4,
-    "surface_mm2": 11261.9,
-    "mass_g": 40.9,
+    "volume_mm3": 32639.7,
+    "surface_mm2": 11746.8,
+    "mass_g": 41.5,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,7 +131,7 @@
   "comet-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T05:32:47+00:00",
+   "generatedAt": "2026-12-25T13:49:29+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -160,10 +160,10 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 4.05,
+     "min_mm": 4.0,
      "p5_mm": 6.99,
-     "area_below_0_8mm_pct": 0.3,
-     "area_below_1_2mm_pct": 0.3,
+     "area_below_0_8mm_pct": 0.25,
+     "area_below_1_2mm_pct": 0.25,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"

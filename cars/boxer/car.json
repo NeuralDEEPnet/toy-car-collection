@@ -3,9 +3,9 @@
   "slug": "boxer",
   "style": "retro",
   "status": "print-checked",
-  "summary": "Seventies rear-engined coupe: round lamps standing proud on raised wings, one roof arc from windscreen to tail, wide rear haunches, a ducktail, a side stripe and wheels in the stripe colour.",
+  "summary": "Seventies rear-engined coupe: round lamps standing proud on raised wings, one roof arc from windscreen to tail, wide rear haunches, a ducktail, bumper overriders, door mirrors, a tail pipe and a side stripe with wheels to match.",
   "dimensions_mm": {
-    "length": 72.0,
+    "length": 74.4,
     "width": 34.5,
     "height": 26.4
   },
@@ -61,18 +61,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 58,
-      "body_g": 15.0,
+      "body_min": 62,
+      "body_g": 15.2,
       "wheelsets_min": 34,
       "wheelsets_g": 5.8,
-      "car_min": 93,
-      "car_g": 20.8,
+      "car_min": 96,
+      "car_g": 21.0,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -108,13 +108,17 @@
     {
       "part": "tire",
       "hex": "#1a1a1c"
+    },
+    {
+      "part": "trim",
+      "hex": "#1c1d20"
     }
   ],
   "kind": "Rear-engined coupe",
   "print_plate": "exports/boxer-printplate.stl",
   "addon_mount": {
     "x_mm": -0.72,
-    "roof_z_mm": 26.28,
+    "roof_z_mm": 26.42,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
   "default_wheel": "petal",
@@ -136,9 +140,15 @@
     "step": "exports/boxer-shell.step",
     "solids": [
       "base",
+      "blocks",
       "cabin",
+      "cap",
       "ducktail",
-      "lamps"
+      "handles",
+      "lamps",
+      "lip",
+      "mirrors",
+      "tips"
     ],
     "parameters": {
       "Ducktail": true

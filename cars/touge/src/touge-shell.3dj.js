@@ -30,6 +30,12 @@ const pod = (y0, y1) =>
 const band = cladding(side, plan, front, ZB, bandH);
 // bumpers end on the same line as the dark lower half, so one filament change prints the two-tone
 const [bumperFront, bumperRear] = bumpers(side, plan, front, ZB, bandH);
+// details: door mirrors and handles, a ducktail on the hatch, a chin lip, twin exhaust tips and blank number plates
+const sill = outlineAt(side, plan, front, ZB + sillH);
+const lip = lipRing(sill, ZB, 2.4, 2.4).intersect(box(20, 60, 40).translate(51.4, 0, 0));
+const spoiler = sideBrick([[-39, 25.4], [-45, 28.2], [-49.4, 28.2], [-49.4, 23], [-39, 23]], -17.4, 17.4);
+const tips = pipe(-10.4, onBed(ZB, 2), 2, -52, -44).add(pipe(-14.8, onBed(ZB, 2), 2, -52, -44));
+const plates = block(49.4, 51.5, -4.8, 4.8, 8.4, 12.4, 0.4).add(block(-49.8, -47, -4.4, 4.4, 17.3, 21.3, 0.4));
 return [
   { name: "base", shape: base, color: "#f1efe9" },
   { name: "cabin", shape: cabin, color: "#f1efe9" },
@@ -37,4 +43,10 @@ return [
   { name: "band", shape: band, color: "#1c1d20" },
   { name: "bumper-front", shape: bumperFront, color: "#1c1d20" },
   { name: "bumper-rear", shape: bumperRear, color: "#1c1d20" },
+  { name: "mirrors", shape: mirrors(12.6, 15, 22.6, 26, 3.6, 4.4), color: "#1c1d20" },
+  { name: "handles", shape: handles(-3.6, 21.3, 20.8), color: "#1c1d20" },
+  { name: "spoiler", shape: spoiler, color: "#f1efe9" },
+  { name: "lip", shape: lip, color: "#1c1d20" },
+  { name: "tips", shape: tips, color: "#8b8f96" },
+  { name: "plates", shape: plates, color: "#f1efe9" },
 ];

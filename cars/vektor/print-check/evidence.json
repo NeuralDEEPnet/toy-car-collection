@@ -55,15 +55,15 @@
   "vektor-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T05:33:09+00:00",
+   "generatedAt": "2026-12-25T13:49:41+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "vektor-body.stl",
      "format": "STL",
-     "bytes": 163684,
-     "sha256": "c6ceeef09b82b463e92ab85d9731b67af1b00981926d9c9abf6341a5ba881cc9",
+     "bytes": 195984,
+     "sha256": "fb3b456e7a37621956d1b0ddea0fc7fe7d2a8e2b8397fd5c0d720a3c30dfa68c",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -84,17 +84,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.58,
-     "p5_mm": 1.8,
-     "area_below_0_8mm_pct": 0.08,
-     "area_below_1_2mm_pct": 0.27,
+     "min_mm": 1.47,
+     "p5_mm": 1.73,
+     "area_below_0_8mm_pct": 0.2,
+     "area_below_1_2mm_pct": 0.51,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 3.02,
+     "area_pct": 3.0,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -106,8 +106,8 @@
       250
      ],
      "dims_mm": [
-      74.0,
-      35.1,
+      74.6,
+      35.7,
       24.2
      ],
      "fits_as_placed": true
@@ -115,13 +115,13 @@
    },
    "totals": {
     "bbox_mm": [
-     74.0,
-     35.1,
+     74.6,
+     35.7,
      24.2
     ],
-    "volume_mm3": 32560.8,
-    "surface_mm2": 11634.3,
-    "mass_g": 41.4,
+    "volume_mm3": 33106.4,
+    "surface_mm2": 12165.6,
+    "mass_g": 42.0,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,7 +131,7 @@
   "vektor-wheelset-13mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T05:33:11+00:00",
+   "generatedAt": "2026-12-25T13:49:46+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -161,9 +161,9 @@
     "wall": {
      "status": "ok",
      "min_mm": 1.17,
-     "p5_mm": 3.14,
+     "p5_mm": 3.16,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 3.47,
+     "area_below_1_2mm_pct": 3.54,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
@@ -207,7 +207,7 @@
   "vektor-wheelset-16mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T05:33:12+00:00",
+   "generatedAt": "2026-12-25T13:49:52+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -237,7 +237,7 @@
     "wall": {
      "status": "ok",
      "min_mm": 1.44,
-     "p5_mm": 3.69,
+     "p5_mm": 3.6,
      "area_below_0_8mm_pct": 0.0,
      "area_below_1_2mm_pct": 0.0,
      "nozzle_safe_mm": 0.8,

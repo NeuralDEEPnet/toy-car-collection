@@ -3,9 +3,9 @@
   "slug": "wangan",
   "style": "retro",
   "status": "print-checked",
-  "summary": "Nineties grand tourer: a long rounded bonnet, a bubble cabin, big swept nose lamps, four round tail lamps, wide rear haunches and a tall hoop wing.",
+  "summary": "Nineties grand tourer: a long rounded bonnet with a shut line and vents, a bubble cabin, big swept nose lamps, four round tail lamps, wide rear haunches, a front splitter, a rear diffuser, one big tail pipe and a tall hoop wing.",
   "dimensions_mm": {
-    "length": 72.0,
+    "length": 74.2,
     "width": 34.5,
     "height": 22.8
   },
@@ -61,18 +61,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 55,
-      "body_g": 14.5,
+      "body_min": 59,
+      "body_g": 14.8,
       "wheelsets_min": 34,
       "wheelsets_g": 5.9,
-      "car_min": 89,
-      "car_g": 20.4,
+      "car_min": 94,
+      "car_g": 20.7,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -91,7 +91,7 @@
     },
     {
       "part": "accent",
-      "hex": "#f0a030"
+      "hex": "#f6ead0"
     },
     {
       "part": "lamp",
@@ -108,6 +108,10 @@
     {
       "part": "tire",
       "hex": "#1a1a1c"
+    },
+    {
+      "part": "trim",
+      "hex": "#8b8f96"
     }
   ],
   "kind": "Nineties grand tourer",
@@ -137,6 +141,12 @@
     "solids": [
       "base",
       "cabin",
+      "diffuser",
+      "handles",
+      "mirrors",
+      "skirts",
+      "splitter",
+      "tips",
       "wing"
     ],
     "parameters": {

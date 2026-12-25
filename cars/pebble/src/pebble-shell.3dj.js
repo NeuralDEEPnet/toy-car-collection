@@ -22,10 +22,19 @@ const pad = (x0, x1, w) => [[x0, -w], [x1, -w], [x1, w], [x0, w]];
 const pod = loft([polygon(pad(-30, 2, 10.6)), polygon(pad(-27.6, -0.4, 8.4))], [47.3, 51.3]);
 const [bumperFront, bumperRear] = bumpers(side, plan, front, ZB, bumperH, bumperLift);
 const clad = cladding(side, plan, front, ZB, cladH);
+// details: camera mirrors, door handles, rails beside the pod, overriders on both bumpers and a step under the doors
+const rails = pair((s) => block(-37, 29, s * 11.8, s * 14.8, 46.6, 50));
+const riders = (x0, x1, h) => pair((s) => block(x0, x1, s * 10.4, s * 14.2, ZB, ZB + h));
+const steps = pair((s) => plinth([[-12, s * 19], [12, s * 19], [12, s * 23.6], [11, s * 24.1], [-11, s * 24.1], [-12, s * 23.6]], ZB, 9.2));
 return [
   { name: "base", shape: base, color: "#1f4b52" },
   { name: "pod", shape: pod, color: "#12262a" },
   { name: "cladding", shape: clad, color: "#12262a" },
   { name: "bumper-front", shape: bumperFront, color: "#12262a" },
   { name: "bumper-rear", shape: bumperRear, color: "#12262a" },
+  { name: "mirrors", shape: mirrors(40.6, 16, 24, 28.8, 5.4, 4.2), color: "#12262a" },
+  { name: "handles", shape: handles(8.0, 22, 25.6), color: "#12262a" },
+  { name: "rails", shape: rails, color: "#12262a" },
+  { name: "overriders", shape: riders(42, 50, 13.4).add(riders(-49.4, -42, 9.4)), color: "#12262a" },
+  { name: "steps", shape: steps, color: "#12262a" },
 ];

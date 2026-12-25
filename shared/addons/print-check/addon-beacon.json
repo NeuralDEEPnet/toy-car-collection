@@ -1,0 +1,76 @@
+{
+ "spec": "3DJ Design Evidence Pack v1",
+ "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
+ "generatedAt": "2026-12-25T13:51:52+00:00",
+ "provenance": "asset-inspection",
+ "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
+ "files": [
+  {
+   "name": "addon-beacon.stl",
+   "format": "STL",
+   "bytes": 14684,
+   "sha256": "8b7b727d8766b6d22a27fe7aa4b9f60248088ee61fb345ddf98229dffa6aec78",
+   "source": "file",
+   "read_as": {
+    "units": "mm",
+    "up": "z"
+   }
+  }
+ ],
+ "units": "mm",
+ "orientation": "Z-up, as placed in the file",
+ "scope": "whole model",
+ "gates": {
+  "watertight": {
+   "status": "ok",
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "shells": 1,
+   "rule": "every edge shared by exactly 2 triangles, one shell"
+  },
+  "wall": {
+   "status": "ok",
+   "min_mm": 2.57,
+   "p5_mm": 2.72,
+   "area_below_0_8mm_pct": 0.0,
+   "area_below_1_2mm_pct": 0.0,
+   "nozzle_safe_mm": 0.8,
+   "recommended_mm": 1.6,
+   "note": "area-weighted ray samples; min_mm is the 1st percentile"
+  },
+  "overhang": {
+   "status": "ok",
+   "area_pct": 1.78,
+   "limit_deg": 45,
+   "layers_starting_in_air": 0
+  },
+  "bed": {
+   "status": "ok",
+   "envelope_mm": [
+    220,
+    220,
+    250
+   ],
+   "dims_mm": [
+    12.1,
+    28.8,
+    9.5
+   ],
+   "fits_as_placed": true
+  }
+ },
+ "totals": {
+  "bbox_mm": [
+   12.1,
+   28.8,
+   9.5
+  ],
+  "volume_mm3": 2215.3,
+  "surface_mm2": 1230.6,
+  "mass_g": 2.8,
+  "mass_material": "PETG",
+  "density_g_cm3": 1.27
+ },
+ "warnings": [],
+ "verdict": "pass"
+}

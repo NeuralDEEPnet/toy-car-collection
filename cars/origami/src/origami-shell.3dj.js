@@ -32,7 +32,17 @@ const cabin = [
   [3, [[18.2, 20], [18.2, 23.6], [13.8, 28.6], [10.5, 29.2], [3.8, 29.4]]],
   [21.5, [[17.6, 20], [17.6, 22.5], [17.2, 22.6], [14.9, 22.7], [3.8, 22.8]]],
 ];
+// details: a box intake on each shoulder behind the side glass, mirrors, a chin spoiler, side skirts and four exhausts
+const intakes = pair((s) => sideBrick([[-12.6, 22], [-13.6, 29], [-20, 29], [-30.5, 25.4], [-30.5, 22]], s > 0 ? 12.2 : -18.6, s > 0 ? 18.6 : -12.2));
+const chin = plinth([[37.2, -20.2], [44, -19.6], [49, -18.6], [51.4, -15.4], [51.4, 15.4], [49, 18.6], [44, 19.6], [37.2, 20.2]], 5.4, 7.6);
+const skirts = pair((s) => plinth([[-18.6, s * 18], [10.6, s * 18], [10.6, s * 21.8], [9.2, s * 22.4], [-17.2, s * 22.4], [-18.6, s * 21.8]], 5.4, 8));
+const tips = pair((s) => pipe(s * 8.2, onBed(5.4, 1.9), 1.9, -51.8, -44).add(pipe(s * 12.2, onBed(5.4, 1.9), 1.9, -51.8, -44)));
 return [
   { name: "base", shape: stations(lower), color: "#c4231d" },
   { name: "cabin", shape: stations(cabin), color: "#c4231d" },
+  { name: "intakes", shape: intakes, color: "#c4231d" },
+  { name: "mirrors", shape: mirrors(12, 13, 21.6, 23.4, 3.2, 4.2), color: "#c4231d" },
+  { name: "chin", shape: chin, color: "#1c1d20" },
+  { name: "skirts", shape: skirts, color: "#1c1d20" },
+  { name: "tips", shape: tips, color: "#8b8f96" },
 ];

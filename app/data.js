@@ -11,7 +11,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "touge_printplate.stl",
-   "bytes": 365884,
+   "bytes": 430784,
    "layout": [
     [
      "touge_body.stl",
@@ -30,7 +30,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Eighties three-door hatch in panda two-tone: pop-up lamp pods on a flat wedge nose, a long sloping hatch glass, black bumpers and sills, amber corner lamps and a wide tail lamp band.",
+  "blurb": "Eighties three-door hatch in panda two-tone: pop-up lamp pods on a flat wedge nose, a long sloping hatch glass, black bumpers and sills, door mirrors, bonnet vents, a tail spoiler, a front lip and twin tail pipes.",
   "colors": {
    "paint": "#eeece6",
    "top": "#1c1d20",
@@ -38,10 +38,11 @@ window.GARAGE = [
    "lamp": "#c8322b",
    "glass": "#161b20",
    "hub": "#34373c",
-   "tire": "#1a1a1c"
+   "tire": "#1a1a1c",
+   "trim": "#6d7178"
   },
-  "L": 73.0,
-  "W": 34.5,
+  "L": 74.5,
+  "W": 35.1,
   "H": 24.6,
   "zb": 3.888,
   "axles": [
@@ -64,18 +65,18 @@ window.GARAGE = [
    {
     "file": "touge_body.stl",
     "qty": 1,
-    "bytes": 195884,
+    "bytes": 260784,
     "verdict": "pass",
     "dims": [
-     73.0,
-     34.1,
+     74.5,
+     35.1,
      20.7
     ],
-    "vol": 28.4,
-    "wall": 1.5,
-    "overhang": 4.61,
+    "vol": 28.9,
+    "wall": 1.4,
+    "overhang": 4.65,
     "watertight": true,
-    "sha": "bbe40f8908da"
+    "sha": "8b92013a781a"
    },
    {
     "file": "touge_wheelset.stl",
@@ -98,12 +99,12 @@ window.GARAGE = [
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 54,
-   "body_g": 15.7,
+   "body_min": 59,
+   "body_g": 16.2,
    "wheelsets_min": 33,
    "wheelsets_g": 5.6,
-   "car_min": 88,
-   "car_g": 21.3,
+   "car_min": 93,
+   "car_g": 21.8,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
@@ -111,7 +112,9 @@ window.GARAGE = [
    "top",
    "glass",
    "accent",
-   "lamp"
+   "lamp",
+   "trim",
+   "line"
   ],
   "wheel_style": "spoke",
   "wheel_files": {
@@ -148,11 +151,11 @@ window.GARAGE = [
   "kind": "Rear-engined coupe",
   "mount": [
    -0.72,
-   26.28
+   26.42
   ],
   "plate": {
    "file": "boxer_printplate.stl",
-   "bytes": 628684,
+   "bytes": 729584,
    "layout": [
     [
      "boxer_body.stl",
@@ -171,7 +174,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Seventies rear-engined coupe: round lamps standing proud on raised wings, one roof arc from windscreen to tail, wide rear haunches, a ducktail, a side stripe and wheels in the stripe colour.",
+  "blurb": "Seventies rear-engined coupe: round lamps standing proud on raised wings, one roof arc from windscreen to tail, wide rear haunches, a ducktail, bumper overriders, door mirrors, a tail pipe and a side stripe with wheels to match.",
   "colors": {
    "paint": "#eeece6",
    "top": "#1c1d20",
@@ -179,9 +182,10 @@ window.GARAGE = [
    "lamp": "#d8452a",
    "glass": "#161b20",
    "hub": "#2a62c9",
-   "tire": "#1a1a1c"
+   "tire": "#1a1a1c",
+   "trim": "#1c1d20"
   },
-  "L": 72.0,
+  "L": 74.4,
   "W": 34.5,
   "H": 26.4,
   "zb": 3.888,
@@ -205,18 +209,18 @@ window.GARAGE = [
    {
     "file": "boxer_body.stl",
     "qty": 1,
-    "bytes": 460684,
+    "bytes": 561584,
     "verdict": "pass",
     "dims": [
-     72.0,
+     74.4,
      33.3,
      22.5
     ],
-    "vol": 26.6,
-    "wall": 1.4,
+    "vol": 26.7,
+    "wall": 1.13,
     "overhang": 4.45,
     "watertight": true,
-    "sha": "eb97cb2fe805"
+    "sha": "a4a59366eb45"
    },
    {
     "file": "boxer_wheelset_13mm.stl",
@@ -229,7 +233,7 @@ window.GARAGE = [
      34.5
     ],
     "vol": 2.6,
-    "wall": 4.1,
+    "wall": 4.03,
     "overhang": 0.02,
     "watertight": true,
     "sha": "490a94912246"
@@ -245,7 +249,7 @@ window.GARAGE = [
      34.5
     ],
     "vol": 3.0,
-    "wall": 4.52,
+    "wall": 4.3,
     "overhang": 0.05,
     "watertight": true,
     "sha": "486be90f5597"
@@ -255,19 +259,21 @@ window.GARAGE = [
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 58,
-   "body_g": 15.0,
+   "body_min": 62,
+   "body_g": 15.2,
    "wheelsets_min": 34,
    "wheelsets_g": 5.8,
-   "car_min": 93,
-   "car_g": 20.8,
+   "car_min": 96,
+   "car_g": 21.0,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
    "paint",
+   "top",
    "glass",
    "accent",
-   "lamp"
+   "lamp",
+   "line"
   ],
   "wheel_style": "petal",
   "wheel_files": {
@@ -308,7 +314,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "wangan_printplate.stl",
-   "bytes": 567284,
+   "bytes": 661384,
    "layout": [
     [
      "wangan_body.stl",
@@ -327,17 +333,18 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Nineties grand tourer: a long rounded bonnet, a bubble cabin, big swept nose lamps, four round tail lamps, wide rear haunches and a tall hoop wing.",
+  "blurb": "Nineties grand tourer: a long rounded bonnet with a shut line and vents, a bubble cabin, big swept nose lamps, four round tail lamps, wide rear haunches, a front splitter, a rear diffuser, one big tail pipe and a tall hoop wing.",
   "colors": {
    "paint": "#d9741f",
    "top": "#1c1d20",
-   "accent": "#f0a030",
+   "accent": "#f6ead0",
    "lamp": "#c8322b",
    "glass": "#161b20",
    "hub": "#b9bcc0",
-   "tire": "#1a1a1c"
+   "tire": "#1a1a1c",
+   "trim": "#8b8f96"
   },
-  "L": 72.0,
+  "L": 74.2,
   "W": 34.5,
   "H": 22.8,
   "zb": 3.888,
@@ -361,18 +368,18 @@ window.GARAGE = [
    {
     "file": "wangan_body.stl",
     "qty": 1,
-    "bytes": 397284,
+    "bytes": 491384,
     "verdict": "pass",
     "dims": [
-     72.0,
+     74.2,
      33.2,
      18.9
     ],
-    "vol": 24.0,
-    "wall": 1.34,
-    "overhang": 4.67,
+    "vol": 24.3,
+    "wall": 1.22,
+    "overhang": 4.46,
     "watertight": true,
-    "sha": "2fe270418daa"
+    "sha": "44576891ee2a"
    },
    {
     "file": "wangan_wheelset_13mm.stl",
@@ -411,18 +418,22 @@ window.GARAGE = [
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 55,
-   "body_g": 14.5,
+   "body_min": 59,
+   "body_g": 14.8,
    "wheelsets_min": 34,
    "wheelsets_g": 5.9,
-   "car_min": 89,
-   "car_g": 20.4,
+   "car_min": 94,
+   "car_g": 20.7,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
    "paint",
+   "top",
    "glass",
-   "lamp"
+   "accent",
+   "lamp",
+   "trim",
+   "line"
   ],
   "wheel_style": "spoke",
   "wheel_files": {
@@ -463,7 +474,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "origami_printplate.stl",
-   "bytes": 536384,
+   "bytes": 620284,
    "layout": [
     [
      "origami_body.stl",
@@ -482,7 +493,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Seventies wedge supercar: one line from the nose to the roof, squared wheel arches, raised intake shoulders behind the doors and a wide flat tail with amber and red lamps.",
+  "blurb": "Seventies wedge supercar: one line from the nose to the roof, squared wheel arches, pop-up lamp lids, raised intakes behind the doors, a chin spoiler, a wide flat tail with amber lamps and four tail pipes.",
   "colors": {
    "paint": "#c4231d",
    "top": "#1c1d20",
@@ -490,9 +501,10 @@ window.GARAGE = [
    "lamp": "#f2a22c",
    "glass": "#161b20",
    "hub": "#c8b27a",
-   "tire": "#1a1a1c"
+   "tire": "#1a1a1c",
+   "trim": "#8b8f96"
   },
-  "L": 72.3,
+  "L": 74.3,
   "W": 34.5,
   "H": 21.2,
   "zb": 3.888,
@@ -516,18 +528,18 @@ window.GARAGE = [
    {
     "file": "origami_body.stl",
     "qty": 1,
-    "bytes": 304384,
+    "bytes": 388284,
     "verdict": "pass",
     "dims": [
-     72.3,
+     74.3,
      33.1,
      17.3
     ],
-    "vol": 21.7,
-    "wall": 1.24,
-    "overhang": 4.99,
+    "vol": 22.1,
+    "wall": 1.23,
+    "overhang": 4.82,
     "watertight": true,
-    "sha": "197e6359e72c"
+    "sha": "eb8add32449f"
    },
    {
     "file": "origami_wheelset_13mm.stl",
@@ -540,7 +552,7 @@ window.GARAGE = [
      34.5
     ],
     "vol": 2.6,
-    "wall": 2.78,
+    "wall": 2.8,
     "overhang": 0.23,
     "watertight": true,
     "sha": "00d48453df04"
@@ -556,7 +568,7 @@ window.GARAGE = [
      34.5
     ],
     "vol": 3.0,
-    "wall": 3.08,
+    "wall": 2.99,
     "overhang": 0.11,
     "watertight": true,
     "sha": "912d74f53fbe"
@@ -566,18 +578,21 @@ window.GARAGE = [
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 52,
-   "body_g": 13.6,
+   "body_min": 55,
+   "body_g": 14.0,
    "wheelsets_min": 34,
    "wheelsets_g": 5.8,
-   "car_min": 86,
-   "car_g": 19.4,
+   "car_min": 89,
+   "car_g": 19.8,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
    "paint",
+   "top",
    "glass",
-   "lamp"
+   "lamp",
+   "trim",
+   "line"
   ],
   "wheel_style": "dish",
   "wheel_files": {
@@ -618,7 +633,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "comet_printplate.stl",
-   "bytes": 364284,
+   "bytes": 403884,
    "layout": [
     [
      "comet_body.stl",
@@ -637,7 +652,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Cyberpunk muscle fastback: a chisel nose with a cyan light bar, slit side glass, a bonnet scoop, stepped louvres down the rear glass, a kicked-up tail and a magenta tail light bar.",
+  "blurb": "Cyberpunk muscle fastback: a chisel nose with a cyan light bar, a deep splitter, a bonnet scoop, camera mirrors, slanted door lines, side pipes, stepped louvres down the rear glass, a magenta tail light bar and twin lit thrusters.",
   "colors": {
    "paint": "#4a4f58",
    "top": "#1b1d22",
@@ -648,8 +663,8 @@ window.GARAGE = [
    "tire": "#141416",
    "trim": "#1b1d22"
   },
-  "L": 72.0,
-  "W": 34.5,
+  "L": 74.3,
+  "W": 35.7,
   "H": 27.1,
   "zb": 3.888,
   "axles": [
@@ -672,18 +687,18 @@ window.GARAGE = [
    {
     "file": "comet_body.stl",
     "qty": 1,
-    "bytes": 164284,
+    "bytes": 203884,
     "verdict": "pass",
     "dims": [
-     72.0,
-     33.4,
+     74.3,
+     35.7,
      23.2
     ],
-    "vol": 32.2,
+    "vol": 32.6,
     "wall": 1.58,
-    "overhang": 2.68,
+    "overhang": 2.61,
     "watertight": true,
-    "sha": "bce56e42432a"
+    "sha": "872d17e34813"
    },
    {
     "file": "comet_wheelset.stl",
@@ -696,7 +711,7 @@ window.GARAGE = [
      34.5
     ],
     "vol": 3.0,
-    "wall": 4.05,
+    "wall": 4.0,
     "overhang": 0.18,
     "watertight": true,
     "sha": "ac422f035054"
@@ -706,12 +721,12 @@ window.GARAGE = [
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 62,
-   "body_g": 17.1,
+   "body_min": 65,
+   "body_g": 17.5,
    "wheelsets_min": 34,
    "wheelsets_g": 6.1,
-   "car_min": 96,
-   "car_g": 23.2,
+   "car_min": 100,
+   "car_g": 23.6,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
@@ -720,7 +735,8 @@ window.GARAGE = [
    "glass",
    "accent",
    "lamp",
-   "trim"
+   "trim",
+   "line"
   ],
   "wheel_style": "turbo",
   "wheel_files": {
@@ -761,7 +777,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "pebble_printplate.stl",
-   "bytes": 372284,
+   "bytes": 413784,
    "layout": [
     [
      "pebble_body.stl",
@@ -780,7 +796,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Cyberpunk microbus: a faceted one-box body with a visor windscreen, a three-pane glass band, a roof scanner pod, lime light bars and dark armour cladding.",
+  "blurb": "Cyberpunk microbus: a faceted one-box body with a visor windscreen, a three-pane glass band, a roof scanner pod between roof rails, a sliding door with its rail, a charge port, tall overriders with fog lamps and dark armour cladding.",
   "colors": {
    "paint": "#1f4b52",
    "top": "#12262a",
@@ -791,8 +807,8 @@ window.GARAGE = [
    "tire": "#141416",
    "trim": "#12262a"
   },
-  "L": 68.7,
-  "W": 34.5,
+  "L": 71.6,
+  "W": 34.7,
   "H": 36.9,
   "zb": 3.888,
   "axles": [
@@ -815,18 +831,18 @@ window.GARAGE = [
    {
     "file": "pebble_body.stl",
     "qty": 1,
-    "bytes": 172284,
+    "bytes": 213784,
     "verdict": "pass",
     "dims": [
-     68.7,
-     34.1,
+     71.6,
+     34.7,
      33.0
     ],
-    "vol": 52.3,
+    "vol": 52.9,
     "wall": 1.58,
-    "overhang": 2.09,
+    "overhang": 2.21,
     "watertight": true,
-    "sha": "aff1c7dda8a0"
+    "sha": "0120be2bf3d6"
    },
    {
     "file": "pebble_wheelset.stl",
@@ -839,7 +855,7 @@ window.GARAGE = [
      34.5
     ],
     "vol": 3.0,
-    "wall": 4.05,
+    "wall": 4.0,
     "overhang": 0.18,
     "watertight": true,
     "sha": "ac422f035054"
@@ -849,12 +865,12 @@ window.GARAGE = [
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 66,
-   "body_g": 19.5,
+   "body_min": 70,
+   "body_g": 20.2,
    "wheelsets_min": 34,
    "wheelsets_g": 6.1,
-   "car_min": 100,
-   "car_g": 25.6,
+   "car_min": 104,
+   "car_g": 26.3,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
@@ -863,7 +879,8 @@ window.GARAGE = [
    "glass",
    "accent",
    "lamp",
-   "trim"
+   "trim",
+   "line"
   ],
   "wheel_style": "turbo",
   "wheel_files": {
@@ -904,7 +921,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "mesa_printplate.stl",
-   "bytes": 320784,
+   "bytes": 381284,
    "layout": [
     [
      "mesa_body.stl",
@@ -923,7 +940,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Cyberpunk pickup: a faceted cab with a visor windscreen, an open load bed with sail panels, a cyan light bar across the nose and dark armour cladding.",
+  "blurb": "Cyberpunk pickup: a faceted cab, a power dome with a lit intake, a bull bar with an orange tow hook, camera mirrors, and an open load bed with sail panels, bed rails, a toolbox and a spare wheel.",
   "colors": {
    "paint": "#c7641e",
    "top": "#c7641e",
@@ -934,8 +951,8 @@ window.GARAGE = [
    "tire": "#141416",
    "trim": "#1c1d20"
   },
-  "L": 73.0,
-  "W": 34.5,
+  "L": 74.7,
+  "W": 34.7,
   "H": 29.5,
   "zb": 3.888,
   "axles": [
@@ -958,18 +975,18 @@ window.GARAGE = [
    {
     "file": "mesa_body.stl",
     "qty": 1,
-    "bytes": 171184,
+    "bytes": 231684,
     "verdict": "pass",
     "dims": [
-     73.0,
-     34.1,
+     74.7,
+     34.7,
      25.6
     ],
-    "vol": 32.3,
-    "wall": 1.35,
-    "overhang": 2.45,
+    "vol": 34.3,
+    "wall": 1.42,
+    "overhang": 2.56,
     "watertight": true,
-    "sha": "0c994fc056ce"
+    "sha": "85b6bde2dd22"
    },
    {
     "file": "mesa_wheelset.stl",
@@ -992,12 +1009,12 @@ window.GARAGE = [
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 63,
-   "body_g": 17.6,
+   "body_min": 71,
+   "body_g": 19.0,
    "wheelsets_min": 37,
    "wheelsets_g": 6.2,
-   "car_min": 100,
-   "car_g": 23.8,
+   "car_min": 109,
+   "car_g": 25.2,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
@@ -1006,7 +1023,8 @@ window.GARAGE = [
    "glass",
    "accent",
    "lamp",
-   "trim"
+   "trim",
+   "line"
   ],
   "wheel_style": "hex",
   "wheel_files": {
@@ -1047,7 +1065,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "dart_printplate.stl",
-   "bytes": 409084,
+   "bytes": 446484,
    "layout": [
     [
      "dart_body.stl",
@@ -1066,7 +1084,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Cyberpunk wedge: a razor nose with twin light bars, a canopy cabin, engine-cover slats, a zigzag accent line down each flank and a bank of six tail lamps.",
+  "blurb": "Cyberpunk wedge: a razor nose with twin light bars over a splitter, a canopy cabin, camera mirrors, a shark fin, a zigzag accent line down each flank, six tail lamps and two square thrusters.",
   "colors": {
    "paint": "#1d1e24",
    "top": "#101116",
@@ -1077,8 +1095,8 @@ window.GARAGE = [
    "tire": "#141416",
    "trim": "#101116"
   },
-  "L": 69.1,
-  "W": 34.5,
+  "L": 73.7,
+  "W": 35.0,
   "H": 25.5,
   "zb": 3.888,
   "axles": [
@@ -1101,18 +1119,18 @@ window.GARAGE = [
    {
     "file": "dart_body.stl",
     "qty": 1,
-    "bytes": 177084,
+    "bytes": 214484,
     "verdict": "pass",
     "dims": [
-     69.1,
-     33.4,
+     73.7,
+     35.0,
      21.6
     ],
-    "vol": 25.9,
-    "wall": 1.38,
-    "overhang": 4.25,
+    "vol": 26.8,
+    "wall": 1.37,
+    "overhang": 4.08,
     "watertight": true,
-    "sha": "a715ba7a991b"
+    "sha": "89048b35564e"
    },
    {
     "file": "dart_wheelset_13mm.stl",
@@ -1125,7 +1143,7 @@ window.GARAGE = [
      34.5
     ],
     "vol": 2.6,
-    "wall": 2.78,
+    "wall": 2.8,
     "overhang": 0.23,
     "watertight": true,
     "sha": "00d48453df04"
@@ -1141,7 +1159,7 @@ window.GARAGE = [
      34.5
     ],
     "vol": 3.0,
-    "wall": 3.08,
+    "wall": 2.99,
     "overhang": 0.11,
     "watertight": true,
     "sha": "912d74f53fbe"
@@ -1151,12 +1169,12 @@ window.GARAGE = [
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 54,
-   "body_g": 14.7,
+   "body_min": 60,
+   "body_g": 15.7,
    "wheelsets_min": 34,
    "wheelsets_g": 5.8,
-   "car_min": 88,
-   "car_g": 20.5,
+   "car_min": 94,
+   "car_g": 21.5,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
@@ -1164,7 +1182,8 @@ window.GARAGE = [
    "top",
    "glass",
    "accent",
-   "lamp"
+   "lamp",
+   "line"
   ],
   "wheel_style": "dish",
   "wheel_files": {
@@ -1205,7 +1224,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "vektor_printplate.stl",
-   "bytes": 313284,
+   "bytes": 345584,
    "layout": [
     [
      "vektor_body.stl",
@@ -1224,7 +1243,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Cyberpunk endurance racer: a raked wedge on staggered wheels, a canopy cabin, a V of light across the nose, swept twin fins and a tail light blade.",
+  "blurb": "Cyberpunk endurance racer: a raked wedge on staggered wheels, a canopy cabin with a spine behind it, a V of light across the nose, swept twin fins, shoulder intakes, wheel louvres and a jet exhaust under the tail light blade.",
   "colors": {
    "paint": "#39414f",
    "top": "#1c2029",
@@ -1235,7 +1254,7 @@ window.GARAGE = [
    "tire": "#141416",
    "trim": "#1c2029"
   },
-  "L": 74.0,
+  "L": 74.6,
   "W": 35.9,
   "H": 28.1,
   "zb": 3.888,
@@ -1259,18 +1278,18 @@ window.GARAGE = [
    {
     "file": "vektor_body.stl",
     "qty": 1,
-    "bytes": 163684,
+    "bytes": 195984,
     "verdict": "pass",
     "dims": [
-     74.0,
-     35.1,
+     74.6,
+     35.7,
      24.2
     ],
-    "vol": 32.6,
-    "wall": 1.58,
-    "overhang": 3.02,
+    "vol": 33.1,
+    "wall": 1.47,
+    "overhang": 3.0,
     "watertight": true,
-    "sha": "c6ceeef09b82"
+    "sha": "fb3b456e7a37"
    },
    {
     "file": "vektor_wheelset_13mm.stl",
@@ -1309,12 +1328,12 @@ window.GARAGE = [
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 64,
-   "body_g": 17.4,
+   "body_min": 68,
+   "body_g": 17.8,
    "wheelsets_min": 39,
    "wheelsets_g": 6.8,
-   "car_min": 104,
-   "car_g": 24.2,
+   "car_min": 108,
+   "car_g": 24.6,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
@@ -1323,7 +1342,8 @@ window.GARAGE = [
    "glass",
    "accent",
    "lamp",
-   "trim"
+   "trim",
+   "line"
   ],
   "wheel_style": "hex",
   "wheel_files": {
@@ -1364,7 +1384,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "hexa_printplate.stl",
-   "bytes": 322384,
+   "bytes": 376584,
    "layout": [
     [
      "hexa_body.stl",
@@ -1383,7 +1403,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Cyberpunk rover: a tall angular body on 19 mm wheels with a roof pod, hexagonal door armour, orange light bars and skid ribs under the chin.",
+  "blurb": "Cyberpunk rover: a tall angular body on 19 mm wheels with hexagonal door armour, a vented bonnet, a bull bar with a winch slot, a snorkel, roof rails, side steps and a spare wheel on the tail.",
   "colors": {
    "paint": "#d9d6cc",
    "top": "#3b3e45",
@@ -1394,7 +1414,7 @@ window.GARAGE = [
    "tire": "#141416",
    "trim": "#3b3e45"
   },
-  "L": 70.7,
+  "L": 74.6,
   "W": 37.4,
   "H": 35.0,
   "zb": 6.048,
@@ -1418,18 +1438,18 @@ window.GARAGE = [
    {
     "file": "hexa_body.stl",
     "qty": 1,
-    "bytes": 172784,
+    "bytes": 226984,
     "verdict": "pass",
     "dims": [
-     70.7,
-     37.0,
+     74.6,
+     37.2,
      28.9
     ],
-    "vol": 39.0,
+    "vol": 40.8,
     "wall": 1.58,
-    "overhang": 2.4,
+    "overhang": 2.52,
     "watertight": true,
-    "sha": "38030f3bf49d"
+    "sha": "4aacad060053"
    },
    {
     "file": "hexa_wheelset.stl",
@@ -1452,12 +1472,12 @@ window.GARAGE = [
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 67,
-   "body_g": 18.3,
+   "body_min": 77,
+   "body_g": 19.5,
    "wheelsets_min": 51,
    "wheelsets_g": 10.5,
-   "car_min": 118,
-   "car_g": 28.8,
+   "car_min": 128,
+   "car_g": 30.0,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
@@ -1466,7 +1486,8 @@ window.GARAGE = [
    "glass",
    "accent",
    "lamp",
-   "trim"
+   "trim",
+   "line"
   ],
   "wheel_style": "hex",
   "wheel_files": {
@@ -1507,7 +1528,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "pod_printplate.stl",
-   "bytes": 496284,
+   "bytes": 541984,
    "layout": [
     [
      "pod_body.stl",
@@ -1526,7 +1547,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Cyberpunk city shuttle: a symmetric capsule with a door module that wraps over the roof, pane windows and a ring of light on each end.",
+  "blurb": "Cyberpunk city shuttle: a symmetric capsule with a split door module that wraps over the roof, four sensor pods on the roof corners, cooling louvres, a ring of light on each end and dark bumpers all round.",
   "colors": {
    "paint": "#27407a",
    "top": "#e4e6ea",
@@ -1537,9 +1558,9 @@ window.GARAGE = [
    "tire": "#141416",
    "trim": "#1c2a4d"
   },
-  "L": 69.7,
+  "L": 70.1,
   "W": 35.9,
-  "H": 32.1,
+  "H": 34.1,
   "zb": 3.888,
   "axles": [
    {
@@ -1561,18 +1582,18 @@ window.GARAGE = [
    {
     "file": "pod_body.stl",
     "qty": 1,
-    "bytes": 264284,
+    "bytes": 309984,
     "verdict": "pass",
     "dims": [
-     69.7,
-     35.1,
-     28.2
+     70.1,
+     35.7,
+     30.2
     ],
-    "vol": 50.5,
+    "vol": 51.1,
     "wall": 1.58,
-    "overhang": 2.32,
+    "overhang": 2.24,
     "watertight": true,
-    "sha": "8a1df6dab445"
+    "sha": "72e27b40a602"
    },
    {
     "file": "pod_wheelset.stl",
@@ -1585,7 +1606,7 @@ window.GARAGE = [
      35.9
     ],
     "vol": 3.0,
-    "wall": 3.04,
+    "wall": 3.0,
     "overhang": 0.1,
     "watertight": true,
     "sha": "e466012b979a"
@@ -1595,12 +1616,12 @@ window.GARAGE = [
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 64,
-   "body_g": 19.2,
+   "body_min": 69,
+   "body_g": 19.8,
    "wheelsets_min": 36,
    "wheelsets_g": 6.3,
-   "car_min": 101,
-   "car_g": 25.5,
+   "car_min": 106,
+   "car_g": 26.1,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
@@ -1653,13 +1674,24 @@ window.ADDONS = [
   ],
   "prints": "flat top down, peg up",
   "print_check": "pass",
-  "wall_min_mm": 4.84,
-  "overhang_pct": 0.0,
+  "wall_min_mm": 5.0,
+  "overhang_pct": 1.2,
+  "colours": {
+   "body": "top",
+   "lit": "accent",
+   "glow": false
+  },
   "tier": "add-on",
   "price": null,
   "fit_tested": false,
   "small_part": true,
-  "bytes": 3484
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "min": 13,
+   "g": 3.5
+  },
+  "bytes": 8284
  },
  {
   "id": "rack",
@@ -1675,31 +1707,51 @@ window.ADDONS = [
   "print_check": "pass",
   "wall_min_mm": 2.16,
   "overhang_pct": 0.0,
+  "colours": {
+   "body": "#1c1d22"
+  },
   "tier": "add-on",
   "price": null,
   "fit_tested": false,
   "small_part": true,
-  "bytes": 7484
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "min": 9,
+   "g": 2.7
+  },
+  "bytes": 8284
  },
  {
   "id": "lights",
   "name": "Rally lights",
-  "summary": "Four-lamp light pod for night stages.",
+  "summary": "Four-lamp light bar for night stages.",
   "file": "exports/addon-lights.stl",
   "size_mm": [
-   24.5,
+   21.6,
    31.7,
    11.2
   ],
   "prints": "flat top down, peg up",
   "print_check": "pass",
-  "wall_min_mm": 5.0,
-  "overhang_pct": 0.36,
+  "wall_min_mm": 2.91,
+  "overhang_pct": 1.89,
+  "colours": {
+   "body": "#1c1d22",
+   "lit": "#fff1c4",
+   "glow": true
+  },
   "tier": "add-on",
   "price": null,
   "fit_tested": false,
   "small_part": true,
-  "bytes": 5484
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "min": 13,
+   "g": 3.2
+  },
+  "bytes": 17084
  },
  {
   "id": "surf",
@@ -1713,13 +1765,272 @@ window.ADDONS = [
   ],
   "prints": "flat top down, peg up",
   "print_check": "pass",
-  "wall_min_mm": 1.53,
-  "overhang_pct": 0.0,
+  "wall_min_mm": 1.54,
+  "overhang_pct": 1.66,
+  "colours": {
+   "body": "#f3efe4",
+   "lit": "accent",
+   "glow": false
+  },
   "tier": "add-on",
   "price": null,
   "fit_tested": false,
   "small_part": true,
-  "bytes": 8284
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "min": 6,
+   "g": 1.8
+  },
+  "bytes": 9084
+ },
+ {
+  "id": "drone",
+  "name": "Scout drone",
+  "summary": "A quadcopter with four guarded rotors, parked on the roof.",
+  "file": "exports/addon-drone.stl",
+  "size_mm": [
+   33.7,
+   31.4,
+   9.8
+  ],
+  "prints": "flat top down, peg up",
+  "print_check": "pass",
+  "wall_min_mm": 1.16,
+  "overhang_pct": 0.32,
+  "colours": {
+   "body": "#1c1d22",
+   "lit": "accent",
+   "glow": true
+  },
+  "tier": "add-on",
+  "price": null,
+  "fit_tested": false,
+  "small_part": true,
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "min": 14,
+   "g": 2.3
+  },
+  "bytes": 92984
+ },
+ {
+  "id": "boosters",
+  "name": "Jet boosters",
+  "summary": "Twin jet pods with lit intakes and nozzles.",
+  "file": "exports/addon-boosters.stl",
+  "size_mm": [
+   25.9,
+   20.6,
+   12.2
+  ],
+  "prints": "flat top down, peg up",
+  "print_check": "pass",
+  "wall_min_mm": 2.11,
+  "overhang_pct": 2.55,
+  "colours": {
+   "body": "#2b2e35",
+   "lit": "lamp",
+   "glow": true
+  },
+  "tier": "add-on",
+  "price": null,
+  "fit_tested": false,
+  "small_part": true,
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "min": 12,
+   "g": 2.8
+  },
+  "bytes": 16084
+ },
+ {
+  "id": "radar",
+  "name": "Radar disc",
+  "summary": "A flat scanner disc with a ring of light, on a short mast.",
+  "file": "exports/addon-radar.stl",
+  "size_mm": [
+   24.5,
+   24.5,
+   9.8
+  ],
+  "prints": "flat top down, peg up",
+  "print_check": "pass",
+  "wall_min_mm": 2.49,
+  "overhang_pct": 1.56,
+  "colours": {
+   "body": "#1c1d22",
+   "lit": "accent",
+   "glow": true
+  },
+  "tier": "add-on",
+  "price": null,
+  "fit_tested": false,
+  "small_part": true,
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "min": 11,
+   "g": 1.9
+  },
+  "bytes": 23084
+ },
+ {
+  "id": "cooler",
+  "name": "Battery cooler",
+  "summary": "A cooling unit with a big fan, for a car that runs hot.",
+  "file": "exports/addon-cooler.stl",
+  "size_mm": [
+   23.0,
+   18.7,
+   10.5
+  ],
+  "prints": "flat top down, peg up",
+  "print_check": "pass",
+  "wall_min_mm": 3.26,
+  "overhang_pct": 1.2,
+  "colours": {
+   "body": "#2b2e35",
+   "lit": "accent",
+   "glow": true
+  },
+  "tier": "add-on",
+  "price": null,
+  "fit_tested": false,
+  "small_part": true,
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "min": 11,
+   "g": 2.1
+  },
+  "bytes": 14484
+ },
+ {
+  "id": "beacon",
+  "name": "Light bar",
+  "summary": "A slim emergency light bar.",
+  "file": "exports/addon-beacon.stl",
+  "size_mm": [
+   12.1,
+   28.8,
+   9.5
+  ],
+  "prints": "flat top down, peg up",
+  "print_check": "pass",
+  "wall_min_mm": 2.57,
+  "overhang_pct": 1.78,
+  "colours": {
+   "body": "#1c1d22",
+   "lit": "accent",
+   "glow": true
+  },
+  "tier": "add-on",
+  "price": null,
+  "fit_tested": false,
+  "small_part": true,
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "min": 9,
+   "g": 1.7
+  },
+  "bytes": 14684
+ },
+ {
+  "id": "wing",
+  "name": "Race wing",
+  "summary": "A wide race wing on one sturdy post.",
+  "file": "exports/addon-wing.stl",
+  "size_mm": [
+   15.1,
+   34.3,
+   11.2
+  ],
+  "prints": "flat top down, peg up",
+  "print_check": "pass",
+  "wall_min_mm": 1.53,
+  "overhang_pct": 1.67,
+  "colours": {
+   "body": "#1c1d22",
+   "lit": "accent",
+   "glow": false
+  },
+  "tier": "add-on",
+  "price": null,
+  "fit_tested": false,
+  "small_part": true,
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "min": 11,
+   "g": 2.0
+  },
+  "bytes": 10484
+ },
+ {
+  "id": "spare",
+  "name": "Spare wheel",
+  "summary": "An off-road spare, laid flat.",
+  "file": "exports/addon-spare.stl",
+  "size_mm": [
+   17.9,
+   17.9,
+   9.5
+  ],
+  "prints": "flat top down, peg up",
+  "print_check": "pass",
+  "wall_min_mm": 2.95,
+  "overhang_pct": 0.24,
+  "colours": {
+   "body": "tire",
+   "lit": "hub",
+   "glow": false
+  },
+  "tier": "add-on",
+  "price": null,
+  "fit_tested": false,
+  "small_part": true,
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "min": 9,
+   "g": 1.2
+  },
+  "bytes": 34684
+ },
+ {
+  "id": "kayak",
+  "name": "Kayak",
+  "summary": "A two-seat kayak, hull down.",
+  "file": "exports/addon-kayak.stl",
+  "size_mm": [
+   44.6,
+   12.4,
+   8.5
+  ],
+  "prints": "flat top down, peg up",
+  "print_check": "pass",
+  "wall_min_mm": 3.02,
+  "overhang_pct": 1.16,
+  "colours": {
+   "body": "accent",
+   "lit": "#17181b",
+   "glow": false
+  },
+  "tier": "add-on",
+  "price": null,
+  "fit_tested": false,
+  "small_part": true,
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "min": 9,
+   "g": 1.9
+  },
+  "bytes": 13684
  }
 ];
 window.WHEELS = [

@@ -115,4 +115,36 @@ const bumpers = (side, plan, front, zb, height, lift = 0) => {
 // section, [[half-width, z], ...] from the sill up to the crown. Every station of one body has the same point count,
 // stations run from the tail to the nose, and no point sits on the centre line.
 const stations = (st) => loft(st.map((s) => polygon(mirrorU(s[1]))), st.map((s) => s[0])).rotate([1, 1, 1], 120);
+// -- small details: chunky one-piece shapes for mirrors, handles, lips, skirts and exhausts. Every edge is broken by EDGE,
+// nothing that stands clear of the body is thinner than 2.2 (1.6 mm printed), and an underside leans at least 50 degrees or stands on something, so
+// they print with the body and leave nothing to snap off.
+const EDGE = 0.8;
+const brick = (pts, h, c = EDGE) => {                 // a convex outline, extruded with every edge chamfered by c
+  const o = tidy(ccw(pts)), i = inset(o, () => c);
+  return loft([polygon(i), polygon(o), polygon(o), polygon(i)], [0, c, h - c, h]);
+};
+const sideBrick = (pts, y0, y1, c) => brick(pts, y1 - y0, c).rotateX(90).translateY(y1);                       // outline (x, z)
+const frontBrick = (pts, x0, x1, c) => brick(pts, x1 - x0, c).rotate([1, 1, 1], 120).translateX(x0);           // outline (y, z)
+const planBrick = (pts, z0, z1, c) => brick(pts, z1 - z0, c).translateZ(z0);                                   // outline (x, y)
+const block = (x0, x1, y0, y1, z0, z1, c) => planBrick([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], z0, z1, c);
+const pair = (make) => make(1).add(make(-1));         // the same detail left and right: make(1) and make(-1)
+const across = (s, pts) => pts.map(([y, z]) => [s * y, z]);                                                    // front outline on side s
+// door mirrors: a block from `yi` (inside the cabin) out to `yo`, its underside leaning back into the shoulder
+const MIRROR_LEAN = 1.25;
+const mirrors = (x, yi, yo, z, h = 4.2, len = 4.8) => pair((s) =>
+  frontBrick(across(s, [[yi, z - MIRROR_LEAN * (yo - yi)], [yo, z], [yo, z + h], [yi, z + h]]), x - len / 2, x + len / 2));
+// door handles: a bar on the flank at half-width `y`, 0.9 proud
+const handles = (x, y, z, len = 5.4, h = 2) => pair((s) =>
+  frontBrick(across(s, [[y - 3, z - 3.9 * MIRROR_LEAN], [y + 0.9, z], [y + 0.9, z + h], [y - 3, z + h]]), x - len / 2, x + len / 2, 0.4));
+// a plinth: any convex plan outline standing on the bed (or on a deck), its top edge chamfered: skirts, steps, boxes
+const plinth = (pts, z0, z1, c = EDGE) => {
+  const o = tidy(ccw(pts));
+  return planSolid(o, z0, z1 - c).add(loft([polygon(o), polygon(inset(o, () => c))], [z1 - c, z1]));
+};
+// a lip or splitter: the outline of the body at its sill line, grown by `out` and lying on the bed. Cut it to one end.
+const lipRing = (outline, z0, h, out) => plinth(inset(outline, () => -out), z0, z0 + h);
+// exhaust tips: six-sided pipes lying on the bed or standing out of the tail, a flat below and steep sides
+const HEXA = [[1, 0], [0.5, 0.87], [-0.5, 0.87], [-1, 0], [-0.5, -0.87], [0.5, -0.87]];
+const onBed = (z0, r) => z0 + 0.87 * r;                // the height of a pipe's centre when it lies on the bed
+const pipe = (y, z, r, x0, x1) => frontBrick(HEXA.map(([a, b]) => [y + a * r, z + b * r]), x0, x1, 0.5);
 // ---- end of the shell kit ----

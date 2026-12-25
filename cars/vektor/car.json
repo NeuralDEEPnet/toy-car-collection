@@ -3,9 +3,9 @@
   "slug": "vektor",
   "style": "cyber",
   "status": "print-checked",
-  "summary": "Cyberpunk endurance racer: a raked wedge on staggered wheels, a canopy cabin, a V of light across the nose, swept twin fins and a tail light blade.",
+  "summary": "Cyberpunk endurance racer: a raked wedge on staggered wheels, a canopy cabin with a spine behind it, a V of light across the nose, swept twin fins, shoulder intakes, wheel louvres and a jet exhaust under the tail light blade.",
   "dimensions_mm": {
-    "length": 74.0,
+    "length": 74.6,
     "width": 35.9,
     "height": 28.1
   },
@@ -61,18 +61,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 64,
-      "body_g": 17.4,
+      "body_min": 68,
+      "body_g": 17.8,
       "wheelsets_min": 39,
       "wheelsets_g": 6.8,
-      "car_min": 104,
-      "car_g": 24.2,
+      "car_min": 108,
+      "car_g": 24.6,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -128,6 +128,12 @@
       "base",
       "cladding",
       "fins",
+      "handles",
+      "jet",
+      "mirrors",
+      "pods",
+      "spine",
+      "splitter",
       "top"
     ],
     "parameters": {

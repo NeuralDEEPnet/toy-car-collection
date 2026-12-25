@@ -3,9 +3,9 @@
   "slug": "hexa",
   "style": "cyber",
   "status": "print-checked",
-  "summary": "Cyberpunk rover: a tall angular body on 19 mm wheels with a roof pod, hexagonal door armour, orange light bars and skid ribs under the chin.",
+  "summary": "Cyberpunk rover: a tall angular body on 19 mm wheels with hexagonal door armour, a vented bonnet, a bull bar with a winch slot, a snorkel, roof rails, side steps and a spare wheel on the tail.",
   "dimensions_mm": {
-    "length": 70.7,
+    "length": 74.6,
     "width": 37.4,
     "height": 35.0
   },
@@ -54,18 +54,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 67,
-      "body_g": 18.3,
+      "body_min": 77,
+      "body_g": 19.5,
       "wheelsets_min": 51,
       "wheelsets_g": 10.5,
-      "car_min": 118,
-      "car_g": 28.8,
+      "car_min": 128,
+      "car_g": 30.0,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -118,12 +118,19 @@
     "source": "src/hexa-shell.3dj.js",
     "step": "exports/hexa-shell.step",
     "solids": [
+      "armour",
       "base",
+      "bull",
       "bumper-front",
       "bumper-rear",
       "cladding",
+      "mirrors",
       "plates",
       "pod",
+      "rails",
+      "snorkel",
+      "spare",
+      "steps",
       "top"
     ],
     "parameters": {

@@ -10,7 +10,7 @@
     "clip_length_mm": 10.2,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
-    "roof_over_clip_mm": 8.0,
+    "roof_over_clip_mm": 7.5,
     "pla": {
      "stiffness_n_per_mm": 88.8,
      "peak_stress_mpa": 46.8,
@@ -55,15 +55,15 @@
   "touge-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T05:33:07+00:00",
+   "generatedAt": "2026-12-25T13:49:28+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "touge-body.stl",
      "format": "STL",
-     "bytes": 195884,
-     "sha256": "bbe40f8908da210385c2eda916a289d4eb9c86ae51d2ea4b1dd3c951ae85f9b7",
+     "bytes": 260784,
+     "sha256": "8b92013a781ae108bc84eb161df2a929c1e99aa926e8734db0286f13d16f011d",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -84,17 +84,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.5,
-     "p5_mm": 1.73,
-     "area_below_0_8mm_pct": 0.25,
-     "area_below_1_2mm_pct": 0.52,
+     "min_mm": 1.4,
+     "p5_mm": 1.76,
+     "area_below_0_8mm_pct": 0.29,
+     "area_below_1_2mm_pct": 0.68,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 4.61,
+     "area_pct": 4.65,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -106,8 +106,8 @@
       250
      ],
      "dims_mm": [
-      73.0,
-      34.1,
+      74.5,
+      35.1,
       20.7
      ],
      "fits_as_placed": true
@@ -115,13 +115,13 @@
    },
    "totals": {
     "bbox_mm": [
-     73.0,
-     34.1,
+     74.5,
+     35.1,
      20.7
     ],
-    "volume_mm3": 28389.4,
-    "surface_mm2": 10584.0,
-    "mass_g": 36.1,
+    "volume_mm3": 28911.4,
+    "surface_mm2": 11061.8,
+    "mass_g": 36.7,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,7 +131,7 @@
   "touge-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T05:33:08+00:00",
+   "generatedAt": "2026-12-25T13:49:35+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [

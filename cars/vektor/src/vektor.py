@@ -18,7 +18,16 @@ def build():
     c.engrave('lamp', 'x', [rect(-18, 18, 22, 24.2)], -1)                                    # light blade across the tail
     c.engrave('glass', 'x', [symq((12.0, 12.2), (13.4, 17.0))], -1)                          # diffuser panel
     c.engrave('accent', 'y', [rect(-13, 13, 13.8, 15.4)])                                    # side circuit line
-    c.engrave('glass', 'y', [[(-3.0, 17.6), (-13.4, 17.6), (-13.4, 25.0)]])                  # intake ahead of the rear wheel
+    # details: door shut lines, louvres over the front wheels, and the parts from the shell
+    c.seam('y', [(13.0, 27.6), (13.0, 17.6), (2.4, 17.6), (-4.6, 27.6)])
+    for s in (1, -1):
+        for x in (35.6, 31.4, 27.2):
+            c.engrave('glass', 'z', lean_z([(x, s * 10.6, nose(x)), (x, s * 18.4, nose(x)), (x - 2.4, s * 18.4, nose(x - 2.4)), (x - 2.4, s * 10.6, nose(x - 2.4))][::s], 17), 17)
+    for part, colour in (('mirrors', 'paint'), ('handles', 'trim'), ('splitter', 'trim'), ('pods', 'paint'), ('jet', 'trim'), ('spine', 'top')):
+        c.detail(sh[part], colour)
+    c.engrave('accent', 'x', [rect(sy * 22.0 - 1.5, sy * 22.0 + 1.5, 32.0, 34.0) for sy in (1, -1)], 1, over=sh['mirrors'])     # camera lenses
+    c.engrave('glass', 'y', [[(-4.6, 19.0), (-11.8, 19.0), (-11.8, 24.6), (-8.4, 24.6)]], over=sh['pods'])                       # intakes in the shoulder pods
+    c.engrave('accent', 'x', [circle(0, 9.4, 3.2, 6)], -1, over=sh['jet'])
     c.mount = (-10, 36.2)
     c.arch = 'suv'
     return c.build('hex')

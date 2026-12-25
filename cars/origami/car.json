@@ -3,9 +3,9 @@
   "slug": "origami",
   "style": "retro",
   "status": "print-checked",
-  "summary": "Seventies wedge supercar: one line from the nose to the roof, squared wheel arches, raised intake shoulders behind the doors and a wide flat tail with amber and red lamps.",
+  "summary": "Seventies wedge supercar: one line from the nose to the roof, squared wheel arches, pop-up lamp lids, raised intakes behind the doors, a chin spoiler, a wide flat tail with amber lamps and four tail pipes.",
   "dimensions_mm": {
-    "length": 72.3,
+    "length": 74.3,
     "width": 34.5,
     "height": 21.2
   },
@@ -61,18 +61,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 52,
-      "body_g": 13.6,
+      "body_min": 55,
+      "body_g": 14.0,
       "wheelsets_min": 34,
       "wheelsets_g": 5.8,
-      "car_min": 86,
-      "car_g": 19.4,
+      "car_min": 89,
+      "car_g": 19.8,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -108,6 +108,10 @@
     {
       "part": "tire",
       "hex": "#1a1a1c"
+    },
+    {
+      "part": "trim",
+      "hex": "#8b8f96"
     }
   ],
   "kind": "Wedge supercar",
@@ -136,7 +140,12 @@
     "step": "exports/origami-shell.step",
     "solids": [
       "base",
-      "cabin"
+      "cabin",
+      "chin",
+      "intakes",
+      "mirrors",
+      "skirts",
+      "tips"
     ],
     "parameters": {},
     "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/origami.py adds the wheel arches, axle bearings, roof socket and engraved details from shared/garage.py."

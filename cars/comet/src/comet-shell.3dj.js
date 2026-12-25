@@ -25,6 +25,11 @@ const pad = (x0, x1, w) => [[x0, -w], [x1, -w], [x1, w], [x0, w]];
 const scoop = loft([polygon(pad(14, 36, 7)), polygon(pad(16.4, 34, 5.2))], [26.4, 29.8]);
 const lip = sideSolid([[-41, 28.2], [-49, 31.4], [-49.6, 30.8], [-49.6, 26], [-46, 26]], -19, 19).intersect(frontSolid(mirrorU([[19, 24], [17.6, 31.4]]), -60, -30));
 const clad = cladding(side, plan, front, ZB, cladH);
+// details: camera-pod mirrors, door handles, side pipes above the cladding, twin thrusters and a layered splitter
+const sill = outlineAt(side, plan, front, ZB + sillH);
+const splitter = lipRing(sill, ZB, 2.4, 2.8).intersect(box(20, 60, 40).translate(53, 0, 0));
+const pipes = pair((s) => brick(HEXA.map(([a, b]) => [s * 22.1 + a * 1.9, 10.2 + b * 1.9]), 26.4, 0.6).rotate([1, 1, 1], 120).translateX(-13.2));
+const thrusters = pair((s) => pipe(s * 7.4, onBed(ZB, 3), 3, -51.4, -42));
 return [
   { name: "base", shape: base, color: "#4a4f58" },
   { name: "top", shape: top, color: "#1b1d22" },
@@ -32,4 +37,9 @@ return [
   { name: "scoop", shape: scoop, color: "#4a4f58" },
   { name: "lip", shape: lip, color: "#4a4f58" },
   { name: "cladding", shape: clad, color: "#1b1d22" },
+  { name: "mirrors", shape: mirrors(6.4, 16, 24, 29.6, 4.6, 5.4), color: "#4a4f58" },
+  { name: "handles", shape: handles(1.6, 22, 23), color: "#1b1d22" },
+  { name: "pipes", shape: pipes, color: "#1b1d22" },
+  { name: "thrusters", shape: thrusters, color: "#1b1d22" },
+  { name: "splitter", shape: splitter, color: "#1b1d22" },
 ];

@@ -42,9 +42,19 @@ const tail = sideSolid([[-40, 22.6], [-49.5, 26.4], [-50.5, 25.8], [-50.5, 19.2]
 const LAMP = [46.2, 14.9, 19.0], LAMP_R = 4.5, LEAN = 52;
 const drum = (sy) => cylinder(9, LAMP_R).rotateY(LEAN)
   .translate(LAMP[0] - 9 * Math.sin((LEAN * Math.PI) / 180), sy * LAMP[1], LAMP[2] - 9 * Math.cos((LEAN * Math.PI) / 180));
+// details: mirrors and door handles, a chin lip, rubber blocks on both bumpers, a fuel cap on the wing, one exhaust
+const lip = plinth([[39.6, -19.6], [44.6, -19.4], [48.4, -17], [50.6, -13], [50.6, 13], [48.4, 17], [44.6, 19.4], [39.6, 19.6]], 5.4, 7.8);
+const blocks = pair((s) => block(46, 51, s * 7.6 - 1.4, s * 7.6 + 1.4, 7.6, 13.4, 0.6).add(block(-52, -47, s * 9.6 - 1.4, s * 9.6 + 1.4, 7, 12.8, 0.6)));
+const cap = cylinder(2, 2.2).translate(21.6, 14.6, 22.8);
 return [
   { name: "base", shape: stations(lower), color: "#f4f2ec" },
   { name: "cabin", shape: stations(cabin), color: "#f4f2ec" },
   { name: "lamps", shape: drum(1).add(drum(-1)), color: "#f4f2ec" },
   ducktail && { name: "ducktail", shape: tail, color: "#f4f2ec" },
+  { name: "mirrors", shape: mirrors(12.8, 14, 22, 25.4, 3.6, 4.2), color: "#f4f2ec" },
+  { name: "handles", shape: handles(-1.4, 20, 19.8), color: "#1c1d20" },
+  { name: "lip", shape: lip, color: "#f4f2ec" },
+  { name: "blocks", shape: blocks, color: "#1c1d20" },
+  { name: "cap", shape: cap, color: "#1c1d20" },
+  { name: "tips", shape: pipe(-12.6, onBed(5.4, 2.3), 2.3, -52.4, -44), color: "#1c1d20" },
 ];

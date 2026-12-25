@@ -3,6 +3,7 @@
 
     python3 scripts/print_check.py EVIDENCE_DIR boxer origami ...
     python3 scripts/collect_evidence.py EVIDENCE_DIR
+    python3 scripts/print_check.py --addons          # the clip-on parts: files shared/addons/print-check/ and addons.json
 
 Measures the print-orientation STLs in build/stl/: closed mesh, area-weighted wall thickness (ray sampled),
 overhang area past 45 deg, bed fit, and a slice-by-slice check that no layer starts in mid-air.
@@ -18,7 +19,7 @@ GEN = 'toy-car-collection scripts/print_check.py 1.0 (python, trimesh)'
 BED = (220, 220, 250)
 
 
-def walls(m, n=6000):
+def walls(m, n=40000):
     A = m.area_faces
     rng = np.random.default_rng(0)
     idx = rng.choice(len(m.faces), size=n, replace=True, p=A / A.sum())
@@ -101,7 +102,28 @@ def check(path):
                 warnings=[f'{k}: {g["status"]}' for k, g in gates.items() if g['status'] != 'ok'], verdict=verdict)
 
 
+def check_addons():
+    """Check every add-on, file its evidence pack and put its measured size and results in the catalogue."""
+    base = os.path.join(ROOT, 'shared', 'addons')
+    cat = json.load(open(os.path.join(base, 'addons.json')))
+    os.makedirs(os.path.join(base, 'print-check'), exist_ok=True)
+    for a in cat['addons']:
+        ev = check(os.path.join(ROOT, 'build', 'addons', f"addon_{a['id']}.stl"))
+        with open(os.path.join(base, 'print-check', f"addon-{a['id']}.json"), 'w') as fh:
+            json.dump(ev, fh, indent=1)
+            fh.write('\n')
+        g = ev['gates']
+        a.update(size_mm=ev['totals']['bbox_mm'], print_check=ev['verdict'], wall_min_mm=g['wall']['min_mm'], overhang_pct=g['overhang']['area_pct'])
+        print(a['id'], ev['verdict'], g['wall']['area_below_0_8mm_pct'], g['overhang']['area_pct'], g['overhang']['layers_starting_in_air'])
+    with open(os.path.join(base, 'addons.json'), 'w') as fh:
+        json.dump(cat, fh, indent=2)
+        fh.write('\n')
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--addons']:
+        check_addons()
+        sys.exit()
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     for car in sys.argv[2:]:

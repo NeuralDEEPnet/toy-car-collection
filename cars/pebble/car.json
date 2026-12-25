@@ -3,10 +3,10 @@
   "slug": "pebble",
   "style": "cyber",
   "status": "print-checked",
-  "summary": "Cyberpunk microbus: a faceted one-box body with a visor windscreen, a three-pane glass band, a roof scanner pod, lime light bars and dark armour cladding.",
+  "summary": "Cyberpunk microbus: a faceted one-box body with a visor windscreen, a three-pane glass band, a roof scanner pod between roof rails, a sliding door with its rail, a charge port, tall overriders with fog lamps and dark armour cladding.",
   "dimensions_mm": {
-    "length": 68.7,
-    "width": 34.5,
+    "length": 71.6,
+    "width": 34.7,
     "height": 36.9
   },
   "wheels": {
@@ -54,18 +54,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 66,
-      "body_g": 19.5,
+      "body_min": 70,
+      "body_g": 20.2,
       "wheelsets_min": 34,
       "wheelsets_g": 6.1,
-      "car_min": 100,
-      "car_g": 25.6,
+      "car_min": 104,
+      "car_g": 26.3,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -122,7 +122,12 @@
       "bumper-front",
       "bumper-rear",
       "cladding",
-      "pod"
+      "handles",
+      "mirrors",
+      "overriders",
+      "pod",
+      "rails",
+      "steps"
     ],
     "parameters": {
       "Sill height": 4.0,

@@ -113,12 +113,12 @@ function initThree() {
   const ctl = new THREE.OrbitControls(cam, canvas);
   ctl.enableDamping = true; ctl.enablePan = false; ctl.minDistance = 80; ctl.maxDistance = 380; ctl.maxPolarAngle = Math.PI * 0.6; ctl.autoRotateSpeed = 1.6;
   ctl.target.set(0, 14, 0);
-  const sun = new THREE.DirectionalLight(0xffffff, 1.7);
+  const sun = new THREE.DirectionalLight(0xffffff, 0.86);        // low enough that white paint keeps its facets
   sun.position.set(65, 137, 79); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);        // fine map + normal bias: clean shadow edges on curved bodies, no acne
   Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 10, far: 400 });
   sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.25; sun.shadow.radius = 3;
-  scene.add(sun, new THREE.HemisphereLight(0xffffff, 0xe9e4d8, 0.5));
+  scene.add(sun, new THREE.HemisphereLight(0xffffff, 0x8a857a, 0.32));
   const floor = new THREE.Mesh(new THREE.CircleGeometry(400, 48), new THREE.ShadowMaterial({ opacity: 0.28 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);   // CAD is z-up
@@ -265,9 +265,9 @@ async function showAddon() {
       const P = await pack({ id: 'addons' });
       if (id !== state.car || addon() !== ad) return;
       T.addGeo = T.addGeo || {};
-      const pos = T.addGeo[ad.id] || (T.addGeo[ad.id] = stl(P[`addon_${ad.id}_view.stl`]));
+      const geo = T.addGeo[ad.id] || (T.addGeo[ad.id] = ['view', 'lit'].map(k => P[`addon_${ad.id}_${k}.stl`]).filter(Boolean).map(stl));
       while (m.add.children.length) m.add.remove(m.add.children[0]);
-      m.add.add(mesh(pos, 'addon'));
+      geo.forEach((pos, i) => m.add.add(mesh(pos, i ? 'addonlit' : 'addon')));     // the part, and its second colour
     } catch (e) { $('load').textContent = 'Could not load the add-on.'; }
   }
   paint(); pose();
@@ -275,17 +275,21 @@ async function showAddon() {
 
 function paint() {
   if (!three || !three.cur) return;
-  const [rough, metal, env] = FINISH[state.finish], c = car();
+  const [rough, metal, env] = FINISH[state.finish], c = car(), ad = addon(), adc = (ad && ad.colours) || {};
+  const named = v => v && v[0] === '#' ? v : col(v) || c.colors[v] || col('accent');       // an add-on colour is a hex or one of the car's own colours
   three.cur.g.traverse(o => {
     if (!o.isMesh) return;
     const s = o.userData.slot, m = o.material;
-    m.color.set(s === 'addon' ? col('accent') : s === 'trim' ? c.colors.trim || col('hub') : col(s) || c.colors[s] || col('accent')).convertSRGBToLinear();
+    m.color.set(s === 'addon' ? named(adc.body || 'accent') : s === 'addonlit' ? named(adc.lit || 'accent') : s === 'line' ? col('paint') :
+      s === 'trim' ? c.colors.trim || col('hub') : col(s) || c.colors[s] || col('accent')).convertSRGBToLinear();
+    if (s === 'line') m.color.multiplyScalar(0.16);                                          // shut lines: the paint in its own shadow
     const shell = s === 'paint' || s === 'top';
-    m.roughness = shell ? rough : s === 'glass' ? 0.08 : s === 'tire' ? 0.9 : s === 'accent' || s === 'lamp' ? 0.3 : 0.45;
+    m.roughness = shell ? rough : s === 'glass' ? 0.08 : s === 'tire' || s === 'line' ? 0.9 : s === 'accent' || s === 'lamp' ? 0.3 : 0.45;
     m.metalness = shell ? metal : s === 'hub' ? 0.6 : s === 'trim' ? (c.colors.trim ? 0.1 : 0.6) : s === 'glass' ? 0.4 : 0;
     m.envMapIntensity = shell ? env : 1;
     const glow = (s === 'accent' || s === 'lamp') && c.style === 'Cyber';      // light bars and tail lamps glow on the cyberpunk cars
-    m.emissive.set(glow ? col(s) || col('accent') : '#000000').convertSRGBToLinear(); m.emissiveIntensity = glow ? 0.55 : 0;
+    const lit = s === 'addonlit' && adc.glow;                                                // lamps on an add-on glow on every car
+    m.emissive.set(glow ? col(s) || col('accent') : lit ? named(adc.lit) : '#000000').convertSRGBToLinear(); m.emissiveIntensity = glow || lit ? 0.55 : 0;
   });
   three.dirty = true;
 }

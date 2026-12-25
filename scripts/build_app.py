@@ -32,7 +32,7 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
     cars.append(dict(id=k, name=cj['name'], style=cj['style'].capitalize(), kind=cj.get('kind', 'Car'), mount=v.get('mount'), plate=dict(file=f'{k}_printplate.stl', bytes=os.path.getsize(os.path.join(B, 'stl', f'{k}_printplate.stl')), layout=v['layout']), blurb=cj['summary'],
                      colors={c['part']: c['hex'] for c in cj['colours']}, L=v['bbox'][0], W=v['bbox'][1], H=v['bbox'][2], zb=v['zb'],
                      axles=v['axles'], gap=min(v['min_gap_mm']), clash=v['clash_mm3'], parts=parts, sliced=cj['print_settings'].get('sliced'),
-                     view=[s for s in ('paint', 'top', 'glass', 'accent', 'lamp', 'trim') if os.path.exists(os.path.join(B, 'view', f'{k}_{s}.stl'))],
+                     view=[s for s in ('paint', 'top', 'glass', 'accent', 'lamp', 'trim', 'line') if os.path.exists(os.path.join(B, 'view', f'{k}_{s}.stl'))],
                      wheel_style=v.get('wheel_style'), wheel_files=v.get('wheel_files', {})))
     pack = {}
     for sub in ('stl', 'view'):
@@ -56,8 +56,10 @@ cars.sort(key=lambda c: ORDER.index(c['id']) if c['id'] in ORDER else 99)
 cat = json.load(open(os.path.join(ROOT, 'shared', 'addons', 'addons.json')))['addons']
 pack = {}
 for a in cat:
-    for suffix in ('', '_view'):
+    for suffix in ('', '_view', '_lit'):          # as printed, as mounted, and the recesses filled with the second colour
         f = os.path.join(B, 'addons', f"addon_{a['id']}{suffix}.stl")
+        if suffix == '_lit' and not os.path.exists(f):
+            continue
         pack[os.path.basename(f)] = base64.b64encode(open(f, 'rb').read()).decode()
     a['bytes'] = os.path.getsize(os.path.join(B, 'addons', f"addon_{a['id']}.stl"))
 with open(os.path.join(ROOT, 'app', 'models', 'addons.json'), 'w') as fh:

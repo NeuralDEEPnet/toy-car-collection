@@ -24,6 +24,15 @@ const slab = [[15.8, 26], [21.6, 26], [21.2, 30], [17.4, 40.6], [14.6, 40.6]];
 const sails = sailSide.intersect(frontSolid(slab, -40, 0).add(frontSolid(slab.map(([y, z]) => [-y, z]).reverse(), -40, 0)));
 const [bumperFront, bumperRear] = bumpers(side, plan, front, ZB, bumperH, bumperLift);
 const clad = cladding(side, plan, front, ZB, cladH);
+// details: camera mirrors, door handles, a power dome, a bull bar with a winch, a toolbox and a spare wheel in the bed,
+// cargo rails along the bed and a step under the doors
+const dome = loft([polygon([[15.4, -9.4], [40, -8.6], [40, 8.6], [15.4, 9.4]]), polygon([[18, -7.4], [36.4, -6.6], [36.4, 6.6], [18, 7.4]])], [27, 31.8]);
+const bull = pair((s) => block(43, 52, s * 9, s * 12.4, ZB, 22.8)).add(block(43, 51.4, -9.6, 9.6, ZB, 15));
+const toolbox = block(-23, -14.4, -13.4, 13.4, 25.6, 33.6);
+const wheel = planBrick(Array.from({ length: 14 }, (_, i) => [-35 + 8.6 * Math.cos((i * Math.PI) / 7), 8.6 * Math.sin((i * Math.PI) / 7)]), 25.6, 31.6, 1.2);
+const hook = block(48, 53, -3.6, 3.6, ZB, 10.6);
+const rails = pair((s) => block(-46.6, -29.6, s * 18.8, s * 21.9, 29.4, 33.4));
+const steps = pair((s) => plinth([[-12, s * 19], [12, s * 19], [12, s * 23.6], [11, s * 24.1], [-11, s * 24.1], [-12, s * 23.6]], ZB, 9.2));
 return [
   { name: "base", shape: base, color: "#c7641e" },
   { name: "top", shape: top, color: "#c7641e" },
@@ -31,4 +40,13 @@ return [
   { name: "cladding", shape: clad, color: "#1c1d20" },
   { name: "bumper-front", shape: bumperFront, color: "#1c1d20" },
   { name: "bumper-rear", shape: bumperRear, color: "#1c1d20" },
+  { name: "mirrors", shape: mirrors(9.8, 16, 24, 31, 4.8, 4.6), color: "#1c1d20" },
+  { name: "handles", shape: handles(-3.8, 22, 22.2), color: "#1c1d20" },
+  { name: "dome", shape: dome, color: "#1c1d20" },
+  { name: "bull", shape: bull, color: "#1c1d20" },
+  { name: "toolbox", shape: toolbox, color: "#1c1d20" },
+  { name: "spare", shape: wheel, color: "#1c1d20" },
+  { name: "hook", shape: hook, color: "#c7641e" },
+  { name: "rails", shape: rails, color: "#1c1d20" },
+  { name: "steps", shape: steps, color: "#1c1d20" },
 ];

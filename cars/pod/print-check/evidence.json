@@ -55,15 +55,15 @@
   "pod-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T05:33:04+00:00",
+   "generatedAt": "2026-12-25T13:49:14+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "pod-body.stl",
      "format": "STL",
-     "bytes": 264284,
-     "sha256": "8a1df6dab4450ea6f5e2da12fb834276ea1535b9924a754720b9529296f2b9bd",
+     "bytes": 309984,
+     "sha256": "72e27b40a60279e08d838c1477cecdb1e701d311922fcedcd9d860cdad12323f",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -86,15 +86,15 @@
      "status": "ok",
      "min_mm": 1.58,
      "p5_mm": 1.8,
-     "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.18,
+     "area_below_0_8mm_pct": 0.13,
+     "area_below_1_2mm_pct": 0.36,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 2.32,
+     "area_pct": 2.24,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -106,22 +106,22 @@
       250
      ],
      "dims_mm": [
-      69.7,
-      35.1,
-      28.2
+      70.1,
+      35.7,
+      30.2
      ],
      "fits_as_placed": true
     }
    },
    "totals": {
     "bbox_mm": [
-     69.7,
-     35.1,
-     28.2
+     70.1,
+     35.7,
+     30.2
     ],
-    "volume_mm3": 50502.0,
-    "surface_mm2": 12645.1,
-    "mass_g": 64.1,
+    "volume_mm3": 51137.4,
+    "surface_mm2": 13064.1,
+    "mass_g": 64.9,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,7 +131,7 @@
   "pod-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T05:33:06+00:00",
+   "generatedAt": "2026-12-25T13:49:24+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -160,7 +160,7 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 3.04,
+     "min_mm": 3.0,
      "p5_mm": 6.99,
      "area_below_0_8mm_pct": 0.0,
      "area_below_1_2mm_pct": 0.0,

@@ -35,8 +35,19 @@ const cabin = [
 // hoop wing as one block, so nothing bridges: the opening under the blade is a dark recess (see wangan.py)
 const hoop = sideSolid([[-39.6, 23.6], [-42.8, 31.6], [-48.6, 31.6], [-49.6, 30.4], [-49.6, 23]], -18, 18)
   .intersect(frontSolid(mirrorU([[18, 22], [16.4, 31.6]]), -60, -30));
+// details: mirrors, door handles, a chin splitter, side skirts, a rear diffuser and one big exhaust
+const splitter = plinth([[41.6, -20.4], [44.6, -19.6], [48.4, -15.8], [51, -11], [51, 11], [48.4, 15.8], [44.6, 19.6], [41.6, 20.4]], 5.4, 7.8);
+const skirts = pair((s) => plinth([[-14.4, s * 18], [15, s * 18], [15, s * 22.4], [13.6, s * 22.9], [-13, s * 22.9], [-14.4, s * 22.4]], 5.4, 8.2));
+const diffuser = [-6.6, 0, 6.6].reduce((d, y) => d.add(plinth([[-51.2, y - 1.5], [-44, y - 1.5], [-44, y + 1.5], [-51.2, y + 1.5]], 5.4, 9.4)),
+  plinth([[-50.4, -9.6], [-44, -9.6], [-44, 9.6], [-50.4, 9.6]], 5.4, 7.4));
 return [
   { name: "base", shape: stations(lower), color: "#d9741f" },
   { name: "cabin", shape: stations(cabin), color: "#d9741f" },
   wing && { name: "wing", shape: hoop, color: "#d9741f" },
+  { name: "mirrors", shape: mirrors(10.4, 13, 22.2, 24, 3.4, 4.2), color: "#d9741f" },
+  { name: "handles", shape: handles(-4.4, 21.2, 18.6), color: "#d9741f" },
+  { name: "splitter", shape: splitter, color: "#1c1d20" },
+  { name: "skirts", shape: skirts, color: "#1c1d20" },
+  { name: "diffuser", shape: diffuser, color: "#1c1d20" },
+  { name: "tips", shape: pipe(12.4, onBed(5.4, 2.8), 2.8, -52, -44), color: "#8b8f96" },
 ];

@@ -13,12 +13,23 @@
       ],
       "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 4.84,
-      "overhang_pct": 0.0,
+      "wall_min_mm": 5.0,
+      "overhang_pct": 1.2,
+      "colours": {
+        "body": "top",
+        "lit": "accent",
+        "glow": false
+      },
       "tier": "add-on",
       "price": null,
       "fit_tested": false,
-      "small_part": true
+      "small_part": true,
+      "sliced": {
+        "slicer": "PrusaSlicer 2.7.2",
+        "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+        "min": 13,
+        "g": 3.5
+      }
     },
     {
       "id": "rack",
@@ -34,29 +45,49 @@
       "print_check": "pass",
       "wall_min_mm": 2.16,
       "overhang_pct": 0.0,
+      "colours": {
+        "body": "#1c1d22"
+      },
       "tier": "add-on",
       "price": null,
       "fit_tested": false,
-      "small_part": true
+      "small_part": true,
+      "sliced": {
+        "slicer": "PrusaSlicer 2.7.2",
+        "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+        "min": 9,
+        "g": 2.7
+      }
     },
     {
       "id": "lights",
       "name": "Rally lights",
-      "summary": "Four-lamp light pod for night stages.",
+      "summary": "Four-lamp light bar for night stages.",
       "file": "exports/addon-lights.stl",
       "size_mm": [
-        24.5,
+        21.6,
         31.7,
         11.2
       ],
       "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 5.0,
-      "overhang_pct": 0.36,
+      "wall_min_mm": 2.91,
+      "overhang_pct": 1.89,
+      "colours": {
+        "body": "#1c1d22",
+        "lit": "#fff1c4",
+        "glow": true
+      },
       "tier": "add-on",
       "price": null,
       "fit_tested": false,
-      "small_part": true
+      "small_part": true,
+      "sliced": {
+        "slicer": "PrusaSlicer 2.7.2",
+        "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+        "min": 13,
+        "g": 3.2
+      }
     },
     {
       "id": "surf",
@@ -70,12 +101,263 @@
       ],
       "prints": "flat top down, peg up",
       "print_check": "pass",
-      "wall_min_mm": 1.53,
-      "overhang_pct": 0.0,
+      "wall_min_mm": 1.54,
+      "overhang_pct": 1.66,
+      "colours": {
+        "body": "#f3efe4",
+        "lit": "accent",
+        "glow": false
+      },
       "tier": "add-on",
       "price": null,
       "fit_tested": false,
-      "small_part": true
+      "small_part": true,
+      "sliced": {
+        "slicer": "PrusaSlicer 2.7.2",
+        "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+        "min": 6,
+        "g": 1.8
+      }
+    },
+    {
+      "id": "drone",
+      "name": "Scout drone",
+      "summary": "A quadcopter with four guarded rotors, parked on the roof.",
+      "file": "exports/addon-drone.stl",
+      "size_mm": [
+        33.7,
+        31.4,
+        9.8
+      ],
+      "prints": "flat top down, peg up",
+      "print_check": "pass",
+      "wall_min_mm": 1.16,
+      "overhang_pct": 0.32,
+      "colours": {
+        "body": "#1c1d22",
+        "lit": "accent",
+        "glow": true
+      },
+      "tier": "add-on",
+      "price": null,
+      "fit_tested": false,
+      "small_part": true,
+      "sliced": {
+        "slicer": "PrusaSlicer 2.7.2",
+        "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+        "min": 14,
+        "g": 2.3
+      }
+    },
+    {
+      "id": "boosters",
+      "name": "Jet boosters",
+      "summary": "Twin jet pods with lit intakes and nozzles.",
+      "file": "exports/addon-boosters.stl",
+      "size_mm": [
+        25.9,
+        20.6,
+        12.2
+      ],
+      "prints": "flat top down, peg up",
+      "print_check": "pass",
+      "wall_min_mm": 2.11,
+      "overhang_pct": 2.55,
+      "colours": {
+        "body": "#2b2e35",
+        "lit": "lamp",
+        "glow": true
+      },
+      "tier": "add-on",
+      "price": null,
+      "fit_tested": false,
+      "small_part": true,
+      "sliced": {
+        "slicer": "PrusaSlicer 2.7.2",
+        "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+        "min": 12,
+        "g": 2.8
+      }
+    },
+    {
+      "id": "radar",
+      "name": "Radar disc",
+      "summary": "A flat scanner disc with a ring of light, on a short mast.",
+      "file": "exports/addon-radar.stl",
+      "size_mm": [
+        24.5,
+        24.5,
+        9.8
+      ],
+      "prints": "flat top down, peg up",
+      "print_check": "pass",
+      "wall_min_mm": 2.49,
+      "overhang_pct": 1.56,
+      "colours": {
+        "body": "#1c1d22",
+        "lit": "accent",
+        "glow": true
+      },
+      "tier": "add-on",
+      "price": null,
+      "fit_tested": false,
+      "small_part": true,
+      "sliced": {
+        "slicer": "PrusaSlicer 2.7.2",
+        "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+        "min": 11,
+        "g": 1.9
+      }
+    },
+    {
+      "id": "cooler",
+      "name": "Battery cooler",
+      "summary": "A cooling unit with a big fan, for a car that runs hot.",
+      "file": "exports/addon-cooler.stl",
+      "size_mm": [
+        23.0,
+        18.7,
+        10.5
+      ],
+      "prints": "flat top down, peg up",
+      "print_check": "pass",
+      "wall_min_mm": 3.26,
+      "overhang_pct": 1.2,
+      "colours": {
+        "body": "#2b2e35",
+        "lit": "accent",
+        "glow": true
+      },
+      "tier": "add-on",
+      "price": null,
+      "fit_tested": false,
+      "small_part": true,
+      "sliced": {
+        "slicer": "PrusaSlicer 2.7.2",
+        "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+        "min": 11,
+        "g": 2.1
+      }
+    },
+    {
+      "id": "beacon",
+      "name": "Light bar",
+      "summary": "A slim emergency light bar.",
+      "file": "exports/addon-beacon.stl",
+      "size_mm": [
+        12.1,
+        28.8,
+        9.5
+      ],
+      "prints": "flat top down, peg up",
+      "print_check": "pass",
+      "wall_min_mm": 2.57,
+      "overhang_pct": 1.78,
+      "colours": {
+        "body": "#1c1d22",
+        "lit": "accent",
+        "glow": true
+      },
+      "tier": "add-on",
+      "price": null,
+      "fit_tested": false,
+      "small_part": true,
+      "sliced": {
+        "slicer": "PrusaSlicer 2.7.2",
+        "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+        "min": 9,
+        "g": 1.7
+      }
+    },
+    {
+      "id": "wing",
+      "name": "Race wing",
+      "summary": "A wide race wing on one sturdy post.",
+      "file": "exports/addon-wing.stl",
+      "size_mm": [
+        15.1,
+        34.3,
+        11.2
+      ],
+      "prints": "flat top down, peg up",
+      "print_check": "pass",
+      "wall_min_mm": 1.53,
+      "overhang_pct": 1.67,
+      "colours": {
+        "body": "#1c1d22",
+        "lit": "accent",
+        "glow": false
+      },
+      "tier": "add-on",
+      "price": null,
+      "fit_tested": false,
+      "small_part": true,
+      "sliced": {
+        "slicer": "PrusaSlicer 2.7.2",
+        "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+        "min": 11,
+        "g": 2.0
+      }
+    },
+    {
+      "id": "spare",
+      "name": "Spare wheel",
+      "summary": "An off-road spare, laid flat.",
+      "file": "exports/addon-spare.stl",
+      "size_mm": [
+        17.9,
+        17.9,
+        9.5
+      ],
+      "prints": "flat top down, peg up",
+      "print_check": "pass",
+      "wall_min_mm": 2.95,
+      "overhang_pct": 0.24,
+      "colours": {
+        "body": "tire",
+        "lit": "hub",
+        "glow": false
+      },
+      "tier": "add-on",
+      "price": null,
+      "fit_tested": false,
+      "small_part": true,
+      "sliced": {
+        "slicer": "PrusaSlicer 2.7.2",
+        "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+        "min": 9,
+        "g": 1.2
+      }
+    },
+    {
+      "id": "kayak",
+      "name": "Kayak",
+      "summary": "A two-seat kayak, hull down.",
+      "file": "exports/addon-kayak.stl",
+      "size_mm": [
+        44.6,
+        12.4,
+        8.5
+      ],
+      "prints": "flat top down, peg up",
+      "print_check": "pass",
+      "wall_min_mm": 3.02,
+      "overhang_pct": 1.16,
+      "colours": {
+        "body": "accent",
+        "lit": "#17181b",
+        "glow": false
+      },
+      "tier": "add-on",
+      "price": null,
+      "fit_tested": false,
+      "small_part": true,
+      "sliced": {
+        "slicer": "PrusaSlicer 2.7.2",
+        "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+        "min": 9,
+        "g": 1.9
+      }
     }
   ]
 }

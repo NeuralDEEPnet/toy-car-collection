@@ -102,9 +102,12 @@ def main():
             save(vb ^ c.trim, f'{OUT}/view/{n}_trim.stl')
             paint -= c.trim
             top -= c.trim
+        if c.dark is not None:                       # details in the second colour, wherever they sit
+            paint -= c.dark
+            top += vb ^ c.dark
         save(paint, f'{OUT}/view/{n}_paint.stl')
-        for g, man in [('top', top)] + list(c.inl.items()):    # a car without a second colour or a lamp has no such piece
-            if not man.is_empty():
+        for g, man in [('top', top), ('line', c.line)] + list(c.inl.items()):    # a car without a second colour or a lamp has no such piece
+            if man is not None and not man.is_empty():
                 save(man, f'{OUT}/view/{n}_{g}.stl')
         # every wheel face for the showcase wheel picker (same profile and fit, different face pocket)
         os.makedirs(f'{OUT}/wheels', exist_ok=True)
@@ -129,7 +132,7 @@ def main():
                               loose_wheelset_fits_small_parts_cylinder=bool(fits_small_parts_cylinder(ws['R'], ws['len']))))
         bb = c.body.bounding_box()
         r.update(clash_mm3=round(clash, 4), min_gap_mm=gaps, snap=snaps,
-                 bbox=[round(bb[3] - bb[0], 1), round(2 * max(a['len'] for a in r['axles']) / 2, 1), round(bb[5], 1)],
+                 bbox=[round(bb[3] - bb[0], 1), round(max([bb[4] - bb[1]] + [a['len'] for a in r['axles']]), 1), round(bb[5], 1)],
                  vol_cm3=dict(body=round(c.body.volume() / 1000, 2), wheelsets=round(sum(w['mesh'].volume() for w in c.sets) / 1000, 2)),
                  genus=dict(body=c.body.genus()), pieces=dict(body=len(c.body.decompose())))
         report[n] = r

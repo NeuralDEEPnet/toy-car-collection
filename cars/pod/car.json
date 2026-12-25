@@ -3,11 +3,11 @@
   "slug": "pod",
   "style": "cyber",
   "status": "print-checked",
-  "summary": "Cyberpunk city shuttle: a symmetric capsule with a door module that wraps over the roof, pane windows and a ring of light on each end.",
+  "summary": "Cyberpunk city shuttle: a symmetric capsule with a split door module that wraps over the roof, four sensor pods on the roof corners, cooling louvres, a ring of light on each end and dark bumpers all round.",
   "dimensions_mm": {
-    "length": 69.7,
+    "length": 70.1,
     "width": 35.9,
-    "height": 32.1
+    "height": 34.1
   },
   "wheels": {
     "wheel": "14 mm deep dish (any face from shared/garage.py WHEEL_STYLES fits)",
@@ -54,18 +54,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 64,
-      "body_g": 19.2,
+      "body_min": 69,
+      "body_g": 19.8,
       "wheelsets_min": 36,
       "wheelsets_g": 6.3,
-      "car_min": 101,
-      "car_g": 25.5,
+      "car_min": 106,
+      "car_g": 26.1,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -119,7 +119,11 @@
     "step": "exports/pod-shell.step",
     "solids": [
       "base",
+      "bumper-front",
+      "bumper-rear",
       "cladding",
+      "sensors",
+      "steps",
       "top"
     ],
     "parameters": {
@@ -128,6 +132,8 @@
       "Nose undercut": 3.0,
       "Tail undercut": 3.0,
       "Cladding height": 6.4,
+      "Bumper height": 9.8,
+      "Bumper lift": 4.4,
       "Undercut": true
     },
     "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/pod.py adds the wheel arches, axle bearings, roof socket and engraved details from shared/garage.py."

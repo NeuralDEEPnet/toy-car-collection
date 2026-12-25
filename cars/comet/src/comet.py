@@ -19,6 +19,15 @@ def build():
     c.engrave('glass', 'x', [symq((10.0, 12.6), (11.4, 17.0))], -1)                          # dark tail panel
     c.engrave('accent', 'y', [rect(-14.6, 14.6, 12.8, 14.4)])                                # circuit line between the wheels
     c.engrave('glass', 'y', [[(-5.0, 17.6), (-15.0, 17.6), (-15.0, 23.4)]])                  # side intake ahead of the rear wheel
+    # details: door shut lines, vents beside the scoop, and the parts from the shell
+    c.seam('y', [(12.4, 27.2), (12.4, 16.8), (-2.0, 16.8), (-11.6, 27.2)])
+    for s_ in (1, -1):
+        for x in (32.0, 25.6):
+            c.engrave('glass', 'z', lean_z([(x, s_ * 10.6, 26.8), (x - 2.8, s_ * 16.6, 27.0), (x - 6.0, s_ * 16.6, 27.2), (x - 3.2, s_ * 10.6, 27.0)][::s_], 3), 3)
+    for part, colour in (('mirrors', 'paint'), ('handles', 'trim'), ('pipes', 'trim'), ('thrusters', 'trim'), ('splitter', 'trim')):
+        c.detail(s[part], colour)
+    c.engrave('accent', 'x', [rect(sy * 21.4 - 1.5, sy * 21.4 + 1.5, 30.8, 33.0) for sy in (1, -1)], 1, over=s['mirrors'])   # camera lenses
+    c.engrave('accent', 'x', [circle(sy * 7.4, 8.0, 1.9, 6) for sy in (1, -1)], -1, over=s['thrusters'])
     c.mount = (-8.5, 37.6)
     c.arch = 'suv'
     return c.build('turbo')

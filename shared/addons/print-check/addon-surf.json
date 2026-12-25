@@ -1,15 +1,15 @@
 {
  "spec": "3DJ Design Evidence Pack v1",
  "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
- "generatedAt": "2026-12-24T03:15:18+00:00",
+ "generatedAt": "2026-12-25T13:51:45+00:00",
  "provenance": "asset-inspection",
  "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
  "files": [
   {
    "name": "addon-surf.stl",
    "format": "STL",
-   "bytes": 8284,
-   "sha256": "6df0d64f31ba2894b7df7144fbf8a2adb755fe53919ba3089081b661ea618ac2",
+   "bytes": 9084,
+   "sha256": "484851e0a08a83c38f311e32141adbedf0b30fae751f680e3a2d75c1f40d26c0",
    "source": "file",
    "read_as": {
     "units": "mm",
@@ -30,8 +30,8 @@
   },
   "wall": {
    "status": "ok",
-   "min_mm": 1.53,
-   "p5_mm": 2.17,
+   "min_mm": 1.54,
+   "p5_mm": 1.8,
    "area_below_0_8mm_pct": 0.0,
    "area_below_1_2mm_pct": 0.0,
    "nozzle_safe_mm": 0.8,
@@ -40,7 +40,7 @@
   },
   "overhang": {
    "status": "ok",
-   "area_pct": 0.0,
+   "area_pct": 1.66,
    "limit_deg": 45,
    "layers_starting_in_air": 0
   },
@@ -65,8 +65,8 @@
    14.4,
    5.0
   ],
-  "volume_mm3": 1579.3,
-  "surface_mm2": 1529.9,
+  "volume_mm3": 1545.9,
+  "surface_mm2": 1558.5,
   "mass_g": 2.0,
   "mass_material": "PETG",
   "density_g_cm3": 1.27

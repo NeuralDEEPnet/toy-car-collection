@@ -3,10 +3,10 @@
   "slug": "dart",
   "style": "cyber",
   "status": "print-checked",
-  "summary": "Cyberpunk wedge: a razor nose with twin light bars, a canopy cabin, engine-cover slats, a zigzag accent line down each flank and a bank of six tail lamps.",
+  "summary": "Cyberpunk wedge: a razor nose with twin light bars over a splitter, a canopy cabin, camera mirrors, a shark fin, a zigzag accent line down each flank, six tail lamps and two square thrusters.",
   "dimensions_mm": {
-    "length": 69.1,
-    "width": 34.5,
+    "length": 73.7,
+    "width": 35.0,
     "height": 25.5
   },
   "wheels": {
@@ -61,18 +61,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 54,
-      "body_g": 14.7,
+      "body_min": 60,
+      "body_g": 15.7,
       "wheelsets_min": 34,
       "wheelsets_g": 5.8,
-      "car_min": 88,
-      "car_g": 20.5,
+      "car_min": 94,
+      "car_g": 21.5,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -126,6 +126,11 @@
     "step": "exports/dart-shell.step",
     "solids": [
       "base",
+      "fin",
+      "mirrors",
+      "skirts",
+      "splitter",
+      "thrusters",
       "top"
     ],
     "parameters": {

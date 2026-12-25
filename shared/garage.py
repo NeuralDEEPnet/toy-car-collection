@@ -8,7 +8,7 @@ Architecture: a car is three prints. One BODY and two one-piece WHEELSETS (a 7 m
 each end). Each wheelset pushes into the body from below: the axle passes a spring clip that is part of the body
 and clicks into its bearing. No baseplate, no screw, no glue.
 
-Size: cars are drawn at master size, about 100 mm long, and built at SCALE, about 72 mm: the size of common
+Size: cars are drawn at master size, about 100 mm long, and built at SCALE, about 74 mm: the size of common
 die-cast cars. Only the styling shrinks. Every fit value in this file is a real printed millimetre.
 
 x = length (front +x), y = width, z = up, millimetres.
@@ -730,6 +730,8 @@ def shell(name):
 
 
 INLAYS = ('glass', 'accent', 'lamp')       # the recessed inlay groups of a car, each with its own colour in the showcase
+SEAM_W, SEAM_D = 1.5, 0.75                 # shut lines on the master drawing: 1.1 mm wide and 0.5 mm deep in print
+SEAM_LEAN = 50.0                           # on a side or an end the upper wall of a level shut line slopes this steeply (degrees from the bed)
 
 
 class Car:
@@ -739,7 +741,7 @@ class Car:
     def __init__(s, name, L, W, zb, axles):
         s.name, s.L, s.W, s.zb, s.axles = name, L, W, zb, axles   # axles: [(x, R)]
         s.printed = False
-        s.base = s.top = None
+        s.base = s.top = s.dark = None
         s.glass, s.accent, s.lamp = [], [], []   # recessed inlays: windows, the car's accent colour, and lamps in a second colour
         s.adds = []
         s.arch = 'round'             # 'round' or 'suv'
@@ -753,10 +755,26 @@ class Car:
         s.clad_top = False           # True: the cladding takes the 'top' colour, like the dark lower half of a two-tone body
         s.cuts = []                  # solids removed from the body before details (a pickup bed, a vent)
         s.fine = False               # dense recess sampling for smooth lofted bodies
+        s.details = []               # small solids set on the finished skin: [(solid, colour)], colour 'paint', 'top' or 'trim' (see detail)
+        s.seams = []                 # shut lines (see seam)
         s.lip_in = 0.0               # extra inward depth of the arch lips, so they stay attached where the plan tapers
 
-    def engrave(s, group, axis, shapes, sign=0, d=0.7):
-        getattr(s, group).append((axis, shapes, sign, d))
+    def engrave(s, group, axis, shapes, sign=0, d=0.7, over=None):
+        """A recessed inlay in one of the INLAYS colours. `over` names one detail solid to cut it into, such as the lens of
+        a camera pod or the bore of an exhaust; without it the recess is cut into the skin, under any details."""
+        getattr(s, group).append((axis, shapes, sign, d, over))
+
+    def detail(s, man, colour='paint'):
+        """A small solid from the shell (a mirror, a lip, a handle, a pod) that sits on the finished skin: it is joined on
+        after the windows, lamps and shut lines are cut, so it covers them instead of bending them."""
+        s.details.append((man, colour))
+
+    def seam(s, axis, pts, sign=0, mirror=True):
+        """A shut line along a run of points, SEAM_W wide and SEAM_D deep: axis 'y' for the flanks (x, z), 'z' for a bonnet,
+        a roof or a deck (x, y), 'x' for the nose or the tail (y, z) with sign 1 or -1. Flanks get it on both sides unless
+        sign picks one; with mirror=True a line drawn at y > 0 on a deck or an end is repeated at -y."""
+        runs = [pts] if axis == 'y' or not mirror else [pts, [(x, -y) for x, y in pts] if axis == 'z' else [(-y, z) for y, z in pts]]
+        s.seams += [(axis, r, sg) for r in runs for sg in ((1, -1) if axis == 'y' and sign == 0 else (sign,))]
 
     def to_print_size(s):
         """Master drawing to printed size, once: the styling solids, positions and engravings shrink by SCALE, and each
@@ -772,8 +790,13 @@ class Car:
         if s.mount:
             s.mount = (s.mount[0] * k, s.mount[1] * k)
         for g in INLAYS:                                                 # side and end views are point lists; plan shapes are solids
-            setattr(s, g, [(axis, sc(shapes) if axis == 'z' else [[(u * k, v * k) for u, v in pts] for pts in shapes], sign, d * k)
-                           for axis, shapes, sign, d in getattr(s, g)])
+            setattr(s, g, [(axis, sc(shapes) if axis == 'z' else [[(u * k, v * k) for u, v in pts] for pts in shapes], sign, d * k, over)
+                           for axis, shapes, sign, d, over in getattr(s, g)])
+        printed = {id(man): sc(man) for man, _ in s.details}
+        for g in INLAYS:
+            setattr(s, g, [(*e[:4], None if e[4] is None else printed[id(e[4])]) for e in getattr(s, g)])
+        s.details = [(printed[id(man)], colour) for man, colour in s.details]
+        s.seams = [(axis, [(u * k, v * k) for u, v in pts], sg) for axis, pts, sg in s.seams]
         s.printed = True
 
     def build(s, wheel_style):
@@ -837,29 +860,63 @@ class Car:
             c = wheel_cavity(R, W, xa, R, info, roof)
             cav = c if cav is None else cav + c
             sets.append(dict(mesh=ws, x=xa, R=R, len=2 * info['yo'], ye=info['ye']))
-        # inlays first (on the uncut skin), then the functional cuts
+        # inlays and shut lines first (on the uncut skin), then the details on top of them, then the functional cuts
         inl = {}
         body = solid
-        for g in INLAYS:
-            tot = None
-            for axis, shapes, sign, d in getattr(s, g):
-                if axis == 'z':
-                    if sign:                          # cut along a line that leans `sign` degrees from the vertical (see lean_z)
-                        t = math.radians(sign)
-                        pieces = [(solid - solid.translate([-d * math.sin(t), 0, -d * math.cos(t)])) ^ shapes]
+
+        def inlay(on_details):
+            for g in INLAYS:
+                tot = None
+                for axis, shapes, sign, d, over in getattr(s, g):
+                    if (over is not None) != on_details:
+                        continue
+                    skin = solid if over is None else over
+                    if axis == 'z':
+                        if sign:                      # cut along a line that leans `sign` degrees from the vertical (see lean_z)
+                            t = math.radians(sign)
+                            pieces = [(skin - skin.translate([-d * math.sin(t), 0, -d * math.cos(t)])) ^ shapes]
+                        else:
+                            pieces = [band(skin, 'z', d) ^ shapes]
+                        if s.mount and over is None:  # keep roof graphics clear of the add-on post
+                            mx = s.mount[0]
+                            pieces = [p - box(mx - POST_L / 2 - 1.2, mx + POST_L / 2 + 1.2, -POST_W / 2 - 1.2, POST_W / 2 + 1.2, -300, 300) for p in pieces]
                     else:
-                        pieces = [band(solid, 'z', d) ^ shapes]
-                    if s.mount:                       # keep roof graphics clear of the add-on post
-                        mx = s.mount[0]
-                        pieces = [p - box(mx - POST_L / 2 - 1.2, mx + POST_L / 2 + 1.2, -POST_W / 2 - 1.2, POST_W / 2 + 1.2, -300, 300) for p in pieces]
-                else:
-                    pieces = [pocket(solid, axis, sg, pts, d, s.fine) for pts in shapes for sg in ((1, -1) if sign == 0 else (sign,))]
-                for piece in pieces:
-                    tot = piece if tot is None else tot + piece
-            if tot is not None:
-                tot = tot - cav
-                body -= tot
-                inl[g] = tot
+                        pieces = [pocket(skin, axis, sg, pts, d, s.fine and over is None) for pts in shapes for sg in ((1, -1) if sign == 0 else (sign,))]
+                    for piece in pieces:
+                        tot = piece if tot is None else tot + piece
+                if tot is not None:
+                    yield g, tot - cav
+
+        def set_in(g, tot):                          # a later recess wins where two overlap: a lamp inside a dark panel keeps its own colour
+            for other in inl:
+                inl[other] -= tot
+            inl[g] = inl[g] + tot if g in inl else tot
+        cuts = list(inlay(False))
+        for g, tot in cuts:
+            body -= tot
+            set_in(g, tot)
+        s.line = None                                # the floor of the shut lines, drawn darker in the showcase; not a filament colour
+        if s.seams:
+            cut, floor = seam_cut(solid, s.seams)
+            body -= cut
+            s.line = floor
+            for g in inl:
+                inl[g] -= cut
+        for man, colour in s.details:
+            body += man
+            for g in inl:
+                inl[g] -= man
+            if s.line is not None:
+                s.line -= man
+            if colour == 'paint':
+                s.adds.append(man)
+            elif colour == 'trim':
+                s.trim = man if s.trim is None else s.trim + man
+            else:                                     # shows in the 'top' colour
+                s.dark = man if s.dark is None else s.dark + man
+        for g, tot in list(inlay(True)):
+            body -= tot
+            set_in(g, tot)
         body = body - cav - skin_cut + (skin_fill ^ solid)
         if s.mount:
             body -= mount_socket(*s.mount)
@@ -869,8 +926,67 @@ class Car:
             cut, ws['clip'], ws['pocket'] = bearing(body, xa, R, zb, ws['ye'])
             body -= cut
         body = drop_slivers(body)
+        if s.line is not None:
+            s.line = s.line - cav - skin_cut
+            for dark in (s.trim, s.top, s.dark, s.clad if s.clad_trim or s.clad_top else None):      # the shade is mixed for the paint
+                if dark is not None:
+                    s.line -= dark
         s.body, s.sets, s.inl, s.solid = body, sets, inl, solid
         return s
+
+
+def top_at(solid, x, y):
+    """Height of the body's skin at (x, y), seen from above."""
+    hit = box(x - 0.01, x + 0.01, y - 0.01, y + 0.01, -300, 300) ^ solid
+    if hit.is_empty():
+        raise ValueError(f'shut line off the body: x {x:.1f}, y {y:.1f}')
+    return hit.bounding_box()[5]
+
+
+def seam_cut(solid, seams):
+    """Shut lines, at printed size: the groove to cut, and its floor (the lower half of the groove) as a view piece.
+    Every run of points becomes a chain of short prisms that take SEAM_D off the skin. On a side or an end the upper
+    wall of a level line slopes at SEAM_LEAN, so it prints without supports; steeper lines already do. On a bonnet or a
+    deck the groove is cut square to the slope, so its edges stay full corners instead of thin wedges."""
+    w, d = SEAM_W * SCALE, SEAM_D * SCALE
+    skins, cut, floor = {}, [], []
+
+    def layer(v):                                     # the outer d of the body along v, and the lower half of it
+        key = tuple(round(c, 2) for c in v)
+        if key not in skins:
+            a, b = (solid.translate([-c * t for c in key]) for t in (d / 2, d))
+            skins[key] = solid - b, a - b
+        return skins[key]
+    for axis, pts, sg in seams:
+        for p, q in zip(pts[:-1], pts[1:]):
+            p, q = np.array(p, float), np.array(q, float)
+            e = (q - p) / np.linalg.norm(q - p)
+            n = np.array([-e[1], e[0]]) * w / 2
+            m = (p + q) / 2
+            p, q = p - e * w / 2, q + e * w / 2
+            quad = [p - n, q - n, q + n, p + n]
+            if axis == 'z':
+                z0, h = top_at(solid, *m), 0.8
+                gx, gy = ((top_at(solid, m[0] + dx, m[1] + dy) - top_at(solid, m[0] - dx, m[1] - dy)) / (2 * h) for dx, dy in ((h, 0), (0, h)))
+                gx, gy = (max(-0.9, min(0.9, g)) for g in (gx, gy))
+                k = 1 / math.sqrt(1 + gx * gx + gy * gy)
+                skin = layer((-gx * k, -gy * k, k))
+                along = lambda x, y: z0 + gx * (x - m[0]) + gy * (y - m[1])              # the tangent plane at the middle
+                prism = M.hull_points([(x - gx * t, y - gy * t, along(x, y) + t) for x, y in quad for t in (-4, 4)])
+            else:
+                at = surface(solid, axis, sg, *m)
+                skin = layer((0, sg, 0) if axis == 'y' else (sg, 0, 0))
+                full = poly(quad)
+                low = full ^ full.translate([0, -d * math.tan(math.radians(SEAM_LEAN))]) if abs(e[1]) < 0.77 else full      # upper wall lowered
+                deep = d + 0.6                        # a little deeper than the skin at the middle, for a flank that curves
+                put = lambda cs, c: [(u, c, z) if axis == 'y' else (c, u, z) for u, z in cs.to_polygons()[0]]
+                prism = (M.hull_points(put(full, at + 4 * sg) + put(full, at) + put(low, at - d * sg)) +
+                         M.hull_points(put(low, at - d * sg) + put(low, at - deep * sg)))
+            for out, piece in zip((cut, floor), skin):
+                got = piece ^ prism
+                if not got.is_empty():
+                    out.append(got)
+    return M.batch_boolean(cut, m3.OpType.Add), M.batch_boolean(floor, m3.OpType.Add)
 
 
 def drop_slivers(man, min_mm3=1.0):

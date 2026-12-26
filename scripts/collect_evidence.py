@@ -55,7 +55,11 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
         else:                             # no report came with the pack: write one, so no older report is left beside new numbers
             with open(os.path.join(d, 'print-check', dash + '.md'), 'w') as fh:
                 fh.write(report(ev))
-        verdicts.append(ev['verdict'])
+        if p in cj['parts']:          # the car's verdict is about its standard parts; a see-through body keeps its own
+            verdicts.append(ev['verdict'])
+        else:
+            cj['see_through']['print_check'] = dict(verdict=ev['verdict'], date=datetime.date.today().isoformat(),
+                                                    note='The cabin ceiling and window tops are bridges, anchored at both ends and about 10 mm or less. The check counts them as overhang, so this reads review until a test print shows they are clean.' if ev['verdict'] == 'review' else '')
         rows.append(f"| {p['name']} | {p['quantity']} | {' × '.join('%.1f' % x for x in ev['totals']['bbox_mm'])} | {g['wall']['min_mm']:.2f} mm | {g['overhang']['area_pct']:.2f}% | {ev['verdict']} |")
         m = trimesh.load(os.path.join(d, p['file']))
         m.merge_vertices()

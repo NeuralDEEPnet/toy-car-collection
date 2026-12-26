@@ -6,9 +6,9 @@ Eleven cars and twelve push-on add-on parts are modelled, and every one of them 
 
 ## See inside
 
-![Three cars with open cabins and clear roofs](docs/see-through-cars.png)
+![Three cars with open side windows and modelled cabins](docs/see-through-cars.png)
 
-Touge, Pebble and Pod also come in a see-through version: open side windows, a cabin with seats and little robots, and a roof in transparent filament. It is four prints instead of three. Not test-printed yet.
+Touge, Pebble and Pod also come in a see-through version: the same car with its side windows cut open into a cabin with seats and little robots. It is still three prints. Not test-printed yet.
 
 ## What is in here
 

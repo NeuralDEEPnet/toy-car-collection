@@ -18,9 +18,9 @@ def see_through():
             yield seat(-4.6, y, f, back=5.6, cushion=1.4)
         yield bot(-3.9, -4.6, f + 1.4, scale=0.92)
         yield parcel(-11.6, 3.0, f, 4.0, 7.0, 3.0)
-    top = 22.4
-    return Cabin((-18.0, 6.2, 12.2), 24.6, 16.2,
-                 [[(-3.0, 19.0), (9.66, 19.0), (5.47, top), (-3.0, top)], rect(-13.4, -6.48, 19.8, top)], interior, ends=(-14.2, 3.4))
+    top = 22.2                                           # 1 mm of header between the windows and the ceiling
+    return Cabin(11.0, (-14.2, 4.2), 16.6, 23.2,
+                 [window(-3.0, 9.66, 19.0, top, 1.0, lean=3.9), window(-13.4, -6.48, 19.8, top, 1.0)], [-5.0], interior)
 
 
 def build(open_top=False):

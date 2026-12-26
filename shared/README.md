@@ -14,7 +14,7 @@ Everything the cars have in common lives here, defined once. A car never carries
 | [`addons/`](addons/) | Push-on roof parts and the one flush roof socket they share |
 | [`shell-kit.3dj.js`](shell-kit.3dj.js) | The 3DJ CAD kit for body shells: three-view bodies, the lower-body undercut, the lower cladding with its chin vents, and bumpers |
 
-**Open cabins.** [`cabin.py`](cabin.py) builds the see-through versions: it cuts the roof off flat, opens the side windows, stands an interior on the floor and makes the clear roof plate. Its tongue fit is the add-on socket's 0.2 mm gap with 0.3 mm crush ribs, untested.
+**Open cabins.** [`cabin.py`](cabin.py) builds the see-through versions: it cuts the side windows open under the car's own roof, stands an interior on the floor, runs a ceiling beam on posts so the roof bridges stay short, and carries the add-on socket on a post where it reaches into the cabin.
 
 ## The system: three prints, no fasteners
 

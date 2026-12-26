@@ -61,9 +61,9 @@ def main():
         sec, g = body['seconds'] + wheels['seconds'], round(body['filament_g'] + wheels['filament_g'], 1)
         res[k] = dict(how, body=body, wheelsets=wheels, total=dict(seconds=sec, filament_g=g))
         if 'see_through' in build[k]:
-            res[k]['see_through'] = dict(body=slice_job(printer, 'body.ini', [stl(f'{k}_body_open.stl')])[0], roof=slice_job(printer, 'clear.ini', [stl(f'{k}_roof_clear.stl')])[0])
+            res[k]['see_through'] = dict(body=slice_job(printer, 'body.ini', [stl(f'{k}_body_open.stl')])[0])
             v = res[k]['see_through']
-            print(f"{k:9s} see-through body {v['body']['seconds'] // 60:4d} min {v['body']['filament_g']:5.1f} g   clear roof {v['roof']['seconds'] // 60:3d} min {v['roof']['filament_g']:4.1f} g")
+            print(f"{k:9s} see-through body {v['body']['seconds'] // 60:4d} min {v['body']['filament_g']:5.1f} g")
         print(f"{k:9s} body {body['seconds'] // 60:4d} min {body['filament_g']:5.1f} g   wheelsets {wheels['seconds'] // 60:3d} min {wheels['filament_g']:5.1f} g   "
               f"car {sec // 3600} h {sec % 3600 // 60:02d} min {g:5.1f} g")
     os.makedirs(os.path.join(ROOT, 'build'), exist_ok=True)

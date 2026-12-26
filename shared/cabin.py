@@ -1,27 +1,22 @@
 #!/usr/bin/env python3
-"""See-through versions of a car: an open cabin with a modelled interior and a clear roof that presses on.
+"""See-through versions of a car: the side windows are cut open into a modelled cabin, under the car's own roof.
 
-A car that offers one has `build(open_top=True)`. That sets `car.cabin`, and Car.build() calls Cabin.apply() before it
-cuts the snap-in bearings, so the roof over each clip is checked against the cabin floor like against any other skin.
+A car that offers one has `build(open_top=False)`: with open_top it sets `car.cabin`, and Car.build() calls Cabin.apply()
+before it cuts the snap-in bearings, so the roof over each clip is checked against the cabin floor like any other skin.
 
-The body keeps its windscreen, its pillars and its sills. Its roof is cut off flat over the cabin, so the side windows
-are open notches with nothing to bridge, and the interior prints standing on the floor. The roof comes back as a
-separate flat plate for clear filament, with a tongue at each end that presses into the cabin.
+The body keeps its roof, screens and everything on them. Inside, the flat ceiling is a bridge, so a beam on slim posts
+runs down the middle of the cabin: no flat span across or along it is meant to be more than 10 mm. Window tops have
+their corners cut for the same reason. Where the add-on socket reaches below the roof, a post flares out to carry it.
 
 All numbers are printed millimetres. x = front, y = left, z = up.
 """
 import math
-from garage import CS, M, SOCKET_GAP, SOCKET_RIB, box, m3, mount_socket, poly
+from garage import CS, M, POST_L, POST_W, SOCKET_DEPTH, box, m3, poly
 
 WALL = 1.6             # body left round the cabin
-PLATE_T = 2.2          # thickness of the clear roof
-PLATE_CHAMFER = 0.6    # broken edges on the clear roof
-TONGUE_T, TONGUE_D = 1.4, 1.8    # thickness and depth of the two tongues under the roof
-TONGUE_GAP = SOCKET_GAP          # the same light press as the add-on socket (untested)
-TONGUE_RIB = SOCKET_RIB
-LEDGE = 1.6            # how far the roof plate reaches past each end of the cabin
-THROAT = 1.0           # the top of the cabin is straight-walled this far down, so the walls end square, not in a lip
-HEADROOM = 0.3         # air between the interior and the underside of the roof
+ROOF_T = 1.2           # body left above it, at least: six layers
+POST = 2.2             # side of a ceiling post
+BEAM_D = 1.8           # depth of the beam under the ceiling
 
 
 def ring(r, n, x=0.0, y=0.0, turn=None):
@@ -107,71 +102,53 @@ def parcel(x, y, floor, sx=5.0, sy=4.0, h=3.0):
 
 
 # ---------------- the cut ----------------
-class Cabin:
-    """plate: (x_rear, x_front, half width) of the clear roof. roof: the height the flat top of the plate sits at.
-    floor: cabin floor. windows: side openings as (x, z) outlines; each runs up to the roof plate. ends: (rear, front) of the
-    cabin, LEDGE inside the plate. interior: a function of this Cabin returning the solids that stand on the floor."""
+def window(x0, x1, sill, top, c=1.2, lean=0.0):
+    """A side window as an (x, z) outline with its top corners cut, steeper than 45 degrees. lean pulls the front edge
+    back towards the top, to run with the windscreen."""
+    return [(x0, sill), (x1, sill), (x1 - lean, top - 1.1 * c), (x1 - lean - c, top), (x0 + c, top), (x0, top - 1.1 * c)]
 
-    def __init__(s, plate, roof, floor, windows, interior, ends=None):
-        s.plate_x0, s.plate_x1, s.plate_half = plate
-        s.roof, s.floor, s.windows, s.interior = roof, floor, windows, interior
-        s.z_cut = roof - PLATE_T
-        s.x0, s.x1 = ends or (s.plate_x0 + LEDGE, s.plate_x1 - LEDGE)
+
+def square(x, a, b):
+    return pill(x - a, x + a, -b, b, 0.3)
+
+
+class Cabin:
+    """half: half width of the cabin. ends: (rear, front) of it. floor, ceiling: heights. roof: the roof height at the
+    add-on socket. windows: side openings as (x, z) outlines. posts: x of each ceiling post. interior: a function of
+    this Cabin returning the solids that stand on the floor."""
+
+    def __init__(s, half, ends, floor, ceiling, windows, posts, interior):
+        s.half, (s.x0, s.x1), s.floor, s.ceiling = half, ends, floor, ceiling
+        s.windows, s.posts, s.interior = windows, posts, interior
 
     def apply(s, car, body, inlays):
-        """Returns the open body. Sets car.roof_plate (assembled position) and car.inside (the interior solids)."""
+        """Returns the open body and sets car.inside (the interior solids)."""
         core = body
-        for v in ((WALL, 0, 0), (-WALL, 0, 0), (0, WALL, 0), (0, -WALL, 0), (0, 0, -WALL)):
+        for v in ((WALL, 0, 0), (-WALL, 0, 0), (0, WALL, 0), (0, -WALL, 0), (0, 0, -ROOF_T)):
             core ^= body.translate(list(v))
-        y = s.plate_half - 1.2                           # upright side walls under the plate's edges
-        cavity = core ^ box(s.x0, s.x1, -y, y, s.floor, s.z_cut)
-        # the throat: straight down from the cut, so the tongues meet upright walls
-        section = cavity.slice(s.z_cut - THROAT)
-        if section.is_empty():
-            raise ValueError(f'{car.name}: no cabin under the roof at z {s.z_cut:.1f}')
-        tx0, ty0, tx1, ty1 = section.bounds()
-        # where an end of the body leans in, pull that end of the cabin back until its wall stands upright
-        s.x0, s.x1 = max(s.x0, tx0 + 0.05), min(s.x1, tx1 - 0.05)
-        cavity ^= box(s.x0, s.x1, -100, 100, -100, 100)
-        section = cavity.slice(s.z_cut - THROAT)
-        tx0, ty0, tx1, ty1 = section.bounds()
-        cavity = (cavity ^ box(-200, 200, -100, 100, -100, s.z_cut - THROAT)) + section.extrude(THROAT + 2.0).translate([0, 0, s.z_cut - THROAT])
-        s.half = min(ty1, -ty0)
-        openings = None
+        cavity = core ^ box(s.x0, s.x1, -s.half, s.half, s.floor, s.ceiling)
+        cut = cavity
         for pts in s.windows:
-            man = poly(pts).extrude(120).rotate([90, 0, 0]).translate([0, 60, 0])
-            openings = man if openings is None else openings + man
-        if openings is not None:                             # never past the cabin ends, or a window would cut through the screen
-            openings ^= box(s.x0, s.x1, -100, 100, -100, 200)
-        # the roof comes off flat over the cabin, and a little past its ends as the ledge the plate lies on
-        cut = box(s.plate_x0, s.plate_x1, -100, 100, s.z_cut, 200) + cavity
-        if openings is not None:
-            cut += openings
-        open_body = body - cut
+            pane = poly(pts).extrude(120).rotate([90, 0, 0]).translate([0, 60, 0])
+            cut += pane ^ box(s.x0, s.x1, -100, 100, -100, 200)      # never past the cabin ends, into a screen
         for g in inlays:                                     # no window glass left hanging where the window is now open
             inlays[g] -= cut
         inside = None
-        for man in s.interior(s):
+        for man in [*s.interior(s), *s.roof_support(car)]:
             inside = man if inside is None else inside + man
-        room = cavity ^ box(-200, 200, -100, 100, -100, s.z_cut - HEADROOM)
-        inside ^= room + room.translate([0, 0, -0.2])
-        car.inside = inside
-        car.roof_plate = s.roof_plate(car)
-        return open_body + inside
+        room = cavity + cavity.translate([0, 0, -0.2]) + cavity.translate([0, 0, 0.2])     # overlap floor and ceiling
+        car.inside = inside ^ room ^ body
+        return body - cut + car.inside
 
-    def roof_plate(s, car):
-        x0, x1, w, c = s.plate_x0 + 0.1, s.plate_x1 - 0.1, s.plate_half, PLATE_CHAMFER
-        lo, hi = pill(x0, x1, -w, w, 1.6), pill(x0 + c, x1 - c, -w + c, w - c, 1.3)
-        plate = stack((s.z_cut, lo), (s.roof - c, lo), (s.roof, hi))
-        half = min(s.half, w) - 1.4
-        for end, sg in ((s.x1, 1), (s.x0, -1)):              # a tongue at each end of the cabin, with two crush ribs
-            face = end - sg * TONGUE_GAP
-            a, b = sorted((face, face - sg * TONGUE_T))
-            plate += stack((s.z_cut - TONGUE_D, pill(a + 0.3, b - 0.3, -half + 0.4, half - 0.4, 0.2)),
-                           (s.z_cut - TONGUE_D + 0.4, pill(a, b, -half, half, 0.3)), (s.z_cut + 0.1, pill(a, b, -half, half, 0.3)))
-            for y in (-half * 0.55, half * 0.55):
-                a, b = sorted((face - sg * 0.1, face + sg * TONGUE_RIB))
-                plate += box(a, b, y - 0.5, y + 0.5, s.z_cut - TONGUE_D + 0.5, s.z_cut - 0.1)
+    def roof_support(s, car):
+        z, w = s.ceiling, POST / 2
+        beam = [(-w, z - BEAM_D), (w, z - BEAM_D), (w + 1.4, z - 0.3), (w + 1.4, z + 0.2), (-w - 1.4, z + 0.2), (-w - 1.4, z - 0.3)]
+        yield M.hull_points([(x, y, zz) for x in (s.x0 - 0.2, s.x1 + 0.2) for y, zz in beam])
+        for x in s.posts:
+            yield stack((s.floor - 0.1, square(x, w, w)), (z, square(x, w, w)))
         if car.mount:
-            plate -= mount_socket(car.mount[0], s.roof)
-        return plate
+            x, roof = car.mount
+            under = roof - SOCKET_DEPTH - ROOF_T             # the socket needs body this far down
+            if under < z:
+                a, b = POST_L / 2 + 1.5, POST_W / 2 + 1.5
+                yield stack((under - 4.4, square(x, 1.7, 1.5)), (under, square(x, a, b)), (z + 0.2, square(x, a, b)))

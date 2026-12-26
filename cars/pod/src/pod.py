@@ -17,9 +17,10 @@ def see_through():
         yield bot(-12.4, -4.8, f + 1.8, scale=0.9, ears=True)
         yield bot(12.4, -4.8, f + 1.8, face=-1)
         yield parcel(18.0, 4.0, f, 4.0, 5.0, 4.0)
-    top = 29.9
-    return Cabin((-22.6, 22.6, 13.6), 32.1, 19.8,
-                 [rect(7.92, 19.6, 22.3, top), rect(-5.18, -1.58, 22.3, top), rect(1.58, 5.18, 22.3, top), rect(-19.6, -7.92, 22.3, top)], interior)
+    top = 28.5
+    return Cabin(11.95, (-21.0, 21.0), 19.8, 29.7,
+                 [window(7.92, 19.6, 22.3, top, 1.2), window(-5.18, -1.58, 22.3, top, 0.8), window(1.58, 5.18, 22.3, top, 0.8),
+                  window(-19.6, -7.92, 22.3, top, 1.2)], [-10.0, 0.0, 10.0], interior)
 
 
 def build(open_top=False):
@@ -37,12 +38,10 @@ def build(open_top=False):
     c.raised('accent', 'y', [rect(-35.4, -11.6, 27.0, 28.4), rect(11.6, 35.4, 27.0, 28.4)], h=0.8)  # waist line
     # details: the parts from the shell
     for part, colour in (('sensors', 'trim'), ('steps', 'trim')):
-        if not (open_top and part == 'sensors'):         # the corner sensors would stand in the clear roof
-            c.detail(s[part], colour)
+        c.detail(s[part], colour)
     lenses = [rect(sy * 11.6 - 1.9, sy * 11.6 + 1.9, 42.6, 45.8) for sy in (1, -1)]
-    if not open_top:
-        c.engrave('accent', 'x', lenses, 1, over=s['sensors'])
-        c.engrave('lamp', 'x', lenses, -1, over=s['sensors'])
+    c.engrave('accent', 'x', lenses, 1, over=s['sensors'])
+    c.engrave('lamp', 'x', lenses, -1, over=s['sensors'])
     c.mount = (0, 44.6)
     if open_top:
         c.cabin = see_through()

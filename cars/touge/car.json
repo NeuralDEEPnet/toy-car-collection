@@ -124,8 +124,7 @@
     "from_years": 3,
     "small_parts": [
       "wheelset",
-      "roof add-ons",
-      "clear roof of the see-through version"
+      "roof add-ons"
     ],
     "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
   },
@@ -158,31 +157,27 @@
     "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/touge.py adds the wheel arches, axle bearings, roof socket, windows, lamps and light bars from shared/garage.py."
   },
   "see_through": {
-    "summary": "Right-hand-drive hatch with a helmeted robot driver, a steering wheel, two bucket seats and a parcel on the back shelf, under a clear glass roof.",
+    "summary": "Right-hand-drive hatch with a helmeted robot driver, a steering wheel, two bucket seats and a parcel on the back shelf, seen through open side windows.",
     "parts": [
       {
         "name": "see-through body",
         "file": "exports/touge-body-open.stl",
         "file_3mf": "exports/touge-body-open.3mf",
         "quantity": 1
-      },
-      {
-        "name": "clear roof",
-        "file": "exports/touge-roof-clear.stl",
-        "file_3mf": "exports/touge-roof-clear.3mf",
-        "quantity": 1
       }
     ],
     "print_settings": {
-      "body": "As the standard body: 0.2 mm layers, 3 walls, 15% lightning infill, no supports (shared/print-profiles/body.ini).",
-      "roof": "Transparent PETG, 0.2 mm layers, 100% aligned rectilinear infill, one wall, slow, fan off, top face on the bed (shared/print-profiles/clear.ini)."
+      "body": "As the standard body: 0.2 mm layers, 3 walls, 15% lightning infill, no supports (shared/print-profiles/body.ini). The cabin ceiling is bridged."
     },
-    "note": "Four prints instead of three: this body, two wheelsets and the clear roof. Glue the roof in with a drop on each tongue: it is a small part. The tongues (0.2 mm gap with crush ribs) are untested CAD values.",
+    "note": "Three prints, like the standard car: this body in place of the body, and the two wheelsets. Not test-printed.",
+    "print_check": {
+      "verdict": "review",
+      "date": "2026-12-26",
+      "note": "The cabin ceiling and window tops are bridges, anchored at both ends and about 10 mm or less. The check counts them as overhang, so this reads review until a test print shows they are clean."
+    },
     "sliced": {
-      "body_min": 60,
-      "body_g": 16.5,
-      "roof_min": 9,
-      "roof_g": 1.6
+      "body_min": 66,
+      "body_g": 17.8
     }
   }
 }

@@ -59,7 +59,7 @@
   ],
   "mount": [
    -10.08,
-   34.42
+   36.94
   ],
   "mark": {
    "x": [
@@ -72,12 +72,6 @@
    ],
    "depth": 0.4
   },
-  "roof_mm": [
-   51.0,
-   26.8,
-   4.0
-  ],
-  "roof_rib_overlap_mm3": 0.48,
   "pieces": 1,
   "roof_over_clip_mm": [
    13.5,
@@ -88,7 +82,7 @@
   "pebble-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T22:49:42+00:00",
+   "generatedAt": "2026-12-26T23:32:33+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
@@ -164,7 +158,7 @@
   "pebble-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T22:50:07+00:00",
+   "generatedAt": "2026-12-26T23:32:53+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -240,15 +234,15 @@
   "pebble-body-open": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T22:50:13+00:00",
+   "generatedAt": "2026-12-26T23:32:59+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "pebble-body-open.stl",
      "format": "STL",
-     "bytes": 405584,
-     "sha256": "7827753eaccbe4d17b36f286669c4e1ceffb08730ed198da102e6cc8be59bf9e",
+     "bytes": 426684,
+     "sha256": "c06f031112ea43cf06924e2f46dc9889effb34bfbe6ed3ef94c43ed4d2d8f655",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -269,19 +263,19 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.6,
+     "min_mm": 1.59,
      "p5_mm": 1.8,
-     "area_below_0_8mm_pct": 0.25,
+     "area_below_0_8mm_pct": 0.22,
      "area_below_1_2mm_pct": 0.5,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
-     "status": "ok",
-     "area_pct": 2.28,
+     "status": "review",
+     "area_pct": 7.83,
      "limit_deg": 45,
-     "layers_starting_in_air": 0
+     "layers_starting_in_air": 7
     },
     "bed": {
      "status": "ok",
@@ -293,7 +287,7 @@
      "dims_mm": [
       72.1,
       34.7,
-      30.3
+      33.0
      ],
      "fits_as_placed": true
     }
@@ -302,92 +296,18 @@
     "bbox_mm": [
      72.1,
      34.7,
-     30.3
+     33.0
     ],
-    "volume_mm3": 35831.8,
-    "surface_mm2": 14895.0,
-    "mass_g": 45.5,
+    "volume_mm3": 40958.3,
+    "surface_mm2": 18601.5,
+    "mass_g": 52.0,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
-   "warnings": [],
-   "verdict": "pass"
-  },
-  "pebble-roof-clear": {
-   "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T22:50:14+00:00",
-   "provenance": "asset-inspection",
-   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
-   "files": [
-    {
-     "name": "pebble-roof-clear.stl",
-     "format": "STL",
-     "bytes": 14484,
-     "sha256": "25359f711f02e6a4022ba6ec60f34b4a93c2e86d24fc42f9a584e6ab50dcc6c4",
-     "source": "file",
-     "read_as": {
-      "units": "mm",
-      "up": "z"
-     }
-    }
+   "warnings": [
+    "overhang: review"
    ],
-   "units": "mm",
-   "orientation": "Z-up, as placed in the file",
-   "scope": "whole model",
-   "gates": {
-    "watertight": {
-     "status": "ok",
-     "open_edges": 0,
-     "nonmanifold_edges": 0,
-     "shells": 1,
-     "rule": "every edge shared by exactly 2 triangles, one shell"
-    },
-    "wall": {
-     "status": "ok",
-     "min_mm": 1.4,
-     "p5_mm": 1.67,
-     "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.39,
-     "nozzle_safe_mm": 0.8,
-     "recommended_mm": 1.6,
-     "note": "area-weighted ray samples; min_mm is the 1st percentile"
-    },
-    "overhang": {
-     "status": "ok",
-     "area_pct": 1.53,
-     "limit_deg": 45,
-     "layers_starting_in_air": 0
-    },
-    "bed": {
-     "status": "ok",
-     "envelope_mm": [
-      220,
-      220,
-      250
-     ],
-     "dims_mm": [
-      51.0,
-      26.8,
-      4.0
-     ],
-     "fits_as_placed": true
-    }
-   },
-   "totals": {
-    "bbox_mm": [
-     51.0,
-     26.8,
-     4.0
-    ],
-    "volume_mm3": 2975.6,
-    "surface_mm2": 3130.7,
-    "mass_g": 3.8,
-    "mass_material": "PETG",
-    "density_g_cm3": 1.27
-   },
-   "warnings": [],
-   "verdict": "pass"
+   "verdict": "review"
   }
  }
 }

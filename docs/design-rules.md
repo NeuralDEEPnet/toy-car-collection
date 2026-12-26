@@ -28,11 +28,11 @@ A part is a choking hazard for children under three if it fits inside the small 
 
 ### See-through cars
 
-Some cars also come with an open cabin ([`../shared/cabin.py`](../shared/cabin.py)): open side windows, a modelled interior and a roof printed in clear filament.
+Some cars also come with an open cabin ([`../shared/cabin.py`](../shared/cabin.py)): the car's own roof, side windows cut open, and a modelled interior.
 
-- **The interior is part of the body print.** Seats, robots and cargo stand on the cabin floor. Nothing inside is loose.
-- **The clear roof is glued in.** It presses on with two tongues, but it is a small part, so a drop of glue on each tongue keeps it there.
-- **Pillars between windows** are 3 mm wide, and the walls round the cabin start from 1.6 mm.
+- **The interior is part of the body print.** Seats, robots, posts and cargo stand on the cabin floor. Nothing is loose.
+- **The ceiling is bridged.** A beam on slim posts runs down the middle of the cabin and window tops have cut corners, so that bridges stay about 10 mm or less and anchored at both ends. The print check counts them as overhang.
+- **Pillars between windows** are about 3 mm wide, and the walls round the cabin start from 1.6 mm.
 
 ### Sturdy walls
 

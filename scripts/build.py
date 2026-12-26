@@ -92,24 +92,19 @@ def view_pieces(c, n):
 
 
 def see_through(mod, n):
-    """The open-cabin version of a car: its body and clear roof as print parts, its viewer pieces, and the same checks."""
+    """The open-cabin version of a car: its body as a print part, its viewer pieces, and the same checks."""
     c = mod.build(open_top=True)
     save(c.body.translate([0, 0, -c.zb]), f'{OUT}/stl/{n}_body_open.stl')
-    top = c.roof_plate.bounding_box()[5]
-    save(c.roof_plate.rotate([180, 0, 0]).translate([0, 0, top]), f'{OUT}/stl/{n}_roof_clear.stl')      # printed top down
     view_pieces(c, f'{n}_open')
-    save(c.roof_plate, f'{OUT}/view/{n}_open_roof.stl')
     gaps, clash = [], 0.0
     for ws in c.sets:
         placed = ws['mesh'].rotate([90, 0, 0]).translate([ws['x'], 0, ws['R']])
         clash += (placed ^ c.body).volume()
         gaps.append(round(placed.min_gap(c.body, 3.0), 3))
-    bb = c.roof_plate.bounding_box()
     mk = makers_mark(c.mark_x, 0).bounding_box()
     return dict(clash_mm3=round(clash, 4), min_gap_mm=gaps, mount=[round(v, 2) for v in c.mount],
                 mark=dict(x=[round(mk[0], 2), round(mk[3], 2)], y=[round(mk[1], 2), round(mk[4], 2)], depth=MARK_D),
-                roof_mm=[round(bb[3] - bb[0], 1), round(bb[4] - bb[1], 1), round(bb[5] - bb[2], 1)],
-                roof_rib_overlap_mm3=round((c.roof_plate ^ c.body).volume(), 3), pieces=len(c.body.decompose()),
+                pieces=len(c.body.decompose()),
                 roof_over_clip_mm=[round(ws['pocket'], 1) for ws in c.sets])
 
 

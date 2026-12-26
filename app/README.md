@@ -2,7 +2,7 @@
 
 The home of the collection's showcase: a gallery of every car with a 3D viewer, specs, print settings, and downloads.
 
-The showcase is a plain static page: `index.html`, `app.js`, and generated data. Pick a car, orbit it, recolour body, roof, trim, glass and hubs, explode the parts, roll the wheels, change print scale, and see sizes, print-check results and files.
+The showcase is a plain static page: `index.html`, `app.js`, and generated data. Pick a car, orbit it, recolour body, roof, trim, glass and hubs, explode the parts, take it for a drive, change print scale, and see sizes, print-check results and files.
 
 | File | What it is |
 | --- | --- |

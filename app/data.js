@@ -11,7 +11,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "touge_printplate.stl",
-   "bytes": 499584,
+   "bytes": 1251284,
    "layout": [
     [
      "touge_body.stl",
@@ -65,34 +65,34 @@ window.GARAGE = [
    {
     "file": "touge_body.stl",
     "qty": 1,
-    "bytes": 329584,
+    "bytes": 334484,
     "verdict": "pass",
     "dims": [
      74.7,
      35.1,
      20.7
     ],
-    "vol": 29.0,
+    "vol": 29.1,
     "wall": 1.42,
-    "overhang": 4.55,
+    "overhang": 4.46,
     "watertight": true,
-    "sha": "200d903419cc"
+    "sha": "7dc33237fac9"
    },
    {
     "file": "touge_wheelset.stl",
     "qty": 2,
-    "bytes": 85084,
+    "bytes": 458484,
     "verdict": "pass",
     "dims": [
      13.0,
      13.0,
      34.5
     ],
-    "vol": 2.6,
+    "vol": 2.5,
     "wall": 1.56,
-    "overhang": 0.0,
+    "overhang": 1.42,
     "watertight": true,
-    "sha": "ff0e55e50d42"
+    "sha": "f72b3866fe32"
    }
   ],
   "sliced": {
@@ -100,10 +100,10 @@ window.GARAGE = [
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
    "body_min": 59,
-   "body_g": 16.2,
-   "wheelsets_min": 33,
-   "wheelsets_g": 5.6,
-   "car_min": 93,
+   "body_g": 16.3,
+   "wheelsets_min": 37,
+   "wheelsets_g": 5.5,
+   "car_min": 97,
    "car_g": 21.8,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
@@ -118,8 +118,8 @@ window.GARAGE = [
   "swap": {
    "z": 6.8,
    "dark_below": true,
-   "match": 0.901,
-   "dark_share": 0.223,
+   "match": 0.906,
+   "dark_share": 0.22,
    "h": 20.74
   },
   "wheel_style": "spoke",
@@ -161,7 +161,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "boxer_printplate.stl",
-   "bytes": 764984,
+   "bytes": 1529784,
    "layout": [
     [
      "boxer_body.stl",
@@ -215,50 +215,50 @@ window.GARAGE = [
    {
     "file": "boxer_body.stl",
     "qty": 1,
-    "bytes": 596984,
+    "bytes": 601784,
     "verdict": "pass",
     "dims": [
      74.4,
      33.3,
      22.5
     ],
-    "vol": 26.9,
-    "wall": 1.41,
-    "overhang": 4.48,
+    "vol": 27.0,
+    "wall": 1.39,
+    "overhang": 4.49,
     "watertight": true,
-    "sha": "315a1efda786"
+    "sha": "ba595938fd93"
    },
    {
     "file": "boxer_wheelset_13mm.stl",
     "qty": 1,
-    "bytes": 84084,
+    "bytes": 457484,
     "verdict": "pass",
     "dims": [
      13.0,
      13.0,
      34.5
     ],
-    "vol": 2.6,
-    "wall": 4.03,
-    "overhang": 0.02,
+    "vol": 2.5,
+    "wall": 3.34,
+    "overhang": 1.51,
     "watertight": true,
-    "sha": "490a94912246"
+    "sha": "661acaddc259"
    },
    {
     "file": "boxer_wheelset_14mm.stl",
     "qty": 1,
-    "bytes": 84084,
+    "bytes": 470684,
     "verdict": "pass",
     "dims": [
      14.0,
      14.0,
      34.5
     ],
-    "vol": 3.0,
-    "wall": 4.3,
-    "overhang": 0.05,
+    "vol": 2.9,
+    "wall": 3.55,
+    "overhang": 1.42,
     "watertight": true,
-    "sha": "486be90f5597"
+    "sha": "dbf5f0193e11"
    }
   ],
   "sliced": {
@@ -266,11 +266,11 @@ window.GARAGE = [
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
    "body_min": 61,
-   "body_g": 15.3,
-   "wheelsets_min": 34,
+   "body_g": 15.4,
+   "wheelsets_min": 38,
    "wheelsets_g": 5.8,
-   "car_min": 95,
-   "car_g": 21.1,
+   "car_min": 99,
+   "car_g": 21.2,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
@@ -284,7 +284,7 @@ window.GARAGE = [
    "z": 6.8,
    "dark_below": true,
    "match": null,
-   "dark_share": 0.026,
+   "dark_share": 0.023,
    "h": 22.54
   },
   "wheel_style": "petal",
@@ -326,7 +326,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "wangan_printplate.stl",
-   "bytes": 709784,
+   "bytes": 1474584,
    "layout": [
     [
      "wangan_body.stl",
@@ -380,61 +380,61 @@ window.GARAGE = [
    {
     "file": "wangan_body.stl",
     "qty": 1,
-    "bytes": 539784,
+    "bytes": 544584,
     "verdict": "pass",
     "dims": [
      74.2,
      33.2,
      18.9
     ],
-    "vol": 24.4,
-    "wall": 1.22,
-    "overhang": 4.48,
+    "vol": 24.5,
+    "wall": 1.21,
+    "overhang": 4.49,
     "watertight": true,
-    "sha": "fd3488170381"
+    "sha": "44e59f7c3082"
    },
    {
     "file": "wangan_wheelset_13mm.stl",
     "qty": 1,
-    "bytes": 85084,
+    "bytes": 458484,
     "verdict": "pass",
     "dims": [
      13.0,
      13.0,
      34.5
     ],
-    "vol": 2.6,
+    "vol": 2.5,
     "wall": 1.56,
-    "overhang": 0.0,
+    "overhang": 1.42,
     "watertight": true,
-    "sha": "ff0e55e50d42"
+    "sha": "f72b3866fe32"
    },
    {
     "file": "wangan_wheelset_14mm.stl",
     "qty": 1,
-    "bytes": 85084,
+    "bytes": 471684,
     "verdict": "pass",
     "dims": [
      14.0,
      14.0,
      34.5
     ],
-    "vol": 2.9,
+    "vol": 2.8,
     "wall": 1.68,
-    "overhang": 0.0,
+    "overhang": 1.3,
     "watertight": true,
-    "sha": "a0daae3d8033"
+    "sha": "ce74ec99259d"
    }
   ],
   "sliced": {
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 58,
-   "body_g": 14.8,
-   "wheelsets_min": 34,
-   "wheelsets_g": 5.9,
-   "car_min": 93,
+   "body_min": 59,
+   "body_g": 14.9,
+   "wheelsets_min": 38,
+   "wheelsets_g": 5.8,
+   "car_min": 97,
    "car_g": 20.7,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
@@ -450,7 +450,7 @@ window.GARAGE = [
    "z": 5.6,
    "dark_below": true,
    "match": null,
-   "dark_share": 0.056,
+   "dark_share": 0.06,
    "h": 18.86
   },
   "wheel_style": "spoke",
@@ -492,7 +492,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "origami_printplate.stl",
-   "bytes": 704984,
+   "bytes": 1469784,
    "layout": [
     [
      "origami_body.stl",
@@ -546,50 +546,50 @@ window.GARAGE = [
    {
     "file": "origami_body.stl",
     "qty": 1,
-    "bytes": 472984,
+    "bytes": 477784,
     "verdict": "pass",
     "dims": [
      74.3,
      33.1,
      17.3
     ],
-    "vol": 22.3,
+    "vol": 22.4,
     "wall": 1.26,
-    "overhang": 4.68,
+    "overhang": 4.7,
     "watertight": true,
-    "sha": "687a293a7d11"
+    "sha": "30d4255835b7"
    },
    {
     "file": "origami_wheelset_13mm.stl",
     "qty": 1,
-    "bytes": 116084,
+    "bytes": 489484,
     "verdict": "pass",
     "dims": [
      13.0,
      13.0,
      34.5
     ],
-    "vol": 2.6,
-    "wall": 2.8,
-    "overhang": 0.23,
+    "vol": 2.5,
+    "wall": 2.62,
+    "overhang": 1.7,
     "watertight": true,
-    "sha": "00d48453df04"
+    "sha": "a15a4ba03789"
    },
    {
     "file": "origami_wheelset_14mm.stl",
     "qty": 1,
-    "bytes": 116084,
+    "bytes": 502684,
     "verdict": "pass",
     "dims": [
      14.0,
      14.0,
      34.5
     ],
-    "vol": 3.0,
-    "wall": 2.99,
-    "overhang": 0.11,
+    "vol": 2.9,
+    "wall": 2.85,
+    "overhang": 1.47,
     "watertight": true,
-    "sha": "912d74f53fbe"
+    "sha": "7c1a862ec664"
    }
   ],
   "sliced": {
@@ -597,10 +597,10 @@ window.GARAGE = [
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
    "body_min": 56,
-   "body_g": 14.2,
-   "wheelsets_min": 34,
-   "wheelsets_g": 5.8,
-   "car_min": 90,
+   "body_g": 14.3,
+   "wheelsets_min": 37,
+   "wheelsets_g": 5.7,
+   "car_min": 94,
    "car_g": 20.0,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
@@ -615,7 +615,7 @@ window.GARAGE = [
    "z": 5.2,
    "dark_below": true,
    "match": null,
-   "dark_share": 0.051,
+   "dark_share": 0.056,
    "h": 17.28
   },
   "wheel_style": "dish",
@@ -657,7 +657,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "comet_printplate.stl",
-   "bytes": 493284,
+   "bytes": 1271384,
    "layout": [
     [
      "comet_body.stl",
@@ -711,34 +711,34 @@ window.GARAGE = [
    {
     "file": "comet_body.stl",
     "qty": 1,
-    "bytes": 293284,
+    "bytes": 298184,
     "verdict": "pass",
     "dims": [
      74.3,
      35.7,
      23.2
     ],
-    "vol": 32.8,
-    "wall": 1.58,
-    "overhang": 2.6,
+    "vol": 32.9,
+    "wall": 1.6,
+    "overhang": 2.71,
     "watertight": true,
-    "sha": "9673a2450fb7"
+    "sha": "3918d8b43c9a"
    },
    {
     "file": "comet_wheelset.stl",
     "qty": 2,
-    "bytes": 100084,
+    "bytes": 486684,
     "verdict": "pass",
     "dims": [
      14.0,
      14.0,
      34.5
     ],
-    "vol": 3.0,
-    "wall": 4.0,
-    "overhang": 0.18,
+    "vol": 2.9,
+    "wall": 3.02,
+    "overhang": 1.54,
     "watertight": true,
-    "sha": "ac422f035054"
+    "sha": "07bc643ad640"
    }
   ],
   "sliced": {
@@ -746,10 +746,10 @@ window.GARAGE = [
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
    "body_min": 66,
-   "body_g": 17.6,
-   "wheelsets_min": 34,
-   "wheelsets_g": 6.1,
-   "car_min": 100,
+   "body_g": 17.7,
+   "wheelsets_min": 38,
+   "wheelsets_g": 6.0,
+   "car_min": 104,
    "car_g": 23.7,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
@@ -764,8 +764,8 @@ window.GARAGE = [
   "swap": {
    "z": 17.8,
    "dark_below": false,
-   "match": 0.746,
-   "dark_share": 0.424,
+   "match": 0.752,
+   "dark_share": 0.42,
    "h": 23.18
   },
   "wheel_style": "turbo",
@@ -807,7 +807,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "pebble_printplate.stl",
-   "bytes": 509184,
+   "bytes": 1287184,
    "layout": [
     [
      "pebble_body.stl",
@@ -861,46 +861,46 @@ window.GARAGE = [
    {
     "file": "pebble_body.stl",
     "qty": 1,
-    "bytes": 309184,
+    "bytes": 313984,
     "verdict": "pass",
     "dims": [
      72.1,
      34.7,
      33.0
     ],
-    "vol": 53.2,
-    "wall": 1.58,
-    "overhang": 2.16,
+    "vol": 53.3,
+    "wall": 1.6,
+    "overhang": 2.26,
     "watertight": true,
-    "sha": "f13986f75f01"
+    "sha": "e3e3356cfb5b"
    },
    {
     "file": "pebble_wheelset.stl",
     "qty": 2,
-    "bytes": 100084,
+    "bytes": 486684,
     "verdict": "pass",
     "dims": [
      14.0,
      14.0,
      34.5
     ],
-    "vol": 3.0,
-    "wall": 4.0,
-    "overhang": 0.18,
+    "vol": 2.9,
+    "wall": 3.02,
+    "overhang": 1.54,
     "watertight": true,
-    "sha": "ac422f035054"
+    "sha": "07bc643ad640"
    }
   ],
   "sliced": {
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 72,
-   "body_g": 20.6,
-   "wheelsets_min": 34,
-   "wheelsets_g": 6.1,
-   "car_min": 107,
-   "car_g": 26.7,
+   "body_min": 73,
+   "body_g": 20.8,
+   "wheelsets_min": 38,
+   "wheelsets_g": 6.0,
+   "car_min": 111,
+   "car_g": 26.8,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
@@ -914,8 +914,8 @@ window.GARAGE = [
   "swap": {
    "z": 30.4,
    "dark_below": false,
-   "match": 0.756,
-   "dark_share": 0.371,
+   "match": 0.76,
+   "dark_share": 0.365,
    "h": 33.05
   },
   "wheel_style": "turbo",
@@ -957,7 +957,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "mesa_printplate.stl",
-   "bytes": 473884,
+   "bytes": 1252084,
    "layout": [
     [
      "mesa_body.stl",
@@ -1011,34 +1011,34 @@ window.GARAGE = [
    {
     "file": "mesa_body.stl",
     "qty": 1,
-    "bytes": 324284,
+    "bytes": 329284,
     "verdict": "pass",
     "dims": [
      74.7,
      34.7,
      25.6
     ],
-    "vol": 34.5,
-    "wall": 1.38,
-    "overhang": 2.53,
+    "vol": 34.6,
+    "wall": 1.42,
+    "overhang": 2.63,
     "watertight": true,
-    "sha": "f0bc90f38506"
+    "sha": "9b6d8ed31209"
    },
    {
     "file": "mesa_wheelset.stl",
     "qty": 2,
-    "bytes": 74884,
+    "bytes": 461484,
     "verdict": "pass",
     "dims": [
      14.0,
      14.0,
      34.5
     ],
-    "vol": 2.9,
+    "vol": 2.8,
     "wall": 1.26,
-    "overhang": 0.0,
+    "overhang": 1.3,
     "watertight": true,
-    "sha": "33cc0b92ddce"
+    "sha": "66d74a8afa50"
    }
   ],
   "sliced": {
@@ -1046,10 +1046,10 @@ window.GARAGE = [
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
    "body_min": 71,
-   "body_g": 19.1,
-   "wheelsets_min": 37,
-   "wheelsets_g": 6.2,
-   "car_min": 108,
+   "body_g": 19.2,
+   "wheelsets_min": 41,
+   "wheelsets_g": 6.1,
+   "car_min": 113,
    "car_g": 25.3,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
@@ -1064,8 +1064,8 @@ window.GARAGE = [
   "swap": {
    "z": 17.6,
    "dark_below": false,
-   "match": 0.753,
-   "dark_share": 0.511,
+   "match": 0.757,
+   "dark_share": 0.508,
    "h": 25.63
   },
   "wheel_style": "hex",
@@ -1107,7 +1107,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "dart_printplate.stl",
-   "bytes": 534684,
+   "bytes": 1299584,
    "layout": [
     [
      "dart_body.stl",
@@ -1161,62 +1161,62 @@ window.GARAGE = [
    {
     "file": "dart_body.stl",
     "qty": 1,
-    "bytes": 302684,
+    "bytes": 307584,
     "verdict": "pass",
     "dims": [
      73.7,
      35.0,
      21.6
     ],
-    "vol": 27.1,
-    "wall": 1.41,
-    "overhang": 4.06,
+    "vol": 27.2,
+    "wall": 1.4,
+    "overhang": 4.07,
     "watertight": true,
-    "sha": "8a50b675577c"
+    "sha": "c3df95cc5f5b"
    },
    {
     "file": "dart_wheelset_13mm.stl",
     "qty": 1,
-    "bytes": 116084,
+    "bytes": 489484,
     "verdict": "pass",
     "dims": [
      13.0,
      13.0,
      34.5
     ],
-    "vol": 2.6,
-    "wall": 2.8,
-    "overhang": 0.23,
+    "vol": 2.5,
+    "wall": 2.62,
+    "overhang": 1.7,
     "watertight": true,
-    "sha": "00d48453df04"
+    "sha": "a15a4ba03789"
    },
    {
     "file": "dart_wheelset_14mm.stl",
     "qty": 1,
-    "bytes": 116084,
+    "bytes": 502684,
     "verdict": "pass",
     "dims": [
      14.0,
      14.0,
      34.5
     ],
-    "vol": 3.0,
-    "wall": 2.99,
-    "overhang": 0.11,
+    "vol": 2.9,
+    "wall": 2.85,
+    "overhang": 1.47,
     "watertight": true,
-    "sha": "912d74f53fbe"
+    "sha": "7c1a862ec664"
    }
   ],
   "sliced": {
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 60,
-   "body_g": 15.8,
-   "wheelsets_min": 34,
-   "wheelsets_g": 5.8,
-   "car_min": 95,
-   "car_g": 21.6,
+   "body_min": 61,
+   "body_g": 16.0,
+   "wheelsets_min": 37,
+   "wheelsets_g": 5.7,
+   "car_min": 98,
+   "car_g": 21.7,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
@@ -1229,8 +1229,8 @@ window.GARAGE = [
   "swap": {
    "z": 16.4,
    "dark_below": false,
-   "match": 0.836,
-   "dark_share": 0.267,
+   "match": 0.837,
+   "dark_share": 0.272,
    "h": 21.6
   },
   "wheel_style": "dish",
@@ -1272,7 +1272,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "vektor_printplate.stl",
-   "bytes": 448384,
+   "bytes": 1237984,
    "layout": [
     [
      "vektor_body.stl",
@@ -1326,50 +1326,50 @@ window.GARAGE = [
    {
     "file": "vektor_body.stl",
     "qty": 1,
-    "bytes": 298784,
+    "bytes": 303584,
     "verdict": "pass",
     "dims": [
      74.6,
      35.7,
      24.2
     ],
-    "vol": 33.3,
-    "wall": 1.58,
-    "overhang": 2.97,
+    "vol": 33.5,
+    "wall": 1.6,
+    "overhang": 3.08,
     "watertight": true,
-    "sha": "aeb8f7d3a5bd"
+    "sha": "c3835be00c26"
    },
    {
     "file": "vektor_wheelset_13mm.stl",
     "qty": 1,
-    "bytes": 74884,
+    "bytes": 448284,
     "verdict": "pass",
     "dims": [
      13.0,
      13.0,
      35.9
     ],
-    "vol": 2.6,
+    "vol": 2.5,
     "wall": 1.17,
-    "overhang": 0.0,
+    "overhang": 1.38,
     "watertight": true,
-    "sha": "f82ba22cc94c"
+    "sha": "9d6f4c68280e"
    },
    {
     "file": "vektor_wheelset_16mm.stl",
     "qty": 1,
-    "bytes": 74884,
+    "bytes": 486284,
     "verdict": "pass",
     "dims": [
      16.0,
      16.0,
      35.9
     ],
-    "vol": 3.8,
+    "vol": 3.7,
     "wall": 1.44,
-    "overhang": 0.0,
+    "overhang": 1.09,
     "watertight": true,
-    "sha": "fe93a410af25"
+    "sha": "4fda42dfd5db"
    }
   ],
   "sliced": {
@@ -1377,11 +1377,11 @@ window.GARAGE = [
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
    "body_min": 68,
-   "body_g": 17.9,
-   "wheelsets_min": 39,
-   "wheelsets_g": 6.8,
-   "car_min": 108,
-   "car_g": 24.7,
+   "body_g": 18.1,
+   "wheelsets_min": 44,
+   "wheelsets_g": 6.7,
+   "car_min": 113,
+   "car_g": 24.8,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
@@ -1393,10 +1393,10 @@ window.GARAGE = [
    "trim"
   ],
   "swap": {
-   "z": 4.0,
-   "dark_below": true,
-   "match": 0.704,
-   "dark_share": 0.401,
+   "z": 18.8,
+   "dark_below": false,
+   "match": 0.706,
+   "dark_share": 0.396,
    "h": 24.19
   },
   "wheel_style": "hex",
@@ -1438,7 +1438,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "hexa_printplate.stl",
-   "bytes": 468784,
+   "bytes": 1323184,
    "layout": [
     [
      "hexa_body.stl",
@@ -1492,45 +1492,45 @@ window.GARAGE = [
    {
     "file": "hexa_body.stl",
     "qty": 1,
-    "bytes": 319184,
+    "bytes": 323984,
     "verdict": "pass",
     "dims": [
      75.2,
      37.3,
      28.9
     ],
-    "vol": 41.0,
-    "wall": 1.58,
-    "overhang": 2.51,
+    "vol": 41.1,
+    "wall": 1.6,
+    "overhang": 2.62,
     "watertight": true,
-    "sha": "8a9c4376f2e3"
+    "sha": "fdcabfb41e71"
    },
    {
     "file": "hexa_wheelset.stl",
     "qty": 2,
-    "bytes": 74884,
+    "bytes": 499684,
     "verdict": "pass",
     "dims": [
      19.0,
      19.0,
      37.4
     ],
-    "vol": 5.3,
+    "vol": 5.2,
     "wall": 1.71,
-    "overhang": 0.0,
+    "overhang": 0.86,
     "watertight": true,
-    "sha": "1b1ff7c8ceae"
+    "sha": "efbf6691e6d2"
    }
   ],
   "sliced": {
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 76,
-   "body_g": 19.5,
-   "wheelsets_min": 51,
-   "wheelsets_g": 10.5,
-   "car_min": 127,
+   "body_min": 77,
+   "body_g": 19.6,
+   "wheelsets_min": 58,
+   "wheelsets_g": 10.4,
+   "car_min": 135,
    "car_g": 30.0,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
@@ -1545,8 +1545,8 @@ window.GARAGE = [
   "swap": {
    "z": 21.4,
    "dark_below": false,
-   "match": 0.639,
-   "dark_share": 0.559,
+   "match": 0.644,
+   "dark_share": 0.551,
    "h": 28.94
   },
   "wheel_style": "hex",
@@ -1588,7 +1588,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "pod_printplate.stl",
-   "bytes": 626084,
+   "bytes": 1404084,
    "layout": [
     [
      "pod_body.stl",
@@ -1642,46 +1642,46 @@ window.GARAGE = [
    {
     "file": "pod_body.stl",
     "qty": 1,
-    "bytes": 394084,
+    "bytes": 398884,
     "verdict": "pass",
     "dims": [
      70.1,
      35.7,
      30.2
     ],
-    "vol": 51.3,
-    "wall": 1.58,
-    "overhang": 2.22,
+    "vol": 51.4,
+    "wall": 1.6,
+    "overhang": 2.33,
     "watertight": true,
-    "sha": "be117051e72e"
+    "sha": "7b0b1ea94f17"
    },
    {
     "file": "pod_wheelset.stl",
     "qty": 2,
-    "bytes": 116084,
+    "bytes": 502684,
     "verdict": "pass",
     "dims": [
      14.0,
      14.0,
      35.9
     ],
-    "vol": 3.0,
-    "wall": 3.0,
-    "overhang": 0.1,
+    "vol": 2.9,
+    "wall": 2.85,
+    "overhang": 1.44,
     "watertight": true,
-    "sha": "e466012b979a"
+    "sha": "8f033690e4a8"
    }
   ],
   "sliced": {
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 70,
-   "body_g": 19.9,
-   "wheelsets_min": 36,
-   "wheelsets_g": 6.3,
-   "car_min": 107,
-   "car_g": 26.2,
+   "body_min": 71,
+   "body_g": 20.1,
+   "wheelsets_min": 40,
+   "wheelsets_g": 6.2,
+   "car_min": 111,
+   "car_g": 26.3,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
@@ -1695,8 +1695,8 @@ window.GARAGE = [
   "swap": {
    "z": 7.2,
    "dark_below": true,
-   "match": 0.73,
-   "dark_share": 0.405,
+   "match": 0.732,
+   "dark_share": 0.394,
    "h": 30.24
   },
   "wheel_style": "dish",

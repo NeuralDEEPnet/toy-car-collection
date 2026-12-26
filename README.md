@@ -2,7 +2,7 @@
 
 3D-printable toy cars in low-poly retro and cyber styles, built to play like die-cast toys and sized like them: about 74 mm long. Each car is three prints: a body and two one-piece wheelsets that snap in from below. No baseplate, no screw, no glue. Wheels spin freely, bodies survive being dropped, and no wheel can come off its axle. For children of three and over: at this size a wheelset that is pulled out is a small part.
 
-Eleven cars and twelve push-on add-on parts are modelled, and every one of them passes the digital print check. Four cars are retro tributes to the shapes of well-known classics, and seven are cyberpunk takes on everyday kinds of car. Origami passes two of the gates with little to spare, so watch its first print. Nothing has been logged as test-printed at this size, so the wheel clearances and the snap fit are still CAD values. Print the two coupons in [`shared/test-prints/`](shared/test-prints/) first: together they take about half an hour.
+Eleven cars and twelve push-on add-on parts are modelled, and every one of them passes the digital print check. Four cars are retro tributes to the shapes of well-known classics, and seven are cyberpunk takes on everyday kinds of car. Origami passes the overhang gate, and Wangan GT the wall gate, with little to spare, so watch their first prints. Nothing has been logged as test-printed at this size, so the wheel clearances and the snap fit are still CAD values. Print the two coupons in [`shared/test-prints/`](shared/test-prints/) first: together they take about half an hour.
 
 ## What is in here
 
@@ -18,7 +18,7 @@ Eleven cars and twelve push-on add-on parts are modelled, and every one of them 
 Every car in the collection follows the same rules, so they look and play like one set.
 
 - **Shared scale.** Cars share one scale, one wheel size range, and one axle system, all defined once in [`shared/`](shared/). The cars are drawn at a master size of about 100 mm and built at 0.72 of it, which makes them 70 to 75 mm long, the size of a common die-cast car. Only the styling shrinks: the axle, the bearing and the snap are cut in at their own real sizes.
-- **Wheels that snap in and spin.** A wheelset is one print: a 7 mm axle with a wheel fused on each end. It clicks into a spring clip that is part of the body. Clearances and the snap must be proven on a test print before a car relies on them.
+- **Wheels that snap in and spin.** A wheelset is one print: a 7 mm axle with a wheel fused on each end, with arrow grooves in the tyres. It clicks into a spring clip that is part of the body, and flat stops keep it from dragging sideways. Clearances and the snap must be proven on a test print before a car relies on them.
 - **Hollow from the slicer.** Bodies are solid in CAD and printed with lightning infill, which is what saves time and filament. The profiles are in [`shared/print-profiles/`](shared/print-profiles/).
 - **Kid-safe by design.** No sharp edges, sturdy walls, and no wheel that can come off its axle. At die-cast size a whole wheelset and every roof add-on is a small part, so the cars are for children of three and over, and a wheelset can be glued in for good. See [`docs/design-rules.md`](docs/design-rules.md).
 - **Print checked.** A car is not done until it passes the print check and has STL/3MF exports and print settings. See [`docs/print-check.md`](docs/print-check.md).

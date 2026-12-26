@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pocket Garage</title>
-<meta name="claude:search" content="Pocket Garage is an interactive showcase of eleven 3D-printable low-poly toy cars, retro and cyber, including retro icons such as a rear-engined coupe, a wedge supercar, a nineties grand tourer and an eighties hatch coupe, each made of three prints: a body and two one-piece wheelsets that snap in from below and spin freely. Pick a car, orbit it in a 3D viewer, recolour the paint, roof, trim, glass and wheels, pick one of six wheel faces, preview a two-filament print with one colour change and download it as a 3MF, push on one of twelve roof add-ons such as a scout drone, jet boosters, a race wing or a surfboard, explode the parts, roll the wheels and change print scale. It lists sizes, print-check results, print settings, assembly steps and STL downloads. A toy car configurator and print catalogue on a quiet warm-paper page.">
+<meta name="claude:search" content="Pocket Garage is an interactive showcase of eleven 3D-printable low-poly toy cars, retro and cyber, including retro icons such as a rear-engined coupe, a wedge supercar, a nineties grand tourer and an eighties hatch coupe, each made of three prints: a body and two one-piece wheelsets that snap in from below and spin freely. Pick a car, orbit it in a 3D viewer, recolour the paint, roof, trim, glass and wheels, pick one of six wheel faces, preview a two-filament print with one colour change and download it as a 3MF, push on one of twelve roof add-ons such as a scout drone, jet boosters, a race wing or a surfboard, explode the parts, take it for a drive with spinning wheels, a moving road and light trails, and change print scale. It lists sizes, print-check results, print settings, assembly steps and STL downloads. A toy car configurator and print catalogue on a quiet warm-paper page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
 <style>
 :root{color-scheme:light;--y:#eeeae1;--ink:#1d2024;--paper:#faf8f3;--red:#8e2f2c;--mute:#6a665c}
@@ -93,7 +93,7 @@ li{margin-bottom:8px;max-width:64ch}
       <div id="tag"><b id="tname"></b><span id="tkind"></span></div>
       <div id="views">
         <button id="b-explode" aria-pressed="false">Explode</button>
-        <button id="b-roll" aria-pressed="false">Roll</button>
+        <button id="b-drive" aria-pressed="false">Drive</button>
         <button id="b-spin" aria-pressed="false">Turntable</button>
       </div>
       <div id="load">Loading 3D viewer</div>
@@ -146,6 +146,7 @@ li{margin-bottom:8px;max-width:64ch}
   <div>
     <h2>Wheels that snap in and spin: a spring clip in the body holds each axle</h2>
     <p>Each wheelset is one print: a 7 mm axle with a wheel fused on each end. On a car this small, a push on a wheel loads it less than half as hard as the 6 mm axles that broke on the big cars, and the wheel runs into it through a fillet instead of a corner. Push it into the underside of the body and it clicks past a spring clip that is printed as part of the body. Beside each wheel the axle rides on a flat-roofed saddle, with 0.35 mm of air all round.</p>
+    <p>A flat stop on each side keeps the wheelset from dragging on its sloped backs, and a narrow groove along the axle gives the printer's seam somewhere to hide. Arrow grooves in the tyres are there to bite on carpet and rough floors.</p>
     <p>The wheel backs are cones steeper than 45°, so the wheelset prints standing on one wheel with no supports and nothing to clean out of the bearing.</p>
     <p class="note">Clearances were measured on the CAD assembly for every car: 0.32 mm minimum gap between wheelset and body, zero interference. The snap is a calculated design and has not been test-printed yet: print the snap coupon from the repository first.</p>
   </div>
@@ -182,7 +183,7 @@ li{margin-bottom:8px;max-width:64ch}
     <h2>Print it</h2>
     <ol>
       <li><b>Body:</b> flat on its underside, 0.2 mm layers, 3 walls, 15% lightning infill, which leaves it hollow inside. No supports.</li>
-      <li><b>Wheelsets:</b> standing on one wheel, 4 walls and 40% infill with small areas filled solid, which prints the 7 mm axle solid. PETG bends before it breaks, rolls quieter and wears longer than PLA.</li>
+      <li><b>Wheelsets:</b> standing on one wheel, 4 walls and 40% infill with small areas filled solid, which prints the 7 mm axle solid. Set the seam position to Aligned, so the seam lands in the axle's groove. PETG bends before it breaks, rolls quieter and wears longer than PLA, and PETG wheelsets in a PLA body should slide a little more freely.</li>
       <li><b>Add-ons:</b> flat top down, peg up. No supports.</li>
       <li><b>Two colours on a one-nozzle printer:</b> choose Two filaments in the paint shop and download the 3MF. The printer stops once and asks for the second filament. It needs a printer that supports filament change (M600), such as a Prusa MINI+ or MK4S.</li>
       <li>Windows are 0.5 mm recesses with sloped edges, and lights, stripes and slats stand proud of the body: go over them with a brush or a paint pen.</li>

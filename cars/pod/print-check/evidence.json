@@ -55,15 +55,15 @@
   "pod-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-25T19:10:13+00:00",
+   "generatedAt": "2026-12-26T04:47:13+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "pod-body.stl",
      "format": "STL",
-     "bytes": 394084,
-     "sha256": "be117051e72eb805ef6bcba831652bd6c4b9a3ed03e77f2bdd1b774877b2698c",
+     "bytes": 398884,
+     "sha256": "7b0b1ea94f177baa651f322d0e8a2623aaee55b585321a147be57a3fa1f758b4",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -84,17 +84,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.58,
-     "p5_mm": 1.8,
-     "area_below_0_8mm_pct": 0.11,
-     "area_below_1_2mm_pct": 0.34,
+     "min_mm": 1.6,
+     "p5_mm": 1.86,
+     "area_below_0_8mm_pct": 0.14,
+     "area_below_1_2mm_pct": 0.38,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 2.22,
+     "area_pct": 2.33,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -119,9 +119,9 @@
      35.7,
      30.2
     ],
-    "volume_mm3": 51306.1,
-    "surface_mm2": 13189.6,
-    "mass_g": 65.2,
+    "volume_mm3": 51424.5,
+    "surface_mm2": 13219.0,
+    "mass_g": 65.3,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,15 +131,15 @@
   "pod-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-25T19:10:25+00:00",
+   "generatedAt": "2026-12-26T04:47:32+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "pod-wheelset.stl",
      "format": "STL",
-     "bytes": 116084,
-     "sha256": "e466012b979ab608cbad9a6f6ff2abf4a1d75ecae4d2de29f549c546b0644b54",
+     "bytes": 502684,
+     "sha256": "8f033690e4a870dfc19430597986ff3aa8f555c04e7ccd529b3a9870273f7376",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -160,17 +160,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 3.0,
-     "p5_mm": 6.99,
-     "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.0,
+     "min_mm": 2.85,
+     "p5_mm": 5.34,
+     "area_below_0_8mm_pct": 0.01,
+     "area_below_1_2mm_pct": 0.03,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 0.1,
+     "area_pct": 1.44,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -195,9 +195,9 @@
      14.0,
      35.9
     ],
-    "volume_mm3": 3027.3,
-    "surface_mm2": 1469.1,
-    "mass_g": 3.8,
+    "volume_mm3": 2932.0,
+    "surface_mm2": 1558.4,
+    "mass_g": 3.7,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

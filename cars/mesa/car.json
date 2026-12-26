@@ -55,17 +55,17 @@
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
       "body_min": 71,
-      "body_g": 19.1,
-      "wheelsets_min": 37,
-      "wheelsets_g": 6.2,
-      "car_min": 108,
+      "body_g": 19.2,
+      "wheelsets_min": 41,
+      "wheelsets_g": 6.1,
+      "car_min": 113,
       "car_g": 25.3,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {

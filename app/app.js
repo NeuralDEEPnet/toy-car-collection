@@ -15,7 +15,7 @@ const FINISH = { gloss: [0.22, 0.05, 1], satin: [0.45, 0.0, 0.5], metal: [0.3, 0
 const KEY = 'pocket-garage-v2';
 
 // ---- state (remembered per viewer; survives a republish through claude.hot) ----
-let state = { car: CARS[0].id, colors: {}, addon: {}, wheel: {}, finish: 'satin', scale: 100, two: false, swap: {}, flip: {}, explode: false, roll: false, spin: false };
+let state = { car: CARS[0].id, colors: {}, addon: {}, wheel: {}, finish: 'satin', scale: 100, two: false, swap: {}, flip: {}, explode: false, drive: false, spin: false };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const hot = window.claude && window.claude.hot;
@@ -83,7 +83,7 @@ function renderPage() {
   const ad = addon();
   document.querySelectorAll('[data-addon]').forEach(b => b.setAttribute('aria-pressed', b.dataset.addon === (ad ? ad.id : '')));
   $('addnote').textContent = ad ? '· ' + ad.summary : '· pushes into the roof socket';
-  [['explode', 'b-explode'], ['roll', 'b-roll'], ['spin', 'b-spin']].forEach(([k, id]) => $(id).setAttribute('aria-pressed', !!state[k]));
+  [['explode', 'b-explode'], ['drive', 'b-drive'], ['spin', 'b-spin']].forEach(([k, id]) => $(id).setAttribute('aria-pressed', !!state[k]));
   $('scale').value = state.scale;
   $('scalev').textContent = state.scale + '%';
   const gap = c.gap * s;
@@ -144,7 +144,7 @@ function initThree() {
   const floor = new THREE.Mesh(new THREE.CircleGeometry(400, 48), new THREE.ShadowMaterial({ opacity: 0.28 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);   // CAD is z-up
-  three = { renderer, scene, cam, ctl, root, cache: {}, cur: null, t: 0, roll: 0, ex: 0, last: 0, dirty: true };
+  three = { renderer, scene, cam, ctl, root, cache: {}, cur: null, v: 0, dist: 0, ex: 0, last: 0, dirty: true, fx: buildFx(root) };
   ctl.addEventListener('change', () => { three.dirty = true; });
   const sizeWatch = new ResizeObserver(() => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -385,7 +385,99 @@ function paint() {
     const lit = s === 'addonlit' && adc.glow;                                                // lamps on an add-on glow on every car
     m.emissive.set(glow ? col(s) || col('accent') : lit ? named(adc.lit) : '#000000').convertSRGBToLinear(); m.emissiveIntensity = glow || lit ? 0.55 : 0;
   });
+  dressFx();
   three.dirty = true;
+}
+
+// ---- Drive: the road runs under the car, the wheels turn at road speed, and streaks and light trails show the pace ----
+const CRUISE = 90;                              // mm per second: slow enough that the tread never seems to turn backwards
+const linear = c => new THREE.Color(c).convertSRGBToLinear();
+function fxMaterial(uniforms, body) {
+  return new THREE.ShaderMaterial({ uniforms, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    vertexShader: 'varying vec2 vUv; varying vec3 vAt; void main() { vUv = uv; vAt = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'varying vec2 vUv; varying vec3 vAt; uniform float uShow; uniform vec3 uColor;\n' + body });
+}
+function buildFx(root) {
+  const g = new THREE.Group(); g.visible = false; root.add(g);
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(480, 96), fxMaterial(
+    { uShow: { value: 0 }, uColor: { value: linear('#1d2024') }, uLine: { value: linear('#1d2024') }, uShift: { value: 0 }, uBase: { value: 0.13 } },
+    `uniform vec3 uLine; uniform float uShift, uBase;
+     void main() {
+       float x = vAt.x + uShift, y = abs(vAt.y);
+       float edge = step(41.0, y) * step(y, 42.6);
+       float dash = step(27.0, y) * step(y, 28.6) * step(mod(x, 36.0), 20.0);
+       float joint = step(mod(x, 72.0), 0.9) * step(y, 41.0);
+       float line = max(edge, dash);
+       float fade = 1.0 - smoothstep(80.0, 235.0, abs(vAt.x));
+       gl_FragColor = vec4(mix(uColor, uLine, max(line, joint)), uShow * fade * max(uBase + joint * 0.12, line * 0.8));
+       #include <encodings_fragment>
+     }`));
+  road.position.z = -0.15; road.renderOrder = -3;
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), fxMaterial(
+    { uShow: { value: 0 }, uColor: { value: linear('#3df2e6') } },
+    `void main() {
+       float d = length((vUv - 0.5) * 2.0);
+       gl_FragColor = vec4(uColor, uShow * 0.85 * pow(max(0.0, 1.0 - d), 1.3));
+       #include <encodings_fragment>
+     }`));
+  glow.position.z = -0.08; glow.renderOrder = -2;
+  const trailMat = fxMaterial({ uShow: { value: 0 }, uColor: { value: linear('#ff3b2f') } },
+    `void main() {
+       float along = pow(vUv.x, 2.2), across = 1.0 - abs(vUv.y - 0.5) * 2.0;
+       gl_FragColor = vec4(uColor, uShow * 0.8 * along * across);
+       #include <encodings_fragment>
+     }`);
+  const trails = new THREE.Group(), trailGeo = new THREE.PlaneGeometry(1, 1);
+  [-1, 1].forEach(side => [0, Math.PI / 2].forEach(turn => {          // two crossed ribbons a side, so a trail shows from any angle
+    const t = new THREE.Mesh(trailGeo, trailMat); t.rotation.x = turn; t.userData.side = side; trails.add(t);
+  }));
+  const streakGeo = new THREE.BoxGeometry(1, 0.45, 0.45), streaks = new THREE.Group();
+  for (let i = 0; i < 22; i++) {
+    const m = new THREE.Mesh(streakGeo, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0 }));
+    const r = k => { const x = Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };   // same streaks every time
+    m.userData = { x: r(1) * 300, side: i % 2 ? 1 : -1, out: r(2), up: r(3), len: 9 + 22 * r(4), pace: 1.6 + 1.2 * r(5), high: i % 5 === 0 };
+    streaks.add(m);
+  }
+  g.add(road, glow, trails, streaks);
+  return { g, road, glow, trails, streaks };
+}
+function dressFx() {                            // size and colour the effects for the car on show
+  const T = three; if (!T || !T.fx) return;
+  const c = car(), F = T.fx, s = state.scale / 100, cyber = c.style === 'Cyber';
+  const accent = col('accent') || c.colors.accent, lamp = col('lamp') || c.colors.lamp || accent;
+  const R = F.road.material.uniforms;                                  // cyber cars drive a night road with neon lines
+  R.uColor.value.copy(linear('#1d2024')); R.uLine.value.copy(linear(cyber ? accent : '#1d2024')); R.uBase.value = cyber ? 0.82 : 0.12;
+  F.glow.visible = F.trails.visible = cyber;
+  F.glow.material.uniforms.uColor.value.copy(linear(accent));
+  F.glow.scale.set(c.L * s * 1.35, c.W * s * 2.1, 1);
+  F.trails.children[0].material.uniforms.uColor.value.copy(linear(lamp));
+  F.trails.children.forEach(t => { t.scale.set(62, 2.6, 1); t.position.set(-c.L * s / 2 - 31, t.userData.side * c.W * s * 0.3, (c.zb + 7) * s); });
+  F.streaks.children.forEach(m => {
+    const u = m.userData;
+    m.material.color.copy(linear(cyber ? accent : '#1d2024'));
+    m.position.y = u.high ? u.side * u.out * c.W * s * 0.4 : u.side * (c.W * s / 2 + 3 + 20 * u.out);
+    m.position.z = u.high ? (c.H + 4 + 14 * u.up) * s : 3 + u.up * c.H * s;
+    m.scale.x = u.len;
+  });
+}
+function moveFx(dt) {                           // returns true while anything is still moving
+  const T = three, F = T.fx, target = state.drive ? CRUISE : 0;
+  if (!T.v && !target) return false;
+  T.v += (target - T.v) * Math.min(1, dt * (target ? 1.8 : 1.1));       // pulls away briskly, coasts to a stop
+  if (!target && T.v < 1.5) T.v = 0;
+  T.dist += T.v * dt;
+  const show = (T.v / CRUISE) * (1 - T.ex);
+  F.g.visible = T.v > 0;
+  F.road.material.uniforms.uShow.value = T.v / CRUISE;
+  F.road.material.uniforms.uShift.value = T.dist % 72;
+  F.glow.material.uniforms.uShow.value = show;
+  F.trails.children[0].material.uniforms.uShow.value = show * (0.85 + 0.15 * Math.sin(T.dist * 0.35));
+  F.streaks.children.forEach(m => {
+    const u = m.userData, x = 150 - ((u.x + T.dist * u.pace) % 300);
+    m.position.x = x;
+    m.material.opacity = 0.38 * show * Math.max(0, 1 - Math.abs(x) / 150);
+  });
+  return true;
 }
 
 async function showCar() {
@@ -408,8 +500,7 @@ function pose() {
   m.g.scale.setScalar(s);
   m.body.position.z = 17 * e;                    // the body lifts off its two wheelsets
   m.add.position.z = car().mount[1] + 22 * e;
-  m.wheels.forEach(w => { w.position.z = w.userData.R; w.rotation.y = T.roll / w.userData.R; });
-  m.g.position.x = state.roll ? T.roll * s : 0;
+  m.wheels.forEach(w => { w.position.z = w.userData.R; w.rotation.y = T.dist / (w.userData.R * s); });   // no slipping on the road
   T.dirty = true;
 }
 
@@ -418,7 +509,7 @@ function frame(now) {
   const target = state.explode ? 1 : 0;
   let moving = false;
   if (Math.abs(T.ex - target) > 0.002) { T.ex += (target - T.ex) * (reduce ? 1 : Math.min(1, dt * 7)); moving = true; } else T.ex = target;
-  if (state.roll) { T.t += dt; T.roll = 26 * Math.sin(T.t * 1.5); moving = true; } else if (T.roll) { T.roll = 0; moving = true; }
+  if (moveFx(dt)) moving = true;
   T.ctl.autoRotate = !!state.spin;
   if (moving) pose();
   T.ctl.update();
@@ -434,7 +525,7 @@ $('slots').addEventListener('input', e => { if (e.target.type === 'color') setCo
 $('wheels').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; (state.wheel = state.wheel || {})[state.car] = b.dataset.wheel; save(); renderPage(); showWheels(); });
 $('addons').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; (state.addon = state.addon || {})[state.car] = b.dataset.addon; save(); renderPage(); showAddon(); });
 document.querySelectorAll('[data-finish]').forEach(b => b.addEventListener('click', () => { state.finish = b.dataset.finish; save(); renderPage(); paint(); }));
-[['explode', 'b-explode'], ['roll', 'b-roll'], ['spin', 'b-spin']].forEach(([k, id]) => $(id).addEventListener('click', () => { state[k] = !state[k]; if (three && k === 'roll') three.t = 0; save(); renderPage(); if (three) three.dirty = true; }));
+[['explode', 'b-explode'], ['drive', 'b-drive'], ['spin', 'b-spin']].forEach(([k, id]) => $(id).addEventListener('click', () => { state[k] = !state[k]; save(); renderPage(); if (three) three.dirty = true; }));
 $('scale').addEventListener('input', e => { state.scale = +e.target.value; save(); renderPage(); paint(); pose(); });
 [['b-full', false], ['b-two', true]].forEach(([id, v]) => $(id).addEventListener('click', () => { state.two = v; save(); renderPage(); paint(); }));
 $('swap').addEventListener('input', e => { (state.swap = state.swap || {})[state.car] = +e.target.value / (state.scale / 100); save(); renderPage(); paint(); });
@@ -474,7 +565,7 @@ $('parts').addEventListener('click', async e => {
   finally { b.disabled = false; }
 });
 
-if (reduce) { state.roll = false; state.spin = false; }
+if (reduce) { state.drive = false; state.spin = false; }
 renderPage();
 initThree();
 }

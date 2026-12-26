@@ -2,20 +2,21 @@
 {
 const CARS = window.GARAGE, ADDONS = window.ADDONS || [], WHEELS = window.WHEELS || [];
 const $ = id => document.getElementById(id);
-const SLOTS = [['paint', 'Paint'], ['top', 'Roof'], ['accent', 'Trim'], ['lamp', 'Lamps'], ['glass', 'Glass'], ['hub', 'Hubs']];
+const SLOTS = [['paint', 'Paint'], ['top', 'Roof'], ['accent', 'Trim'], ['lamp', 'Lamps'], ['glass', 'Glass'], ['hub', 'Hubs'], ['inside', 'Cabin']];
 const SWATCH = {
   paint: ['#8e2f2c', '#b5653a', '#c9a24a', '#7fa39a', '#3f5f7a', '#4f6b55', '#dedad1', '#3a3f49', '#c9a3a0'],
   top: ['#efe8d8', '#1d2024', '#8e2f2c', '#7fa39a', '#2b2e35', '#474a50', '#dedad1'],
   accent: ['#ece5d6', '#e6c98a', '#a9d6dc', '#cf7a45', '#27e0e6', '#ff3d9a', '#d8f23a', '#1d2024'],
   lamp: ['#c8322b', '#ff3b2f', '#f2a22c', '#ff2bd0', '#35e6ff', '#ece5d6'],
   glass: ['#1b242b', '#11181c', '#4a6878', '#5e4630', '#b9c4c8'],
+  inside: ['#e8dcc0', '#c9c7c1', '#cf7a45', '#8e2f2c', '#a9d6dc', '#27e0e6', '#1d2024'],
   hub: ['#c9c7c1', '#efe8d8', '#c9a24a', '#cf7a45', '#a9d6dc', '#8d939c', '#1d2024'],
 };
 const FINISH = { gloss: [0.22, 0.05, 1], satin: [0.45, 0.0, 0.5], metal: [0.3, 0.75, 1], matte: [0.85, 0, 0] };
 const KEY = 'pocket-garage-v2';
 
 // ---- state (remembered per viewer; survives a republish through claude.hot) ----
-let state = { car: CARS[0].id, colors: {}, addon: {}, wheel: {}, finish: 'satin', scale: 100, two: false, swap: {}, flip: {}, explode: false, drive: false, spin: false };
+let state = { car: CARS[0].id, colors: {}, addon: {}, wheel: {}, finish: 'satin', scale: 100, two: false, swap: {}, flip: {}, explode: false, drive: false, spin: false, see: {} };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const hot = window.claude && window.claude.hot;
@@ -24,10 +25,11 @@ if (!CARS.some(c => c.id === state.car)) state.car = CARS[0].id;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 if (hot && hot.snapshot) hot.snapshot(() => state);
 const car = () => CARS.find(c => c.id === state.car);
+const seeing = (c = car()) => !!(c.open && (state.see || {})[c.id]);   // the see-through version of a car
 const addon = () => ADDONS.find(a => a.id === (state.addon || {})[state.car]);
 const wheelStyle = (c = car()) => { const w = (state.wheel || {})[c.id]; return c.wheel_files && c.wheel_files[w] ? w : c.wheel_style; };
 const wheelFile = (c, a, st) => { const i = c.axles.indexOf(a); return st === c.wheel_style ? a.file : c.wheel_files[st][i]; };
-const col = slot => (state.colors[state.car] || {})[slot] || car().colors[slot];
+const col = slot => (state.colors[state.car] || {})[slot] || car().colors[slot] || (slot === 'inside' ? SWATCH.inside[0] : undefined);
 // two-filament print: one filament change at a layer height. Everything below it takes one colour, everything above the other
 const LAYER = 0.2;
 const swapAt = (c = car()) => {                 // height of the change above the bed on the printed body, snapped to whole layers
@@ -68,7 +70,7 @@ function renderPage() {
   $('twobox').hidden = !two;
   SLOTS.forEach(([k, label]) => {
     const row = document.querySelector(`[data-row=${k}]`), pair = k === 'paint' || k === 'top';
-    row.hidden = two && !pair;
+    row.hidden = (two && !pair) || (k === 'inside' && !seeing(c));
     row.firstChild.textContent = !two ? label : (k === 'top') === below ? 'Lower' : 'Upper';
     row.style.order = two && row.firstChild.textContent === 'Lower' ? 1 : 0;
   });
@@ -76,6 +78,9 @@ function renderPage() {
   $('swapv').textContent = h.toFixed(1) + ' mm';
   $('swapout').textContent = `Change filament after layer ${Math.round(h / LAYER)}. ` + ((state.swap || {})[c.id] == null && c.swap.match
     ? `This height puts ${Math.round(c.swap.match * 100)}% of the two-tone paint in the right colour.` : 'Print the wheelsets on their own plate, in either colour.');
+  $('cabinbox').hidden = !c.open;
+  $('b-solid').setAttribute('aria-pressed', !seeing(c)); $('b-see').setAttribute('aria-pressed', seeing(c));
+  $('cabinnote').textContent = seeing(c) ? c.open.blurb : '';
   document.querySelectorAll('[data-finish]').forEach(b => b.setAttribute('aria-pressed', b.dataset.finish === state.finish));
   const ws = wheelStyle(c);
   document.querySelectorAll('[data-wheel]').forEach(b => b.setAttribute('aria-pressed', b.dataset.wheel === ws));
@@ -91,20 +96,24 @@ function renderPage() {
     (gap < 0.3 ? 'Below 0.30 mm the wheels may bind: keep the wheelsets a touch smaller than the body.' : gap > 0.5 ? 'Wheels will be looser, and so will the snap.' : 'Wheels spin freely.');
   const R = c.axles.map(a => a.R * 2 * s);
   const vol = c.parts.reduce((t, p) => t + p.vol * p.qty, 0) * s ** 3;
+  const open = seeing(c), os = open && c.open.sliced, sliced = c.sliced && (!open || os);
+  const grams = sliced ? c.sliced.car_g + (open ? os.body_g - c.sliced.body_g : 0) : 0;
+  const mins = sliced ? c.sliced.car_min + (open ? os.body_min - c.sliced.body_min : 0) : 0;
   $('figs').innerHTML = [
     [(c.L * s).toFixed(0) + ' mm', 'long, ' + (c.W * s).toFixed(0) + ' wide, ' + (c.H * s).toFixed(0) + ' tall'],
     [[...new Set(R.map(r => r.toFixed(0)))].join(' / ') + ' mm', 'wheel diameter on a ' + (7 * s).toFixed(1) + ' mm axle'],
     [c.parts.reduce((t, p) => t + p.qty, 0) + ' parts', 'snap together: no supports, no screw, no glue'],
-    c.sliced && state.scale === 100
-      ? [c.sliced.car_g.toFixed(0) + ' g', 'of filament and about ' + Math.floor(c.sliced.car_min / 60) + ' h ' + String(c.sliced.car_min % 60).padStart(2, '0') + ' min of printing (slicer estimate, Prusa MINI, PLA)']
+    sliced && state.scale === 100
+      ? [grams.toFixed(0) + ' g', 'of filament and about ' + Math.floor(mins / 60) + ' h ' + String(mins % 60).padStart(2, '0') + ' min of printing (slicer estimate, Prusa MINI, PLA)']
       : [vol.toFixed(0) + ' cm³', 'solid volume, about ' + (vol * 1.27).toFixed(0) + ' g in PETG at 100% infill'],
   ].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
   $('partsh').textContent = c.name + ': parts and print check';
-  const label = f => f.includes('body') ? 'Body' : 'Wheelset' + (/_r(\d+)/.test(f) ? ' ' + 2 * RegExp.$1 + ' mm' : '');
-  $('parts').tBodies[0].innerHTML = c.parts.map(p => `<tr><td><b>${label(p.file)}</b></td><td class="n">× ${p.qty}</td><td class="n">${p.dims.map(d => d.toFixed(1)).join(' × ')}</td>` +
-    `<td class="n">${p.wall.toFixed(2)} mm</td><td class="n">${p.overhang.toFixed(2)}%</td><td><span class="ok">${p.verdict === 'pass' ? 'Pass' : esc(p.verdict)}</span></td>` +
+  const label = f => f.includes('body') ? (open ? 'See-through body' : 'Body') : 'Wheelset' + (/_r(\d+)/.test(f) ? ' ' + 2 * RegExp.$1 + ' mm' : '');
+  const list = open ? [...c.open.parts, ...c.parts.filter(p => !p.file.includes('body'))] : c.parts;
+  $('parts').tBodies[0].innerHTML = list.map(p => `<tr><td><b>${label(p.file)}</b></td><td class="n">× ${p.qty}</td><td class="n">${p.dims.map(d => d.toFixed(1)).join(' × ')}</td>` +
+    `<td class="n">${p.wall.toFixed(2)} mm</td><td class="n">${p.overhang.toFixed(2)}%</td><td><span class="ok">${p.verdict === 'pass' ? 'Pass' : p.verdict === 'review' ? 'Review: bridges' : esc(p.verdict)}</span></td>` +
     `<td><button class="dl" data-file="${esc(pickFile(c, p.file))}">STL${pickFile(c, p.file) === p.file ? ', ' + (p.bytes / 1024).toFixed(0) + ' KB' : ', ' + esc(wname(ws))}</button></td></tr>`).join('') +
-    `<tr><td><b>All parts on one plate</b></td><td class="n">× 1</td><td colspan="4">Body and both wheelsets arranged for one print</td><td><button class="dl" data-file="${esc(c.plate.file)}">STL, ${(c.plate.bytes / 1024).toFixed(0)} KB</button></td></tr>` +
+    (open ? '' : `<tr><td><b>All parts on one plate</b></td><td class="n">× 1</td><td colspan="4">Body and both wheelsets arranged for one print</td><td><button class="dl" data-file="${esc(c.plate.file)}">STL, ${(c.plate.bytes / 1024).toFixed(0)} KB</button></td></tr>`) +
     (two ? `<tr><td><b>Body in two colours</b></td><td class="n">× 1</td><td colspan="4">PrusaSlicer project with the filament change at ${h.toFixed(1)} mm built in, at ${state.scale}% scale</td><td><button class="dl" data-two="body">3MF</button></td></tr>` +
       `<tr><td><b>Both wheelsets on one plate</b></td><td class="n">× 1</td><td colspan="4">One colour, at ${state.scale}% scale. Add a brim</td><td><button class="dl" data-two="wheels">3MF</button></td></tr>` : '') +
     (ad ? `<tr><td><b>Add-on: ${esc(ad.name)}</b></td><td class="n">× 1</td><td class="n">${ad.size_mm.map(d => d.toFixed(1)).join(' × ')}</td><td class="n">${ad.wall_min_mm.toFixed(2)} mm</td><td class="n">${ad.overhang_pct.toFixed(2)}%</td><td><span class="ok">${ad.print_check === 'pass' ? 'Pass' : esc(ad.print_check)}</span></td><td><button class="dl" data-addon-file="addon_${esc(ad.id)}.stl">STL, ${(ad.bytes / 1024).toFixed(0)} KB</button></td></tr>` : '');
@@ -298,13 +307,23 @@ async function loadCar(c) {
   const g = new THREE.Group(), body = new THREE.Group(), wheels = [];
   const views = c.view.map(v => stl(P[`view/${c.id}_${v}.stl`]));
   c.view.forEach((v, i) => body.add(twoTone(mesh(views[i], v))));
+  const shell = new THREE.Group(); shell.add(...body.children); body.add(shell);
+  let open = null;
+  if (c.open) {                                 // the see-through version: its own body pieces, with the interior
+    open = new THREE.Group();
+    c.open.view.forEach(v => {
+      const pos = stl(P[`view/${c.id}_open_${v}.stl`]);
+      open.add(v === 'inside' ? mesh(pos, v) : twoTone(mesh(pos, v)));
+    });
+    body.add(open);
+  }
   c.axles.forEach(a => {
     const piv = new THREE.Group(); piv.position.set(a.x, 0, a.R); piv.userData.R = a.R; piv.userData.axle = a;
     wheels.push(piv); g.add(piv);
   });
   g.add(body);
   const add = new THREE.Group(); add.position.set(c.mount[0], 0, c.mount[1]); g.add(add);
-  const m = (T.cache[c.id] = { g, body, wheels, add, wheel: null });
+  const m = (T.cache[c.id] = { g, body, shell, open, wheels, add, wheel: null });
   await setWheels(c, m, wheelStyle(c), P);
   return m;
 }
@@ -374,7 +393,7 @@ function paint() {
     const m = o.material;
     let s = o.userData.slot;
     if (two && (s === 'tire' || s === 'hub')) s = 'top';                                      // wheelsets are printed in the dark filament
-    else if (two && s !== 'addon' && s !== 'addonlit') s = 'paint';
+    else if (two && s !== 'addon' && s !== 'addonlit' && s !== 'inside') s = 'paint';
     m.color.set(s === 'addon' ? named(adc.body || 'accent') : s === 'addonlit' ? named(adc.lit || 'accent') :
       s === 'trim' ? c.colors.trim || col('hub') : col(s) || c.colors[s] || col('accent')).convertSRGBToLinear();
     const shell = s === 'paint' || s === 'top';
@@ -499,7 +518,10 @@ function pose() {
   const m = T.cur, e = T.ex, s = state.scale / 100;
   m.g.scale.setScalar(s);
   m.body.position.z = 17 * e;                    // the body lifts off its two wheelsets
-  m.add.position.z = car().mount[1] + 22 * e;
+  const c = car(), open = seeing(c);
+  m.shell.visible = !open;
+  if (m.open) m.open.visible = open;
+  m.add.position.z = c.mount[1] + 22 * e;
   m.wheels.forEach(w => { w.position.z = w.userData.R; w.rotation.y = T.dist / (w.userData.R * s); });   // no slipping on the road
   T.dirty = true;
 }
@@ -526,6 +548,7 @@ $('wheels').addEventListener('click', e => { const b = e.target.closest('button'
 $('addons').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; (state.addon = state.addon || {})[state.car] = b.dataset.addon; save(); renderPage(); showAddon(); });
 document.querySelectorAll('[data-finish]').forEach(b => b.addEventListener('click', () => { state.finish = b.dataset.finish; save(); renderPage(); paint(); }));
 [['explode', 'b-explode'], ['drive', 'b-drive'], ['spin', 'b-spin']].forEach(([k, id]) => $(id).addEventListener('click', () => { state[k] = !state[k]; save(); renderPage(); if (three) three.dirty = true; }));
+[['b-solid', false], ['b-see', true]].forEach(([id, v]) => $(id).addEventListener('click', () => { (state.see = state.see || {})[state.car] = v; save(); renderPage(); paint(); pose(); }));
 $('scale').addEventListener('input', e => { state.scale = +e.target.value; save(); renderPage(); paint(); pose(); });
 [['b-full', false], ['b-two', true]].forEach(([id, v]) => $(id).addEventListener('click', () => { state.two = v; save(); renderPage(); paint(); }));
 $('swap').addEventListener('input', e => { (state.swap = state.swap || {})[state.car] = +e.target.value / (state.scale / 100); save(); renderPage(); paint(); });
@@ -551,7 +574,7 @@ $('parts').addEventListener('click', async e => {
     if (kind) {
       const s = state.scale / 100, h = swapAt(c), pos = f => stl(P['stl/' + f]);
       const made = kind === 'body'
-        ? threeMF(c.name + ' body, two colours', [{ name: c.name + ' body', pos: pos(c.id + '_body.stl'), x: 0, y: 0 }], s, { z: h + LAYER, colour: col(darkBelow(c) ? 'paint' : 'top') })
+        ? threeMF(c.name + ' body, two colours', [{ name: c.name + ' body', pos: pos(c.id + (seeing(c) ? '_body_open.stl' : '_body.stl')), x: 0, y: 0 }], s, { z: h + LAYER, colour: col(darkBelow(c) ? 'paint' : 'top') })
         : threeMF(c.name + ' wheelsets', c.axles.map((a, i) => ({ name: c.name + ' wheelset ' + (i + 1), pos: pos(pickFile(c, a.file)), x: (i ? 16 : -16) * s, y: 0 })), s);
       await dl.save({ filename: file, data: new Blob([made], { type: 'model/3mf' }) });
       msg.textContent = 'Saved ' + file + (kind === 'body' ? '. Open it in PrusaSlicer with File, Open Project: the filament change is already on the layer slider.' : '');

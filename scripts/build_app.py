@@ -35,6 +35,16 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
                      axles=v['axles'], gap=min(v['min_gap_mm']), clash=v['clash_mm3'], parts=parts, sliced=cj['print_settings'].get('sliced'),
                      view=[s for s in ('paint', 'top', 'glass', 'accent', 'lamp', 'trim') if os.path.exists(os.path.join(B, 'view', f'{k}_{s}.stl'))],
                      swap=swap[k], wheel_style=v.get('wheel_style'), wheel_files=v.get('wheel_files', {})))
+    if 'see_through' in cj:
+        st, o = cj['see_through'], v['see_through']
+        extra = []
+        for p in st['parts']:
+            dash = os.path.basename(p['file'])
+            g = ev[dash[:-4]]['gates']
+            extra.append(dict(file=dash.replace('-', '_'), name=p['name'], qty=p['quantity'], bytes=os.path.getsize(os.path.join(B, 'stl', dash.replace('-', '_'))),
+                              verdict=ev[dash[:-4]]['verdict'], dims=ev[dash[:-4]]['totals']['bbox_mm'], wall=g['wall']['min_mm'], overhang=g['overhang']['area_pct']))
+        cars[-1]['open'] = dict(parts=extra, mount=o['mount'], blurb=st['summary'], sliced=st.get('sliced'),
+                                view=[s for s in ('paint', 'top', 'glass', 'accent', 'lamp', 'trim', 'inside') if os.path.exists(os.path.join(B, 'view', f'{k}_open_{s}.stl'))])
     pack = {}
     for sub in ('stl', 'view'):
         for f in sorted(glob.glob(os.path.join(B, sub, f'{k}_*.stl'))):

@@ -60,6 +60,10 @@ def main():
         wheels, _ = slice_job(printer, 'wheelset.ini', [stl(f) for f in sorted(set(sets))], copies=2 if len(set(sets)) == 1 else 1)
         sec, g = body['seconds'] + wheels['seconds'], round(body['filament_g'] + wheels['filament_g'], 1)
         res[k] = dict(how, body=body, wheelsets=wheels, total=dict(seconds=sec, filament_g=g))
+        if 'see_through' in build[k]:
+            res[k]['see_through'] = dict(body=slice_job(printer, 'body.ini', [stl(f'{k}_body_open.stl')])[0])
+            v = res[k]['see_through']
+            print(f"{k:9s} see-through body {v['body']['seconds'] // 60:4d} min {v['body']['filament_g']:5.1f} g")
         print(f"{k:9s} body {body['seconds'] // 60:4d} min {body['filament_g']:5.1f} g   wheelsets {wheels['seconds'] // 60:3d} min {wheels['filament_g']:5.1f} g   "
               f"car {sec // 3600} h {sec % 3600 // 60:02d} min {g:5.1f} g")
     os.makedirs(os.path.join(ROOT, 'build'), exist_ok=True)
@@ -73,6 +77,9 @@ def main():
                                                   wheelsets_min=v['wheelsets']['seconds'] // 60, wheelsets_g=v['wheelsets']['filament_g'],
                                                   car_min=v['total']['seconds'] // 60, car_g=v['total']['filament_g'],
                                                   note='Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print.')
+            if 'see_through' in v:
+                cj['see_through']['sliced'] = {f'{part}_{key}': (job['seconds'] // 60 if key == 'min' else job['filament_g'])
+                                               for part, job in v['see_through'].items() for key in ('min', 'g')}
             with open(path, 'w') as fh:
                 json.dump(cj, fh, indent=2)
                 fh.write('\n')

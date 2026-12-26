@@ -842,6 +842,8 @@ class Car:
         s.details = []               # small solids set on the finished skin: [(solid, colour)], colour 'paint', 'top' or 'trim' (see detail)
         s.blocks = []                # raised blocks: lamps, light bars, slats (see raised)
         s.lip_in = 0.0               # extra inward depth of the arch lips, so they stay attached where the plan tapers
+        s.cabin = None               # a see-through version: shared/cabin.py Cabin, in printed millimetres
+        s.inside = None              # its interior, set by build()
 
     def engrave(s, group, axis, shapes, sign=0, d=0.7, over=None):
         """A recessed inlay in one of the INLAYS colours. `over` names one detail solid to cut it into, such as the lens of
@@ -1020,6 +1022,8 @@ class Car:
             set_in(g, tot)
         stand(True)
         body = body - cav - skin_cut + (skin_fill ^ solid)
+        if s.cabin:
+            body = s.cabin.apply(s, body, inl)
         if s.mount:
             body -= mount_socket(*s.mount)
         # snap-in bearings: the bore, the slits and the air round each clip. The body stays solid everywhere else:

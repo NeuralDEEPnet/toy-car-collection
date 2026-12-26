@@ -63,6 +63,51 @@ def wheelset_tag(c, ws):
     return 'wheelset' if len({a[1] for a in c.axles}) == 1 else f"wheelset_{round(2 * ws['R'])}mm"
 
 
+def view_pieces(c, n):
+    """The coloured pieces of one built body for the showcase (assembled coordinates), written as view/<n>_*.stl."""
+    vb = c.body
+    if c.inside is not None:                     # the interior of an open cabin is its own piece
+        save(vb ^ c.inside, f'{OUT}/view/{n}_inside.stl')
+        vb -= c.inside
+    paint = vb ^ c.base
+    for a in c.adds:
+        paint += vb ^ a
+    top = vb - c.base
+    for a in c.adds:
+        top -= a
+    if c.trim is not None:                       # bumpers get their own colour in the showcase
+        save(vb ^ c.trim, f'{OUT}/view/{n}_trim.stl')
+        paint -= c.trim
+        top -= c.trim
+    if c.dark is not None:                       # details in the second colour, wherever they sit
+        paint -= c.dark
+        top += vb ^ c.dark
+    if c.lit is not None:                        # raised lamps and light bars keep their own colours
+        paint -= c.lit
+        top -= c.lit
+    save(paint, f'{OUT}/view/{n}_paint.stl')
+    for g, man in [('top', top)] + list(c.inl.items()):    # a car without a second colour or a lamp has no such piece
+        if man is not None and not man.is_empty():
+            save(man, f'{OUT}/view/{n}_{g}.stl')
+
+
+def see_through(mod, n):
+    """The open-cabin version of a car: its body as a print part, its viewer pieces, and the same checks."""
+    c = mod.build(open_top=True)
+    save(c.body.translate([0, 0, -c.zb]), f'{OUT}/stl/{n}_body_open.stl')
+    view_pieces(c, f'{n}_open')
+    gaps, clash = [], 0.0
+    for ws in c.sets:
+        placed = ws['mesh'].rotate([90, 0, 0]).translate([ws['x'], 0, ws['R']])
+        clash += (placed ^ c.body).volume()
+        gaps.append(round(placed.min_gap(c.body, 3.0), 3))
+    mk = makers_mark(c.mark_x, 0).bounding_box()
+    return dict(clash_mm3=round(clash, 4), min_gap_mm=gaps, mount=[round(v, 2) for v in c.mount],
+                mark=dict(x=[round(mk[0], 2), round(mk[3], 2)], y=[round(mk[1], 2), round(mk[4], 2)], depth=MARK_D),
+                pieces=len(c.body.decompose()),
+                roof_over_clip_mm=[round(ws['pocket'], 1) for ws in c.sets])
+
+
 def main():
     os.makedirs(f'{OUT}/stl', exist_ok=True)
     os.makedirs(f'{OUT}/view', exist_ok=True)
@@ -92,28 +137,7 @@ def main():
             layout.append((r['axles'][i]['file'], round(dx, 2), round(dy, 2)))
         r['layout'] = layout
         save(plate_all, f'{OUT}/stl/{n}_printplate.stl')
-        # viewer pieces (assembled coordinates)
-        vb = c.body
-        paint = vb ^ c.base
-        for a in c.adds:
-            paint += vb ^ a
-        top = vb - c.base
-        for a in c.adds:
-            top -= a
-        if c.trim is not None:                       # bumpers get their own colour in the showcase
-            save(vb ^ c.trim, f'{OUT}/view/{n}_trim.stl')
-            paint -= c.trim
-            top -= c.trim
-        if c.dark is not None:                       # details in the second colour, wherever they sit
-            paint -= c.dark
-            top += vb ^ c.dark
-        if c.lit is not None:                        # raised lamps and light bars keep their own colours
-            paint -= c.lit
-            top -= c.lit
-        save(paint, f'{OUT}/view/{n}_paint.stl')
-        for g, man in [('top', top)] + list(c.inl.items()):    # a car without a second colour or a lamp has no such piece
-            if man is not None and not man.is_empty():
-                save(man, f'{OUT}/view/{n}_{g}.stl')
+        view_pieces(c, n)
         # every wheel face for the showcase wheel picker (same profile and fit, different face pocket)
         os.makedirs(f'{OUT}/wheels', exist_ok=True)
         r['wheel_style'] = c.wheel_style
@@ -140,6 +164,9 @@ def main():
                  bbox=[round(bb[3] - bb[0], 1), round(max([bb[4] - bb[1]] + [a['len'] for a in r['axles']]), 1), round(bb[5], 1)],
                  vol_cm3=dict(body=round(c.body.volume() / 1000, 2), wheelsets=round(sum(w['mesh'].volume() for w in c.sets) / 1000, 2)),
                  genus=dict(body=c.body.genus()), pieces=dict(body=len(c.body.decompose())))
+        mod = load(name)
+        if hasattr(mod, 'see_through'):
+            r['see_through'] = see_through(mod, n)
         report[n] = r
     json.dump(report, open(f'{OUT}/build.json', 'w'), indent=1)
     print(json.dumps(report, indent=1))

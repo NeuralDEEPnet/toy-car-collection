@@ -148,6 +148,42 @@ window.GARAGE = [
     "touge_wheelset_petal.stl",
     "touge_wheelset_petal.stl"
    ]
+  },
+  "open": {
+   "parts": [
+    {
+     "file": "touge_body_open.stl",
+     "name": "see-through body",
+     "qty": 1,
+     "bytes": 393284,
+     "verdict": "pass",
+     "dims": [
+      74.7,
+      35.1,
+      20.7
+     ],
+     "wall": 1.37,
+     "overhang": 4.01
+    }
+   ],
+   "mount": [
+    -5.04,
+    24.62
+   ],
+   "blurb": "Right-hand-drive hatch with a helmeted robot driver, a steering wheel, two bucket seats and a parcel on the back shelf, seen through open side windows.",
+   "sliced": {
+    "body_min": 67,
+    "body_g": 18.2
+   },
+   "view": [
+    "paint",
+    "top",
+    "glass",
+    "accent",
+    "lamp",
+    "trim",
+    "inside"
+   ]
   }
  },
  {
@@ -944,6 +980,42 @@ window.GARAGE = [
     "pebble_wheelset_petal.stl",
     "pebble_wheelset_petal.stl"
    ]
+  },
+  "open": {
+   "parts": [
+    {
+     "file": "pebble_body_open.stl",
+     "name": "see-through body",
+     "qty": 1,
+     "bytes": 444284,
+     "verdict": "pass",
+     "dims": [
+      72.1,
+      34.7,
+      33.0
+     ],
+     "wall": 1.2,
+     "overhang": 1.64
+    }
+   ],
+   "mount": [
+    -10.08,
+    36.94
+   ],
+   "blurb": "Camper van with three rows of seats, a robot at the wheel, a robot dog beside it and strapped crates in the back, seen through open side windows.",
+   "sliced": {
+    "body_min": 105,
+    "body_g": 27.9
+   },
+   "view": [
+    "paint",
+    "top",
+    "glass",
+    "accent",
+    "lamp",
+    "trim",
+    "inside"
+   ]
   }
  },
  {
@@ -1676,7 +1748,7 @@ window.GARAGE = [
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 71,
+   "body_min": 70,
    "body_g": 20.1,
    "wheelsets_min": 40,
    "wheelsets_g": 6.2,
@@ -1724,6 +1796,42 @@ window.GARAGE = [
    "petal": [
     "pod_wheelset_petal.stl",
     "pod_wheelset_petal.stl"
+   ]
+  },
+  "open": {
+   "parts": [
+    {
+     "file": "pod_body_open.stl",
+     "name": "see-through body",
+     "qty": 1,
+     "bytes": 477384,
+     "verdict": "pass",
+     "dims": [
+      70.1,
+      35.7,
+      30.2
+     ],
+     "wall": 1.6,
+     "overhang": 1.79
+    }
+   ],
+   "mount": [
+    0.0,
+    32.11
+   ],
+   "blurb": "Driverless shuttle with two benches facing each other across a data crystal, two robot riders and a robot dog, seen through open side windows.",
+   "sliced": {
+    "body_min": 95,
+    "body_g": 25.9
+   },
+   "view": [
+    "paint",
+    "top",
+    "glass",
+    "accent",
+    "lamp",
+    "trim",
+    "inside"
    ]
   }
  }

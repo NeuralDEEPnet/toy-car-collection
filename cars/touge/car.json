@@ -155,5 +155,29 @@
       "Pop-up lamps raised": true
     },
     "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/touge.py adds the wheel arches, axle bearings, roof socket, windows, lamps and light bars from shared/garage.py."
+  },
+  "see_through": {
+    "summary": "Right-hand-drive hatch with a helmeted robot driver, a steering wheel, two bucket seats and a parcel on the back shelf, seen through open side windows.",
+    "parts": [
+      {
+        "name": "see-through body",
+        "file": "exports/touge-body-open.stl",
+        "file_3mf": "exports/touge-body-open.3mf",
+        "quantity": 1
+      }
+    ],
+    "print_settings": {
+      "body": "As the standard body: 0.2 mm layers, 3 walls, 15% lightning infill, no supports (shared/print-profiles/body.ini). The pointed windows and vaulted ceiling hold themselves up."
+    },
+    "note": "Three prints, like the standard car: this body in place of the body, and the two wheelsets. Not test-printed.",
+    "print_check": {
+      "verdict": "pass",
+      "date": "2026-12-26",
+      "note": ""
+    },
+    "sliced": {
+      "body_min": 67,
+      "body_g": 18.2
+    }
   }
 }

@@ -36,11 +36,12 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
     d = os.path.dirname(cj_path)
     cj = json.load(open(cj_path))
     k = cj['slug']
-    if k not in build or not all(os.path.exists(os.path.join(EV, os.path.basename(p['file'])[:-4].replace('-', '_') + '.json')) for p in cj['parts']):
+    parts = cj['parts'] + cj.get('see_through', {}).get('parts', [])
+    if k not in build or not all(os.path.exists(os.path.join(EV, os.path.basename(p['file'])[:-4].replace('-', '_') + '.json')) for p in parts):
         continue                      # only cars with a fresh evidence pack for every part
     os.makedirs(os.path.join(d, 'print-check'), exist_ok=True)
     packs, rows, verdicts = {}, [], []
-    for p in cj['parts']:
+    for p in parts:
         dash = os.path.basename(p['file'])[:-4]
         under = dash.replace('-', '_')
         ev = json.load(open(os.path.join(EV, under + '.json')))
@@ -54,7 +55,11 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
         else:                             # no report came with the pack: write one, so no older report is left beside new numbers
             with open(os.path.join(d, 'print-check', dash + '.md'), 'w') as fh:
                 fh.write(report(ev))
-        verdicts.append(ev['verdict'])
+        if p in cj['parts']:          # the car's verdict is about its standard parts; a see-through body keeps its own
+            verdicts.append(ev['verdict'])
+        else:
+            cj['see_through']['print_check'] = dict(verdict=ev['verdict'], date=datetime.date.today().isoformat(),
+                                                    note='The cabin ceiling and window tops are bridges, anchored at both ends and about 10 mm or less. The check counts them as overhang, so this reads review until a test print shows they are clean.' if ev['verdict'] == 'review' else '')
         rows.append(f"| {p['name']} | {p['quantity']} | {' × '.join('%.1f' % x for x in ev['totals']['bbox_mm'])} | {g['wall']['min_mm']:.2f} mm | {g['overhang']['area_pct']:.2f}% | {ev['verdict']} |")
         m = trimesh.load(os.path.join(d, p['file']))
         m.merge_vertices()
@@ -67,7 +72,8 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
     json.dump(dict(spec='3DJ Design Evidence Pack v1',
                    note='One evidence pack per part, inspected in print orientation. Assembly clearance was measured on the CAD assembly by scripts/build.py. '
                         'The snap figures are beam-theory calculations from shared/garage.py, not measurements.',
-                   assembly=dict(min_gap_wheelset_to_body_mm=min(b['min_gap_mm']), interference_mm3=b['clash_mm3'], snap=b['snap']), parts=packs),
+                   assembly=dict(min_gap_wheelset_to_body_mm=min(b['min_gap_mm']), interference_mm3=b['clash_mm3'], snap=b['snap']),
+                   **({'see_through': b['see_through']} if 'see_through' in b else {}), parts=packs),
               open(os.path.join(d, 'print-check', 'evidence.json'), 'w'), indent=1)
     verdict = 'fail' if 'fail' in verdicts else 'review' if 'review' in verdicts else 'pass'
     cj['print_check'].update(verdict=verdict, date=datetime.date.today().isoformat())

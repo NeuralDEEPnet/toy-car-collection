@@ -25,6 +25,12 @@ Assembly: turn the body over, lay a wheelset across its bearing and push the axl
 
 `exports/pebble-printplate.stl` has every part of this car arranged on one bed. The roof carries a flush socket for the push-on parts in [`shared/addons/`](../../shared/addons/).
 
+## See-through version
+
+Camper van with three rows of seats, a robot at the wheel, a robot dog beside it and strapped crates in the back, seen through open side windows.
+
+Print `exports/pebble-body-open.stl` in place of the body, with two wheelsets as usual. It keeps the car's roof; the side windows are cut open as pointed arches and the cabin is part of the body print. Nothing in it overhangs past 45°, so it needs no supports and has no bridges over the cabin. Its print check reads `pass`. Not test-printed.
+
 ## Print check
 
 Verdict **pass** on 2026-12-26, every part. Evidence is in [`print-check/`](print-check/).
@@ -33,6 +39,7 @@ Verdict **pass** on 2026-12-26, every part. Evidence is in [`print-check/`](prin
 | --- | --- | --- | --- | --- | --- |
 | body | 1 | 72.1 × 34.7 × 33.0 | 1.60 mm | 2.26% | pass |
 | wheelset | 2 | 14.0 × 14.0 × 34.5 | 3.02 mm | 1.54% | pass |
+| see-through body | 1 | 72.1 × 34.7 × 33.0 | 1.20 mm | 1.64% | pass |
 
 CAD assembly: 0.35 mm of clearance round the 7 mm axle, 0.32 mm minimum gap anywhere between wheelset and body, 0.0 mm³ interference. Each clip is calculated to hold its axle against a straight pull of about 28 N in PLA and about 15 N in PETG. A pull on one wheel levers the axle, so expect a third to a half of that. The clearance and the snap are **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 

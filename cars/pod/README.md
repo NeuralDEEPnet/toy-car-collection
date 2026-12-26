@@ -25,6 +25,12 @@ Assembly: turn the body over, lay a wheelset across its bearing and push the axl
 
 `exports/pod-printplate.stl` has every part of this car arranged on one bed. The roof carries a flush socket for the push-on parts in [`shared/addons/`](../../shared/addons/).
 
+## See-through version
+
+Driverless shuttle with two benches facing each other across a data crystal, two robot riders and a robot dog, seen through open side windows.
+
+Print `exports/pod-body-open.stl` in place of the body, with two wheelsets as usual. It keeps the car's roof; the side windows are cut open as pointed arches and the cabin is part of the body print. Nothing in it overhangs past 45°, so it needs no supports and has no bridges over the cabin. Its print check reads `pass`. Not test-printed.
+
 ## Print check
 
 Verdict **pass** on 2026-12-26, every part. Evidence is in [`print-check/`](print-check/).
@@ -33,6 +39,7 @@ Verdict **pass** on 2026-12-26, every part. Evidence is in [`print-check/`](prin
 | --- | --- | --- | --- | --- | --- |
 | body | 1 | 70.1 × 35.7 × 30.2 | 1.60 mm | 2.33% | pass |
 | wheelset | 2 | 14.0 × 14.0 × 35.9 | 2.85 mm | 1.44% | pass |
+| see-through body | 1 | 70.1 × 35.7 × 30.2 | 1.60 mm | 1.79% | pass |
 
 CAD assembly: 0.35 mm of clearance round the 7 mm axle, 0.32 mm minimum gap anywhere between wheelset and body, 0.0 mm³ interference. Each clip is calculated to hold its axle against a straight pull of about 32 N in PLA and about 18 N in PETG. A pull on one wheel levers the axle, so expect a third to a half of that. The clearance and the snap are **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 

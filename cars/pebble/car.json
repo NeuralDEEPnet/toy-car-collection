@@ -153,5 +153,29 @@
     ],
     "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
   },
-  "default_wheel": "turbo"
+  "default_wheel": "turbo",
+  "see_through": {
+    "summary": "Camper van with three rows of seats, a robot at the wheel, a robot dog beside it and strapped crates in the back, seen through open side windows.",
+    "parts": [
+      {
+        "name": "see-through body",
+        "file": "exports/pebble-body-open.stl",
+        "file_3mf": "exports/pebble-body-open.3mf",
+        "quantity": 1
+      }
+    ],
+    "print_settings": {
+      "body": "As the standard body: 0.2 mm layers, 3 walls, 15% lightning infill, no supports (shared/print-profiles/body.ini). The pointed windows and vaulted ceiling hold themselves up."
+    },
+    "note": "Three prints, like the standard car: this body in place of the body, and the two wheelsets. Not test-printed.",
+    "print_check": {
+      "verdict": "pass",
+      "date": "2026-12-26",
+      "note": ""
+    },
+    "sliced": {
+      "body_min": 105,
+      "body_g": 27.9
+    }
+  }
 }

@@ -2,9 +2,26 @@
 import math
 import numpy as np
 from garage import *  # noqa: F401,F403
+from cabin import *  # noqa: F401,F403
 
 
-def build():
+def see_through():
+    """The open cabin: two benches face each other across a table with a data crystal, and four robots ride."""
+    def interior(k):
+        f = k.floor
+        yield table(0.0, f, f + 6.0, 3.6)
+        for face in (1, -1):
+            for y in (4.8, -4.8):
+                yield seat(-13.0 * face, y, f, face=face, back=8.6)
+        yield bot(-12.4, 4.8, f + 1.8)
+        yield bot(-12.4, -4.8, f + 1.8, scale=0.9, ears=True)
+        yield bot(12.4, -4.8, f + 1.8, face=-1)
+        yield parcel(18.0, 4.0, f, 4.0, 5.0, 4.0)
+    return Cabin(11.95, (-21.0, 21.0), 19.8,
+                 [window(7.9, 19.6, 22.3, 29.6), window(-5.6, -1.2, 22.3, 27.8), window(1.2, 5.6, 22.3, 27.8),
+                  window(-19.6, -7.9, 22.3, 29.6)], (6.6, 27.7), interior)
+
+def build(open_top=False):
     c = Car('pod', 94, 46, 5.4, [(28, 10), (-28, 10)])
     s = shell('pod')                                     # capsule, door module and cladding: pod-shell.3dj.js, built in 3DJ
     c.base, c.top, c.trim, c.clad = s['base'], s['top'], s['bumper'], s['cladding']
@@ -24,4 +41,6 @@ def build():
     c.engrave('accent', 'x', lenses, 1, over=s['sensors'])
     c.engrave('lamp', 'x', lenses, -1, over=s['sensors'])
     c.mount = (0, 44.6)
+    if open_top:
+        c.cabin = see_through()
     return c.build('dish')

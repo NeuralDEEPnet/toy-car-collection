@@ -2,12 +2,28 @@
 The shell (touge-shell.3dj.js, built in 3DJ CAD) is a long flat bonnet, a low glasshouse with a fast hatch, pop-up
 lamps standing on the nose and a dark lower half. This file adds the glass, the lamps and the wheels."""
 from garage import *  # noqa: F401,F403
+from cabin import *  # noqa: F401,F403
 
 ZB = 5.4
 ROOF = 34.2
 
 
-def build():
+def see_through():
+    """The open cabin of a right-hand-drive hatch: a helmeted driver, a passenger seat and a parcel on the back shelf."""
+    def interior(k):
+        f, h = k.floor, k.half
+        yield dash(2.6, 6.0, h, f, f + 2.8)
+        yield steering_wheel(1.2, -4.6, f, f + 4.2, 2.2)
+        for y in (-4.6, 4.6):
+            yield seat(-4.6, y, f, back=5.6, cushion=1.4)
+        yield bot(-3.9, -4.6, f + 1.4, scale=0.92)
+        yield parcel(-11.6, 3.0, f, 4.0, 7.0, 3.0)
+    top = 22.4
+    return Cabin((-18.0, 6.2, 12.2), 24.6, 16.2,
+                 [[(-3.0, 19.0), (9.66, 19.0), (5.47, top), (-3.0, top)], rect(-13.4, -6.48, 19.8, top)], interior, ends=(-14.2, 3.4))
+
+
+def build(open_top=False):
     c = Car('touge', 101, 44, ZB, [(30.5, 9), (-27.5, 9)])
     sh = shell('touge')
     c.base = sh['base'] + sh['cabin']
@@ -35,6 +51,8 @@ def build():
     c.engrave('glass', 'x', [circle(-10.4, 7.14, 1.2, 12), circle(-14.8, 7.14, 1.2, 12)], -1, over=sh['tips'])   # exhaust bores
     c.arch_roof = 'basket'
     c.mount = (-7.0, ROOF)
+    if open_top:
+        c.cabin = see_through()
     c.build('spoke')
     c.body = drop_slivers(c.body)
     return c

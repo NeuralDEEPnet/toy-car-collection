@@ -33,9 +33,10 @@ def main():
     if not addons:
         sys.exit('No add-ons in build/addons. Run shared/addons/addons.py first.')
     bad = 0
-    for car in cars:
-        x, top = report[car]['mount']
-        pieces = [solid(f) for f in sorted(glob.glob(f'{OUT}/view/{car}_*.stl'))]
+    roofs = [(car, report[car]['mount'], False) for car in cars]
+    roofs += [(car, report[car]['see_through']['mount'], True) for car in cars if 'see_through' in report[car]]
+    for car, (x, top), see in roofs:
+        pieces = [solid(f) for f in sorted(glob.glob(f'{OUT}/view/{car}_*.stl')) if ('_open_' in os.path.basename(f)) == see]
         above = m3.Manifold.cube([600.0, 600.0, 300.0], True).translate([0, 0, top + LIFT + 150.0])
         touching = {}
         for name, a in addons.items():
@@ -44,7 +45,7 @@ def main():
             if v > LIMIT:
                 touching[name] = round(v, 2)
         bad += len(touching)
-        print(f'{car:8s} {len(addons) - len(touching)} of {len(addons)} add-ons sit flat', touching or '')
+        print(f"{car + (' open' if see else ''):12s}", f'{len(addons) - len(touching)} of {len(addons)} add-ons sit flat', touching or '')
     sys.exit(1 if bad else 0)
 
 

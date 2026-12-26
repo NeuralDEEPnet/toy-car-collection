@@ -143,8 +143,8 @@ if __name__ == '__main__':
     build = json.load(open(os.path.join(ROOT, 'build', 'build.json')))
     for car in sys.argv[2:]:
         cj = json.load(open(os.path.join(ROOT, 'cars', car, 'car.json')))
-        for p in cj['parts']:
+        for p in cj['parts'] + cj.get('see_through', {}).get('parts', []):
             f = os.path.basename(p['file']).replace('-', '_')
-            ev = check(os.path.join(ROOT, 'build', 'stl', f), build[car].get('mark') if 'body' in f else None)
+            ev = check(os.path.join(ROOT, 'build', 'stl', f), (build[car]['see_through'] if 'open' in f else build[car]).get('mark') if 'body' in f else None)
             json.dump(ev, open(os.path.join(out, f[:-4] + '.json'), 'w'), indent=1)
             print(f, ev['verdict'], ev['gates']['wall']['area_below_0_8mm_pct'], ev['gates']['overhang']['area_pct'], ev['gates']['overhang']['layers_starting_in_air'])

@@ -4,6 +4,12 @@
 
 Eleven cars and twelve push-on add-on parts are modelled, and every one of them passes the digital print check. Four cars are retro tributes to the shapes of well-known classics, and seven are cyberpunk takes on everyday kinds of car. Origami passes the overhang gate, and Wangan GT the wall gate, with little to spare, so watch their first prints. Nothing has been logged as test-printed at this size, so the wheel clearances and the snap fit are still CAD values. Print the two coupons in [`shared/test-prints/`](shared/test-prints/) first: together they take about half an hour.
 
+## See inside
+
+![Three cars with open cabins and clear roofs](docs/see-through-cars.png)
+
+Touge, Pebble and Pod also come in a see-through version: open side windows, a cabin with seats and little robots, and a roof in transparent filament. It is four prints instead of three. Not test-printed yet.
+
 ## What is in here
 
 | Path | What lives there |

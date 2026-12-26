@@ -148,6 +148,59 @@ window.GARAGE = [
     "touge_wheelset_petal.stl",
     "touge_wheelset_petal.stl"
    ]
+  },
+  "open": {
+   "parts": [
+    {
+     "file": "touge_body_open.stl",
+     "name": "see-through body",
+     "qty": 1,
+     "bytes": 384884,
+     "verdict": "pass",
+     "dims": [
+      74.7,
+      35.1,
+      18.7
+     ],
+     "wall": 1.31,
+     "overhang": 4.3
+    },
+    {
+     "file": "touge_roof_clear.stl",
+     "name": "clear roof",
+     "qty": 1,
+     "bytes": 14484,
+     "verdict": "pass",
+     "dims": [
+      24.0,
+      24.4,
+      4.0
+     ],
+     "wall": 1.4,
+     "overhang": 1.81
+    }
+   ],
+   "mount": [
+    -5.04,
+    24.62
+   ],
+   "blurb": "Right-hand-drive hatch with a helmeted robot driver, a steering wheel, two bucket seats and a parcel on the back shelf, under a clear glass roof.",
+   "sliced": {
+    "body_min": 60,
+    "body_g": 16.5,
+    "roof_min": 9,
+    "roof_g": 1.6
+   },
+   "view": [
+    "paint",
+    "top",
+    "glass",
+    "accent",
+    "lamp",
+    "trim",
+    "inside",
+    "roof"
+   ]
   }
  },
  {
@@ -944,6 +997,58 @@ window.GARAGE = [
     "pebble_wheelset_petal.stl",
     "pebble_wheelset_petal.stl"
    ]
+  },
+  "open": {
+   "parts": [
+    {
+     "file": "pebble_body_open.stl",
+     "name": "see-through body",
+     "qty": 1,
+     "bytes": 405584,
+     "verdict": "pass",
+     "dims": [
+      72.1,
+      34.7,
+      30.3
+     ],
+     "wall": 1.6,
+     "overhang": 2.28
+    },
+    {
+     "file": "pebble_roof_clear.stl",
+     "name": "clear roof",
+     "qty": 1,
+     "bytes": 14484,
+     "verdict": "pass",
+     "dims": [
+      51.0,
+      26.8,
+      4.0
+     ],
+     "wall": 1.4,
+     "overhang": 1.53
+    }
+   ],
+   "mount": [
+    -10.08,
+    34.42
+   ],
+   "blurb": "Camper van with three rows of seats, a robot at the wheel, a robot dog beside it and strapped crates in the back, under a long clear roof.",
+   "sliced": {
+    "body_min": 80,
+    "body_g": 21.1,
+    "roof_min": 21,
+    "roof_g": 3.8
+   },
+   "view": [
+    "paint",
+    "glass",
+    "accent",
+    "lamp",
+    "trim",
+    "inside",
+    "roof"
+   ]
   }
  },
  {
@@ -1676,7 +1781,7 @@ window.GARAGE = [
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 71,
+   "body_min": 70,
    "body_g": 20.1,
    "wheelsets_min": 40,
    "wheelsets_g": 6.2,
@@ -1724,6 +1829,59 @@ window.GARAGE = [
    "petal": [
     "pod_wheelset_petal.stl",
     "pod_wheelset_petal.stl"
+   ]
+  },
+  "open": {
+   "parts": [
+    {
+     "file": "pod_body_open.stl",
+     "name": "see-through body",
+     "qty": 1,
+     "bytes": 442384,
+     "verdict": "pass",
+     "dims": [
+      70.1,
+      35.7,
+      28.2
+     ],
+     "wall": 1.6,
+     "overhang": 2.41
+    },
+    {
+     "file": "pod_roof_clear.stl",
+     "name": "clear roof",
+     "qty": 1,
+     "bytes": 14484,
+     "verdict": "pass",
+     "dims": [
+      45.0,
+      27.2,
+      4.0
+     ],
+     "wall": 1.4,
+     "overhang": 4.21
+    }
+   ],
+   "mount": [
+    0.0,
+    32.11
+   ],
+   "blurb": "Driverless shuttle with two benches facing each other across a data crystal, two robot riders and a robot dog, under a clear roof.",
+   "sliced": {
+    "body_min": 76,
+    "body_g": 20.7,
+    "roof_min": 19,
+    "roof_g": 3.4
+   },
+   "view": [
+    "paint",
+    "top",
+    "glass",
+    "accent",
+    "lamp",
+    "trim",
+    "inside",
+    "roof"
    ]
   }
  }

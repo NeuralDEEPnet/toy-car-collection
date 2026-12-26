@@ -25,6 +25,12 @@ Assembly: turn the body over, lay a wheelset across its bearing and push the axl
 
 `exports/touge-printplate.stl` has every part of this car arranged on one bed. The roof carries a flush socket for the push-on parts in [`shared/addons/`](../../shared/addons/).
 
+## See-through version
+
+Right-hand-drive hatch with a helmeted robot driver, a steering wheel, two bucket seats and a parcel on the back shelf, under a clear glass roof.
+
+Print `exports/touge-body-open.stl` in place of the body, two wheelsets as usual, and `exports/touge-roof-clear.stl` in transparent PETG with [`clear.ini`](../../shared/print-profiles/clear.ini). The side windows are open and the cabin is part of the body print, so it needs no supports. Glue the roof in: it is a small part. Not test-printed, and clear printed plastic looks frosted rather than glassy.
+
 ## Print check
 
 Verdict **pass** on 2026-12-26, every part. Evidence is in [`print-check/`](print-check/).
@@ -33,6 +39,8 @@ Verdict **pass** on 2026-12-26, every part. Evidence is in [`print-check/`](prin
 | --- | --- | --- | --- | --- | --- |
 | body | 1 | 74.7 × 35.1 × 20.7 | 1.42 mm | 4.46% | pass |
 | wheelset | 2 | 13.0 × 13.0 × 34.5 | 1.56 mm | 1.42% | pass |
+| see-through body | 1 | 74.7 × 35.1 × 18.7 | 1.31 mm | 4.30% | pass |
+| clear roof | 1 | 24.0 × 24.4 × 4.0 | 1.40 mm | 1.81% | pass |
 
 CAD assembly: 0.35 mm of clearance round the 7 mm axle, 0.32 mm minimum gap anywhere between wheelset and body, 0.0 mm³ interference. Each clip is calculated to hold its axle against a straight pull of about 32 N in PLA and about 17 N in PETG. A pull on one wheel levers the axle, so expect a third to a half of that. The clearance and the snap are **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 

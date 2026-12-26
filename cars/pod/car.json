@@ -54,7 +54,7 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 71,
+      "body_min": 70,
       "body_g": 20.1,
       "wheelsets_min": 40,
       "wheelsets_g": 6.2,
@@ -146,9 +146,38 @@
     "from_years": 3,
     "small_parts": [
       "wheelset",
-      "roof add-ons"
+      "roof add-ons",
+      "clear roof of the see-through version"
     ],
     "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
   },
-  "default_wheel": "dish"
+  "default_wheel": "dish",
+  "see_through": {
+    "summary": "Driverless shuttle with two benches facing each other across a data crystal, two robot riders and a robot dog, under a clear roof.",
+    "parts": [
+      {
+        "name": "see-through body",
+        "file": "exports/pod-body-open.stl",
+        "file_3mf": "exports/pod-body-open.3mf",
+        "quantity": 1
+      },
+      {
+        "name": "clear roof",
+        "file": "exports/pod-roof-clear.stl",
+        "file_3mf": "exports/pod-roof-clear.3mf",
+        "quantity": 1
+      }
+    ],
+    "print_settings": {
+      "body": "As the standard body: 0.2 mm layers, 3 walls, 15% lightning infill, no supports (shared/print-profiles/body.ini).",
+      "roof": "Transparent PETG, 0.2 mm layers, 100% aligned rectilinear infill, one wall, slow, fan off, top face on the bed (shared/print-profiles/clear.ini)."
+    },
+    "note": "Four prints instead of three: this body, two wheelsets and the clear roof. Glue the roof in with a drop on each tongue: it is a small part. The tongues (0.2 mm gap with crush ribs) are untested CAD values.",
+    "sliced": {
+      "body_min": 76,
+      "body_g": 20.7,
+      "roof_min": 19,
+      "roof_g": 3.4
+    }
+  }
 }

@@ -19,11 +19,9 @@ def see_through():
         yield bot(-0.9, -4.6, f + 1.8, scale=0.9)
         yield parcel(-19.5, 3.0, f, 6.0, 6.0, 5.0)
         yield parcel(-19.0, -4.5, f, 5.0, 5.0, 3.5)
-    top = 30.4                                           # 1.4 mm of header between the windows and the ceiling
-    return Cabin(11.75, (-24.0, 23.6), 20.0, 31.8,
-                 [window(13.0, 27.9, 24.3, top, 1.2, lean=3.0), window(-5.6, 10.08, 24.3, top, 2.9), window(-22.6, -8.64, 24.3, top, 2.0)],
-                 [-15.0, -6.0, 4.0, 13.5], interior)
-
+    return Cabin(11.75, (-24.0, 23.6), 20.0,
+                 [window(11.6, 23.6, 24.3, 31.7), window(3.0, 10.2, 24.3, 31.2), window(-5.6, 1.6, 24.3, 31.2),
+                  window(-15.4, -8.6, 24.3, 31.2), window(-22.6, -16.6, 24.3, 30.6)], (9.0, 31.4), interior)
 
 def build(open_top=False):
     c = Car('pebble', 92, 44, 5.4, [(27, 10), (-27, 10)])

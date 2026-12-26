@@ -162,17 +162,17 @@
       }
     ],
     "print_settings": {
-      "body": "As the standard body: 0.2 mm layers, 3 walls, 15% lightning infill, no supports (shared/print-profiles/body.ini). The cabin ceiling is bridged."
+      "body": "As the standard body: 0.2 mm layers, 3 walls, 15% lightning infill, no supports (shared/print-profiles/body.ini). The pointed windows and vaulted ceiling hold themselves up."
     },
     "note": "Three prints, like the standard car: this body in place of the body, and the two wheelsets. Not test-printed.",
     "print_check": {
-      "verdict": "review",
+      "verdict": "pass",
       "date": "2026-12-26",
-      "note": "The cabin ceiling and window tops are bridges, anchored at both ends and about 10 mm or less. The check counts them as overhang, so this reads review until a test print shows they are clean."
+      "note": ""
     },
     "sliced": {
-      "body_min": 88,
-      "body_g": 24.6
+      "body_min": 95,
+      "body_g": 25.9
     }
   }
 }

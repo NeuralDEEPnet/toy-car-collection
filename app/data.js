@@ -155,15 +155,15 @@ window.GARAGE = [
      "file": "touge_body_open.stl",
      "name": "see-through body",
      "qty": 1,
-     "bytes": 405484,
-     "verdict": "review",
+     "bytes": 393284,
+     "verdict": "pass",
      "dims": [
       74.7,
       35.1,
       20.7
      ],
-     "wall": 1.12,
-     "overhang": 6.43
+     "wall": 1.37,
+     "overhang": 4.01
     }
    ],
    "mount": [
@@ -172,8 +172,8 @@ window.GARAGE = [
    ],
    "blurb": "Right-hand-drive hatch with a helmeted robot driver, a steering wheel, two bucket seats and a parcel on the back shelf, seen through open side windows.",
    "sliced": {
-    "body_min": 66,
-    "body_g": 17.8
+    "body_min": 67,
+    "body_g": 18.2
    },
    "view": [
     "paint",
@@ -987,15 +987,15 @@ window.GARAGE = [
      "file": "pebble_body_open.stl",
      "name": "see-through body",
      "qty": 1,
-     "bytes": 426684,
-     "verdict": "review",
+     "bytes": 444284,
+     "verdict": "pass",
      "dims": [
       72.1,
       34.7,
       33.0
      ],
-     "wall": 1.59,
-     "overhang": 7.83
+     "wall": 1.2,
+     "overhang": 1.64
     }
    ],
    "mount": [
@@ -1004,8 +1004,8 @@ window.GARAGE = [
    ],
    "blurb": "Camper van with three rows of seats, a robot at the wheel, a robot dog beside it and strapped crates in the back, seen through open side windows.",
    "sliced": {
-    "body_min": 94,
-    "body_g": 26.2
+    "body_min": 105,
+    "body_g": 27.9
    },
    "view": [
     "paint",
@@ -1804,15 +1804,15 @@ window.GARAGE = [
      "file": "pod_body_open.stl",
      "name": "see-through body",
      "qty": 1,
-     "bytes": 475584,
-     "verdict": "review",
+     "bytes": 477384,
+     "verdict": "pass",
      "dims": [
       70.1,
       35.7,
       30.2
      ],
-     "wall": 1.3,
-     "overhang": 7.46
+     "wall": 1.6,
+     "overhang": 1.79
     }
    ],
    "mount": [
@@ -1821,8 +1821,8 @@ window.GARAGE = [
    ],
    "blurb": "Driverless shuttle with two benches facing each other across a data crystal, two robot riders and a robot dog, seen through open side windows.",
    "sliced": {
-    "body_min": 88,
-    "body_g": 24.6
+    "body_min": 95,
+    "body_g": 25.9
    },
    "view": [
     "paint",

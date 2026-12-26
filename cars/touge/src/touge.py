@@ -12,16 +12,13 @@ def see_through():
     """The open cabin of a right-hand-drive hatch: a helmeted driver, a passenger seat and a parcel on the back shelf."""
     def interior(k):
         f, h = k.floor, k.half
-        yield dash(2.6, 6.0, h, f, f + 2.8)
-        yield steering_wheel(1.2, -4.6, f, f + 4.2, 2.2)
+        yield dash(3.4, 6.0, h, f, f + 2.8)
+        yield steering_wheel(2.8, -4.6, f, f + 4.2, 2.2)
         for y in (-4.6, 4.6):
-            yield seat(-4.6, y, f, back=5.6, cushion=1.4)
-        yield bot(-3.9, -4.6, f + 1.4, scale=0.92)
+            yield seat(-0.6, y, f, back=5.0, cushion=1.4)
+        yield bot(0.1, -4.6, f + 1.4, scale=0.92)
         yield parcel(-11.6, 3.0, f, 4.0, 7.0, 3.0)
-    top = 22.2                                           # 1 mm of header between the windows and the ceiling
-    return Cabin(11.0, (-14.2, 4.2), 16.6, 23.2,
-                 [window(-3.0, 9.66, 19.0, top, 1.0, lean=3.9), window(-13.4, -6.48, 19.8, top, 1.0)], [-5.0], interior)
-
+    return Cabin(11.0, (-14.2, 4.2), 16.6, [window(-2.9, 4.2, 19.0, 23.0), window(-13.3, -6.5, 19.6, 23.0)], (3.3, 20.3), interior)
 
 def build(open_top=False):
     c = Car('touge', 101, 44, ZB, [(30.5, 9), (-27.5, 9)])

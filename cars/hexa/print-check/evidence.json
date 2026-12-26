@@ -55,15 +55,15 @@
   "hexa-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-25T19:09:56+00:00",
+   "generatedAt": "2026-12-26T04:45:20+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "hexa-body.stl",
      "format": "STL",
-     "bytes": 319184,
-     "sha256": "8a9c4376f2e39c01f86875767ef196dec985e073377661ae6a60de661c76c63c",
+     "bytes": 323984,
+     "sha256": "fdcabfb41e71530b74e6c0a31c63d1d314b82ba83034333bf463faaf94c02930",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -84,17 +84,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.58,
-     "p5_mm": 1.86,
-     "area_below_0_8mm_pct": 0.03,
-     "area_below_1_2mm_pct": 0.31,
+     "min_mm": 1.6,
+     "p5_mm": 1.87,
+     "area_below_0_8mm_pct": 0.05,
+     "area_below_1_2mm_pct": 0.35,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 2.51,
+     "area_pct": 2.62,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -119,9 +119,9 @@
      37.3,
      28.9
     ],
-    "volume_mm3": 40960.5,
-    "surface_mm2": 12853.7,
-    "mass_g": 52.0,
+    "volume_mm3": 41082.2,
+    "surface_mm2": 12884.7,
+    "mass_g": 52.2,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,15 +131,15 @@
   "hexa-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-25T19:10:09+00:00",
+   "generatedAt": "2026-12-26T04:45:42+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "hexa-wheelset.stl",
      "format": "STL",
-     "bytes": 74884,
-     "sha256": "1b1ff7c8ceaeafc46c35ef37a3516fe93b4341a954fa89217de0fe1bdbead7e1",
+     "bytes": 499684,
+     "sha256": "efbf6691e6d2eb6b2dca0c92e57b674835771813f1f4bfaaea31a3bd1d4cd085",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -161,16 +161,16 @@
     "wall": {
      "status": "ok",
      "min_mm": 1.71,
-     "p5_mm": 4.13,
+     "p5_mm": 3.49,
      "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.01,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 0.0,
+     "area_pct": 0.86,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -195,9 +195,9 @@
      19.0,
      37.4
     ],
-    "volume_mm3": 5302.1,
-    "surface_mm2": 2310.5,
-    "mass_g": 6.7,
+    "volume_mm3": 5193.6,
+    "surface_mm2": 2417.6,
+    "mass_g": 6.6,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

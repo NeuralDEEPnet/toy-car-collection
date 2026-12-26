@@ -19,7 +19,7 @@ Nineties grand tourer: a long smooth bonnet, a bubble cabin, big swept nose lamp
 - Wheelsets: standing on one wheel, 4 walls and 40% infill, with small areas filled solid, so the 7 mm axle prints solid.
 - Windows and dark intakes are recesses about 0.5 mm deep with sloped edges, and lamps and light bars stand proud of the body, so both are easy to paint or to print as a filament swap. Glass, trim and lamps are three separate groups, so each can take its own colour.
 
-Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 58 min and 14.8 g, both wheelsets together about 34 min and 5.9 g. These are slicer estimates, not timed prints.
+Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 59 min and 14.9 g, both wheelsets together about 38 min and 5.8 g. These are slicer estimates, not timed prints.
 
 Assembly: turn the body over, lay a wheelset across its bearing and push the axle down with both thumbs until it clicks past the clip. Do the same with the other one. That is the whole car: no baseplate, no screw, no glue.
 
@@ -27,13 +27,13 @@ Assembly: turn the body over, lay a wheelset across its bearing and push the axl
 
 ## Print check
 
-Verdict **pass** on 2026-12-25, every part. Evidence is in [`print-check/`](print-check/).
+Verdict **pass** on 2026-12-26, every part. Evidence is in [`print-check/`](print-check/).
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 74.2 × 33.2 × 18.9 | 1.22 mm | 4.48% | pass |
-| wheelset-13mm | 1 | 13.0 × 13.0 × 34.5 | 1.56 mm | 0.00% | pass |
-| wheelset-14mm | 1 | 14.0 × 14.0 × 34.5 | 1.68 mm | 0.00% | pass |
+| body | 1 | 74.2 × 33.2 × 18.9 | 1.21 mm | 4.49% | pass |
+| wheelset-13mm | 1 | 13.0 × 13.0 × 34.5 | 1.56 mm | 1.42% | pass |
+| wheelset-14mm | 1 | 14.0 × 14.0 × 34.5 | 1.68 mm | 1.30% | pass |
 
 CAD assembly: 0.35 mm of clearance round the 7 mm axle, 0.32 mm minimum gap anywhere between wheelset and body, 0.0 mm³ interference. Each clip is calculated to hold its axle against a straight pull of about 28 to 32 N in PLA and about 15 to 17 N in PETG. A pull on one wheel levers the axle, so expect a third to a half of that. The clearance and the snap are **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 

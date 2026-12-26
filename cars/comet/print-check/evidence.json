@@ -55,15 +55,15 @@
   "comet-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-25T19:10:18+00:00",
+   "generatedAt": "2026-12-26T04:44:16+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "comet-body.stl",
      "format": "STL",
-     "bytes": 293284,
-     "sha256": "9673a2450fb70eb5d73b0fe947d1e30a0b968b6d942dec0894684c4dd56e5924",
+     "bytes": 298184,
+     "sha256": "3918d8b43c9a1ca0bbb498933fd88766ae5fd74b6a0f74ce725ad34c1ab4651e",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -84,17 +84,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.58,
-     "p5_mm": 1.8,
+     "min_mm": 1.6,
+     "p5_mm": 1.86,
      "area_below_0_8mm_pct": 0.02,
-     "area_below_1_2mm_pct": 0.11,
+     "area_below_1_2mm_pct": 0.12,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 2.6,
+     "area_pct": 2.71,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -119,9 +119,9 @@
      35.7,
      23.2
     ],
-    "volume_mm3": 32789.1,
-    "surface_mm2": 11790.5,
-    "mass_g": 41.6,
+    "volume_mm3": 32907.4,
+    "surface_mm2": 11819.9,
+    "mass_g": 41.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,15 +131,15 @@
   "comet-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-25T19:10:28+00:00",
+   "generatedAt": "2026-12-26T04:44:34+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "comet-wheelset.stl",
      "format": "STL",
-     "bytes": 100084,
-     "sha256": "ac422f035054adf141a06906d3406005f4ebfc43a6bbfc6f5e5a7becd6c1b769",
+     "bytes": 486684,
+     "sha256": "07bc643ad640919f8d4b15e051f2a21ab5c5f8b4a21def18ca7627bf43668a94",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -160,17 +160,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 4.0,
-     "p5_mm": 6.99,
-     "area_below_0_8mm_pct": 0.25,
-     "area_below_1_2mm_pct": 0.25,
+     "min_mm": 3.02,
+     "p5_mm": 5.16,
+     "area_below_0_8mm_pct": 0.26,
+     "area_below_1_2mm_pct": 0.27,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 0.18,
+     "area_pct": 1.54,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -195,9 +195,9 @@
      14.0,
      34.5
     ],
-    "volume_mm3": 2976.8,
-    "surface_mm2": 1432.8,
-    "mass_g": 3.8,
+    "volume_mm3": 2881.8,
+    "surface_mm2": 1521.7,
+    "mass_g": 3.7,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

@@ -15,6 +15,7 @@ This baseline is a starting point for filament printers. It has not yet been pro
 | Top and bottom layers | 5 | 5 | Closes flat low-poly facets cleanly |
 | Infill | 15 % lightning | 40 % gyroid, and any infill area under 20 mm² printed solid | Lightning infill only grows where a roof needs holding up, so the body is hollow inside. The solid rule fills the core of the axle and its fillets, and leaves the wheels at 40 % |
 | Supports | Off | Off | Every part is designed to print without them |
+| Seam position | Any | Aligned | Puts every seam in the groove along the axle, so no bump turns in the bearing |
 | Bed adhesion | Skirt only | Skirt, or a brim on a bed-slinger | A wheelset is tall and stands on one wheel |
 | Orientation | As exported | As exported | Bodies sit on their underside. Wheelsets stand on one wheel |
 
@@ -39,7 +40,7 @@ Measured on the first Comet body, which was 101 mm long, with PrusaSlicer 2.7.2 
 | Solid model with the snap bearings | 15 % gyroid | 2 h 18 | 43.3 g |
 | **Solid model with the snap bearings** | **15 % lightning** | **1 h 56** | **33.6 g** |
 
-The comparison holds at die-cast size, where the Comet body takes 1 h 02 and 16.9 g with lightning infill.
+The comparison holds at die-cast size, where the Comet body takes 1 h 06 and 17.7 g with lightning infill.
 
 A lightning body is a skin about 1.3 mm thick with very little behind it. If a car has to take rougher play, slice the body with 15 % gyroid instead: at this size it costs 2 to 4 g and 4 to 10 minutes more.
 
@@ -53,20 +54,22 @@ Every car sliced as the print jobs it needs, with the settings above.
 
 | Car | Four parts, 100 mm | Three parts, 100 mm | Three parts, die-cast size | Against the first design |
 | --- | --- | --- | --- | --- |
-| Comet | 3 h 22, 59.4 g | 3 h 00, 48.1 g | 1 h 40, 23.7 g | -50% time, -60% filament |
-| Pebble | 3 h 47, 71.3 g | 2 h 58, 51.5 g | 1 h 47, 26.7 g | -53% time, -63% filament |
-| Mesa | 3 h 19, 59.8 g | 2 h 56, 48.5 g | 1 h 48, 25.3 g | -46% time, -58% filament |
-| Dart | 3 h 12, 57.0 g | 2 h 53, 47.0 g | 1 h 35, 21.6 g | -51% time, -62% filament |
-| Vektor | 3 h 27, 60.5 g | 3 h 08, 49.4 g | 1 h 48, 24.7 g | -48% time, -59% filament |
-| Hexa | 4 h 09, 74.1 g | 3 h 37, 59.9 g | 2 h 07, 30.0 g | -49% time, -60% filament |
-| Pod | 3 h 43, 69.4 g | 2 h 59, 51.2 g | 1 h 47, 26.2 g | -52% time, -62% filament |
-| Boxer 73 | 3 h 10, 55.0 g | 2 h 47, 45.2 g | 1 h 35, 21.1 g | -50% time, -62% filament |
-| Origami | 2 h 52, 49.4 g | 2 h 37, 41.7 g | 1 h 30, 20.0 g | -48% time, -60% filament |
-| Wangan GT | 2 h 52, 50.0 g | 2 h 38, 41.9 g | 1 h 33, 20.7 g | -46% time, -59% filament |
-| Touge | 3 h 27, 63.2 g | 2 h 53, 48.8 g | 1 h 33, 21.8 g | -55% time, -66% filament |
-| **All eleven** | 37 h 25, 669 g | 32 h 32, 533 g | **18 h 43, 262 g** | **-50% time, -61% filament** |
+| Comet | 3 h 22, 59.4 g | 3 h 00, 48.1 g | 1 h 44, 23.7 g | -49% time, -60% filament |
+| Pebble | 3 h 47, 71.3 g | 2 h 58, 51.5 g | 1 h 51, 26.8 g | -51% time, -62% filament |
+| Mesa | 3 h 19, 59.8 g | 2 h 56, 48.5 g | 1 h 53, 25.3 g | -43% time, -58% filament |
+| Dart | 3 h 12, 57.0 g | 2 h 53, 47.0 g | 1 h 38, 21.7 g | -49% time, -62% filament |
+| Vektor | 3 h 27, 60.5 g | 3 h 08, 49.4 g | 1 h 53, 24.8 g | -45% time, -59% filament |
+| Hexa | 4 h 09, 74.1 g | 3 h 37, 59.9 g | 2 h 15, 30.0 g | -46% time, -60% filament |
+| Pod | 3 h 43, 69.4 g | 2 h 59, 51.2 g | 1 h 51, 26.3 g | -50% time, -62% filament |
+| Boxer 73 | 3 h 10, 55.0 g | 2 h 47, 45.2 g | 1 h 39, 21.2 g | -48% time, -61% filament |
+| Origami | 2 h 52, 49.4 g | 2 h 37, 41.7 g | 1 h 34, 20.0 g | -45% time, -60% filament |
+| Wangan GT | 2 h 52, 50.0 g | 2 h 38, 41.9 g | 1 h 37, 20.7 g | -44% time, -59% filament |
+| Touge | 3 h 27, 63.2 g | 2 h 53, 48.8 g | 1 h 37, 21.8 g | -53% time, -66% filament |
+| **All eleven** | 37 h 25, 669 g | 32 h 32, 533 g | **19 h 36, 262 g** | **-48% time, -61% filament** |
 
-The die-cast cars, with the body details they carry now, take 43% less print time and 51% less filament than the three-part cars at 100 mm. The time falls less than the volume does, because walls and solid layers, which a small car is mostly made of, take as long per gram as before.
+The die-cast cars, with the body details they carry now, take 40% less print time and 51% less filament than the three-part cars at 100 mm. The time falls less than the volume does, because walls and solid layers, which a small car is mostly made of, take as long per gram as before.
+
+The arrow tread added about 4 minutes of wheelset printing to most cars, and about 7 on Hexa.
 
 These are slicer estimates from `scripts/slice_times.py`, not timed prints, and they depend on the printer profile. Run the script with your own profile to get your own figures; it writes them into each `car.json` under `print_settings.sliced`.
 
@@ -94,7 +97,8 @@ Most stuck wheels come from the printer, not the design. Check these first.
 - **First layer squish.** Too much squish narrows the clip's throat and the slots beside it, which all stand on the bed. Turn on elephant foot compensation and level the first layer carefully.
 - **Flow.** Over-extrusion fills clearances. Calibrate flow for the filament you are using.
 - **Temperature.** Print at the cooler end of the filament's range with good part cooling, so the gap stays open.
-- **Seams.** Keep the seam away from the axle so it does not leave a bump inside the bearing.
+- **Seams.** Print wheelsets with the seam position set to Aligned (the wheelset profile does this). Each wheelset has a narrow groove along the axle where the seam then lands. A seam set to Random leaves small bumps all round the axle.
+- **Plastics.** Unlike plastics tend to slide more freely on each other than a plastic on itself, so PETG wheelsets in a PLA body are worth a try.
 - **Break it in.** Give each wheel a firm twist after the print cools.
 - **Free the clip.** Before the first wheelset goes in, check that the slot on each side of every clip is open all the way round. A slot that is bridged over by a stray strand stops the clip opening.
 

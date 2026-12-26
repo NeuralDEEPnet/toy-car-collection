@@ -8,6 +8,9 @@ Architecture: a car is three prints. One BODY and two one-piece WHEELSETS (a 7 m
 each end). Each wheelset pushes into the body from below: the axle passes a spring clip that is part of the body
 and clicks into its bearing. No baseplate, no screw, no glue.
 
+Spin and grip: flat side stops at the outer ends of the saddles, a V groove that takes the wheelset's print seam, and
+arrow grooves in the tyres.
+
 Size: cars are drawn at master size, about 100 mm long, and built at SCALE, about 74 mm: the size of common
 die-cast cars. Only the styling shrinks. Every fit value in this file is a real printed millimetre.
 
@@ -39,17 +42,32 @@ TREAD = 5.8           # width of a tyre
 STICK = 1.4           # each wheel face stands this far outside the body side
 FILLET_R, FILLET_L = 0.6, 1.2     # the cone blends into the axle over this radius and length, so the joint has no notch
 
+# ---- spin: where a wheelset touches its bearing ----
+END_STOP = 1.0        # each saddle runs this far into the wheel well, so the axle is held closer to its wheels
+END_PLAY = 0.35       # side play of a seated wheelset, each way (untested)
+STOP_R = 4.45         # outer radius of the flat thrust face that stops the wheelset sideways against the saddle
+STOP_L, STOP_H = 0.6, 0.25    # the axle swells into that face over this length and height: a long, gentle root
+SEAM_D = 0.45         # depth of the V groove along the axle and wheel backs, where the slicer can hide its seam
+
+# ---- tyre tread: arrow grooves ----
+TREAD_D = 0.55        # depth of a groove
+TREAD_W = 1.5         # width of a groove where it opens on the tyre
+TREAD_FLANK = 40.0    # lean of the groove walls, so no edge round a groove is sharp
+TREAD_PITCH = 3.4     # distance from one groove to the next round the tyre
+TREAD_SWEEP = 35.0    # degrees each arm leans from the axle's direction. Under 45, so it prints standing with no supports
+
 # ---- snap-in bearing: a spring clip between two fixed saddles, all part of the body ----
 SNAP = 0.4            # the clip's throat is this much narrower than the axle on each side (untested)
 RING_TOP = 1.8        # the clip's flat crown. It is the spring, and it bends along the print layers
 RING_SIDE = 4.0       # clip wall at its sides and legs, which stay stiff: bending there would pull the layers apart
 CLIP_VAULT = 80.0     # inside the clip the bore's shoulders are this steep, which makes the flat crown longer
 CLIP_LIFT = 0.2       # the clip's roof stands this far above the saddles' roofs, so the saddles carry the car, not the spring
-SADDLE_L = 1.6        # length of the fixed saddle at each end of the axle, beside the wheel
+SADDLE_L = 2.6        # length of the fixed saddle at each end of the axle, beside the wheel (END_STOP of it stands in the wheel well)
 SLIT = 0.8            # gap that frees the clip from each saddle
 WEB_W = 1.6           # the rib that carries the clip and ties the two saddles together
 RIB_FILLET = 0.5      # radius where the rib meets the crown
 RELIEF = 0.8          # air kept round the clip so it can open
+BED_RELIEF = 0.3      # 45 degree opening of each slit on the bed, against a squashed first layer
 
 # ---- printing ----
 VAULT = 50.0          # the bearing roof and the roof over each clip are at least this steep (degrees from the bed), so they print without supports
@@ -374,20 +392,75 @@ def shift(pts, dx, dz):
 
 
 # ---------------- wheelset ----------------
-def wheelset(R, W, style):
+def tread_count(R):
+    return max(8, round(2 * math.pi * R / TREAD_PITCH))
+
+
+def tread_grooves(R, side, yi, yo):
+    """Arrow grooves round one tyre (side -1 or 1): each runs from both edges to a point in the middle of the tread.
+    The floor is one round surface below the tread, so each end of a groove fades out on the tyre's slopes and
+    leaves no thin fin. Both wheels of a wheelset get the same arrows, so they point the same way when the car rolls."""
+    lean = math.tan(math.radians(TREAD_SWEEP)) / R                       # radians of turn per mm along the axle
+    n = tread_count(R)
+    mid = yo - TREAD / 2
+    stops = (yi - TREAD_D * CONE - 0.4, mid, yo + 0.3)
+    cuts = []
+    for i in range(n):
+        base = 2 * math.pi * (i + 0.5) / n
+
+        def ring(y):
+            c, pts = base + abs(y - mid) * lean, []
+            for r in (R - TREAD_D, R + 0.6):
+                a = (TREAD_W / 2 + (r - R) * math.tan(math.radians(TREAD_FLANK))) / R
+                pts += [(r * math.cos(c + t), r * math.sin(c + t), side * y) for t in (-a, a)]
+            return pts
+
+        for y0, y1 in zip(stops[:-1], stops[1:]):
+            steps = [y0 + (y1 - y0) * k / 6 for k in range(7)]          # short pieces keep the walls true to the twist
+            cuts += [M.hull_points(ring(u) + ring(v)) for u, v in zip(steps[:-1], steps[1:])]
+    return M.batch_boolean(cuts, m3.OpType.Add)
+
+
+def seam_groove(prof):
+    """A narrow V along the wheelset at angle 0, following its profile: every layer gets one inside corner there, and a
+    slicer set to "aligned" seams starts each loop in it, so the seam's bump never rubs the bearing."""
+    pts = [(r, z) for r, z in prof]
+    out = None
+    for (r0, z0), (r1, z1) in zip(pts[:-1], pts[1:]):
+        if abs(z1 - z0) < 1e-6:
+            continue
+        sect = lambda r, z: [(r - SEAM_D, 0.0, z), (r + 0.6, SEAM_D + 0.6, z), (r + 0.6, -SEAM_D - 0.6, z)]
+        part = M.hull_points(sect(r0, z0) + sect(r1, z1))
+        out = part if out is None else out + part
+    return out
+
+
+def wheelset(R, W, style, tread=True, seam=True):
     """One print: a 7 mm axle with a wheel fused on each end. The wheel backs are cones, so it prints standing on one
-    wheel with no supports, and each cone blends into the axle over a short fillet instead of meeting it in a notch.
+    wheel with no supports.
+
+    Three things make it spin. A flat ring on each side (STOP_R) stops it sideways against the end of the saddle, so it
+    never wedges there on a slope. A V groove along the axle and wheel backs gives the print seam a home below the
+    bearing surface. Arrow grooves round the tyres give grip and take the seam off the rolling surface.
     R and W are printed sizes: the wheel radius and the width of the body."""
     yo = W / 2 + STICK
     yi = yo - TREAD
-    rf = AXLE_R + FILLET_R
-    run = (R - rf) * CONE
-    ye = yi - run - FILLET_L                          # the plain axle runs between -ye and +ye
+    run = (R - AXLE_R - FILLET_R) * CONE
+    ye = yi - run - FILLET_L + END_STOP             # the saddle of the bearing ends here, on the body's side
+    yf = ye + END_PLAY                              # the thrust face of the wheelset
+    yk = yi - (R - STOP_R) * CONE                   # where the wheel's back cone leaves the thrust ring
+    arc = [(AXLE_R + STOP_H * (1 - math.cos(t)), yf - STOP_L + STOP_L * math.sin(t)) for t in np.linspace(0, math.pi / 2, 8)]
+    half = arc + [(STOP_R, yf), (STOP_R, yk), (R, yi)]                  # from the axle out to the back of the tyre
     sh = 0.22 * R
-    prof = [(0, -yo), (0.78 * R, -yo), (R, -yo + sh), (R, -yi), (rf, -yi + run), (AXLE_R, -ye),
-            (AXLE_R, ye), (rf, yi - run), (R, yi), (R, yo - sh), (0.78 * R, yo), (0, yo)]
-    ws = poly(prof).revolve(64)                       # axis = z
+    prof = [(0, -yo), (0.78 * R, -yo), (R, -yo + sh)] + [(r, -y) for r, y in reversed(half)] + half + [(R, yo - sh), (0.78 * R, yo), (0, yo)]
+    ws = poly(prof).revolve(96)                     # axis = z
     info = dict(yo=yo, yi=yi, run=run, ye=ye)
+    if seam:
+        groove = seam_groove([(r, -y) for r, y in reversed(half)] + half)
+        ws -= groove
+    if tread:
+        for side in (-1, 1):
+            ws -= tread_grooves(R, side, yi, yo)
     k = R / 10.0
     r0, r1 = 2.8 * k, 7.2 * k
     dep = 0.6 * (r1 - r0)
@@ -564,6 +637,10 @@ def bearing(body, xa, za, zb, ye, snap=SNAP):
         cut += ext_y(open_bore, y0, y1)               # the saddle, and on into the wheel well
         s0, s1 = (yc, yc + SLIT) if sg > 0 else (-yc - SLIT, -yc)
         cut += _ext(pocket.translate([xa, za]), 'y', s0, s1) - plain     # the slit: only the rib crosses it
+        # a squashed first layer would bridge the slit and lock the clip, so the slit opens wider at the bed
+        xw = AXLE_R + BEARING_GAP + RING_SIDE
+        cut += M.hull_points([(x, y, z) for x in (xa - xw, xa + xw)
+                              for y, z in ((s0 - BED_RELIEF, zb - 0.01), (s1 + BED_RELIEF, zb - 0.01), (s0, zb + BED_RELIEF), (s1, zb + BED_RELIEF))])
     return cut, 2 * yc, top
 
 

@@ -38,9 +38,10 @@ def walls(m, n=40000, mark=None):
     pts = (1 - r1) * T[:, 0] + r1 * (1 - r2) * T[:, 1] + r1 * r2 * T[:, 2]
     nrm = m.face_normals[idx]
     o = pts - nrm * 1e-3
-    loc, ray, _ = m.ray.intersects_location(o, -nrm, multiple_hits=False)
     d = np.full(n, 25.0)
-    d[ray] = np.minimum(np.linalg.norm(loc - o[ray], axis=1), 25.0)
+    for i in range(0, n, 4000):          # in batches: without them a finely detailed part can run out of memory
+        loc, ray, _ = m.ray.intersects_location(o[i:i + 4000], -nrm[i:i + 4000], multiple_hits=False)
+        d[i + ray] = np.minimum(np.linalg.norm(loc - o[i + ray], axis=1), 25.0)
     return d[~in_mark(pts, mark)]
 
 

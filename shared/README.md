@@ -22,11 +22,18 @@ A car is three prints: one **body** and two **wheelsets**. There is no baseplate
 
 **The scale.** The cars are the size of common die-cast cars: 70 to 75 mm long and 34 to 37 mm wide, on wheels of 13 to 19 mm. Every car file, 3DJ shell and add-on is drawn at a master size of about 100 mm, and `SCALE` in `garage.py` (0.72) takes it to the printed size. Only the styling shrinks. The axle, the bearing, the clip, the clearances, the wall over a clip and the roof socket are cut in at their own real millimetres, so a different `SCALE` changes how big the cars look and nothing about how they fit. `wheel_radius()` turns a wheel drawn at master size into a printed wheel of a whole number of millimetres across. A car is still at least 66 mm long, so the car itself does not fit the small parts cylinder. A wheelset and an add-on now do: see the rules below.
 
-**The wheelset** is one print, a 7 mm axle with a wheel fused on each end. Each wheel's back is a cone that blends into the axle over a short fillet, so the joint has no notch. The first cars, at about 100 mm, had 6 mm axles that broke at the wheel. Bending stress there goes with the lever arm over the cube of the diameter: at this size the arm is 0.72 times as long and the axle is 7 mm, so the same push on a wheel loads the joint about 0.45 times as hard as it did on those cars. That is a calculation, not a test. 7 mm is as thick as the axle can be under the lowest bonnets.
+**The wheelset** is one print, a 7 mm axle with a wheel fused on each end. Each wheel's back is a cone that blends into the axle over a short fillet, so the joint has no notch. The first cars, at about 100 mm, had 6 mm axles that broke at the wheel. Bending stress there goes with the lever arm over the cube of the diameter: at this size the arm is 0.72 times as long and the axle is 7 mm, so the same push on a wheel loads the joint about 0.45 times as hard as it did on those cars. That is a calculation, not a test. 7 mm is as thick as the axle can be under the lowest bonnets. The saddles also reach 1 mm into the wheel wells, so the axle is held closer to its wheels: by calculation that lowers the stress at the joint by another 10 to 15%.
+
+**What helps it spin.** Friction in a plain bearing comes from the weight on the axle, the pair of plastics and whatever else rubs. The axle cannot get thinner, so the work went into what else rubs. None of this is measured yet.
+
+- **A flat side stop.** Beside each wheel the axle swells into a flat ring, 8.9 mm across, that meets the flat end of the saddle. Pushed sideways, the wheelset slides 0.35 mm and stops on that ring. On the earlier wheelset the sloped fillet ran into the edge of the bore and wedged there.
+- **A home for the print seam.** A V groove 0.45 mm deep runs along the axle and the wheel backs. With the seam set to aligned, the slicer starts every outline in that groove, so no seam bump turns in the bearing. Checked in PrusaSlicer on the Comet and Hexa wheelsets, not yet on a print.
+
+**Grip.** Each tyre carries arrow grooves, 1.5 mm wide at the surface and 0.55 mm deep, with walls leaning 40° so they print standing without supports and leave no sharp edge. Expect them to help on carpet, cloth and rough floors. On a smooth table, grip depends on the plastic, not the tread. Both wheels of a wheelset carry the same arrows, so they point the same way; which way that is depends on which way round the wheelset is snapped in.
 
 **The bearing** is cut into the underside of the body, so the wheelset goes in from below.
 
-- Beside each wheel sits a fixed **saddle**: an open bore with a short flat roof. The axle rides on that roof along one line, which keeps the friction low. The saddles carry the car.
+- Beside each wheel sits a fixed **saddle**: an open bore with a short flat roof. The axle rides on that roof along one line, which keeps the friction low. The saddles carry the car, and their outer ends are the side stops.
 - Between the saddles sits the **clip**: a spring that is part of the body, with a throat 0.8 mm narrower than the axle. Push the axle in and the clip opens, then closes under it with a click. Slits free the clip from the saddles and a pocket of air frees it from the body, so it hangs only from a rib across its crown.
 - The clip's spring is its **flat crown**. It bends along the print layers, the strong direction of a printed part. The legs and shoulders are thick and stay stiff, because bending there would pull layers apart.
 - The roof over each clip is a gable at 50°, so the body still prints without supports. Where a low bonnet leaves no room for the gable, the roof is capped with a short bridge on each side of the rib, under at least 1.2 mm of body. On the lowest cars most of the pocket is capped this way, which is why they come closest to the overhang limit: the caps are bridges under 8 mm long, anchored at both ends.
@@ -40,6 +47,11 @@ A car is three prints: one **body** and two **wheelsets**. There is no baseplate
 | Axle to bearing, radial (`BEARING_GAP`) | 0.35 mm | **untested** |
 | Tyre to wheel arch, radial (`ARCH_GAP`) | 0.8 mm | **untested** |
 | Wheel to body, axial (`SIDE_GAP`) | 0.9 mm | **untested** |
+| Side play of a seated wheelset (`END_PLAY`) | 0.35 mm each way | **untested** |
+| Saddle reach into the wheel well (`END_STOP`) | 1.0 mm | CAD value |
+| Side stop ring (`STOP_R`, `STOP_L`, `STOP_H`) | 4.45 mm radius; the axle swells 0.25 mm into it over 0.6 mm | **untested** |
+| Seam groove (`SEAM_D`) | V, 0.45 mm deep | **untested** |
+| Tread (`TREAD_D`, `TREAD_W`, `TREAD_FLANK`, `TREAD_PITCH`, `TREAD_SWEEP`) | grooves 0.55 mm deep and 1.5 mm wide, walls 40°, one every 3.4 mm, arms 35° from the axle | CAD value |
 | Tread width (`TREAD`) | 5.8 mm | CAD value |
 | Wheel face outside the body side (`STICK`) | 1.4 mm | CAD value |
 | Wheel back cone (`CONE`) | 1.15 mm run per mm of radius, steeper than 45° so wheelsets print standing without supports | CAD value |
@@ -48,7 +60,8 @@ A car is three prints: one **body** and two **wheelsets**. There is no baseplate
 | Clip crown (`RING_TOP`) | 1.8 mm thick: the spring | **untested** |
 | Clip legs (`RING_SIDE`) | 4.0 mm thick | CAD value |
 | Clip roof (`CLIP_VAULT`, `CLIP_LIFT`) | 6.4 mm flat bridge, 0.2 mm above the saddles' roofs so the saddles carry the load | **untested** |
-| Saddles and slits (`SADDLE_L`, `SLIT`) | 1.6 mm saddle beside each wheel, 0.8 mm slit | CAD value |
+| Saddles and slits (`SADDLE_L`, `SLIT`) | 2.6 mm saddle beside each wheel, 0.8 mm slit | CAD value |
+| First-layer relief on each slit (`BED_RELIEF`) | a 0.3 mm chamfer, so a squashed first layer cannot bridge it | **untested** |
 | Rib (`WEB_W`, `RIB_FILLET`) | 1.6 mm wide with 0.5 mm fillets onto the crown | CAD value |
 | Air round the clip (`RELIEF`) | 0.8 mm | **untested** |
 | Body over a clip's pocket (`POCKET_ROOF`) | at least 1.2 mm, which is six layers | **untested** |
@@ -75,7 +88,7 @@ Wheel arches: cars with a low bonnet can set `c.arch_roof = 'basket'`: the cavit
 
 Wheel arches: the visible opening in the body side is a true half circle (`round`) or a squared-off SUV shape (`suv`, used on the cyberpunk cars and on Origami), framed by a flare 1.9 mm wide and 0.9 mm proud. Behind that 1.6 mm skin the cavity keeps a pointed roof, so the body still prints without supports.
 
-Wheel flavours: `spoke` (retro five-spoke) and `hex` (cyber hex dish) are V-grooves. `mesh`, `turbo`, `dish` and `petal` are pocketed faces whose walls lean about 50°. All six share one profile, axle and fit, print face-down with no support, and fit any car; the showcase's wheel picker swaps between them (`WHEEL_STYLES`).
+Wheel flavours: `spoke` (retro five-spoke) and `hex` (cyber hex dish) are V-grooves. `mesh`, `turbo`, `dish` and `petal` are pocketed faces whose walls lean about 50°. All six share one profile, tread, axle and fit, print face-down with no support, and fit any car; the showcase's wheel picker swaps between them (`WHEEL_STYLES`).
 
 Engraved details use `pocket()`, which leans every recess wall about 51° so windows, intakes and lenses add no overhang and no thin lip. The leaning walls eat into the opening, so draw no recess narrower than 3.2 mm on the master drawing (2.3 mm in print); anything smaller is a raised block, described below. Details go in three groups, `glass`, `accent` (trim and light bars) and `lamp` (tail lamps and any lamp in a second colour), and each group is its own colour piece in the showcase. On a sloping surface such as a windscreen, pass `lean_z(corners, lean)` and the same lean angle to `engrave(group, 'z', ...)`: the recess is then cut square to the surface instead of straight down, which keeps a full wall at its edges. Keep the lean under 40°.
 

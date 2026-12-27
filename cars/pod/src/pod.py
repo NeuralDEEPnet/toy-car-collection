@@ -17,9 +17,7 @@ def see_through():
         yield bot(-12.4, -4.8, f + 1.8, scale=0.9, ears=True)
         yield bot(12.4, -4.8, f + 1.8, face=-1)
         yield parcel(18.0, 4.0, f, 4.0, 5.0, 4.0)
-    return Cabin(11.95, (-21.0, 21.0), 19.8,
-                 [window(7.9, 19.6, 22.3, 29.6), window(-5.6, -1.2, 22.3, 27.8), window(1.2, 5.6, 22.3, 27.8),
-                  window(-19.6, -7.9, 22.3, 29.6)], (6.6, 27.7), interior)
+    return Cabin(11.95, (-25.4, 25.4), 19.8, 29.7, [-19.0, -9.5, 0.0, 9.5, 19.0], 5.8, interior, rows=5.8)
 
 def build(open_top=False):
     c = Car('pod', 94, 46, 5.4, [(28, 10), (-28, 10)])

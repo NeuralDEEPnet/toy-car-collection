@@ -18,7 +18,7 @@ def see_through():
             yield seat(-0.6, y, f, back=5.0, cushion=1.4)
         yield bot(0.1, -4.6, f + 1.4, scale=0.92)
         yield parcel(-11.6, 3.0, f, 4.0, 7.0, 3.0)
-    return Cabin(11.0, (-14.2, 4.2), 16.6, [window(-2.9, 4.2, 19.0, 23.0), window(-13.3, -6.5, 19.6, 23.0)], (3.3, 20.3), interior)
+    return Cabin(11.0, (-22.0, 7.4), 16.6, 23.15, [-19.0, -14.5, -9.0, -4.5, 0.0, 4.5], 5.6, interior, rows=5.5)
 
 def build(open_top=False):
     c = Car('touge', 101, 44, ZB, [(30.5, 9), (-27.5, 9)])

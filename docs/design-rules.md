@@ -31,7 +31,8 @@ A part is a choking hazard for children under three if it fits inside the small 
 Some cars also come with an open cabin ([`../shared/cabin.py`](../shared/cabin.py)): the car's own roof, side windows cut open, and a modelled interior.
 
 - **The interior is part of the body print.** Seats, robots, posts and cargo stand on the cabin floor. Nothing is loose.
-- **Nothing over the cabin overhangs.** No flat ceilings or window tops: each window is a pointed arch that runs across the car as a vault, and one more vault runs front to back. Every face is 47° or steeper. A low box covers each spring clip, and a column carries the add-on socket where it reaches into the cabin.
+- **The opening is the side window itself.** Each cut takes its outline from the car's black side glass. Its flat top is a bridge, so the body reads `review` until a test print shows it is clean.
+- **Columns carry the ceiling.** Columns flare into it at 47° or steeper, so the flat spans left are short. A low box covers each spring clip, and a column carries the add-on socket where it reaches into the cabin.
 - **Pillars between windows** are about 3 mm wide, and the walls round the cabin start from 1.6 mm.
 
 ### Sturdy walls

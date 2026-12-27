@@ -8,7 +8,7 @@ Extreme street tuner: a long low wedge nose with a shovel splitter, box flares, 
 | --- | --- |
 | Style | tuner street coupe |
 | Size | 82.8 × 37.4 × 31.0 mm |
-| Wheels | 13 mm mesh by default, 2 one-piece wheelsets that snap into the body, from [`shared/`](../../shared/) |
+| Wheels | 13 mm eight-spoke by default, 2 one-piece wheelsets that snap into the body, from [`shared/`](../../shared/) |
 | Parts | 3 printed pieces: the body and 2 wheelsets. No screw, no glue |
 | Ages | 3 and over: a loose wheelset and the roof add-ons are small parts |
 | Status | print-checked, not test-printed |
@@ -24,8 +24,8 @@ PrusaSlicer 2.7.2 estimate for a Prusa MINI with input shaper (0.2 mm layers, PL
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 82.8 × 36.3 × 27.1 | 1.43 mm | 4.46% | pass |
-| wheelset | 2 | 13.0 × 13.0 × 37.4 | 2.94 mm | 1.53% | pass |
+| body | 1 | 82.8 × 36.3 × 27.1 | 1.26 mm | 4.39% | pass |
+| wheelset | 2 | 13.0 × 13.0 × 37.4 | 2.60 mm | 1.63% | pass |
 
 Each clip is calculated to hold its axle against a straight pull of about 40 N in PLA and 22 N in PETG. A pull on one wheel levers the axle, so expect less. The clearance and the snap are **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 

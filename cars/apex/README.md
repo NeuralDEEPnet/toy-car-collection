@@ -8,7 +8,7 @@ Time-attack hatch: box flares, a deep splitter with end fences, nose canards, a 
 | --- | --- |
 | Style | tuner time-attack hatch |
 | Size | 79.2 × 37.4 × 35.3 mm |
-| Wheels | 13 mm turbo by default, 2 one-piece wheelsets that snap into the body, from [`shared/`](../../shared/) |
+| Wheels | 13 mm six-spoke by default, 2 one-piece wheelsets that snap into the body, from [`shared/`](../../shared/) |
 | Parts | 3 printed pieces: the body and 2 wheelsets. No screw, no glue |
 | Ages | 3 and over: a loose wheelset and the roof add-ons are small parts |
 | Status | print-checked, not test-printed |
@@ -24,8 +24,8 @@ PrusaSlicer 2.7.2 estimate for a Prusa MINI with input shaper (0.2 mm layers, PL
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 79.2 × 36.3 × 31.4 | 1.43 mm | 3.99% | pass |
-| wheelset | 2 | 13.0 × 13.0 × 37.4 | 2.77 mm | 1.53% | pass |
+| body | 1 | 79.2 × 36.3 × 31.4 | 1.44 mm | 4.01% | pass |
+| wheelset | 2 | 13.0 × 13.0 × 37.4 | 2.61 mm | 1.84% | pass |
 
 Each clip is calculated to hold its axle against a straight pull of about 40 N in PLA and 22 N in PETG. A pull on one wheel levers the axle, so expect less. The clearance and the snap are **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 

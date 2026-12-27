@@ -3,14 +3,14 @@
   "slug": "kaido",
   "style": "tuner",
   "status": "print-checked",
-  "summary": "Extreme street tuner: a long low wedge nose with a shovel splitter, box flares, twin tail stacks leaning back, side flashes and a tall tower wing with pointed openings.",
+  "summary": "Extreme street tuner: a long low wedge nose with a shovel splitter, box flares, twin tail stacks leaning back, side flashes and a tall tower wing with pointed openings. A raised two-tone bonnet panel with vents, louvres over the rear screen, wipers, intercooler bars, round fog lamps and eight-spoke wheels.",
   "dimensions_mm": {
     "length": 82.8,
     "width": 37.4,
     "height": 31.0
   },
   "wheels": {
-    "wheel": "13 mm mesh (any face from shared/garage.py WHEEL_STYLES fits)",
+    "wheel": "13 mm eight-spoke (any face from shared/garage.py WHEEL_STYLES fits)",
     "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
@@ -54,12 +54,12 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 74,
-      "body_g": 19.4,
+      "body_min": 75,
+      "body_g": 19.5,
       "wheelsets_min": 38,
       "wheelsets_g": 5.7,
-      "car_min": 113,
-      "car_g": 25.1,
+      "car_min": 114,
+      "car_g": 25.2,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
@@ -113,7 +113,7 @@
     "roof_z_mm": 25.92,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
-  "default_wheel": "mesh",
+  "default_wheel": "eight",
   "scale": {
     "printed_over_master": 0.72,
     "note": "Drawn at master size, about 100 mm long, and built at shared/garage.py SCALE. Every size in this file is the printed size."

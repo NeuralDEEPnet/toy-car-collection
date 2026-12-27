@@ -3,14 +3,14 @@
   "slug": "apex",
   "style": "tuner",
   "status": "print-checked",
-  "summary": "Time-attack hatch: box flares, a deep splitter with end fences, nose canards, a bonnet scoop, a rear diffuser and a giant wing with end plates.",
+  "summary": "Time-attack hatch: box flares, a deep splitter with end fences, nose canards, a bonnet scoop, a rear diffuser and a giant wing with end plates. Raised bonnet vent panels, wipers, intercooler bars, round fog lamps and six-spoke wheels.",
   "dimensions_mm": {
     "length": 79.2,
     "width": 37.4,
     "height": 35.3
   },
   "wheels": {
-    "wheel": "13 mm turbo (any face from shared/garage.py WHEEL_STYLES fits)",
+    "wheel": "13 mm six-spoke (any face from shared/garage.py WHEEL_STYLES fits)",
     "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
@@ -54,11 +54,11 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 78,
+      "body_min": 79,
       "body_g": 20.6,
       "wheelsets_min": 38,
       "wheelsets_g": 5.7,
-      "car_min": 116,
+      "car_min": 118,
       "car_g": 26.3,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
@@ -113,7 +113,7 @@
     "roof_z_mm": 27.36,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
-  "default_wheel": "turbo",
+  "default_wheel": "six",
   "scale": {
     "printed_over_master": 0.72,
     "note": "Drawn at master size, about 100 mm long, and built at shared/garage.py SCALE. Every size in this file is the printed size."

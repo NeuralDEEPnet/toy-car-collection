@@ -46,10 +46,18 @@ def build(open_top=False):
     for part, colour in (('mirrors', 'top'), ('handles', 'top'), ('spoiler', 'paint'), ('lip', 'top'), ('tips', 'trim'), ('plates', 'paint')):
         c.detail(sh[part], colour)
     c.engrave('glass', 'x', [circle(-10.4, 7.14, 1.2, 12), circle(-14.8, 7.14, 1.2, 12)], -1, over=sh['tips'])   # exhaust bores
+    # period details: louvres over the hatch glass, a pair of wipers, and a round driving lamp beside each fog lamp
+    c.raised('trim', 'z', [rect(x - 0.9, x + 0.9, -13.0, 13.0) for x in (-25.0, -29.5, -34.0)], -20, h=0.9)
+    c.raised('trim', 'z', [[(11.6, -11.0), (13.1, -11.4), (15.6, -1.4), (14.2, -1.0)], [(11.6, 0.6), (13.1, 0.2), (15.6, 10.2), (14.2, 10.6)]], 32, h=0.5)
+    c.raised('accent', 'x', [circle(s * 6.2, 10.3, 1.7, 14) for s in (1, -1)], 1, h=1.0)
     c.arch_roof = 'basket'
     c.mount = (-7.0, ROOF)
     if open_top:
         c.cabin = see_through()
-    c.build('spoke')
+    c.build('six')
     c.body = drop_slivers(c.body)
+    for shell_ in tm(c.body).split(only_watertight=False):   # in the open cabin a thin sealed pocket is left under one louvre
+        if shell_.volume < 0:                                # a shell turned inside out is a void: fill it
+            lo, hi = shell_.bounds
+            c.body += box(lo[0] - 0.01, hi[0] + 0.01, lo[1] - 0.01, hi[1] + 0.01, lo[2] - 0.01, hi[2] + 0.01)
     return c

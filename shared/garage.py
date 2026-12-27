@@ -184,8 +184,9 @@ def opening(rc, style):
 
 # ---------------- extra wheel faces (wheel picker) ----------------
 # All stay inside 0.72 R, so the showcase paints them as hub, and every pocket wall leans ~50 deg (no bridges face-down).
-WHEEL_STYLES = {'spoke': 'Five-spoke', 'hex': 'Hex dish', 'mesh': 'Cross mesh', 'turbo': 'Turbofan', 'dish': 'Deep dish', 'petal': 'Petal'}
-FACE_STYLES = ('mesh', 'turbo', 'dish', 'petal')
+WHEEL_STYLES = {'spoke': 'Five-spoke', 'hex': 'Hex dish', 'mesh': 'Cross mesh', 'turbo': 'Turbofan', 'dish': 'Deep dish', 'petal': 'Petal',
+                'six': 'Six-spoke', 'eight': 'Eight-spoke'}
+FACE_STYLES = ('mesh', 'turbo', 'dish', 'petal', 'six', 'eight')
 POCKET_LEAN = 0.84            # inset per mm of depth (tan 40 deg): walls lean ~50 deg from horizontal
 
 
@@ -243,6 +244,16 @@ def face_pockets(style, R):
                 px, py = 0.50 * R + 0.16 * R * math.cos(a), 0.16 * R * math.sin(a)
                 pts.append((px * math.cos(c) - py * math.sin(c), px * math.sin(c) + py * math.cos(c)))
             cuts.append(taper(pts, 1.8))
+    elif style in ('six', 'eight'):                   # period tuner wheels: straight, even-width spokes and a plain rim lip
+        n, half = (6, 0.085 * R) if style == 'six' else (8, 0.066 * R)     # half the printed width of a spoke
+        r0, r1, step = 0.34 * R, 0.70 * R, 2 * math.pi / n
+        for i in range(n):
+            a0, a1 = i * step, (i + 1) * step
+            edge = lambda r, a, side: a + side * math.asin(half / r)     # an angle that keeps the spoke's sides parallel
+            pts = [(r0 * math.cos(edge(r0, a0, 1)), r0 * math.sin(edge(r0, a0, 1)))] + \
+                  [(r1 * math.cos(a), r1 * math.sin(a)) for a in np.linspace(edge(r1, a0, 1), edge(r1, a1, -1), 4)] + \
+                  [(r0 * math.cos(edge(r0, a1, -1)), r0 * math.sin(edge(r0, a1, -1)))]
+            cuts.append(taper(pts, 1.1))
     return M.batch_boolean(cuts, m3.OpType.Add)
 
 

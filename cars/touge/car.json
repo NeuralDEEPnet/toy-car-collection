@@ -3,14 +3,14 @@
   "slug": "touge",
   "style": "retro",
   "status": "print-checked",
-  "summary": "Eighties three-door hatch in panda two-tone: pop-up lamp pods on a flat wedge nose, a long sloping hatch glass, black bumpers and sills, door mirrors, raised lamps, a tail spoiler, a front lip and twin tail pipes.",
+  "summary": "Eighties three-door hatch in panda two-tone: pop-up lamp pods on a flat wedge nose, a long sloping hatch glass, black bumpers and sills, door mirrors, raised lamps, a tail spoiler, a front lip and twin tail pipes. Slatted louvres over the hatch glass, a pair of wipers, round driving lamps and six-spoke wheels.",
   "dimensions_mm": {
     "length": 74.7,
     "width": 35.1,
     "height": 24.6
   },
   "wheels": {
-    "wheel": "13 mm five-spoke (any face from shared/garage.py WHEEL_STYLES fits)",
+    "wheel": "13 mm six-spoke (any face from shared/garage.py WHEEL_STYLES fits)",
     "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
@@ -54,12 +54,12 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 59,
-      "body_g": 16.3,
-      "wheelsets_min": 37,
-      "wheelsets_g": 5.5,
+      "body_min": 61,
+      "body_g": 16.6,
+      "wheelsets_min": 36,
+      "wheelsets_g": 5.4,
       "car_min": 97,
-      "car_g": 21.8,
+      "car_g": 22.0,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
@@ -114,7 +114,7 @@
     "roof_z_mm": 24.62,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
-  "default_wheel": "spoke",
+  "default_wheel": "six",
   "design_note": "A low-poly tribute to the shape of a classic eighties rear-drive hatch coupe. It carries no brand name, logo or badge.",
   "scale": {
     "printed_over_master": 0.72,
@@ -176,8 +176,8 @@
       "note": "The window tops are flat, like the black windows they replace, so they print as bridges anchored at both ends. It reads review until a test print shows they are clean."
     },
     "sliced": {
-      "body_min": 72,
-      "body_g": 18.4
+      "body_min": 73,
+      "body_g": 18.6
     }
   }
 }

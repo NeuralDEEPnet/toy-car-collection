@@ -37,6 +37,7 @@ def build():
     # the front bumper: one wide rounded mouth and a tall inlet towards each corner
     c.engrave('glass', 'x', [[(-10.6, 10.4), (-9.2, 8.6), (-6.2, 7.9), (6.2, 7.9), (9.2, 8.6), (10.6, 10.4), (8.4, 11.9), (-8.4, 11.9)]], 1, d=1.2)
     c.engrave('glass', 'x', [[(s * 12.4, 8.0), (s * 16.4, 8.6), (s * 17.2, 10.8), (s * 16.0, 12.8), (s * 13.4, 12.8), (s * 12.0, 10.4)][::s] for s in (1, -1)], 1, d=1.0)
+    c.raised('trim', 'x', [rect(y - 0.7, y + 0.7, 8.0, 11.8) for y in (-5.4, -1.8, 1.8, 5.4)], 1, h=0.1)    # intercooler bars across the mouth
     for s in (1, -1):                        # back: one ellipse each side, two round lamps in it
         c.raised('glass', 'x', [oval(s * 10.9, 15.8, 6.9, 3.8)], -1, h=1.0)
         c.raised('lamp', 'x', [circle(s * y, 15.8, 2.1, 20) for y in (8.2, 13.7)], -1, h=1.9)

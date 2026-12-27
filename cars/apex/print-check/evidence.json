@@ -55,15 +55,15 @@
   "apex-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-27T00:17:02+00:00",
+   "generatedAt": "2026-12-27T03:00:14+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "apex-body.stl",
      "format": "STL",
-     "bytes": 413384,
-     "sha256": "cb2223f70807150ebb9825a701b8ab369d9c8d94712993488d2d5ca5f788c432",
+     "bytes": 448884,
+     "sha256": "4fe18ab270e0e4e3d6b6cffa056fcff78ee0579b7ba4adc7440ea1f6d06d71b4",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -84,17 +84,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.43,
+     "min_mm": 1.44,
      "p5_mm": 1.8,
-     "area_below_0_8mm_pct": 0.31,
-     "area_below_1_2mm_pct": 0.55,
+     "area_below_0_8mm_pct": 0.29,
+     "area_below_1_2mm_pct": 0.66,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 3.99,
+     "area_pct": 4.01,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -119,9 +119,9 @@
      36.3,
      31.4
     ],
-    "volume_mm3": 34544.0,
-    "surface_mm2": 14336.5,
-    "mass_g": 43.9,
+    "volume_mm3": 34619.4,
+    "surface_mm2": 14412.3,
+    "mass_g": 44.0,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,15 +131,15 @@
   "apex-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-27T00:17:22+00:00",
+   "generatedAt": "2026-12-27T03:00:33+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "apex-wheelset.stl",
      "format": "STL",
-     "bytes": 473484,
-     "sha256": "0202ef516b671e9c2b562f81e9f5c3f4fcb7476a9b25cb81c92365fa152ae5fb",
+     "bytes": 451884,
+     "sha256": "a9a5a8189e832d6bb98803914260364edfc6b5d15481198518aedc2a5a7cc7ce",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -160,17 +160,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 2.77,
-     "p5_mm": 4.86,
-     "area_below_0_8mm_pct": 0.22,
-     "area_below_1_2mm_pct": 0.23,
+     "min_mm": 2.61,
+     "p5_mm": 4.73,
+     "area_below_0_8mm_pct": 0.01,
+     "area_below_1_2mm_pct": 0.02,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.53,
+     "area_pct": 1.84,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -195,9 +195,9 @@
      13.0,
      37.4
     ],
-    "volume_mm3": 2650.4,
-    "surface_mm2": 1472.7,
-    "mass_g": 3.4,
+    "volume_mm3": 2627.6,
+    "surface_mm2": 1481.3,
+    "mass_g": 3.3,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

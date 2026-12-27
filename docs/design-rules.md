@@ -49,6 +49,8 @@ Some cars also come with an open cabin ([`../shared/cabin.py`](../shared/cabin.p
 - Keep the first layer away from fusing a print-in-place wheel to the body: chamfer the bottom edge of the wheel and of the arch.
 - All four wheels touch the ground together, and the body clears the floor.
 
+- **Monster trucks use the big wheelset** (`MONSTER` in [`../shared/garage.py`](../shared/garage.py)): 24 mm wheels, 8 mm tyres and 53 mm over the wheel faces, on the same axle, bearing, clip and clearances as every other car. A loose big wheelset is too large for the small parts cylinder.
+
 ## Printability
 
 - Every car prints without supports, flat side down.
@@ -58,8 +60,9 @@ Some cars also come with an open cabin ([`../shared/cabin.py`](../shared/cabin.p
 
 ## Family look
 
-- **Low-poly.** Flat facets and clear planes, with as few faces as still read as the car.
+- **Low-poly.** Flat facets and clear planes, with as few faces as still read as the car. The one exception is a retro car whose classic is all curves, such as the Wangan GT: it uses many narrow facets so it reads smooth.
 - **Two style lines.** Retro cars are tributes to well-known classics: each one has to be recognizable at 70 mm long from its silhouette, its proportions, its glasshouse and the shapes of its lamps, nose and tail, not from its colour. Cyberpunk cars keep their kind of car readable (fastback, bus, pickup, wedge, racer, rover, shuttle) and add armour cladding, slit glass, squared arches and light bars.
+- **Bold originals.** Street tuners exaggerate splitters, flares, wings and tail stacks. Monster trucks sit high on big wheels. All of it stays chunky: stacks, wing walls and teeth are solid, thick and blunt, and openings in a wing or roll bar are pointed so nothing bridges.
 - **Shared stance.** The same scale (`SCALE` in [`../shared/`](../shared/)), the same wheel family, and the same ride height logic, so any two cars look right side by side.
 - **Tucked underside.** The lower body leans in below a sill line, along the rockers and under the nose and tail, the way a real car's does. Keep every one of those faces steeper than 45° so the body still prints without supports.
 - **Cladding and floating bumpers.** A low band of cladding links the arch flares into rocker panels, a chin and a rear valance, and a slim bumper bar floats above the chin on a shadow line. Keep the band and the bars at least 1.0 mm proud with sloped tops, lean the underside of a floating bar steeper than 45°, and keep chin vents open to the bed with at least 1.7 mm of chin between them, so nothing is thin, sharp or needs supports.

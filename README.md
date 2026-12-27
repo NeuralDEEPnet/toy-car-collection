@@ -1,8 +1,8 @@
 # Toy Car Collection
 
-3D-printable toy cars in low-poly retro and cyber styles, built to play like die-cast toys and sized like them: about 74 mm long. Each car is three prints: a body and two one-piece wheelsets that snap in from below. No baseplate, no screw, no glue. Wheels spin freely, bodies survive being dropped, and no wheel can come off its axle. For children of three and over: at this size a wheelset that is pulled out is a small part.
+3D-printable toy cars in low-poly retro and cyber styles, built to play like die-cast toys and sized like them: about 74 mm long (the long truck is 122 mm). Most cars are three prints: a body and two one-piece wheelsets that snap in from below. No baseplate, no screw, no glue. Wheels spin freely, bodies survive being dropped, and no wheel can come off its axle. For children of three and over: at this size a wheelset that is pulled out is a small part.
 
-Eleven cars and twelve push-on add-on parts are modelled, and every one of them passes the digital print check. Four cars are retro tributes to the shapes of well-known classics, and seven are cyberpunk takes on everyday kinds of car. Origami passes the overhang gate, and Wangan GT the wall gate, with little to spare, so watch their first prints. Nothing has been logged as test-printed at this size, so the wheel clearances and the snap fit are still CAD values. Print the two coupons in [`shared/test-prints/`](shared/test-prints/) first: together they take about half an hour.
+Sixteen vehicles and twelve push-on add-on parts are modelled, and every one of them passes the digital print check. Four cars are retro tributes to the shapes of well-known classics, seven are cyberpunk takes on everyday kinds of car, two are extreme street tuners, two are monster trucks and one is a long truck. Origami passes the overhang gate, and Wangan GT the wall gate, with little to spare, so watch their first prints. Nothing has been logged as test-printed at this size, so the wheel clearances and the snap fit are still CAD values. Print the two coupons in [`shared/test-prints/`](shared/test-prints/) first: together they take about half an hour.
 
 ## See inside
 
@@ -28,7 +28,7 @@ Every car in the collection follows the same rules, so they look and play like o
 - **Hollow from the slicer.** Bodies are solid in CAD and printed with lightning infill, which is what saves time and filament. The profiles are in [`shared/print-profiles/`](shared/print-profiles/).
 - **Kid-safe by design.** No sharp edges, sturdy walls, and no wheel that can come off its axle. At die-cast size a whole wheelset and every roof add-on is a small part, so the cars are for children of three and over, and a wheelset can be glued in for good. See [`docs/design-rules.md`](docs/design-rules.md).
 - **Print checked.** A car is not done until it passes the print check and has STL/3MF exports and print settings. See [`docs/print-check.md`](docs/print-check.md).
-- **Style language.** Low-poly facets in two lines: retro tributes that are recognizable as the classic they echo, with no names or logos on them, and cyberpunk cars with armour cladding, squared arches and light bars. Mirrors, handles, splitters, lamps, light bars and exhausts are raised shapes that print without supports, all part of the one-piece body, so nothing small can come off. See [`docs/design-rules.md`](docs/design-rules.md).
+- **Style language.** Low-poly facets. Retro tributes are recognizable as the classic they echo, with no names or logos on them. Cyberpunk cars have armour cladding, squared arches and light bars. Tuners, monster trucks and the long truck are bold, exaggerated originals. Mirrors, handles, splitters, lamps, light bars and exhausts are raised shapes that print without supports, all part of the one-piece body, so nothing small can come off. See [`docs/design-rules.md`](docs/design-rules.md).
 
 ## Cars
 
@@ -45,6 +45,11 @@ Every car in the collection follows the same rules, so they look and play like o
 | [Vektor](cars/vektor/) | cyberpunk endurance racer | `print-checked` |
 | [Hexa](cars/hexa/) | cyberpunk rover | `print-checked` |
 | [Pod](cars/pod/) | cyberpunk city shuttle | `print-checked` |
+| [Kaido](cars/kaido/) | extreme street tuner coupe | `print-checked` |
+| [Apex](cars/apex/) | time-attack tuner hatch | `print-checked` |
+| [Stomper](cars/stomper/) | monster pickup, big wheels | `print-checked` |
+| [Chomper](cars/chomper/) | dinosaur monster truck, big wheels | `print-checked` |
+| [Long Haul](cars/longhaul/) | long-nose big rig, three wheelsets | `print-checked` |
 
 Status is one of `concept`, `modelled`, `print-checked`, or `printed`. The meaning of each is in [`docs/print-check.md`](docs/print-check.md).
 
@@ -67,7 +72,7 @@ The full walkthrough is in [`cars/README.md`](cars/README.md).
 ## Tools
 
 - **SketchMonkey** for concepts and colour, material, and finish direction. The lower cladding, floating bumpers and chin vents were picked from its concept sketches, and the cyberpunk look of seven cars, the body details and the newer add-ons started from its concept renders.
-- **[3DJ](https://www.3dj.app) CAD** for the body shells of all eleven cars (B-Rep solids with STEP exports), and Python with `manifold3d` in [`shared/garage.py`](shared/garage.py) for the wheel and axle system and the windows, lamps and light bars.
+- **[3DJ](https://www.3dj.app) CAD** for the body shells of all sixteen vehicles (B-Rep solids; the first eleven also have STEP exports), and Python with `manifold3d` in [`shared/garage.py`](shared/garage.py) for the wheel and axle system and the windows, lamps and light bars.
 - **Turntable** for 3D viewing and renders.
 - **Print confirm** for the print check on every car, or `scripts/print_check.py` for the same evidence pack from the repo.
 

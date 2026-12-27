@@ -57,7 +57,7 @@ def main():
     for k in cars or sorted(build):
         sets = [a['file'] for a in build[k]['axles']]
         body, how = slice_job(printer, 'body.ini', [stl(f'{k}_body.stl')])
-        wheels, _ = slice_job(printer, 'wheelset.ini', [stl(f) for f in sorted(set(sets))], copies=2 if len(set(sets)) == 1 else 1)
+        wheels, _ = slice_job(printer, 'wheelset.ini', [stl(f) for f in sorted(set(sets))], copies=len(sets) if len(set(sets)) == 1 else 1)
         sec, g = body['seconds'] + wheels['seconds'], round(body['filament_g'] + wheels['filament_g'], 1)
         res[k] = dict(how, body=body, wheelsets=wheels, total=dict(seconds=sec, filament_g=g))
         if 'see_through' in build[k]:

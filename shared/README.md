@@ -33,6 +33,8 @@ A car is three prints: one **body** and two **wheelsets**. There is no baseplate
 
 **Grip.** Each tyre carries arrow grooves, 1.5 mm wide at the surface and 0.55 mm deep, with walls leaning 40° so they print standing without supports and leave no sharp edge. Expect them to help on carpet, cloth and rough floors. On a smooth table, grip depends on the plastic, not the tread. Both wheels of a wheelset carry the same arrows, so they point the same way; which way that is depends on which way round the wheelset is snapped in.
 
+**The big wheelset.** Monster trucks use `MONSTER` in `garage.py`: 24 mm wheels, 8 mm tyres, deeper arrows (1.0 mm deep, 2.4 mm wide, every 6 mm) and 53 mm over the wheel faces. The axle, bearing, clip, side stop and every clearance are the family values, so it snaps in the same way. It stands the wheels further out than a car's because a bigger wheel needs a longer back cone to print standing up, and the clip needs axle between the two cones: the clips are 11.6 mm long, a little shorter than a car's. A loose big wheelset is too long and too wide for the small parts cylinder. A pull on a bigger wheel levers the axle harder, so expect a monster truck wheelset to come out more easily than the calculated straight pull suggests. **Untested.**
+
 **The bearing** is cut into the underside of the body, so the wheelset goes in from below.
 
 - Beside each wheel sits a fixed **saddle**: an open bore with a short flat roof. The axle rides on that roof along one line, which keeps the friction low. The saddles carry the car, and their outer ends are the side stops.

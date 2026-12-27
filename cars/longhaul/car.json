@@ -1,0 +1,139 @@
+{
+  "name": "Long Haul",
+  "slug": "longhaul",
+  "style": "truck",
+  "status": "print-checked",
+  "summary": "Long-nose big rig on three wheelsets: a long bonnet, a sleeper cab, twin stacks, fuel tanks, a heavy bumper and a ribbed freight box.",
+  "dimensions_mm": {
+    "length": 121.8,
+    "width": 38.0,
+    "height": 44.6
+  },
+  "wheels": {
+    "wheel": "14 mm dish (any face from shared/garage.py WHEEL_STYLES fits)",
+    "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
+  },
+  "axles": [
+    {
+      "x_mm": 43.92,
+      "wheel_radius_mm": 7.0,
+      "wheelset_length_mm": 35.92
+    },
+    {
+      "x_mm": -25.92,
+      "wheel_radius_mm": 7.0,
+      "wheelset_length_mm": 35.92
+    },
+    {
+      "x_mm": -45.36,
+      "wheel_radius_mm": 7.0,
+      "wheelset_length_mm": 35.92
+    }
+  ],
+  "parts": [
+    {
+      "name": "body",
+      "file": "exports/longhaul-body.stl",
+      "file_3mf": "exports/longhaul-body.3mf",
+      "print_in_place": false,
+      "quantity": 1
+    },
+    {
+      "name": "wheelset",
+      "file": "exports/longhaul-wheelset.stl",
+      "file_3mf": "exports/longhaul-wheelset.3mf",
+      "print_in_place": false,
+      "quantity": 3
+    }
+  ],
+  "print_settings": {
+    "material": "PETG or PLA",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "infill_percent": 15,
+    "infill_pattern": "lightning",
+    "supports": false,
+    "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
+    "sliced": {
+      "slicer": "PrusaSlicer 2.7.2",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+      "filament_profile": "Prusament PLA @MINIIS",
+      "body_min": 120,
+      "body_g": 35.3,
+      "wheelsets_min": 52,
+      "wheelsets_g": 9.2,
+      "car_min": 173,
+      "car_g": 44.5,
+      "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
+    }
+  },
+  "print_check": {
+    "verdict": "pass",
+    "date": "2026-12-27",
+    "evidence": "print-check/evidence.json"
+  },
+  "physical_test": {
+    "printed": false,
+    "wheels_spin": null,
+    "notes": "Not printed yet. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
+  },
+  "colours": [
+    {
+      "part": "paint",
+      "hex": "#1f5fbf"
+    },
+    {
+      "part": "top",
+      "hex": "#d9dbe0"
+    },
+    {
+      "part": "accent",
+      "hex": "#ffd36b"
+    },
+    {
+      "part": "lamp",
+      "hex": "#ff3b2f"
+    },
+    {
+      "part": "glass",
+      "hex": "#161b20"
+    },
+    {
+      "part": "hub",
+      "hex": "#c9c7c1"
+    },
+    {
+      "part": "tire",
+      "hex": "#1a1a1c"
+    },
+    {
+      "part": "trim",
+      "hex": "#8b8f96"
+    }
+  ],
+  "kind": "Long-nose big rig",
+  "addon_mount": {
+    "x_mm": -25.92,
+    "roof_z_mm": 39.6,
+    "note": "Flush roof socket for shared/addons. Fit is untested."
+  },
+  "default_wheel": "dish",
+  "scale": {
+    "printed_over_master": 0.72,
+    "note": "Drawn at master size, about 100 mm long, and built at shared/garage.py SCALE. Every size in this file is the printed size."
+  },
+  "ages": {
+    "from_years": 3,
+    "small_parts": [
+      "wheelset",
+      "roof add-ons"
+    ],
+    "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
+  },
+  "print_plate": "exports/longhaul-printplate.stl",
+  "body_shell": {
+    "source": "src/longhaul-shell.3dj.js",
+    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from this script as STL parts in src/shell/. No STEP export yet."
+  }
+}

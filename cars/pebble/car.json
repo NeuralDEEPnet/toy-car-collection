@@ -65,7 +65,7 @@
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -165,17 +165,17 @@
       }
     ],
     "print_settings": {
-      "body": "As the standard body: 0.2 mm layers, 3 walls, 15% lightning infill, no supports (shared/print-profiles/body.ini). The pointed windows and vaulted ceiling hold themselves up."
+      "body": "As the standard body: 0.2 mm layers, 3 walls, 15% lightning infill, no supports (shared/print-profiles/body.ini). The window tops print as short bridges, so give them good cooling."
     },
     "note": "Three prints, like the standard car: this body in place of the body, and the two wheelsets. Not test-printed.",
     "print_check": {
-      "verdict": "pass",
-      "date": "2026-12-26",
-      "note": ""
+      "verdict": "review",
+      "date": "2026-12-27",
+      "note": "The window tops are flat, like the black windows they replace, so they print as bridges anchored at both ends. It reads review until a test print shows they are clean."
     },
     "sliced": {
-      "body_min": 105,
-      "body_g": 27.9
+      "body_min": 111,
+      "body_g": 28.9
     }
   }
 }

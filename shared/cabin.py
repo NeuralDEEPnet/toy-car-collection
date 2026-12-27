@@ -4,10 +4,9 @@
 A car that offers one has `build(open_top=False)`: with open_top it sets `car.cabin`, and Car.build() calls Cabin.apply()
 before it cuts the snap-in bearings, so the roof over each clip is checked against the cabin floor like any other skin.
 
-The body keeps its roof, screens and everything on them. Nothing inside hangs: there is no flat ceiling. Each window is a
-pointed arch that runs right across the car as a vault, and one more pointed vault (the aisle) runs from front to back
-under the ribs left between them. Every face over the cabin is PITCH (47 degrees) or steeper, so it prints without a
-bridge or a support. A cabin is only ever a union of such shapes, which keeps that true wherever they cross.
+Each opening is the car's own black side window, cut straight through the wall: same outline, taken from the glass inlay.
+The window tops are therefore bridges. Inside, columns on the centre line flare into the ceiling at PITCH (47 degrees)
+or steeper, so only short flat spans are left between them and the walls.
 
 All numbers are printed millimetres. x = front, y = left, z = up.
 """
@@ -16,7 +15,10 @@ from garage import CS, M, POCKET_ROOF, POST_L, POST_W, SOCKET_DEPTH, box, clip_p
 
 WALL = 1.6             # body left round the cabin
 ROOF_T = 1.2           # body left above it, at least: six layers
-PITCH = 1.07           # rise over run of every ceiling face: tan(47 degrees)
+PITCH = 1.07           # rise over run of every sloping face inside: tan(47 degrees)
+POST_R = 1.4           # radius of a ceiling column
+GRAZE = 0.15           # a window cut is this much larger all round than the glass it replaces
+REACH = 2.0            # how far inside the half width each window cut starts
 
 
 def ring(r, n, x=0.0, y=0.0, turn=None):
@@ -104,49 +106,60 @@ def parcel(x, y, floor, sx=5.0, sy=4.0, h=3.0):
 
 
 # ---------------- the cut ----------------
-def window(x0, x1, sill, apex, peak=None):
-    """A side window: a pointed arch from x0 to x1 above the sill. peak is where the point sits, mid-window if not given."""
-    return (x0, x1, sill, apex, (x0 + x1) / 2 if peak is None else peak)
-
-
-def vault(pane, z0):
-    """The window as a prism across the whole car, from height z0 up to its point."""
-    x0, x1, _, apex, peak = pane
-    pts = [(x0, -50), (x1, -50), (x1, apex - PITCH * (x1 - peak)), (peak, apex), (x0, apex - PITCH * (peak - x0))]
-    return poly(pts).extrude(120).rotate([90, 0, 0]).translate([0, 60, 0]) ^ box(-100, 100, -100, 100, z0, 100)
+def side_glass(glass, half):
+    """The black side windows: (side, piece) for every thin piece of glass inlay on the car's flanks."""
+    for piece in glass.decompose():
+        x0, y0, z0, x1, y1, z1 = piece.bounding_box()
+        if abs(y0 + y1) / 2 > 0.9 * half and y1 - y0 < 3.0 and piece.volume() > 0.5:
+            yield math.copysign(1.0, y0 + y1), piece
 
 
 class Cabin:
-    """half: half width of the cabin. ends: (rear, front) of it. floor: its height. windows: side openings from window().
-    aisle: (half width, apex) of the vault down the middle, which must stay under the add-on socket. interior: a function
-    of this Cabin returning the solids that stand on the floor."""
+    """half: half width of the cabin. ends: (rear, front) of it. floor, ceiling: its heights. posts: x of each ceiling
+    column. drop: how far below the ceiling a column starts to flare. interior: a function of this Cabin returning the
+    solids that stand on the floor."""
 
-    def __init__(s, half, ends, floor, windows, aisle, interior):
-        s.half, (s.x0, s.x1), s.floor = half, ends, floor
-        s.windows, s.aisle, s.interior = windows, aisle, interior
+    def __init__(s, half, ends, floor, ceiling, posts, drop, interior, rows=0.0):
+        s.half, (s.x0, s.x1), s.floor, s.ceiling = half, ends, floor, ceiling
+        s.posts, s.drop, s.interior, s.rows = posts, drop, interior, rows
 
     def apply(s, car, body, inlays):
         """Returns the open body and sets car.inside (the interior solids)."""
         core = body
         for v in ((WALL, 0, 0), (-WALL, 0, 0), (0, WALL, 0), (0, -WALL, 0), (0, 0, -ROOF_T)):
             core ^= body.translate(list(v))
-        a, apex = s.aisle
-        eaves = apex - PITCH * a
-        room = poly([(-a, -50), (a, -50), (a, eaves), (0, apex), (-a, eaves)]).extrude(s.x1 - s.x0).rotate([90, 0, 90]).translate([s.x0, 0, 0])
-        for pane in s.windows:
-            room += vault(pane, s.floor)
-        cavity = room ^ core ^ box(s.x0, s.x1, -s.half, s.half, s.floor, 100)
+        cavity = core ^ box(s.x0, s.x1, -s.half, s.half, s.floor, s.ceiling)
         cut = cavity
-        for pane in s.windows:
-            cut += vault(pane, pane[2]) ^ box(s.x0, s.x1, -100, 100, -100, 200)      # never past the cabin ends, into a screen
+        s.top = s.floor                                      # the highest window top
+        for side, piece in side_glass(inlays['glass'], s.half):
+            seen = piece.rotate([-90, 0, 0]).project()       # the window as seen from the side, in (x, z)
+            outline = seen.offset(GRAZE, m3.JoinType.Miter)  # a hair over, so no feather edge of the old recess is left
+            prism = outline.extrude(120).rotate([90, 0, 0]).translate([0, 60, 0])
+            near, far = sorted((side * (s.half - REACH), side * 100))     # from well inside, so no skin is left behind
+            cut += prism ^ box(-200, 200, near, far, -100, 200)
+            s.top = max(s.top, piece.bounding_box()[5])
         for g in inlays:                                     # no window glass left hanging where the window is now open
             inlays[g] -= cut
         inside = None
-        for man in [*s.interior(s), *s.axle_boxes(car), *s.socket_column(car, cut)]:
+        for man in [*s.interior(s), *s.axle_boxes(car), *s.ceiling_supports(), *s.socket_column(car, cut)]:
             inside = man if inside is None else inside + man
         space = cavity + cavity.translate([0, 0, -0.2]) + cavity.translate([0, 0, 0.2])    # overlap floor and ceiling
         car.inside = inside ^ space ^ body
         return body - cut + car.inside
+
+    def ceiling_supports(s):
+        """Columns that flare into the ceiling, and a sloped fillet along each wall above the windows."""
+        z = s.ceiling
+        r = POST_R + s.drop / PITCH
+        for x in s.posts:
+            for y in {s.rows, -s.rows}:
+                yield stack((s.floor - 0.1, ring(POST_R, 8, x, y)), (z - s.drop, ring(POST_R, 8, x, y)), (z, ring(r, 8, x, y)), (z + 0.3, ring(r, 8, x, y)))
+        low = s.top + 0.1
+        if z - low > 0.4:
+            run = (z - low) / PITCH
+            for side in (-1, 1):
+                pts = [(x, side * y, zz) for x in (s.x0, s.x1) for y, zz in ((s.half + 0.2, low), (s.half + 0.2, z + 0.3), (s.half - run, z + 0.3), (s.half - run, z), (s.half, low))]
+                yield M.hull_points(pts)
 
     def socket_column(s, car, cut):
         """Where the cabin would reach into the body the add-on socket needs, a column stands on the floor and flares

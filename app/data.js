@@ -326,7 +326,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "wangan_printplate.stl",
-   "bytes": 709784,
+   "bytes": 832184,
    "layout": [
     [
      "wangan_body.stl",
@@ -345,7 +345,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Nineties grand tourer: a long smooth bonnet, a bubble cabin, big swept nose lamps, four round tail lamps, wide rear haunches, a front splitter, a rear diffuser, one big tail pipe and a tall hoop wing.",
+  "blurb": "Nineties grand tourer: a smooth rounded body with a long bonnet, an arched cabin and swelling rear haunches, four round lamps in two teardrop units on the nose, two round tail lamps in an ellipse on each side, a rounded mouth with corner inlets, a front splitter, a rear diffuser, one big tail pipe and a tall hoop wing.",
   "colors": {
    "paint": "#d9741f",
    "top": "#1c1d20",
@@ -380,18 +380,18 @@ window.GARAGE = [
    {
     "file": "wangan_body.stl",
     "qty": 1,
-    "bytes": 539784,
+    "bytes": 662184,
     "verdict": "pass",
     "dims": [
      74.2,
-     33.2,
+     33.4,
      18.9
     ],
-    "vol": 24.4,
-    "wall": 1.22,
-    "overhang": 4.48,
+    "vol": 24.9,
+    "wall": 1.24,
+    "overhang": 4.35,
     "watertight": true,
-    "sha": "fd3488170381"
+    "sha": "ea3f31e6c92f"
    },
    {
     "file": "wangan_wheelset_13mm.stl",
@@ -430,12 +430,12 @@ window.GARAGE = [
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 58,
-   "body_g": 14.8,
+   "body_min": 60,
+   "body_g": 15.2,
    "wheelsets_min": 34,
    "wheelsets_g": 5.9,
-   "car_min": 93,
-   "car_g": 20.7,
+   "car_min": 94,
+   "car_g": 21.1,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
@@ -450,7 +450,7 @@ window.GARAGE = [
    "z": 5.6,
    "dark_below": true,
    "match": null,
-   "dark_share": 0.056,
+   "dark_share": 0.063,
    "h": 18.86
   },
   "wheel_style": "spoke",

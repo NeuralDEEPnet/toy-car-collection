@@ -2,26 +2,26 @@
   "name": "Touge",
   "slug": "touge",
   "style": "retro",
-  "status": "modelled",
-  "summary": "Neo-retro boxy hatch in flat planes: a shoulder crease nose to tail, dark squared flares, bumpers, sills and roof spoiler, and a cyan tail light bar.",
+  "status": "print-checked",
+  "summary": "Eighties three-door hatch in panda two-tone: pop-up lamp pods on a flat wedge nose, a long sloping hatch glass, black bumpers and sills, door mirrors, raised lamps, a tail spoiler, a front lip and twin tail pipes.",
   "dimensions_mm": {
-    "length": 72.9,
-    "width": 34.5,
-    "height": 30.1
+    "length": 74.7,
+    "width": 35.1,
+    "height": 24.6
   },
   "wheels": {
-    "wheel": "14 mm cross-mesh (any face from shared/garage.py WHEEL_STYLES fits)",
+    "wheel": "13 mm five-spoke (any face from shared/garage.py WHEEL_STYLES fits)",
     "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
     {
-      "x_mm": 20.88,
-      "wheel_radius_mm": 7.0,
+      "x_mm": 21.96,
+      "wheel_radius_mm": 6.5,
       "wheelset_length_mm": 34.48
     },
     {
-      "x_mm": -20.16,
-      "wheel_radius_mm": 7.0,
+      "x_mm": -19.8,
+      "wheel_radius_mm": 6.5,
       "wheelset_length_mm": 34.48
     }
   ],
@@ -52,62 +52,70 @@
     "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
     "sliced": {
       "slicer": "PrusaSlicer 2.7.2",
-      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper 0.4 nozzle",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 63,
-      "body_g": 17.9,
-      "wheelsets_min": 34,
-      "wheelsets_g": 6.1,
-      "car_min": 97,
-      "car_g": 24.0,
+      "body_min": 59,
+      "body_g": 16.2,
+      "wheelsets_min": 33,
+      "wheelsets_g": 5.6,
+      "car_min": 93,
+      "car_g": 21.8,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
     "printed": false,
     "wheels_spin": null,
-    "notes": "Not printed yet at this size. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
+    "notes": "Not printed yet. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
   },
   "colours": [
     {
       "part": "paint",
-      "hex": "#71846f"
+      "hex": "#eeece6"
     },
     {
       "part": "top",
-      "hex": "#22252a"
+      "hex": "#1c1d20"
     },
     {
       "part": "accent",
-      "hex": "#3fd0f0"
+      "hex": "#f0a030"
+    },
+    {
+      "part": "lamp",
+      "hex": "#c8322b"
     },
     {
       "part": "glass",
-      "hex": "#1b242b"
+      "hex": "#161b20"
     },
     {
       "part": "hub",
-      "hex": "#34383b"
+      "hex": "#34373c"
     },
     {
       "part": "tire",
-      "hex": "#1f1f21"
+      "hex": "#1a1a1c"
+    },
+    {
+      "part": "trim",
+      "hex": "#6d7178"
     }
   ],
   "kind": "Eighties hatch coupe",
   "print_plate": "exports/touge-printplate.stl",
   "addon_mount": {
-    "x_mm": -10.08,
-    "roof_z_mm": 29.09,
+    "x_mm": -5.04,
+    "roof_z_mm": 24.62,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
-  "default_wheel": "mesh",
-  "design_note": "Original design inspired by an era and a genre, not a copy of any production model, logo or badge.",
+  "default_wheel": "spoke",
+  "design_note": "A low-poly tribute to the shape of a classic eighties rear-drive hatch coupe. It carries no brand name, logo or badge.",
   "scale": {
     "printed_over_master": 0.72,
     "note": "Drawn at master size, about 100 mm long, and built at shared/garage.py SCALE. Every size in this file is the printed size."
@@ -119,5 +127,33 @@
       "roof add-ons"
     ],
     "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
+  },
+  "body_shell": {
+    "source": "src/touge-shell.3dj.js",
+    "step": "exports/touge-shell.step",
+    "solids": [
+      "band",
+      "base",
+      "bumper-front",
+      "bumper-rear",
+      "cabin",
+      "handles",
+      "lip",
+      "mirrors",
+      "plates",
+      "pods",
+      "spoiler",
+      "tips"
+    ],
+    "parameters": {
+      "Sill height": 3.0,
+      "Rocker tuck": 2.2,
+      "Nose undercut": 2.6,
+      "Tail undercut": 2.6,
+      "Dark lower half height": 9.2,
+      "Undercut": true,
+      "Pop-up lamps raised": true
+    },
+    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/touge.py adds the wheel arches, axle bearings, roof socket, windows, lamps and light bars from shared/garage.py."
   }
 }

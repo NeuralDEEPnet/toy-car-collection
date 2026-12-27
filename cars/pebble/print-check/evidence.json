@@ -54,16 +54,16 @@
  "parts": {
   "pebble-body": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T03:09:01+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
+   "generatedAt": "2026-12-25T19:09:52+00:00",
    "provenance": "asset-inspection",
-   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "pebble-body.stl",
      "format": "STL",
-     "bytes": 236184,
-     "sha256": "67ac3409f4181cb6a7fcabb40e68a2092142dffccead05b878e3dfdb6d68df0b",
+     "bytes": 309184,
+     "sha256": "f13986f75f016dd1bcb9d3ac322468bae81a4e29d6f14a623534ddcc7b8bedf8",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -85,16 +85,16 @@
     "wall": {
      "status": "ok",
      "min_mm": 1.58,
-     "p5_mm": 1.87,
-     "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.1,
+     "p5_mm": 1.86,
+     "area_below_0_8mm_pct": 0.04,
+     "area_below_1_2mm_pct": 0.15,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 2.32,
+     "area_pct": 2.16,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -106,22 +106,22 @@
       250
      ],
      "dims_mm": [
-      68.7,
-      34.1,
-      30.3
+      72.1,
+      34.7,
+      33.0
      ],
      "fits_as_placed": true
     }
    },
    "totals": {
     "bbox_mm": [
-     68.7,
-     34.1,
-     30.3
+     72.1,
+     34.7,
+     33.0
     ],
-    "volume_mm3": 50922.4,
-    "surface_mm2": 12529.3,
-    "mass_g": 64.7,
+    "volume_mm3": 53207.9,
+    "surface_mm2": 13535.2,
+    "mass_g": 67.6,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -130,16 +130,16 @@
   },
   "pebble-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
-   "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
-   "generatedAt": "2026-12-24T03:09:02+00:00",
+   "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
+   "generatedAt": "2026-12-25T19:10:04+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "pebble-wheelset.stl",
      "format": "STL",
-     "bytes": 85084,
-     "sha256": "a0daae3d80334b7beeb4fbd525816c8d4ae7e0c25b147309916f0a57e6392031",
+     "bytes": 100084,
+     "sha256": "ac422f035054adf141a06906d3406005f4ebfc43a6bbfc6f5e5a7becd6c1b769",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -160,17 +160,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.68,
-     "p5_mm": 2.77,
-     "area_below_0_8mm_pct": 0.0,
-     "area_below_1_2mm_pct": 0.0,
+     "min_mm": 4.0,
+     "p5_mm": 6.99,
+     "area_below_0_8mm_pct": 0.25,
+     "area_below_1_2mm_pct": 0.25,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 0.0,
+     "area_pct": 0.18,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -195,9 +195,9 @@
      14.0,
      34.5
     ],
-    "volume_mm3": 2908.5,
-    "surface_mm2": 1512.9,
-    "mass_g": 3.7,
+    "volume_mm3": 2976.8,
+    "surface_mm2": 1432.8,
+    "mass_g": 3.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

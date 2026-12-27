@@ -1,0 +1,76 @@
+{
+ "spec": "3DJ Design Evidence Pack v1",
+ "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
+ "generatedAt": "2026-12-25T19:11:15+00:00",
+ "provenance": "asset-inspection",
+ "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
+ "files": [
+  {
+   "name": "addon-cooler.stl",
+   "format": "STL",
+   "bytes": 10884,
+   "sha256": "21eb735494451da13e9dd8045d8ef46f4bc0701af423a15a4bd955b2129867b6",
+   "source": "file",
+   "read_as": {
+    "units": "mm",
+    "up": "z"
+   }
+  }
+ ],
+ "units": "mm",
+ "orientation": "Z-up, as placed in the file",
+ "scope": "whole model",
+ "gates": {
+  "watertight": {
+   "status": "ok",
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "shells": 1,
+   "rule": "every edge shared by exactly 2 triangles, one shell"
+  },
+  "wall": {
+   "status": "ok",
+   "min_mm": 3.53,
+   "p5_mm": 5.0,
+   "area_below_0_8mm_pct": 0.0,
+   "area_below_1_2mm_pct": 0.0,
+   "nozzle_safe_mm": 0.8,
+   "recommended_mm": 1.6,
+   "note": "area-weighted ray samples; min_mm is the 1st percentile"
+  },
+  "overhang": {
+   "status": "ok",
+   "area_pct": 2.02,
+   "limit_deg": 45,
+   "layers_starting_in_air": 0
+  },
+  "bed": {
+   "status": "ok",
+   "envelope_mm": [
+    220,
+    220,
+    250
+   ],
+   "dims_mm": [
+    23.0,
+    18.7,
+    10.5
+   ],
+   "fits_as_placed": true
+  }
+ },
+ "totals": {
+  "bbox_mm": [
+   23.0,
+   18.7,
+   10.5
+  ],
+  "volume_mm3": 3080.5,
+  "surface_mm2": 1406.6,
+  "mass_g": 3.9,
+  "mass_material": "PETG",
+  "density_g_cm3": 1.27
+ },
+ "warnings": [],
+ "verdict": "pass"
+}

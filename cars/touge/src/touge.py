@@ -1,49 +1,40 @@
-"""Touge: a neo-retro boxy hatch in flat planes. Shape definition only; fit values come from shared/garage.py.
-Three views make the lower body (a flat bonnet, a near-upright nose and tail, a shoulder crease that runs the
-full length), a boxy glasshouse sits on top, and dark chunky parts frame it: squared flares, bumpers, sills and
-a roof spoiler. A cyan light bar crosses the tail and two square lamps sit either side of the grille."""
+"""Touge: an eighties rear-drive hatch coupe. Details on the 3DJ body shell; fit values come from shared/garage.py.
+The shell (touge-shell.3dj.js, built in 3DJ CAD) is a long flat bonnet, a low glasshouse with a fast hatch, pop-up
+lamps standing on the nose and a dark lower half. This file adds the glass, the lamps and the wheels."""
 from garage import *  # noqa: F401,F403
 
 ZB = 5.4
-HW = 22.0
-ROOF = 40.4
+ROOF = 34.2
 
 
 def build():
-    c = Car('touge', 98, 44, ZB, [(29.0, 10), (-28.0, 10)])
-    side = [(48.6, ZB), (48.6, 24.6), (46.0, 27.2), (16.0, 28.4), (-46.0, 28.4), (-49.0, 27.0), (-49.0, ZB)]
-    plan = [(49.0, 18.6), (46.6, HW), (-47.0, HW), (-49.0, 19.6), (-49.0, -19.6), (-47.0, -HW), (46.6, -HW), (49.0, -18.6)]
-    section = sym_section([(20.6, ZB), (HW, ZB + 1.6), (HW, 21.0), (20.4, 29.0)])
-    lower = body3(side, plan, section, 1.4)
-    house = (cprism([(17.0, 27.0), (17.0, 28.4), (7.0, ROOF), (-38.0, ROOF), (-44.6, 29.4), (-44.6, 27.0)], 'y', -30, 30, 1.2)
-             ^ cprism(sym_section([(20.2, 27.0), (16.6, ROOF + 0.2)]), 'x', -60, 60, 1.0))
-    c.base = lower + house
-    # dark chunky parts (the 'top' colour): bumpers, sills between the arches, a roof spoiler, and the flares
-    dark = [cprism([(44.0, ZB), (50.4, ZB), (50.4, 11.4), (46.0, 12.8)], 'y', -20.6, 20.6, 0.8),
-            cprism([(-44.0, ZB), (-50.8, ZB), (-50.8, 11.4), (-46.0, 12.8)], 'y', -20.6, 20.6, 0.8)]
-    for s in (1, -1):
-        sill = [(s * 19.0, ZB), (s * 22.9, ZB), (s * 22.9, 8.8), (s * 21.0, 10.6)]
-        dark.append(cprism(sill, 'x', -13.6, 14.4, 0.6))
-    dark.append(cprism([(-30.0, 39.6), (-30.0, 41.8), (-45.0, 41.4), (-45.0, 40.6), (-40.4, 36.0)], 'y', -17.6, 17.6, 0.6))
-    for s in (1, -1):                                                # roof rails, flat on the roof so nothing bridges
-        dark.append(cprism([(s * 14.0, ROOF - 0.4), (s * 16.0, ROOF - 0.4), (s * 16.0, ROOF + 1.2), (s * 14.4, ROOF + 1.4)], 'x', -28.0, 4.0, 0.4))
-    c.top = dark[0]
-    for d in dark[1:]:
-        c.top += d
+    c = Car('touge', 101, 44, ZB, [(30.5, 9), (-27.5, 9)])
+    sh = shell('touge')
+    c.base = sh['base'] + sh['cabin']
+    c.adds.append(sh['pods'])
+    c.top = sh['bumper']                                 # bumpers and the lower half show in the dark 'top' colour
+    c.clad, c.clad_top = sh['band'], True
     c.fine = True
-    c.engrave('glass', 'y', [[(13.6, 30.0), (6.6, 38.4), (-8.0, 38.4), (-8.0, 30.0)],
-                             [(-10.0, 30.0), (-10.0, 38.4), (-35.4, 38.4), (-40.0, 31.0), (-40.0, 30.0)]])
-    c.engrave('glass', 'z', box(8.4, 15.6, -14.4, 14.4, 29.0, 39.6))                     # windscreen
-    c.engrave('glass', 'x', [rect(-13.6, 13.6, 31.0, 37.6)], -1)                          # hatch glass
-    c.engrave('accent', 'y', [rect(-41.0, -14.0, 24.4, 26.4)])                            # cyan bar on the rear doors
-    c.engrave('accent', 'x', [rect(-19.0, 19.0, 22.0, 24.6)], -1)                         # tail light bar
-    c.engrave('accent', 'x', [rect(12.4, 18.2, 19.0, 23.6), rect(-18.2, -12.4, 19.0, 23.6)], 1)   # square lamps
-    c.engrave('glass', 'x', [rect(-10.0, 10.0, 19.0, 23.6)], 1)                           # grille
-    for i in range(4):                                                                  # bonnet louvres
-        c.engrave('glass', 'z', box(34.0 + i * 2.4, 35.2 + i * 2.4, -7.0, 7.0, 24, 30), d=0.6)
-    c.arch = 'suv'
-    c.mount = (-14.0, ROOF)
-    c.build('mesh')
-    c.adds.pop()                       # the arch lips the build added: show them in the dark 'top' colour too
+    # side glass: the door window, a slim pillar, and a quarter window whose rear edge runs with the hatch
+    c.engrave('glass', 'y', [[(14.4, 25.6), (6.0, 32.4), (-6.6, 32.4), (-6.6, 25.6)],
+                             [(-9.0, 25.6), (-9.0, 32.4), (-19.8, 32.4), (-32.6, 27.2), (-34.0, 25.6)]])
+    c.engrave('glass', 'z', lean_z([(17.4, 16.6, 24.2), (8.2, 14.2, 31.7), (8.2, -14.2, 31.7), (17.4, -16.6, 24.2)], 32), 32)         # windscreen
+    c.engrave('glass', 'z', lean_z([(-21.6, 13.6, 32.7), (-39.6, 15.4, 25.6), (-39.6, -15.4, 25.6), (-21.6, -13.6, 32.7)], -20), -20)  # hatch glass
+    # nose: a slim grille between amber corner lamps, lenses on the raised pods, fog lamps in the bumper
+    c.engrave('glass', 'x', [rect(-12.2, 12.2, 15.4, 17.6)], 1)
+    c.raised('accent', 'x', [rect(14.0, 19.0, 15.6, 17.4), rect(-19.0, -14.0, 15.6, 17.4)], 1)
+    c.engrave('glass', 'x', [rect(10.0, 18.4, 21.0, 24.2), rect(-18.4, -10.0, 21.0, 24.2)], 1)
+    c.raised('accent', 'x', [rect(9.0, 13.6, 9.4, 11.2), rect(-13.6, -9.0, 9.4, 11.2)], 1)
+    # tail: wide red and amber lamps, either side of a dark centre panel that carries the number plate
+    c.raised('lamp', 'x', [rect(8.0, 13.6, 17.8, 21.4), rect(-13.6, -8.0, 17.8, 21.4)], -1)
+    c.raised('accent', 'x', [rect(14.8, 18.4, 17.8, 21.4), rect(-18.4, -14.8, 17.8, 21.4)], -1)
+    c.engrave('glass', 'x', [rect(-6.2, 6.2, 16.8, 21.8)], -1)
+    # details: the parts from the shell
+    for part, colour in (('mirrors', 'top'), ('handles', 'top'), ('spoiler', 'paint'), ('lip', 'top'), ('tips', 'trim'), ('plates', 'paint')):
+        c.detail(sh[part], colour)
+    c.engrave('glass', 'x', [circle(-10.4, 7.14, 1.2, 12), circle(-14.8, 7.14, 1.2, 12)], -1, over=sh['tips'])   # exhaust bores
+    c.arch_roof = 'basket'
+    c.mount = (-7.0, ROOF)
+    c.build('spoke')
     c.body = drop_slivers(c.body)
     return c

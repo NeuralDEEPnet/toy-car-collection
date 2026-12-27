@@ -1,15 +1,15 @@
 {
  "spec": "3DJ Design Evidence Pack v1",
- "generator": "toy-car-collection scripts/print_check.py 1.0 (python, trimesh)",
- "generatedAt": "2026-12-24T03:15:18+00:00",
+ "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
+ "generatedAt": "2026-12-25T19:11:06+00:00",
  "provenance": "asset-inspection",
  "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
  "files": [
   {
    "name": "addon-rack.stl",
    "format": "STL",
-   "bytes": 7484,
-   "sha256": "13efc6df73fab127ba5f9907b61b6601979e964c06c423ef6d937665ac8516c8",
+   "bytes": 8284,
+   "sha256": "c864f2ce922f60a9b0b9abbbf19488f0618e5f64a164231bfd04ab11be6f476f",
    "source": "file",
    "read_as": {
     "units": "mm",
@@ -65,8 +65,8 @@
    24.5,
    6.9
   ],
-  "volume_mm3": 2597.4,
-  "surface_mm2": 2355.1,
+  "volume_mm3": 2575.2,
+  "surface_mm2": 2313.8,
   "mass_g": 3.3,
   "mass_material": "PETG",
   "density_g_cm3": 1.27

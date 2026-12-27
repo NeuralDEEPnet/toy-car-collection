@@ -4,6 +4,7 @@
     python3 scripts/build.py
     python3 scripts/slice_times.py MY_PRINTER.ini [car ...]     # writes build/slice.json and prints a table
     python3 scripts/slice_times.py MY_PRINTER.ini --write       # also records the figures in each car.json
+    python3 scripts/slice_times.py MY_PRINTER.ini --addons      # the clip-on parts instead, one job each, into addons.json
 
 MY_PRINTER.ini is a full PrusaSlicer config for your printer and filament (File > Export > Export Config). Each car is
 sliced as the two jobs it is printed in: the body with shared/print-profiles/body.ini, and its two wheelsets together
@@ -32,9 +33,24 @@ def slice_job(printer, profile, files, copies=1):
         layer_height_mm=float(get('layer_height')))
 
 
+def addons(printer):
+    """Each add-on as its own job, with the body profile, recorded in shared/addons/addons.json."""
+    path = os.path.join(ROOT, 'shared', 'addons', 'addons.json')
+    cat = json.load(open(path))
+    for a in cat['addons']:
+        job, how = slice_job(printer, 'body.ini', [os.path.join(ROOT, 'build', 'addons', f"addon_{a['id']}.stl")])
+        a['sliced'] = dict(slicer=how['slicer'], printer_profile=how['printer'], min=round(job['seconds'] / 60), g=job['filament_g'])
+        print(f"{a['id']:9s} {a['sliced']['min']:3d} min {job['filament_g']:5.1f} g")
+    with open(path, 'w') as fh:
+        json.dump(cat, fh, indent=2)
+        fh.write('\n')
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     printer, cars = args[0], args[1:]
+    if '--addons' in sys.argv:
+        return addons(printer)
     build = json.load(open(os.path.join(ROOT, 'build', 'build.json')))
     stl = lambda f: os.path.join(ROOT, 'build', 'stl', f)
     res = {}

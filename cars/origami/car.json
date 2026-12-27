@@ -2,27 +2,27 @@
   "name": "Origami",
   "slug": "origami",
   "style": "retro",
-  "status": "modelled",
-  "summary": "Neo-retro wedge coupe in flat planes: a long falling bonnet, a crisp shoulder crease, lime light bars across the nose and tail, a splitter lip and a fastback glasshouse.",
+  "status": "print-checked",
+  "summary": "Seventies wedge supercar: one line from the nose to the roof, squared wheel arches, pop-up lamp lids, raised intakes behind the doors, engine-deck slats, a chin spoiler, a wide flat tail with amber lamps and four tail pipes.",
   "dimensions_mm": {
-    "length": 72.0,
-    "width": 35.9,
-    "height": 19.7
+    "length": 74.3,
+    "width": 34.5,
+    "height": 21.2
   },
   "wheels": {
-    "wheel": "13 mm and 16 mm deep-dish (any face from shared/garage.py WHEEL_STYLES fits)",
+    "wheel": "13 mm and 14 mm deep dish (any face from shared/garage.py WHEEL_STYLES fits)",
     "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
   },
   "axles": [
     {
-      "x_mm": 21.6,
+      "x_mm": 17.28,
       "wheel_radius_mm": 6.5,
-      "wheelset_length_mm": 35.92
+      "wheelset_length_mm": 34.48
     },
     {
-      "x_mm": -19.44,
-      "wheel_radius_mm": 8.0,
-      "wheelset_length_mm": 35.92
+      "x_mm": -23.04,
+      "wheel_radius_mm": 7.0,
+      "wheelset_length_mm": 34.48
     }
   ],
   "parts": [
@@ -34,16 +34,16 @@
       "quantity": 1
     },
     {
-      "name": "wheelset-16mm",
-      "file": "exports/origami-wheelset-16mm.stl",
-      "file_3mf": "exports/origami-wheelset-16mm.3mf",
+      "name": "wheelset-13mm",
+      "file": "exports/origami-wheelset-13mm.stl",
+      "file_3mf": "exports/origami-wheelset-13mm.3mf",
       "print_in_place": false,
       "quantity": 1
     },
     {
-      "name": "wheelset-13mm",
-      "file": "exports/origami-wheelset-13mm.stl",
-      "file_3mf": "exports/origami-wheelset-13mm.3mf",
+      "name": "wheelset-14mm",
+      "file": "exports/origami-wheelset-14mm.stl",
+      "file_3mf": "exports/origami-wheelset-14mm.3mf",
       "print_in_place": false,
       "quantity": 1
     }
@@ -59,62 +59,70 @@
     "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
     "sliced": {
       "slicer": "PrusaSlicer 2.7.2",
-      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper 0.4 nozzle",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 46,
-      "body_g": 13.4,
-      "wheelsets_min": 37,
-      "wheelsets_g": 6.6,
-      "car_min": 83,
+      "body_min": 56,
+      "body_g": 14.2,
+      "wheelsets_min": 34,
+      "wheelsets_g": 5.8,
+      "car_min": 90,
       "car_g": 20.0,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
-    "verdict": "review",
-    "date": "2026-12-24",
+    "verdict": "pass",
+    "date": "2026-12-25",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
     "printed": false,
     "wheels_spin": null,
-    "notes": "Not printed yet at this size. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
+    "notes": "Not printed yet. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
   },
   "colours": [
     {
       "part": "paint",
-      "hex": "#8e2f2c"
+      "hex": "#c4231d"
     },
     {
       "part": "top",
-      "hex": "#8e2f2c"
+      "hex": "#1c1d20"
     },
     {
       "part": "accent",
-      "hex": "#d8f25a"
+      "hex": "#f0a030"
+    },
+    {
+      "part": "lamp",
+      "hex": "#f2a22c"
     },
     {
       "part": "glass",
-      "hex": "#11181c"
+      "hex": "#161b20"
     },
     {
       "part": "hub",
-      "hex": "#c9c7c1"
+      "hex": "#c8b27a"
     },
     {
       "part": "tire",
-      "hex": "#19191c"
+      "hex": "#1a1a1c"
+    },
+    {
+      "part": "trim",
+      "hex": "#8b8f96"
     }
   ],
   "kind": "Wedge supercar",
   "print_plate": "exports/origami-printplate.stl",
   "addon_mount": {
-    "x_mm": -2.16,
-    "roof_z_mm": 21.31,
+    "x_mm": -2.88,
+    "roof_z_mm": 21.17,
     "note": "Flush roof socket for shared/addons. Fit is untested."
   },
   "default_wheel": "dish",
-  "design_note": "Original design inspired by an era and a genre, not a copy of any production model, logo or badge.",
+  "design_note": "A low-poly tribute to the shape of a classic seventies wedge supercar. It carries no brand name, logo or badge.",
   "scale": {
     "printed_over_master": 0.72,
     "note": "Drawn at master size, about 100 mm long, and built at shared/garage.py SCALE. Every size in this file is the printed size."
@@ -126,5 +134,20 @@
       "roof add-ons"
     ],
     "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
+  },
+  "body_shell": {
+    "source": "src/origami-shell.3dj.js",
+    "step": "exports/origami-shell.step",
+    "solids": [
+      "base",
+      "cabin",
+      "chin",
+      "intakes",
+      "mirrors",
+      "skirts",
+      "tips"
+    ],
+    "parameters": {},
+    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/origami.py adds the wheel arches, axle bearings, roof socket, windows, lamps and light bars from shared/garage.py."
   }
 }

@@ -26,6 +26,8 @@ Run on the exported files, one part at a time.
 | Small parts | No wheel can come off its axle, and the car itself is too big for the small parts cylinder. The build records whether a wheelset that is pulled out of its snap fits the cylinder. Where it does, as on every car at die-cast size, the car's page and `car.json` carry the age guidance from [`design-rules.md`](design-rules.md) |
 | Exports | STL and 3MF are present, named correctly, and listed in `car.json` |
 
+The wall gate measures 40,000 points spread over the surface of each part. It passes when less than 0.5% of them sit on a wall under 0.8 mm. Fewer points made the reading jump by about a tenth of a point from one run to the next, which matters on a car that is close to the limit.
+
 The verdict is `pass`, `review`, or `fail`.
 
 - **pass** means every gate passes.
@@ -55,3 +57,4 @@ Record the printer, material, and result under `physical_test` in `car.json`. Ad
 
 - A change to a car's geometry sends that car back through the digital check.
 - A change to anything in `shared/` sends every car that uses it back through the digital check.
+- A change to a roof or an add-on goes through `scripts/addon_fit.py`, which sets every add-on on every car in CAD and reports any that touches more than the socket. `scripts/print_check.py --addons` checks the add-ons themselves.

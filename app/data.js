@@ -11,7 +11,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "touge_printplate.stl",
-   "bytes": 1251284,
+   "bytes": 1252584,
    "layout": [
     [
      "touge_body.stl",
@@ -30,7 +30,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Eighties three-door hatch in panda two-tone: pop-up lamp pods on a flat wedge nose, a long sloping hatch glass, black bumpers and sills, door mirrors, raised lamps, a tail spoiler, a front lip and twin tail pipes.",
+  "blurb": "Eighties three-door hatch in panda two-tone: pop-up lamp pods on a flat wedge nose, a long sloping hatch glass, black bumpers and sills, door mirrors, raised lamps, a tail spoiler, a front lip and twin tail pipes. Slatted louvres over the hatch glass, a pair of wipers, round driving lamps and six-spoke wheels.",
   "colors": {
    "paint": "#eeece6",
    "top": "#1c1d20",
@@ -65,23 +65,23 @@ window.GARAGE = [
    {
     "file": "touge_body.stl",
     "qty": 1,
-    "bytes": 334484,
+    "bytes": 348984,
     "verdict": "pass",
     "dims": [
      74.7,
      35.1,
      20.7
     ],
-    "vol": 29.1,
-    "wall": 1.42,
-    "overhang": 4.46,
+    "vol": 29.2,
+    "wall": 1.41,
+    "overhang": 4.45,
     "watertight": true,
-    "sha": "7dc33237fac9"
+    "sha": "6f9c9aedaf72"
    },
    {
     "file": "touge_wheelset.stl",
     "qty": 2,
-    "bytes": 458484,
+    "bytes": 451884,
     "verdict": "pass",
     "dims": [
      13.0,
@@ -89,22 +89,22 @@ window.GARAGE = [
      34.5
     ],
     "vol": 2.5,
-    "wall": 1.56,
-    "overhang": 1.42,
+    "wall": 2.6,
+    "overhang": 1.92,
     "watertight": true,
-    "sha": "f72b3866fe32"
+    "sha": "c9eb852dbf44"
    }
   ],
   "sliced": {
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 59,
-   "body_g": 16.3,
-   "wheelsets_min": 37,
-   "wheelsets_g": 5.5,
+   "body_min": 61,
+   "body_g": 16.6,
+   "wheelsets_min": 36,
+   "wheelsets_g": 5.4,
    "car_min": 97,
-   "car_g": 21.8,
+   "car_g": 22.0,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
@@ -118,11 +118,11 @@ window.GARAGE = [
   "swap": {
    "z": 6.8,
    "dark_below": true,
-   "match": 0.906,
-   "dark_share": 0.22,
+   "match": 0.861,
+   "dark_share": 0.249,
    "h": 20.74
   },
-  "wheel_style": "spoke",
+  "wheel_style": "six",
   "wheel_files": {
    "spoke": [
     "touge_wheelset_spoke.stl",
@@ -147,6 +147,14 @@ window.GARAGE = [
    "petal": [
     "touge_wheelset_petal.stl",
     "touge_wheelset_petal.stl"
+   ],
+   "six": [
+    "touge_wheelset_six.stl",
+    "touge_wheelset_six.stl"
+   ],
+   "eight": [
+    "touge_wheelset_eight.stl",
+    "touge_wheelset_eight.stl"
    ]
   },
   "open": {
@@ -155,15 +163,15 @@ window.GARAGE = [
      "file": "touge_body_open.stl",
      "name": "see-through body",
      "qty": 1,
-     "bytes": 434184,
+     "bytes": 470984,
      "verdict": "review",
      "dims": [
       74.7,
       35.1,
       20.7
      ],
-     "wall": 0.6,
-     "overhang": 5.14
+     "wall": 0.62,
+     "overhang": 5.07
     }
    ],
    "mount": [
@@ -172,8 +180,8 @@ window.GARAGE = [
    ],
    "blurb": "Right-hand-drive hatch with a helmeted robot driver, a steering wheel, two bucket seats and a parcel on the back shelf, seen through open side windows.",
    "sliced": {
-    "body_min": 72,
-    "body_g": 18.4
+    "body_min": 73,
+    "body_g": 18.6
    },
    "view": [
     "paint",
@@ -348,6 +356,14 @@ window.GARAGE = [
    "petal": [
     "boxer_wheelset_13mm_petal.stl",
     "boxer_wheelset_14mm_petal.stl"
+   ],
+   "six": [
+    "boxer_wheelset_13mm_six.stl",
+    "boxer_wheelset_14mm_six.stl"
+   ],
+   "eight": [
+    "boxer_wheelset_13mm_eight.stl",
+    "boxer_wheelset_14mm_eight.stl"
    ]
   }
  },
@@ -362,7 +378,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "wangan_printplate.stl",
-   "bytes": 1596984,
+   "bytes": 1603084,
    "layout": [
     [
      "wangan_body.stl",
@@ -381,7 +397,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Nineties grand tourer: a smooth rounded body with a long bonnet, an arched cabin and swelling rear haunches, four round lamps in two teardrop units on the nose, two round tail lamps in an ellipse on each side, a rounded mouth with corner inlets, a front splitter, a rear diffuser, one big tail pipe and a tall hoop wing.",
+  "blurb": "Nineties grand tourer: a smooth rounded body with a long bonnet, an arched cabin and swelling rear haunches, four round lamps in two teardrop units on the nose, two round tail lamps in an ellipse on each side, a rounded mouth with corner inlets, a front splitter, a rear diffuser, one big tail pipe and a tall hoop wing. Intercooler bars stand across the front mouth.",
   "colors": {
    "paint": "#d9741f",
    "top": "#1c1d20",
@@ -416,7 +432,7 @@ window.GARAGE = [
    {
     "file": "wangan_body.stl",
     "qty": 1,
-    "bytes": 666984,
+    "bytes": 673084,
     "verdict": "pass",
     "dims": [
      74.2,
@@ -424,10 +440,10 @@ window.GARAGE = [
      18.9
     ],
     "vol": 25.0,
-    "wall": 1.33,
+    "wall": 1.14,
     "overhang": 4.37,
     "watertight": true,
-    "sha": "d40755e7a529"
+    "sha": "5f3b10481cb8"
    },
    {
     "file": "wangan_wheelset_13mm.stl",
@@ -486,7 +502,7 @@ window.GARAGE = [
    "z": 5.6,
    "dark_below": true,
    "match": null,
-   "dark_share": 0.063,
+   "dark_share": 0.069,
    "h": 18.86
   },
   "wheel_style": "spoke",
@@ -514,6 +530,14 @@ window.GARAGE = [
    "petal": [
     "wangan_wheelset_13mm_petal.stl",
     "wangan_wheelset_14mm_petal.stl"
+   ],
+   "six": [
+    "wangan_wheelset_13mm_six.stl",
+    "wangan_wheelset_14mm_six.stl"
+   ],
+   "eight": [
+    "wangan_wheelset_13mm_eight.stl",
+    "wangan_wheelset_14mm_eight.stl"
    ]
   }
  },
@@ -679,6 +703,14 @@ window.GARAGE = [
    "petal": [
     "origami_wheelset_13mm_petal.stl",
     "origami_wheelset_14mm_petal.stl"
+   ],
+   "six": [
+    "origami_wheelset_13mm_six.stl",
+    "origami_wheelset_14mm_six.stl"
+   ],
+   "eight": [
+    "origami_wheelset_13mm_eight.stl",
+    "origami_wheelset_14mm_eight.stl"
    ]
   }
  },
@@ -829,6 +861,14 @@ window.GARAGE = [
    "petal": [
     "comet_wheelset_petal.stl",
     "comet_wheelset_petal.stl"
+   ],
+   "six": [
+    "comet_wheelset_six.stl",
+    "comet_wheelset_six.stl"
+   ],
+   "eight": [
+    "comet_wheelset_eight.stl",
+    "comet_wheelset_eight.stl"
    ]
   }
  },
@@ -979,6 +1019,14 @@ window.GARAGE = [
    "petal": [
     "pebble_wheelset_petal.stl",
     "pebble_wheelset_petal.stl"
+   ],
+   "six": [
+    "pebble_wheelset_six.stl",
+    "pebble_wheelset_six.stl"
+   ],
+   "eight": [
+    "pebble_wheelset_eight.stl",
+    "pebble_wheelset_eight.stl"
    ]
   },
   "open": {
@@ -1165,6 +1213,14 @@ window.GARAGE = [
    "petal": [
     "mesa_wheelset_petal.stl",
     "mesa_wheelset_petal.stl"
+   ],
+   "six": [
+    "mesa_wheelset_six.stl",
+    "mesa_wheelset_six.stl"
+   ],
+   "eight": [
+    "mesa_wheelset_eight.stl",
+    "mesa_wheelset_eight.stl"
    ]
   }
  },
@@ -1330,6 +1386,14 @@ window.GARAGE = [
    "petal": [
     "dart_wheelset_13mm_petal.stl",
     "dart_wheelset_14mm_petal.stl"
+   ],
+   "six": [
+    "dart_wheelset_13mm_six.stl",
+    "dart_wheelset_14mm_six.stl"
+   ],
+   "eight": [
+    "dart_wheelset_13mm_eight.stl",
+    "dart_wheelset_14mm_eight.stl"
    ]
   }
  },
@@ -1496,6 +1560,14 @@ window.GARAGE = [
    "petal": [
     "vektor_wheelset_13mm_petal.stl",
     "vektor_wheelset_16mm_petal.stl"
+   ],
+   "six": [
+    "vektor_wheelset_13mm_six.stl",
+    "vektor_wheelset_16mm_six.stl"
+   ],
+   "eight": [
+    "vektor_wheelset_13mm_eight.stl",
+    "vektor_wheelset_16mm_eight.stl"
    ]
   }
  },
@@ -1646,6 +1718,14 @@ window.GARAGE = [
    "petal": [
     "hexa_wheelset_petal.stl",
     "hexa_wheelset_petal.stl"
+   ],
+   "six": [
+    "hexa_wheelset_six.stl",
+    "hexa_wheelset_six.stl"
+   ],
+   "eight": [
+    "hexa_wheelset_eight.stl",
+    "hexa_wheelset_eight.stl"
    ]
   }
  },
@@ -1796,6 +1876,14 @@ window.GARAGE = [
    "petal": [
     "pod_wheelset_petal.stl",
     "pod_wheelset_petal.stl"
+   ],
+   "six": [
+    "pod_wheelset_six.stl",
+    "pod_wheelset_six.stl"
+   ],
+   "eight": [
+    "pod_wheelset_eight.stl",
+    "pod_wheelset_eight.stl"
    ]
   },
   "open": {
@@ -1846,7 +1934,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "kaido_printplate.stl",
-   "bytes": 1323184,
+   "bytes": 1344184,
    "layout": [
     [
      "kaido_body.stl",
@@ -1865,7 +1953,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Extreme street tuner: a long low wedge nose with a shovel splitter, box flares, twin tail stacks leaning back, side flashes and a tall tower wing with pointed openings.",
+  "blurb": "Extreme street tuner: a long low wedge nose with a shovel splitter, box flares, twin tail stacks leaning back, side flashes and a tall tower wing with pointed openings. A raised two-tone bonnet panel with vents, louvres over the rear screen, wipers, intercooler bars, round fog lamps and eight-spoke wheels.",
   "colors": {
    "paint": "#6b2fa0",
    "top": "#f2c230",
@@ -1900,46 +1988,46 @@ window.GARAGE = [
    {
     "file": "kaido_body.stl",
     "qty": 1,
-    "bytes": 400384,
+    "bytes": 434184,
     "verdict": "pass",
     "dims": [
      82.8,
      36.3,
      27.1
     ],
-    "vol": 31.7,
-    "wall": 1.43,
-    "overhang": 4.46,
+    "vol": 31.8,
+    "wall": 1.26,
+    "overhang": 4.39,
     "watertight": true,
-    "sha": "9c750ef3f1fe"
+    "sha": "ae84fc0baeae"
    },
    {
     "file": "kaido_wheelset.stl",
     "qty": 2,
-    "bytes": 461484,
+    "bytes": 455084,
     "verdict": "pass",
     "dims": [
      13.0,
      13.0,
      37.4
     ],
-    "vol": 2.7,
-    "wall": 2.94,
-    "overhang": 1.53,
+    "vol": 2.6,
+    "wall": 2.6,
+    "overhang": 1.63,
     "watertight": true,
-    "sha": "2429dd0f6b14"
+    "sha": "1240b9899a8e"
    }
   ],
   "sliced": {
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 74,
-   "body_g": 19.4,
+   "body_min": 75,
+   "body_g": 19.5,
    "wheelsets_min": 38,
    "wheelsets_g": 5.7,
-   "car_min": 113,
-   "car_g": 25.1,
+   "car_min": 114,
+   "car_g": 25.2,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
   "view": [
@@ -1951,13 +2039,13 @@ window.GARAGE = [
    "trim"
   ],
   "swap": {
-   "z": 22.2,
+   "z": 14.2,
    "dark_below": false,
-   "match": 0.786,
-   "dark_share": 0.284,
+   "match": 0.728,
+   "dark_share": 0.351,
    "h": 27.07
   },
-  "wheel_style": "mesh",
+  "wheel_style": "eight",
   "wheel_files": {
    "spoke": [
     "kaido_wheelset_spoke.stl",
@@ -1982,6 +2070,14 @@ window.GARAGE = [
    "petal": [
     "kaido_wheelset_petal.stl",
     "kaido_wheelset_petal.stl"
+   ],
+   "six": [
+    "kaido_wheelset_six.stl",
+    "kaido_wheelset_six.stl"
+   ],
+   "eight": [
+    "kaido_wheelset_eight.stl",
+    "kaido_wheelset_eight.stl"
    ]
   }
  },
@@ -1996,7 +2092,7 @@ window.GARAGE = [
   ],
   "plate": {
    "file": "apex_printplate.stl",
-   "bytes": 1360184,
+   "bytes": 1352484,
    "layout": [
     [
      "apex_body.stl",
@@ -2015,7 +2111,7 @@ window.GARAGE = [
     ]
    ]
   },
-  "blurb": "Time-attack hatch: box flares, a deep splitter with end fences, nose canards, a bonnet scoop, a rear diffuser and a giant wing with end plates.",
+  "blurb": "Time-attack hatch: box flares, a deep splitter with end fences, nose canards, a bonnet scoop, a rear diffuser and a giant wing with end plates. Raised bonnet vent panels, wipers, intercooler bars, round fog lamps and six-spoke wheels.",
   "colors": {
    "paint": "#e8e6df",
    "top": "#c8322b",
@@ -2050,45 +2146,45 @@ window.GARAGE = [
    {
     "file": "apex_body.stl",
     "qty": 1,
-    "bytes": 413384,
+    "bytes": 448884,
     "verdict": "pass",
     "dims": [
      79.2,
      36.3,
      31.4
     ],
-    "vol": 34.5,
-    "wall": 1.43,
-    "overhang": 3.99,
+    "vol": 34.6,
+    "wall": 1.44,
+    "overhang": 4.01,
     "watertight": true,
-    "sha": "cb2223f70807"
+    "sha": "4fe18ab270e0"
    },
    {
     "file": "apex_wheelset.stl",
     "qty": 2,
-    "bytes": 473484,
+    "bytes": 451884,
     "verdict": "pass",
     "dims": [
      13.0,
      13.0,
      37.4
     ],
-    "vol": 2.7,
-    "wall": 2.77,
-    "overhang": 1.53,
+    "vol": 2.6,
+    "wall": 2.61,
+    "overhang": 1.84,
     "watertight": true,
-    "sha": "0202ef516b67"
+    "sha": "a9a5a8189e83"
    }
   ],
   "sliced": {
    "slicer": "PrusaSlicer 2.7.2",
    "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
    "filament_profile": "Prusament PLA @MINIIS",
-   "body_min": 78,
+   "body_min": 79,
    "body_g": 20.6,
    "wheelsets_min": 38,
    "wheelsets_g": 5.7,
-   "car_min": 116,
+   "car_min": 118,
    "car_g": 26.3,
    "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
   },
@@ -2103,11 +2199,11 @@ window.GARAGE = [
   "swap": {
    "z": 23.6,
    "dark_below": false,
-   "match": 0.81,
-   "dark_share": 0.324,
+   "match": 0.782,
+   "dark_share": 0.346,
    "h": 31.39
   },
-  "wheel_style": "turbo",
+  "wheel_style": "six",
   "wheel_files": {
    "spoke": [
     "apex_wheelset_spoke.stl",
@@ -2132,6 +2228,14 @@ window.GARAGE = [
    "petal": [
     "apex_wheelset_petal.stl",
     "apex_wheelset_petal.stl"
+   ],
+   "six": [
+    "apex_wheelset_six.stl",
+    "apex_wheelset_six.stl"
+   ],
+   "eight": [
+    "apex_wheelset_eight.stl",
+    "apex_wheelset_eight.stl"
    ]
   }
  },
@@ -2281,6 +2385,14 @@ window.GARAGE = [
    "petal": [
     "stomper_wheelset_petal.stl",
     "stomper_wheelset_petal.stl"
+   ],
+   "six": [
+    "stomper_wheelset_six.stl",
+    "stomper_wheelset_six.stl"
+   ],
+   "eight": [
+    "stomper_wheelset_eight.stl",
+    "stomper_wheelset_eight.stl"
    ]
   }
  },
@@ -2430,6 +2542,14 @@ window.GARAGE = [
    "petal": [
     "chomper_wheelset_petal.stl",
     "chomper_wheelset_petal.stl"
+   ],
+   "six": [
+    "chomper_wheelset_six.stl",
+    "chomper_wheelset_six.stl"
+   ],
+   "eight": [
+    "chomper_wheelset_eight.stl",
+    "chomper_wheelset_eight.stl"
    ]
   }
  },
@@ -2597,6 +2717,16 @@ window.GARAGE = [
     "longhaul_wheelset_petal.stl",
     "longhaul_wheelset_petal.stl",
     "longhaul_wheelset_petal.stl"
+   ],
+   "six": [
+    "longhaul_wheelset_six.stl",
+    "longhaul_wheelset_six.stl",
+    "longhaul_wheelset_six.stl"
+   ],
+   "eight": [
+    "longhaul_wheelset_eight.stl",
+    "longhaul_wheelset_eight.stl",
+    "longhaul_wheelset_eight.stl"
    ]
   }
  }
@@ -2997,5 +3127,13 @@ window.WHEELS = [
  {
   "id": "petal",
   "name": "Petal"
+ },
+ {
+  "id": "six",
+  "name": "Six-spoke"
+ },
+ {
+  "id": "eight",
+  "name": "Eight-spoke"
  }
 ];

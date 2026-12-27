@@ -10,7 +10,7 @@
     "clip_length_mm": 13.0,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
-    "roof_over_clip_mm": 9.3,
+    "roof_over_clip_mm": 9.8,
     "pla": {
      "stiffness_n_per_mm": 114.0,
      "peak_stress_mpa": 46.8,
@@ -32,7 +32,7 @@
     "clip_length_mm": 13.0,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
-    "roof_over_clip_mm": 12.0,
+    "roof_over_clip_mm": 11.3,
     "pla": {
      "stiffness_n_per_mm": 114.0,
      "peak_stress_mpa": 46.8,
@@ -55,15 +55,15 @@
   "kaido-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-27T00:16:38+00:00",
+   "generatedAt": "2026-12-27T02:59:49+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "kaido-body.stl",
      "format": "STL",
-     "bytes": 400384,
-     "sha256": "9c750ef3f1fe5e77870dedd4d97c935abbda5cb5252a04503c39f0d972335e0a",
+     "bytes": 434184,
+     "sha256": "ae84fc0baeaed440d904dc453269acb119c571d4962cd65764f46c1816da57de",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -84,17 +84,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.43,
+     "min_mm": 1.26,
      "p5_mm": 1.8,
-     "area_below_0_8mm_pct": 0.42,
-     "area_below_1_2mm_pct": 0.87,
+     "area_below_0_8mm_pct": 0.49,
+     "area_below_1_2mm_pct": 0.96,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 4.46,
+     "area_pct": 4.39,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -119,9 +119,9 @@
      36.3,
      27.1
     ],
-    "volume_mm3": 31678.5,
-    "surface_mm2": 13432.9,
-    "mass_g": 40.2,
+    "volume_mm3": 31765.8,
+    "surface_mm2": 13600.3,
+    "mass_g": 40.3,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,15 +131,15 @@
   "kaido-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-27T00:16:57+00:00",
+   "generatedAt": "2026-12-27T03:00:09+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "kaido-wheelset.stl",
      "format": "STL",
-     "bytes": 461484,
-     "sha256": "2429dd0f6b141f293114ca9812941eda8a6320f76a1c06e8dce1476241b643ab",
+     "bytes": 455084,
+     "sha256": "1240b9899a8e6b6d421d46e916ebe93a88fac71fc5790f9313c386f17e02dae4",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -160,8 +160,8 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 2.94,
-     "p5_mm": 5.52,
+     "min_mm": 2.6,
+     "p5_mm": 4.82,
      "area_below_0_8mm_pct": 0.01,
      "area_below_1_2mm_pct": 0.02,
      "nozzle_safe_mm": 0.8,
@@ -170,7 +170,7 @@
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.53,
+     "area_pct": 1.63,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -195,9 +195,9 @@
      13.0,
      37.4
     ],
-    "volume_mm3": 2652.4,
-    "surface_mm2": 1465.7,
-    "mass_g": 3.4,
+    "volume_mm3": 2631.3,
+    "surface_mm2": 1484.0,
+    "mass_g": 3.3,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

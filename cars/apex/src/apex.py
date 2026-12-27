@@ -15,8 +15,13 @@ def build():
     c.raised('accent', 'z', [rect(27.0, 36.0, -6.0, 6.0)], h=1.6)                                          # bonnet scoop
     for part, colour in (('splitter', 'top'), ('canards', 'top'), ('skirts', 'top'), ('diffuser', 'trim'), ('wing', 'trim'), ('fences', 'top'), ('mirrors', 'top')):
         c.detail(s[part], colour)
+    c.raised('top', 'z', [rect(22.0, 34.0, s * 8.4 if s > 0 else -12.6, 12.6 if s > 0 else -8.4) for s in (1, -1)], h=0.6)   # dark vent panels
+    c.raised('trim', 'z', [rect(x, x + 1.6, s * 8.8 if s > 0 else -12.2, 12.2 if s > 0 else -8.8) for x in (23.5, 27.3, 31.1) for s in (1, -1)], h=1.2)   # their louvres
+    c.raised('trim', 'z', [[(11.4, -9.8), (12.9, -10.2), (16.0, -0.8), (14.6, -0.4)], [(11.4, 1.2), (12.9, 0.8), (16.0, 10.2), (14.6, 10.6)]], 45, h=0.5)   # wipers
+    c.raised('trim', 'x', [rect(y - 0.7, y + 0.7, 9.4, 14.2) for y in (-6.6, -2.2, 2.2, 6.6)], 1, h=0.1)     # intercooler bars across the intake
+    c.raised('accent', 'x', [circle(sy * 15.0, 11.4, 2.0, 16) for sy in (1, -1)], 1, h=1.0)                  # round fog lamps
     c.arch_roof, c.arch_skin = 'basket', True
     c.mount = (-3.0, 38.0)
-    c.build('turbo')
+    c.build('six')
     c.body = drop_slivers(c.body)
     return c

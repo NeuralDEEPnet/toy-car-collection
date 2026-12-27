@@ -55,15 +55,15 @@
   "wangan-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-27T00:23:15+00:00",
+   "generatedAt": "2026-12-27T03:00:41+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "wangan-body.stl",
      "format": "STL",
-     "bytes": 666984,
-     "sha256": "d40755e7a529c01aff3b0a049c64d4a4db1e6c6f45fc703c9340704a0bd93c3b",
+     "bytes": 673084,
+     "sha256": "5f3b10481cb89f71cb9189d392cd137cd70a2219e3355a82a98621f868507578",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -84,10 +84,10 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.33,
-     "p5_mm": 1.78,
-     "area_below_0_8mm_pct": 0.36,
-     "area_below_1_2mm_pct": 0.87,
+     "min_mm": 1.14,
+     "p5_mm": 1.76,
+     "area_below_0_8mm_pct": 0.4,
+     "area_below_1_2mm_pct": 1.07,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
@@ -119,8 +119,8 @@
      33.4,
      18.9
     ],
-    "volume_mm3": 25031.9,
-    "surface_mm2": 10513.3,
+    "volume_mm3": 25036.4,
+    "surface_mm2": 10519.7,
     "mass_g": 31.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
@@ -131,7 +131,7 @@
   "wangan-wheelset-13mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-27T00:23:36+00:00",
+   "generatedAt": "2026-12-27T03:01:02+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -207,7 +207,7 @@
   "wangan-wheelset-14mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-27T00:23:57+00:00",
+   "generatedAt": "2026-12-27T03:01:23+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [

@@ -8,7 +8,7 @@ Eighties three-door hatch in panda two-tone: pop-up lamp pods on a flat wedge no
 | --- | --- |
 | Style | retro eighties hatch coupe |
 | Size | 74.7 × 35.1 × 24.6 mm, the size of a common die-cast car |
-| Wheels | 13 mm five-spoke by default, one-piece wheelsets that snap into the body, from [`shared/`](../../shared/). Every face in `WHEEL_STYLES` fits |
+| Wheels | 13 mm six-spoke by default, one-piece wheelsets that snap into the body, from [`shared/`](../../shared/). Every face in `WHEEL_STYLES` fits |
 | Parts | 3 printed pieces: the body and two wheelsets. No screw, no glue. Nothing prints in place |
 | Ages | 3 and over: a loose wheelset and the roof add-ons are small parts |
 | Status | print-checked |
@@ -19,7 +19,7 @@ Eighties three-door hatch in panda two-tone: pop-up lamp pods on a flat wedge no
 - Wheelsets: standing on one wheel, 4 walls and 40% infill, with small areas filled solid, so the 7 mm axle prints solid.
 - Windows and dark intakes are recesses about 0.5 mm deep with sloped edges, and lamps and light bars stand proud of the body, so both are easy to paint or to print as a filament swap. Glass, trim and lamps are three separate groups, so each can take its own colour.
 
-Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 59 min and 16.3 g, both wheelsets together about 37 min and 5.5 g. These are slicer estimates, not timed prints.
+Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 61 min and 16.6 g, both wheelsets together about 36 min and 5.4 g. These are slicer estimates, not timed prints.
 
 Assembly: turn the body over, lay a wheelset across its bearing and push the axle down with both thumbs until it clicks past the clip. Do the same with the other one. That is the whole car: no baseplate, no screw, no glue.
 
@@ -37,9 +37,9 @@ Verdict **pass** on 2026-12-26, every part. Evidence is in [`print-check/`](prin
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 74.7 × 35.1 × 20.7 | 1.42 mm | 4.46% | pass |
-| wheelset | 2 | 13.0 × 13.0 × 34.5 | 1.56 mm | 1.42% | pass |
-| see-through body | 1 | 74.7 × 35.1 × 20.7 | 0.60 mm | 5.14% | review |
+| body | 1 | 74.7 × 35.1 × 20.7 | 1.41 mm | 4.45% | pass |
+| wheelset | 2 | 13.0 × 13.0 × 34.5 | 2.60 mm | 1.92% | pass |
+| see-through body | 1 | 74.7 × 35.1 × 20.7 | 0.62 mm | 5.07% | review |
 
 CAD assembly: 0.35 mm of clearance round the 7 mm axle, 0.32 mm minimum gap anywhere between wheelset and body, 0.0 mm³ interference. Each clip is calculated to hold its axle against a straight pull of about 32 N in PLA and about 17 N in PETG. A pull on one wheel levers the axle, so expect a third to a half of that. The clearance and the snap are **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 

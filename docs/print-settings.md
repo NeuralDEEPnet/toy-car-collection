@@ -63,9 +63,9 @@ Every car sliced as the print jobs it needs, with the settings above.
 | Pod | 3 h 43, 69.4 g | 2 h 59, 51.2 g | 1 h 51, 26.3 g | -50% time, -62% filament |
 | Boxer 73 | 3 h 10, 55.0 g | 2 h 47, 45.2 g | 1 h 39, 21.2 g | -48% time, -61% filament |
 | Origami | 2 h 52, 49.4 g | 2 h 37, 41.7 g | 1 h 34, 20.0 g | -45% time, -60% filament |
-| Wangan GT | 2 h 52, 50.0 g | 2 h 38, 41.9 g | 1 h 37, 20.7 g | -44% time, -59% filament |
+| Wangan GT | 2 h 52, 50.0 g | 2 h 38, 41.9 g | 1 h 39, 21.1 g | -43% time, -58% filament |
 | Touge | 3 h 27, 63.2 g | 2 h 53, 48.8 g | 1 h 37, 21.8 g | -53% time, -66% filament |
-| **All eleven** | 37 h 25, 669 g | 32 h 32, 533 g | **19 h 36, 262 g** | **-48% time, -61% filament** |
+| **All eleven** | 37 h 25, 669 g | 32 h 32, 533 g | **19 h 38, 262 g** | **-48% time, -61% filament** |
 
 The die-cast cars, with the body details they carry now, take 40% less print time and 51% less filament than the three-part cars at 100 mm. The time falls less than the volume does, because walls and solid layers, which a small car is mostly made of, take as long per gram as before.
 

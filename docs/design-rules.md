@@ -60,7 +60,7 @@ Some cars also come with an open cabin ([`../shared/cabin.py`](../shared/cabin.p
 
 ## Family look
 
-- **Low-poly.** Flat facets and clear planes, with as few faces as still read as the car.
+- **Low-poly.** Flat facets and clear planes, with as few faces as still read as the car. The one exception is a retro car whose classic is all curves, such as the Wangan GT: it uses many narrow facets so it reads smooth.
 - **Two style lines.** Retro cars are tributes to well-known classics: each one has to be recognizable at 70 mm long from its silhouette, its proportions, its glasshouse and the shapes of its lamps, nose and tail, not from its colour. Cyberpunk cars keep their kind of car readable (fastback, bus, pickup, wedge, racer, rover, shuttle) and add armour cladding, slit glass, squared arches and light bars.
 - **Bold originals.** Street tuners exaggerate splitters, flares, wings and tail stacks. Monster trucks sit high on big wheels. All of it stays chunky: stacks, wing walls and teeth are solid, thick and blunt, and openings in a wing or roll bar are pointed so nothing bridges.
 - **Shared stance.** The same scale (`SCALE` in [`../shared/`](../shared/)), the same wheel family, and the same ride height logic, so any two cars look right side by side.

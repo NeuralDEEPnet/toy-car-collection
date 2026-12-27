@@ -10,7 +10,7 @@
     "clip_length_mm": 10.2,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
-    "roof_over_clip_mm": 7.8,
+    "roof_over_clip_mm": 8.0,
     "pla": {
      "stiffness_n_per_mm": 88.8,
      "peak_stress_mpa": 46.8,
@@ -32,7 +32,7 @@
     "clip_length_mm": 9.0,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
-    "roof_over_clip_mm": 12.0,
+    "roof_over_clip_mm": 12.3,
     "pla": {
      "stiffness_n_per_mm": 78.7,
      "peak_stress_mpa": 46.8,
@@ -55,15 +55,15 @@
   "wangan-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T04:48:38+00:00",
+   "generatedAt": "2026-12-27T00:23:15+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "wangan-body.stl",
      "format": "STL",
-     "bytes": 544584,
-     "sha256": "44e59f7c3082191c0439e2e52bc472b143edd2e36977dfb6b4146bbbeb1b2d8e",
+     "bytes": 666984,
+     "sha256": "d40755e7a529c01aff3b0a049c64d4a4db1e6c6f45fc703c9340704a0bd93c3b",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -84,17 +84,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.21,
-     "p5_mm": 1.66,
-     "area_below_0_8mm_pct": 0.48,
-     "area_below_1_2mm_pct": 0.99,
+     "min_mm": 1.33,
+     "p5_mm": 1.78,
+     "area_below_0_8mm_pct": 0.36,
+     "area_below_1_2mm_pct": 0.87,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 4.49,
+     "area_pct": 4.37,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -107,7 +107,7 @@
      ],
      "dims_mm": [
       74.2,
-      33.2,
+      33.4,
       18.9
      ],
      "fits_as_placed": true
@@ -116,12 +116,12 @@
    "totals": {
     "bbox_mm": [
      74.2,
-     33.2,
+     33.4,
      18.9
     ],
-    "volume_mm3": 24541.4,
-    "surface_mm2": 10432.2,
-    "mass_g": 31.2,
+    "volume_mm3": 25031.9,
+    "surface_mm2": 10513.3,
+    "mass_g": 31.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,7 +131,7 @@
   "wangan-wheelset-13mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T04:48:56+00:00",
+   "generatedAt": "2026-12-27T00:23:36+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -207,7 +207,7 @@
   "wangan-wheelset-14mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T04:49:14+00:00",
+   "generatedAt": "2026-12-27T00:23:57+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [

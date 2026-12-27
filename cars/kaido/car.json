@@ -1,0 +1,134 @@
+{
+  "name": "Kaido",
+  "slug": "kaido",
+  "style": "tuner",
+  "status": "print-checked",
+  "summary": "Extreme street tuner: a long low wedge nose with a shovel splitter, box flares, twin tail stacks leaning back, side flashes and a tall tower wing with pointed openings.",
+  "dimensions_mm": {
+    "length": 82.8,
+    "width": 37.4,
+    "height": 31.0
+  },
+  "wheels": {
+    "wheel": "13 mm mesh (any face from shared/garage.py WHEEL_STYLES fits)",
+    "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
+  },
+  "axles": [
+    {
+      "x_mm": 20.88,
+      "wheel_radius_mm": 6.5,
+      "wheelset_length_mm": 37.36
+    },
+    {
+      "x_mm": -20.16,
+      "wheel_radius_mm": 6.5,
+      "wheelset_length_mm": 37.36
+    }
+  ],
+  "parts": [
+    {
+      "name": "body",
+      "file": "exports/kaido-body.stl",
+      "file_3mf": "exports/kaido-body.3mf",
+      "print_in_place": false,
+      "quantity": 1
+    },
+    {
+      "name": "wheelset",
+      "file": "exports/kaido-wheelset.stl",
+      "file_3mf": "exports/kaido-wheelset.3mf",
+      "print_in_place": false,
+      "quantity": 2
+    }
+  ],
+  "print_settings": {
+    "material": "PETG or PLA",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "infill_percent": 15,
+    "infill_pattern": "lightning",
+    "supports": false,
+    "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
+    "sliced": {
+      "slicer": "PrusaSlicer 2.7.2",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+      "filament_profile": "Prusament PLA @MINIIS",
+      "body_min": 74,
+      "body_g": 19.4,
+      "wheelsets_min": 38,
+      "wheelsets_g": 5.7,
+      "car_min": 113,
+      "car_g": 25.1,
+      "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
+    }
+  },
+  "print_check": {
+    "verdict": "pass",
+    "date": "2026-12-27",
+    "evidence": "print-check/evidence.json"
+  },
+  "physical_test": {
+    "printed": false,
+    "wheels_spin": null,
+    "notes": "Not printed yet. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
+  },
+  "colours": [
+    {
+      "part": "paint",
+      "hex": "#6b2fa0"
+    },
+    {
+      "part": "top",
+      "hex": "#f2c230"
+    },
+    {
+      "part": "accent",
+      "hex": "#f5e663"
+    },
+    {
+      "part": "lamp",
+      "hex": "#ff3b2f"
+    },
+    {
+      "part": "glass",
+      "hex": "#161b20"
+    },
+    {
+      "part": "hub",
+      "hex": "#e6c98a"
+    },
+    {
+      "part": "tire",
+      "hex": "#1a1a1c"
+    },
+    {
+      "part": "trim",
+      "hex": "#c9c7c1"
+    }
+  ],
+  "kind": "Street coupe",
+  "addon_mount": {
+    "x_mm": -1.44,
+    "roof_z_mm": 25.92,
+    "note": "Flush roof socket for shared/addons. Fit is untested."
+  },
+  "default_wheel": "mesh",
+  "scale": {
+    "printed_over_master": 0.72,
+    "note": "Drawn at master size, about 100 mm long, and built at shared/garage.py SCALE. Every size in this file is the printed size."
+  },
+  "ages": {
+    "from_years": 3,
+    "small_parts": [
+      "wheelset",
+      "roof add-ons"
+    ],
+    "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
+  },
+  "print_plate": "exports/kaido-printplate.stl",
+  "body_shell": {
+    "source": "src/kaido-shell.3dj.js",
+    "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from this script as STL parts in src/shell/. No STEP export yet."
+  }
+}

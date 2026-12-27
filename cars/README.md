@@ -40,7 +40,7 @@ The fields are shown in [`_template/car.json`](_template/car.json). The showcase
 | Field | Meaning |
 | --- | --- |
 | `name`, `slug` | Display name and folder name |
-| `style` | `retro` or `cyber` |
+| `style` | `retro`, `cyber`, `tuner`, `monster` or `truck` |
 | `status` | `concept`, `modelled`, `print-checked`, or `printed` |
 | `summary` | One line for the showcase |
 | `dimensions_mm` | Overall length, width, and height |

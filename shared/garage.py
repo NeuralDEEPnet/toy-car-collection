@@ -56,6 +56,13 @@ TREAD_FLANK = 40.0    # lean of the groove walls, so no edge round a groove is s
 TREAD_PITCH = 3.4     # distance from one groove to the next round the tyre
 TREAD_SWEEP = 35.0    # degrees each arm leans from the axle's direction. Under 45, so it prints standing with no supports
 
+# ---- big wheels: the monster truck wheelset ----
+# Same axle, bearing, clip, thrust stop and every clearance as the family wheelset. A wheel twice the size needs a longer
+# back cone to print standing up, so the wheels stand further out to leave the spring clip enough axle between them.
+MONSTER = dict(track=53.0,        # overall width over the two wheel faces
+               tyre=8.0,          # width of a tyre
+               tread_d=1.0, tread_w=2.4, tread_pitch=6.0)      # deeper, wider arrows, further apart
+
 # ---- snap-in bearing: a spring clip between two fixed saddles, all part of the body ----
 SNAP = 0.4            # the clip's throat is this much narrower than the axle on each side (untested)
 RING_TOP = 1.8        # the clip's flat crown. It is the spring, and it bends along the print layers
@@ -392,26 +399,28 @@ def shift(pts, dx, dz):
 
 
 # ---------------- wheelset ----------------
-def tread_count(R):
-    return max(8, round(2 * math.pi * R / TREAD_PITCH))
+def tread_count(R, pitch=TREAD_PITCH):
+    return max(8, round(2 * math.pi * R / pitch))
 
 
-def tread_grooves(R, side, yi, yo):
+def tread_grooves(R, side, yi, yo, big=None):
     """Arrow grooves round one tyre (side -1 or 1): each runs from both edges to a point in the middle of the tread.
     The floor is one round surface below the tread, so each end of a groove fades out on the tyre's slopes and
     leaves no thin fin. Both wheels of a wheelset get the same arrows, so they point the same way when the car rolls."""
+    k = big or dict(tyre=TREAD, tread_d=TREAD_D, tread_w=TREAD_W, tread_pitch=TREAD_PITCH)
+    tyre, depth, width = k['tyre'], k['tread_d'], k['tread_w']
     lean = math.tan(math.radians(TREAD_SWEEP)) / R                       # radians of turn per mm along the axle
-    n = tread_count(R)
-    mid = yo - TREAD / 2
-    stops = (yi - TREAD_D * CONE - 0.4, mid, yo + 0.3)
+    n = tread_count(R, k['tread_pitch'])
+    mid = yo - tyre / 2
+    stops = (yi - depth * CONE - 0.4, mid, yo + 0.3)
     cuts = []
     for i in range(n):
         base = 2 * math.pi * (i + 0.5) / n
 
         def ring(y):
             c, pts = base + abs(y - mid) * lean, []
-            for r in (R - TREAD_D, R + 0.6):
-                a = (TREAD_W / 2 + (r - R) * math.tan(math.radians(TREAD_FLANK))) / R
+            for r in (R - depth, R + 0.6):
+                a = (width / 2 + (r - R) * math.tan(math.radians(TREAD_FLANK))) / R
                 pts += [(r * math.cos(c + t), r * math.sin(c + t), side * y) for t in (-a, a)]
             return pts
 
@@ -435,16 +444,16 @@ def seam_groove(prof):
     return out
 
 
-def wheelset(R, W, style, tread=True, seam=True):
+def wheelset(R, W, style, tread=True, seam=True, big=None):
     """One print: a 7 mm axle with a wheel fused on each end. The wheel backs are cones, so it prints standing on one
     wheel with no supports.
 
     Three things make it spin. A flat ring on each side (STOP_R) stops it sideways against the end of the saddle, so it
     never wedges there on a slope. A V groove along the axle and wheel backs gives the print seam a home below the
     bearing surface. Arrow grooves round the tyres give grip and take the seam off the rolling surface.
-    R and W are printed sizes: the wheel radius and the width of the body."""
-    yo = W / 2 + STICK
-    yi = yo - TREAD
+    R and W are printed sizes: the wheel radius and the width of the body. `big` is MONSTER for a monster truck."""
+    yo = big['track'] / 2 if big else W / 2 + STICK
+    yi = yo - (big['tyre'] if big else TREAD)
     run = (R - AXLE_R - FILLET_R) * CONE
     ye = yi - run - FILLET_L + END_STOP             # the saddle of the bearing ends here, on the body's side
     yf = ye + END_PLAY                              # the thrust face of the wheelset
@@ -460,7 +469,7 @@ def wheelset(R, W, style, tread=True, seam=True):
         ws -= groove
     if tread:
         for side in (-1, 1):
-            ws -= tread_grooves(R, side, yi, yo)
+            ws -= tread_grooves(R, side, yi, yo, big)
     k = R / 10.0
     r0, r1 = 2.8 * k, 7.2 * k
     dep = 0.6 * (r1 - r0)
@@ -492,7 +501,8 @@ def wheel_cavity(R, W, xa, za, info, roof='pointed'):
     rs = rc - (y0 - y1) / CONE
     out = None
     for s in (1, -1):
-        a, b = (y0, W) if s > 0 else (-W, -y0)
+        far = max(W, y0 + 1.0)                        # big wheels stand wholly outside a narrow body
+        a, b = (y0, far) if s > 0 else (-far, -y0)
         big = ext_y(shift(arch(rc, roof), xa, za), a, b)
         e = 0.02
         slab_big = ext_y(shift(arch(rc, roof), xa, za), *((y0 - e, y0) if s > 0 else (-y0, -y0 + e)))
@@ -833,6 +843,7 @@ class Car:
                                      # one name for the car, or one per axle such as ('basket', 'pointed') for a low nose and a tall tail
         s.arch_skin = False          # True with a 'basket' roof: the body side still shows the opening of s.arch, and the basket hides behind the skin
         s.mount = None               # (x, roof z) of the add-on socket
+        s.big = None                 # MONSTER for the big wheelset, else the family wheelset
         s.trim = None                # bumpers, from the 3DJ shell: joined to the body, coloured like the hubs in the showcase
         s.clad = None                # lower cladding band, from the 3DJ shell: rockers, chin and rear valance in one piece
         s.clad_trim = False          # True: the cladding and the arch flares take the bumper colour, like an off-roader's
@@ -945,7 +956,7 @@ class Car:
         # wheels
         sets, cav = [], None
         for (xa, R), roof in zip(s.axles, roofs):
-            ws, info = wheelset(R, W, wheel_style)
+            ws, info = wheelset(R, W, wheel_style, big=s.big)
             c = wheel_cavity(R, W, xa, R, info, roof)
             cav = c if cav is None else cav + c
             sets.append(dict(mesh=ws, x=xa, R=R, len=2 * info['yo'], ye=info['ye']))

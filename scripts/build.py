@@ -147,7 +147,7 @@ def main():
             for ws in c.sets:
                 f = f'{n}_{wheelset_tag(c, ws)}_{st}.stl'
                 if f not in files:
-                    save(wheelset(ws['R'], c.W, st)[0].translate([0, 0, ws['len'] / 2]), f'{OUT}/wheels/{f}')
+                    save(wheelset(ws['R'], c.W, st, big=c.big)[0].translate([0, 0, ws['len'] / 2]), f'{OUT}/wheels/{f}')
                 files.append(f)
             r['wheel_files'][st] = files
         # assembly checks: each wheelset seated in its bearing

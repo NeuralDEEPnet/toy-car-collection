@@ -37,6 +37,7 @@ const swapAt = (c = car()) => {                 // height of the change above th
   return Math.max(1, Math.min(Math.floor(c.swap.h * s / LAYER) - 1, Math.round(want / LAYER))) * LAYER;
 };
 const darkBelow = (c = car()) => c.swap.dark_below !== !!(state.flip || {})[c.id];
+const neon = c => c.style === 'Cyber' || c.style === 'Tuner';      // these light up and drive a night road
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
 // ---- page (works without WebGL) ----
@@ -400,7 +401,7 @@ function paint() {
     m.roughness = shell ? rough : s === 'glass' ? 0.08 : s === 'tire' ? 0.9 : s === 'accent' || s === 'lamp' ? 0.3 : 0.45;
     m.metalness = shell ? metal : s === 'hub' ? 0.6 : s === 'trim' ? (c.colors.trim ? 0.1 : 0.6) : s === 'glass' ? 0.4 : 0;
     m.envMapIntensity = shell ? env : 1;
-    const glow = (s === 'accent' || s === 'lamp') && c.style === 'Cyber';      // light bars and tail lamps glow on the cyberpunk cars
+    const glow = (s === 'accent' || s === 'lamp') && neon(c);      // light bars and tail lamps glow on the cyberpunk cars
     const lit = s === 'addonlit' && adc.glow;                                                // lamps on an add-on glow on every car
     m.emissive.set(glow ? col(s) || col('accent') : lit ? named(adc.lit) : '#000000').convertSRGBToLinear(); m.emissiveIntensity = glow || lit ? 0.55 : 0;
   });
@@ -462,7 +463,7 @@ function buildFx(root) {
 }
 function dressFx() {                            // size and colour the effects for the car on show
   const T = three; if (!T || !T.fx) return;
-  const c = car(), F = T.fx, s = state.scale / 100, cyber = c.style === 'Cyber';
+  const c = car(), F = T.fx, s = state.scale / 100, cyber = neon(c);
   const accent = col('accent') || c.colors.accent, lamp = col('lamp') || c.colors.lamp || accent;
   const R = F.road.material.uniforms;                                  // cyber cars drive a night road with neon lines
   R.uColor.value.copy(linear('#1d2024')); R.uLine.value.copy(linear(cyber ? accent : '#1d2024')); R.uBase.value = cyber ? 0.82 : 0.12;
@@ -508,6 +509,8 @@ async function showCar() {
     if (T.cur) T.root.remove(T.cur.g);
     T.cur = m; T.root.add(m.g);
     T.ctl.target.set(0, c.H * 0.45, 0);
+    const fit = Math.max(1, c.L / 76, c.H / 34);         // long trucks and tall monsters: look from further away
+    T.cam.position.sub(T.ctl.target).multiplyScalar(fit / (T.fit || 1)).add(T.ctl.target); T.fit = fit;
     $('load').textContent = '';
     paint(); pose(); showAddon(); showWheels();
   } catch (e) { $('load').textContent = 'Could not load the 3D files for ' + c.name + '.'; }
@@ -575,7 +578,7 @@ $('parts').addEventListener('click', async e => {
       const s = state.scale / 100, h = swapAt(c), pos = f => stl(P['stl/' + f]);
       const made = kind === 'body'
         ? threeMF(c.name + ' body, two colours', [{ name: c.name + ' body', pos: pos(c.id + (seeing(c) ? '_body_open.stl' : '_body.stl')), x: 0, y: 0 }], s, { z: h + LAYER, colour: col(darkBelow(c) ? 'paint' : 'top') })
-        : threeMF(c.name + ' wheelsets', c.axles.map((a, i) => ({ name: c.name + ' wheelset ' + (i + 1), pos: pos(pickFile(c, a.file)), x: (i ? 16 : -16) * s, y: 0 })), s);
+        : threeMF(c.name + ' wheelsets', c.axles.map((a, i) => ({ name: c.name + ' wheelset ' + (i + 1), pos: pos(pickFile(c, a.file)), x: (i - (c.axles.length - 1) / 2) * 32 * s, y: 0 })), s);
       await dl.save({ filename: file, data: new Blob([made], { type: 'model/3mf' }) });
       msg.textContent = 'Saved ' + file + (kind === 'body' ? '. Open it in PrusaSlicer with File, Open Project: the filament change is already on the layer slider.' : '');
       return;

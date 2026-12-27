@@ -1834,6 +1834,771 @@ window.GARAGE = [
     "inside"
    ]
   }
+ },
+ {
+  "id": "kaido",
+  "name": "Kaido",
+  "style": "Tuner",
+  "kind": "Street coupe",
+  "mount": [
+   -1.44,
+   25.92
+  ],
+  "plate": {
+   "file": "kaido_printplate.stl",
+   "bytes": 1323184,
+   "layout": [
+    [
+     "kaido_body.stl",
+     0,
+     0
+    ],
+    [
+     "kaido_wheelset.stl",
+     -32.38,
+     -29.78
+    ],
+    [
+     "kaido_wheelset.stl",
+     -3.38,
+     -29.78
+    ]
+   ]
+  },
+  "blurb": "Extreme street tuner: a long low wedge nose with a shovel splitter, box flares, twin tail stacks leaning back, side flashes and a tall tower wing with pointed openings.",
+  "colors": {
+   "paint": "#6b2fa0",
+   "top": "#f2c230",
+   "accent": "#f5e663",
+   "lamp": "#ff3b2f",
+   "glass": "#161b20",
+   "hub": "#e6c98a",
+   "tire": "#1a1a1c",
+   "trim": "#c9c7c1"
+  },
+  "L": 82.8,
+  "W": 37.4,
+  "H": 31.0,
+  "zb": 3.888,
+  "axles": [
+   {
+    "x": 20.88,
+    "R": 6.5,
+    "len": 37.36,
+    "file": "kaido_wheelset.stl"
+   },
+   {
+    "x": -20.16,
+    "R": 6.5,
+    "len": 37.36,
+    "file": "kaido_wheelset.stl"
+   }
+  ],
+  "gap": 0.322,
+  "clash": 0.0,
+  "parts": [
+   {
+    "file": "kaido_body.stl",
+    "qty": 1,
+    "bytes": 400384,
+    "verdict": "pass",
+    "dims": [
+     82.8,
+     36.3,
+     27.1
+    ],
+    "vol": 31.7,
+    "wall": 1.43,
+    "overhang": 4.46,
+    "watertight": true,
+    "sha": "9c750ef3f1fe"
+   },
+   {
+    "file": "kaido_wheelset.stl",
+    "qty": 2,
+    "bytes": 461484,
+    "verdict": "pass",
+    "dims": [
+     13.0,
+     13.0,
+     37.4
+    ],
+    "vol": 2.7,
+    "wall": 2.94,
+    "overhang": 1.53,
+    "watertight": true,
+    "sha": "2429dd0f6b14"
+   }
+  ],
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "filament_profile": "Prusament PLA @MINIIS",
+   "body_min": 74,
+   "body_g": 19.4,
+   "wheelsets_min": 38,
+   "wheelsets_g": 5.7,
+   "car_min": 113,
+   "car_g": 25.1,
+   "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
+  },
+  "view": [
+   "paint",
+   "top",
+   "glass",
+   "accent",
+   "lamp",
+   "trim"
+  ],
+  "swap": {
+   "z": 22.2,
+   "dark_below": false,
+   "match": 0.786,
+   "dark_share": 0.284,
+   "h": 27.07
+  },
+  "wheel_style": "mesh",
+  "wheel_files": {
+   "spoke": [
+    "kaido_wheelset_spoke.stl",
+    "kaido_wheelset_spoke.stl"
+   ],
+   "hex": [
+    "kaido_wheelset_hex.stl",
+    "kaido_wheelset_hex.stl"
+   ],
+   "mesh": [
+    "kaido_wheelset_mesh.stl",
+    "kaido_wheelset_mesh.stl"
+   ],
+   "turbo": [
+    "kaido_wheelset_turbo.stl",
+    "kaido_wheelset_turbo.stl"
+   ],
+   "dish": [
+    "kaido_wheelset_dish.stl",
+    "kaido_wheelset_dish.stl"
+   ],
+   "petal": [
+    "kaido_wheelset_petal.stl",
+    "kaido_wheelset_petal.stl"
+   ]
+  }
+ },
+ {
+  "id": "apex",
+  "name": "Apex",
+  "style": "Tuner",
+  "kind": "Time-attack hatch",
+  "mount": [
+   -2.16,
+   27.36
+  ],
+  "plate": {
+   "file": "apex_printplate.stl",
+   "bytes": 1360184,
+   "layout": [
+    [
+     "apex_body.stl",
+     0,
+     0
+    ],
+    [
+     "apex_wheelset.stl",
+     -30.94,
+     -29.78
+    ],
+    [
+     "apex_wheelset.stl",
+     -1.94,
+     -29.78
+    ]
+   ]
+  },
+  "blurb": "Time-attack hatch: box flares, a deep splitter with end fences, nose canards, a bonnet scoop, a rear diffuser and a giant wing with end plates.",
+  "colors": {
+   "paint": "#e8e6df",
+   "top": "#c8322b",
+   "accent": "#f2a22c",
+   "lamp": "#ff3b2f",
+   "glass": "#161b20",
+   "hub": "#1d2024",
+   "tire": "#1a1a1c",
+   "trim": "#1d2024"
+  },
+  "L": 79.2,
+  "W": 37.4,
+  "H": 35.3,
+  "zb": 3.888,
+  "axles": [
+   {
+    "x": 20.16,
+    "R": 6.5,
+    "len": 37.36,
+    "file": "apex_wheelset.stl"
+   },
+   {
+    "x": -18.72,
+    "R": 6.5,
+    "len": 37.36,
+    "file": "apex_wheelset.stl"
+   }
+  ],
+  "gap": 0.322,
+  "clash": 0.0,
+  "parts": [
+   {
+    "file": "apex_body.stl",
+    "qty": 1,
+    "bytes": 413384,
+    "verdict": "pass",
+    "dims": [
+     79.2,
+     36.3,
+     31.4
+    ],
+    "vol": 34.5,
+    "wall": 1.43,
+    "overhang": 3.99,
+    "watertight": true,
+    "sha": "cb2223f70807"
+   },
+   {
+    "file": "apex_wheelset.stl",
+    "qty": 2,
+    "bytes": 473484,
+    "verdict": "pass",
+    "dims": [
+     13.0,
+     13.0,
+     37.4
+    ],
+    "vol": 2.7,
+    "wall": 2.77,
+    "overhang": 1.53,
+    "watertight": true,
+    "sha": "0202ef516b67"
+   }
+  ],
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "filament_profile": "Prusament PLA @MINIIS",
+   "body_min": 78,
+   "body_g": 20.6,
+   "wheelsets_min": 38,
+   "wheelsets_g": 5.7,
+   "car_min": 116,
+   "car_g": 26.3,
+   "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
+  },
+  "view": [
+   "paint",
+   "top",
+   "glass",
+   "accent",
+   "lamp",
+   "trim"
+  ],
+  "swap": {
+   "z": 23.6,
+   "dark_below": false,
+   "match": 0.81,
+   "dark_share": 0.324,
+   "h": 31.39
+  },
+  "wheel_style": "turbo",
+  "wheel_files": {
+   "spoke": [
+    "apex_wheelset_spoke.stl",
+    "apex_wheelset_spoke.stl"
+   ],
+   "hex": [
+    "apex_wheelset_hex.stl",
+    "apex_wheelset_hex.stl"
+   ],
+   "mesh": [
+    "apex_wheelset_mesh.stl",
+    "apex_wheelset_mesh.stl"
+   ],
+   "turbo": [
+    "apex_wheelset_turbo.stl",
+    "apex_wheelset_turbo.stl"
+   ],
+   "dish": [
+    "apex_wheelset_dish.stl",
+    "apex_wheelset_dish.stl"
+   ],
+   "petal": [
+    "apex_wheelset_petal.stl",
+    "apex_wheelset_petal.stl"
+   ]
+  }
+ },
+ {
+  "id": "stomper",
+  "name": "Stomper",
+  "style": "Monster",
+  "kind": "Pickup",
+  "mount": [
+   1.44,
+   43.2
+  ],
+  "plate": {
+   "file": "stomper_printplate.stl",
+   "bytes": 1266684,
+   "layout": [
+    [
+     "stomper_body.stl",
+     0,
+     0
+    ],
+    [
+     "stomper_wheelset.stl",
+     -26.88,
+     -34.56
+    ],
+    [
+     "stomper_wheelset.stl",
+     13.12,
+     -34.56
+    ]
+   ]
+  },
+  "blurb": "Monster pickup on 24 mm wheels: a tall cab, a roll bar with roof lamps, twin stacks, a bull bar and coil springs in relief along the sides.",
+  "colors": {
+   "paint": "#c8322b",
+   "top": "#1d2024",
+   "accent": "#f2c230",
+   "lamp": "#ff3b2f",
+   "glass": "#161b20",
+   "hub": "#c9c7c1",
+   "tire": "#1a1a1c",
+   "trim": "#2b2e35"
+  },
+  "L": 83.5,
+  "W": 53.0,
+  "H": 44.6,
+  "zb": 8.496,
+  "axles": [
+   {
+    "x": 21.6,
+    "R": 12.0,
+    "len": 53.0,
+    "file": "stomper_wheelset.stl"
+   },
+   {
+    "x": -21.6,
+    "R": 12.0,
+    "len": 53.0,
+    "file": "stomper_wheelset.stl"
+   }
+  ],
+  "gap": 0.322,
+  "clash": 0.0,
+  "parts": [
+   {
+    "file": "stomper_body.stl",
+    "qty": 1,
+    "bytes": 359884,
+    "verdict": "pass",
+    "dims": [
+     83.5,
+     37.4,
+     36.1
+    ],
+    "vol": 59.3,
+    "wall": 1.6,
+    "overhang": 2.37,
+    "watertight": true,
+    "sha": "a81d39fb0c80"
+   },
+   {
+    "file": "stomper_wheelset.stl",
+    "qty": 2,
+    "bytes": 453484,
+    "verdict": "pass",
+    "dims": [
+     24.0,
+     24.0,
+     53.0
+    ],
+    "vol": 10.9,
+    "wall": 2.16,
+    "overhang": 0.52,
+    "watertight": true,
+    "sha": "f26fe171ed49"
+   }
+  ],
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "filament_profile": "Prusament PLA @MINIIS",
+   "body_min": 87,
+   "body_g": 24.2,
+   "wheelsets_min": 101,
+   "wheelsets_g": 19.9,
+   "car_min": 188,
+   "car_g": 44.1,
+   "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
+  },
+  "view": [
+   "paint",
+   "glass",
+   "accent",
+   "lamp",
+   "trim"
+  ],
+  "swap": {
+   "z": 24.8,
+   "dark_below": false,
+   "match": 0.82,
+   "dark_share": 0.207,
+   "h": 36.14
+  },
+  "wheel_style": "hex",
+  "wheel_files": {
+   "spoke": [
+    "stomper_wheelset_spoke.stl",
+    "stomper_wheelset_spoke.stl"
+   ],
+   "hex": [
+    "stomper_wheelset_hex.stl",
+    "stomper_wheelset_hex.stl"
+   ],
+   "mesh": [
+    "stomper_wheelset_mesh.stl",
+    "stomper_wheelset_mesh.stl"
+   ],
+   "turbo": [
+    "stomper_wheelset_turbo.stl",
+    "stomper_wheelset_turbo.stl"
+   ],
+   "dish": [
+    "stomper_wheelset_dish.stl",
+    "stomper_wheelset_dish.stl"
+   ],
+   "petal": [
+    "stomper_wheelset_petal.stl",
+    "stomper_wheelset_petal.stl"
+   ]
+  }
+ },
+ {
+  "id": "chomper",
+  "name": "Chomper",
+  "style": "Monster",
+  "kind": "Dinosaur truck",
+  "mount": [
+   5.76,
+   41.76
+  ],
+  "plate": {
+   "file": "chomper_printplate.stl",
+   "bytes": 1299184,
+   "layout": [
+    [
+     "chomper_body.stl",
+     0,
+     0
+    ],
+    [
+     "chomper_wheelset.stl",
+     -28.32,
+     -34.56
+    ],
+    [
+     "chomper_wheelset.stl",
+     11.68,
+     -34.56
+    ]
+   ]
+  },
+  "blurb": "Dinosaur monster truck on 24 mm wheels: a jaw full of blunt teeth, two big eyes, claw stripes and a row of back plates.",
+  "colors": {
+   "paint": "#4f9a3c",
+   "top": "#4f9a3c",
+   "accent": "#f4efe2",
+   "lamp": "#ff3b2f",
+   "glass": "#161b20",
+   "hub": "#f2a22c",
+   "tire": "#1a1a1c",
+   "trim": "#f2a22c"
+  },
+  "L": 82.2,
+  "W": 53.0,
+  "H": 45.4,
+  "zb": 8.496,
+  "axles": [
+   {
+    "x": 21.6,
+    "R": 12.0,
+    "len": 53.0,
+    "file": "chomper_wheelset.stl"
+   },
+   {
+    "x": -21.6,
+    "R": 12.0,
+    "len": 53.0,
+    "file": "chomper_wheelset.stl"
+   }
+  ],
+  "gap": 0.322,
+  "clash": 0.0,
+  "parts": [
+   {
+    "file": "chomper_body.stl",
+    "qty": 1,
+    "bytes": 373984,
+    "verdict": "pass",
+    "dims": [
+     82.2,
+     34.8,
+     36.9
+    ],
+    "vol": 59.8,
+    "wall": 1.57,
+    "overhang": 2.69,
+    "watertight": true,
+    "sha": "3b766b17e238"
+   },
+   {
+    "file": "chomper_wheelset.stl",
+    "qty": 2,
+    "bytes": 462684,
+    "verdict": "pass",
+    "dims": [
+     24.0,
+     24.0,
+     53.0
+    ],
+    "vol": 11.1,
+    "wall": 4.99,
+    "overhang": 0.83,
+    "watertight": true,
+    "sha": "41efb43e4a5a"
+   }
+  ],
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "filament_profile": "Prusament PLA @MINIIS",
+   "body_min": 82,
+   "body_g": 22.7,
+   "wheelsets_min": 94,
+   "wheelsets_g": 19.3,
+   "car_min": 176,
+   "car_g": 42.0,
+   "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
+  },
+  "view": [
+   "paint",
+   "glass",
+   "accent",
+   "lamp",
+   "trim"
+  ],
+  "swap": {
+   "z": 11.0,
+   "dark_below": true,
+   "match": null,
+   "dark_share": 0.045,
+   "h": 36.86
+  },
+  "wheel_style": "petal",
+  "wheel_files": {
+   "spoke": [
+    "chomper_wheelset_spoke.stl",
+    "chomper_wheelset_spoke.stl"
+   ],
+   "hex": [
+    "chomper_wheelset_hex.stl",
+    "chomper_wheelset_hex.stl"
+   ],
+   "mesh": [
+    "chomper_wheelset_mesh.stl",
+    "chomper_wheelset_mesh.stl"
+   ],
+   "turbo": [
+    "chomper_wheelset_turbo.stl",
+    "chomper_wheelset_turbo.stl"
+   ],
+   "dish": [
+    "chomper_wheelset_dish.stl",
+    "chomper_wheelset_dish.stl"
+   ],
+   "petal": [
+    "chomper_wheelset_petal.stl",
+    "chomper_wheelset_petal.stl"
+   ]
+  }
+ },
+ {
+  "id": "longhaul",
+  "name": "Long Haul",
+  "style": "Truck",
+  "kind": "Long-nose big rig",
+  "mount": [
+   -25.92,
+   39.6
+  ],
+  "plate": {
+   "file": "longhaul_printplate.stl",
+   "bytes": 1989384,
+   "layout": [
+    [
+     "longhaul_body.stl",
+     0,
+     0
+    ],
+    [
+     "longhaul_wheelset.stl",
+     -53.48,
+     -29.56
+    ],
+    [
+     "longhaul_wheelset.stl",
+     -23.48,
+     -29.56
+    ],
+    [
+     "longhaul_wheelset.stl",
+     6.52,
+     -29.56
+    ]
+   ]
+  },
+  "blurb": "Long-nose big rig on three wheelsets: a long bonnet, a sleeper cab, twin stacks, fuel tanks, a heavy bumper and a ribbed freight box.",
+  "colors": {
+   "paint": "#1f5fbf",
+   "top": "#d9dbe0",
+   "accent": "#ffd36b",
+   "lamp": "#ff3b2f",
+   "glass": "#161b20",
+   "hub": "#c9c7c1",
+   "tire": "#1a1a1c",
+   "trim": "#8b8f96"
+  },
+  "L": 121.8,
+  "W": 38.0,
+  "H": 44.6,
+  "zb": 3.888,
+  "axles": [
+   {
+    "x": 43.92,
+    "R": 7.0,
+    "len": 35.92,
+    "file": "longhaul_wheelset.stl"
+   },
+   {
+    "x": -25.92,
+    "R": 7.0,
+    "len": 35.92,
+    "file": "longhaul_wheelset.stl"
+   },
+   {
+    "x": -45.36,
+    "R": 7.0,
+    "len": 35.92,
+    "file": "longhaul_wheelset.stl"
+   }
+  ],
+  "gap": 0.322,
+  "clash": 0.0,
+  "parts": [
+   {
+    "file": "longhaul_body.stl",
+    "qty": 1,
+    "bytes": 481584,
+    "verdict": "pass",
+    "dims": [
+     121.8,
+     38.0,
+     40.8
+    ],
+    "vol": 103.3,
+    "wall": 1.6,
+    "overhang": 1.91,
+    "watertight": true,
+    "sha": "ee57aab98dc0"
+   },
+   {
+    "file": "longhaul_wheelset.stl",
+    "qty": 3,
+    "bytes": 502684,
+    "verdict": "pass",
+    "dims": [
+     14.0,
+     14.0,
+     35.9
+    ],
+    "vol": 2.9,
+    "wall": 2.85,
+    "overhang": 1.44,
+    "watertight": true,
+    "sha": "8f033690e4a8"
+   }
+  ],
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "filament_profile": "Prusament PLA @MINIIS",
+   "body_min": 120,
+   "body_g": 35.3,
+   "wheelsets_min": 52,
+   "wheelsets_g": 9.2,
+   "car_min": 173,
+   "car_g": 44.5,
+   "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
+  },
+  "view": [
+   "paint",
+   "top",
+   "glass",
+   "accent",
+   "lamp",
+   "trim"
+  ],
+  "swap": {
+   "z": 18.8,
+   "dark_below": false,
+   "match": 0.744,
+   "dark_share": 0.473,
+   "h": 40.75
+  },
+  "wheel_style": "dish",
+  "wheel_files": {
+   "spoke": [
+    "longhaul_wheelset_spoke.stl",
+    "longhaul_wheelset_spoke.stl",
+    "longhaul_wheelset_spoke.stl"
+   ],
+   "hex": [
+    "longhaul_wheelset_hex.stl",
+    "longhaul_wheelset_hex.stl",
+    "longhaul_wheelset_hex.stl"
+   ],
+   "mesh": [
+    "longhaul_wheelset_mesh.stl",
+    "longhaul_wheelset_mesh.stl",
+    "longhaul_wheelset_mesh.stl"
+   ],
+   "turbo": [
+    "longhaul_wheelset_turbo.stl",
+    "longhaul_wheelset_turbo.stl",
+    "longhaul_wheelset_turbo.stl"
+   ],
+   "dish": [
+    "longhaul_wheelset_dish.stl",
+    "longhaul_wheelset_dish.stl",
+    "longhaul_wheelset_dish.stl"
+   ],
+   "petal": [
+    "longhaul_wheelset_petal.stl",
+    "longhaul_wheelset_petal.stl",
+    "longhaul_wheelset_petal.stl"
+   ]
+  }
  }
 ];
 window.ADDONS = [

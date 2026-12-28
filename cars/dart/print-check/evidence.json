@@ -7,45 +7,45 @@
   "snap": [
    {
     "x": 20.16,
-    "clip_length_mm": 10.2,
+    "clip_length_mm": 10.6,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
     "roof_over_clip_mm": 8.3,
     "pla": {
-     "stiffness_n_per_mm": 88.8,
+     "stiffness_n_per_mm": 92.9,
      "peak_stress_mpa": 46.8,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 10.2,
-     "pull_out_n": 31.5
+     "pull_out_n": 32.9
     },
     "petg": {
-     "stiffness_n_per_mm": 48.7,
+     "stiffness_n_per_mm": 50.9,
      "peak_stress_mpa": 25.7,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 5.6,
-     "pull_out_n": 17.3
+     "pull_out_n": 18.1
     },
     "loose_wheelset_fits_small_parts_cylinder": true
    },
    {
     "x": -20.16,
-    "clip_length_mm": 9.0,
+    "clip_length_mm": 9.5,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
     "roof_over_clip_mm": 13.5,
     "pla": {
-     "stiffness_n_per_mm": 78.7,
+     "stiffness_n_per_mm": 82.8,
      "peak_stress_mpa": 46.8,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 10.2,
-     "pull_out_n": 27.9
+     "pull_out_n": 29.4
     },
     "petg": {
-     "stiffness_n_per_mm": 43.2,
+     "stiffness_n_per_mm": 45.4,
      "peak_stress_mpa": 25.7,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 5.6,
-     "pull_out_n": 15.3
+     "pull_out_n": 16.1
     },
     "loose_wheelset_fits_small_parts_cylinder": true
    }
@@ -55,15 +55,15 @@
   "dart-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T04:44:38+00:00",
+   "generatedAt": "2026-12-28T22:24:54+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "dart-body.stl",
      "format": "STL",
-     "bytes": 307584,
-     "sha256": "c3df95cc5f5bd49efdc0224b8c8a55d948d34b3ed056162f54b7f47655a159b8",
+     "bytes": 307784,
+     "sha256": "59fc4def84f197c0b9ef3f8927b8598a2525ec9075762d0e2235a51de307eafd",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -84,17 +84,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.4,
+     "min_mm": 1.35,
      "p5_mm": 1.73,
-     "area_below_0_8mm_pct": 0.16,
-     "area_below_1_2mm_pct": 0.42,
+     "area_below_0_8mm_pct": 0.28,
+     "area_below_1_2mm_pct": 0.57,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 4.07,
+     "area_pct": 4.03,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -106,8 +106,8 @@
       250
      ],
      "dims_mm": [
-      73.7,
-      35.0,
+      71.7,
+      32.0,
       21.6
      ],
      "fits_as_placed": true
@@ -115,13 +115,13 @@
    },
    "totals": {
     "bbox_mm": [
-     73.7,
-     35.0,
+     71.7,
+     32.0,
      21.6
     ],
-    "volume_mm3": 27223.8,
-    "surface_mm2": 11112.1,
-    "mass_g": 34.6,
+    "volume_mm3": 24688.1,
+    "surface_mm2": 10403.0,
+    "mass_g": 31.4,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,15 +131,15 @@
   "dart-wheelset-13mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T04:44:56+00:00",
+   "generatedAt": "2026-12-28T22:25:11+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "dart-wheelset-13mm.stl",
      "format": "STL",
-     "bytes": 489484,
-     "sha256": "a15a4ba0378954fae78e38557d6d6031fb2318bc1bcd835b8f5403ab52e9b843",
+     "bytes": 479684,
+     "sha256": "68ddd68a8e05ae41457a0bb3edf89a660968e359199846acc12dd02eab1beef7",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -161,16 +161,16 @@
     "wall": {
      "status": "ok",
      "min_mm": 2.62,
-     "p5_mm": 4.97,
-     "area_below_0_8mm_pct": 0.01,
-     "area_below_1_2mm_pct": 0.03,
+     "p5_mm": 4.84,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.01,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.7,
+     "area_pct": 1.86,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -184,7 +184,7 @@
      "dims_mm": [
       13.0,
       13.0,
-      34.5
+      31.7
      ],
      "fits_as_placed": true
     }
@@ -193,11 +193,11 @@
     "bbox_mm": [
      13.0,
      13.0,
-     34.5
+     31.7
     ],
-    "volume_mm3": 2536.7,
-    "surface_mm2": 1409.8,
-    "mass_g": 3.2,
+    "volume_mm3": 2223.5,
+    "surface_mm2": 1288.5,
+    "mass_g": 2.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -207,15 +207,15 @@
   "dart-wheelset-14mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T04:45:15+00:00",
+   "generatedAt": "2026-12-28T22:25:33+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "dart-wheelset-14mm.stl",
      "format": "STL",
-     "bytes": 502684,
-     "sha256": "7c1a862ec664a5174ba95edd53bd888f03ede4663501d055e1b3f707388f0d52",
+     "bytes": 493484,
+     "sha256": "c21441cd845466402ec6ab9be1b9c24d9f8dad2cb7736d0a316c88554090edd4",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -236,17 +236,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 2.85,
-     "p5_mm": 5.35,
-     "area_below_0_8mm_pct": 0.02,
-     "area_below_1_2mm_pct": 0.04,
+     "min_mm": 2.79,
+     "p5_mm": 4.98,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.01,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.47,
+     "area_pct": 1.61,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -260,7 +260,7 @@
      "dims_mm": [
       14.0,
       14.0,
-      34.5
+      31.7
      ],
      "fits_as_placed": true
     }
@@ -269,11 +269,11 @@
     "bbox_mm": [
      14.0,
      14.0,
-     34.5
+     31.7
     ],
-    "volume_mm3": 2876.9,
-    "surface_mm2": 1526.3,
-    "mass_g": 3.7,
+    "volume_mm3": 2514.3,
+    "surface_mm2": 1395.8,
+    "mass_g": 3.2,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

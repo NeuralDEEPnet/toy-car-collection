@@ -5,8 +5,8 @@
   "status": "print-checked",
   "summary": "Time-attack hatch: box flares, a deep splitter with end fences, nose canards, a bonnet scoop, a rear diffuser and a giant wing with end plates. Raised bonnet vent panels, wipers, intercooler bars, round fog lamps and six-spoke wheels.",
   "dimensions_mm": {
-    "length": 79.2,
-    "width": 37.4,
+    "length": 73.9,
+    "width": 32.0,
     "height": 35.3
   },
   "wheels": {
@@ -55,18 +55,19 @@
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
       "body_min": 79,
-      "body_g": 20.6,
-      "wheelsets_min": 38,
-      "wheelsets_g": 5.7,
-      "car_min": 118,
-      "car_g": 26.3,
+      "body_g": 17.6,
+      "wheelsets_min": 32,
+      "wheelsets_g": 4.9,
+      "car_min": 111,
+      "car_g": 22.5,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
-    "verdict": "pass",
-    "date": "2026-12-27",
-    "evidence": "print-check/evidence.json"
+    "verdict": "review",
+    "date": "2026-12-28",
+    "evidence": "print-check/evidence.json",
+    "note": "It reads `review` because a little over 0.5% of the surface is within 0.8 mm of another face. Those spots are the thin edges of the tail fins and louvres, not walls. Feel them on the first print and sand any that are sharp. No layer starts in mid-air."
   },
   "physical_test": {
     "printed": false,
@@ -130,5 +131,15 @@
   "body_shell": {
     "source": "src/apex-shell.3dj.js",
     "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from this script as STL parts in src/shell/. No STEP export yet."
+  },
+  "track": {
+    "fits": "track, launcher and booster width",
+    "width_mm": 32.0,
+    "length_mm": 73.9,
+    "height_mm": 35.3,
+    "min_loop_radius_mm": 89,
+    "min_crest_radius_mm": 51,
+    "long": false,
+    "tested_on_track": false
   }
 }

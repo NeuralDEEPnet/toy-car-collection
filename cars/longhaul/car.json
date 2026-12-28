@@ -6,7 +6,7 @@
   "summary": "Long-nose big rig on three wheelsets: a long bonnet, a sleeper cab, twin stacks, fuel tanks, a heavy bumper and a ribbed freight box.",
   "dimensions_mm": {
     "length": 121.8,
-    "width": 38.0,
+    "width": 32.0,
     "height": 44.6
   },
   "wheels": {
@@ -59,18 +59,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 120,
-      "body_g": 35.3,
-      "wheelsets_min": 52,
-      "wheelsets_g": 9.2,
-      "car_min": 173,
-      "car_g": 44.5,
+      "body_min": 127,
+      "body_g": 31.4,
+      "wheelsets_min": 44,
+      "wheelsets_g": 7.9,
+      "car_min": 171,
+      "car_g": 39.3,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -135,5 +135,15 @@
   "body_shell": {
     "source": "src/longhaul-shell.3dj.js",
     "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from this script as STL parts in src/shell/. No STEP export yet."
+  },
+  "track": {
+    "fits": "straights and wide curves",
+    "width_mm": 32.0,
+    "length_mm": 121.8,
+    "height_mm": 44.6,
+    "min_loop_radius_mm": 255,
+    "min_crest_radius_mm": 255,
+    "long": true,
+    "tested_on_track": false
   }
 }

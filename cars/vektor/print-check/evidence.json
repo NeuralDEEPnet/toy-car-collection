@@ -7,45 +7,45 @@
   "snap": [
    {
     "x": 21.6,
-    "clip_length_mm": 11.6,
+    "clip_length_mm": 10.9,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
     "roof_over_clip_mm": 10.0,
     "pla": {
-     "stiffness_n_per_mm": 101.4,
+     "stiffness_n_per_mm": 95.1,
      "peak_stress_mpa": 46.8,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 10.2,
-     "pull_out_n": 35.9
+     "pull_out_n": 33.7
     },
     "petg": {
-     "stiffness_n_per_mm": 55.6,
+     "stiffness_n_per_mm": 52.1,
      "peak_stress_mpa": 25.7,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 5.6,
-     "pull_out_n": 19.7
+     "pull_out_n": 18.5
     },
     "loose_wheelset_fits_small_parts_cylinder": true
    },
    {
     "x": -21.6,
-    "clip_length_mm": 8.1,
+    "clip_length_mm": 7.4,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
     "roof_over_clip_mm": 13.5,
     "pla": {
-     "stiffness_n_per_mm": 71.2,
+     "stiffness_n_per_mm": 64.9,
      "peak_stress_mpa": 46.8,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 10.2,
-     "pull_out_n": 25.2
+     "pull_out_n": 23.0
     },
     "petg": {
-     "stiffness_n_per_mm": 39.1,
+     "stiffness_n_per_mm": 35.6,
      "peak_stress_mpa": 25.7,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 5.6,
-     "pull_out_n": 13.8
+     "pull_out_n": 12.6
     },
     "loose_wheelset_fits_small_parts_cylinder": true
    }
@@ -55,15 +55,15 @@
   "vektor-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T04:47:58+00:00",
+   "generatedAt": "2026-12-28T22:28:06+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "vektor-body.stl",
      "format": "STL",
-     "bytes": 303584,
-     "sha256": "c3835be00c26eeeb7e70c40de209892d16d5cdbbfc3d239e9b467a2287fea30e",
+     "bytes": 301284,
+     "sha256": "afade17fc313d79d67974566987499befdc22491a2cf178188b7656aa8ec98bc",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -86,7 +86,7 @@
      "status": "ok",
      "min_mm": 1.6,
      "p5_mm": 1.86,
-     "area_below_0_8mm_pct": 0.12,
+     "area_below_0_8mm_pct": 0.16,
      "area_below_1_2mm_pct": 0.35,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
@@ -106,8 +106,8 @@
       250
      ],
      "dims_mm": [
-      74.6,
-      35.7,
+      72.1,
+      31.5,
       24.2
      ],
      "fits_as_placed": true
@@ -115,13 +115,13 @@
    },
    "totals": {
     "bbox_mm": [
-     74.6,
-     35.7,
+     72.1,
+     31.5,
      24.2
     ],
-    "volume_mm3": 33455.5,
-    "surface_mm2": 12252.0,
-    "mass_g": 42.5,
+    "volume_mm3": 29232.9,
+    "surface_mm2": 11109.5,
+    "mass_g": 37.1,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,15 +131,15 @@
   "vektor-wheelset-13mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T04:48:13+00:00",
+   "generatedAt": "2026-12-28T22:28:21+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "vektor-wheelset-13mm.stl",
      "format": "STL",
-     "bytes": 448284,
-     "sha256": "9d6f4c68280ea0189cfdcbb64d062bd56e5e7e86984c4bf218274e945f5c55bd",
+     "bytes": 438484,
+     "sha256": "e78f1d42d110cbb57acf9d3492df92fc39a67d2a9a0c7aa0a9d727ba690e5300",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -161,16 +161,16 @@
     "wall": {
      "status": "ok",
      "min_mm": 1.17,
-     "p5_mm": 2.74,
-     "area_below_0_8mm_pct": 0.01,
-     "area_below_1_2mm_pct": 3.5,
+     "p5_mm": 2.54,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 3.82,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.38,
+     "area_pct": 1.53,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -184,7 +184,7 @@
      "dims_mm": [
       13.0,
       13.0,
-      35.9
+      32.0
      ],
      "fits_as_placed": true
     }
@@ -193,11 +193,11 @@
     "bbox_mm": [
      13.0,
      13.0,
-     35.9
+     32.0
     ],
-    "volume_mm3": 2548.8,
-    "surface_mm2": 1512.8,
-    "mass_g": 3.2,
+    "volume_mm3": 2190.3,
+    "surface_mm2": 1364.9,
+    "mass_g": 2.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -207,15 +207,15 @@
   "vektor-wheelset-16mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T04:48:32+00:00",
+   "generatedAt": "2026-12-28T22:28:41+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "vektor-wheelset-16mm.stl",
      "format": "STL",
-     "bytes": 486284,
-     "sha256": "4fda42dfd5db35913094f354f333adb7c10677ecbeae2c7574bb23a7de3d9672",
+     "bytes": 458484,
+     "sha256": "e7e56055aed0de096f79b2ab943fe6a9e2f2e6350fe33f88e8e9304461d581b2",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -237,16 +237,16 @@
     "wall": {
      "status": "ok",
      "min_mm": 1.44,
-     "p5_mm": 3.31,
-     "area_below_0_8mm_pct": 0.01,
-     "area_below_1_2mm_pct": 0.01,
+     "p5_mm": 3.06,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.0,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.09,
+     "area_pct": 1.2,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -260,7 +260,7 @@
      "dims_mm": [
       16.0,
       16.0,
-      35.9
+      32.0
      ],
      "fits_as_placed": true
     }
@@ -269,11 +269,11 @@
     "bbox_mm": [
      16.0,
      16.0,
-     35.9
+     32.0
     ],
-    "volume_mm3": 3656.2,
-    "surface_mm2": 1913.6,
-    "mass_g": 4.6,
+    "volume_mm3": 3137.8,
+    "surface_mm2": 1738.2,
+    "mass_g": 4.0,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

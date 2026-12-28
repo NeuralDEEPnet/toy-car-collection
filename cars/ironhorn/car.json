@@ -6,7 +6,7 @@
   "summary": "Armoured rhino monster truck on 30 mm wheels: two horns, bolted armour bands, a visor cab with a light bar, studs, stacks and a bull bar.",
   "dimensions_mm": {
     "length": 102.3,
-    "width": 67.0,
+    "width": 70.0,
     "height": 65.2
   },
   "wheels": {
@@ -55,19 +55,19 @@
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
       "body_min": 138,
-      "body_g": 31.9,
-      "wheelsets_min": 164,
-      "wheelsets_g": 36.3,
-      "car_min": 303,
-      "car_g": 68.2,
-      "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print.",
-      "print_profile": "0.20mm STRUCTURAL @MINIIS 0.4 with shared/print-profiles"
+      "body_g": 31.6,
+      "wheelsets_min": 167,
+      "wheelsets_g": 36.5,
+      "car_min": 305,
+      "car_g": 68.1,
+      "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
-    "verdict": "pass",
+    "verdict": "review",
     "date": "2026-12-28",
-    "evidence": "print-check/evidence.json"
+    "evidence": "print-check/evidence.json",
+    "note": "It reads `review` because a little over 0.5% of the surface is within 0.8 mm of another face. Those spots are the thin edges round the wheel arches and lamps, not walls. Feel them on the first print and sand any that are sharp. No layer starts in mid-air."
   },
   "physical_test": {
     "printed": false,

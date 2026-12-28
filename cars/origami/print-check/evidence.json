@@ -7,45 +7,45 @@
   "snap": [
    {
     "x": 17.28,
-    "clip_length_mm": 10.2,
+    "clip_length_mm": 10.9,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
     "roof_over_clip_mm": 7.5,
     "pla": {
-     "stiffness_n_per_mm": 88.8,
+     "stiffness_n_per_mm": 95.1,
      "peak_stress_mpa": 46.8,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 10.2,
-     "pull_out_n": 31.5
+     "pull_out_n": 33.7
     },
     "petg": {
-     "stiffness_n_per_mm": 48.7,
+     "stiffness_n_per_mm": 52.1,
      "peak_stress_mpa": 25.7,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 5.6,
-     "pull_out_n": 17.3
+     "pull_out_n": 18.5
     },
     "loose_wheelset_fits_small_parts_cylinder": true
    },
    {
     "x": -23.04,
-    "clip_length_mm": 9.0,
+    "clip_length_mm": 9.7,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
     "roof_over_clip_mm": 10.5,
     "pla": {
-     "stiffness_n_per_mm": 78.7,
+     "stiffness_n_per_mm": 85.0,
      "peak_stress_mpa": 46.8,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 10.2,
-     "pull_out_n": 27.9
+     "pull_out_n": 30.1
     },
     "petg": {
-     "stiffness_n_per_mm": 43.2,
+     "stiffness_n_per_mm": 46.6,
      "peak_stress_mpa": 25.7,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 5.6,
-     "pull_out_n": 15.3
+     "pull_out_n": 16.5
     },
     "loose_wheelset_fits_small_parts_cylinder": true
    }
@@ -55,15 +55,15 @@
   "origami-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T04:46:07+00:00",
+   "generatedAt": "2026-12-28T22:26:55+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "origami-body.stl",
      "format": "STL",
-     "bytes": 477784,
-     "sha256": "30d4255835b73d5a402d6c4c93d7c6e1eb04b5112993e398818547e47588923f",
+     "bytes": 454684,
+     "sha256": "8506b0b5e43d783125f733a8ce51fe4ffb8f2444cb48fabb0cadc0a0336839db",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -86,15 +86,15 @@
      "status": "ok",
      "min_mm": 1.26,
      "p5_mm": 1.6,
-     "area_below_0_8mm_pct": 0.34,
-     "area_below_1_2mm_pct": 0.73,
+     "area_below_0_8mm_pct": 0.42,
+     "area_below_1_2mm_pct": 0.86,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 4.7,
+     "area_pct": 4.92,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -106,8 +106,8 @@
       250
      ],
      "dims_mm": [
-      74.3,
-      33.1,
+      70.5,
+      30.6,
       17.3
      ],
      "fits_as_placed": true
@@ -115,13 +115,13 @@
    },
    "totals": {
     "bbox_mm": [
-     74.3,
-     33.1,
+     70.5,
+     30.6,
      17.3
     ],
-    "volume_mm3": 22378.1,
-    "surface_mm2": 10017.3,
-    "mass_g": 28.4,
+    "volume_mm3": 20136.3,
+    "surface_mm2": 9375.4,
+    "mass_g": 25.6,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,15 +131,15 @@
   "origami-wheelset-13mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T04:46:25+00:00",
+   "generatedAt": "2026-12-28T22:27:15+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "origami-wheelset-13mm.stl",
      "format": "STL",
-     "bytes": 489484,
-     "sha256": "a15a4ba0378954fae78e38557d6d6031fb2318bc1bcd835b8f5403ab52e9b843",
+     "bytes": 479684,
+     "sha256": "ae356f39443266b232a0eddf3f516b2331bf3e5b1bb3cfba8e613134107b1277",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -160,17 +160,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 2.62,
-     "p5_mm": 4.97,
-     "area_below_0_8mm_pct": 0.01,
-     "area_below_1_2mm_pct": 0.03,
+     "min_mm": 2.66,
+     "p5_mm": 4.9,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.01,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.7,
+     "area_pct": 1.85,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -184,7 +184,7 @@
      "dims_mm": [
       13.0,
       13.0,
-      34.5
+      32.0
      ],
      "fits_as_placed": true
     }
@@ -193,11 +193,11 @@
     "bbox_mm": [
      13.0,
      13.0,
-     34.5
+     32.0
     ],
-    "volume_mm3": 2536.7,
-    "surface_mm2": 1409.8,
-    "mass_g": 3.2,
+    "volume_mm3": 2233.2,
+    "surface_mm2": 1294.1,
+    "mass_g": 2.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -207,15 +207,15 @@
   "origami-wheelset-14mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T04:46:44+00:00",
+   "generatedAt": "2026-12-28T22:27:36+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "origami-wheelset-14mm.stl",
      "format": "STL",
-     "bytes": 502684,
-     "sha256": "7c1a862ec664a5174ba95edd53bd888f03ede4663501d055e1b3f707388f0d52",
+     "bytes": 493484,
+     "sha256": "3a1162d3dc75cc3326e91998df94d499372d9ff856960f67b81120ebac81a4bb",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -236,17 +236,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 2.85,
-     "p5_mm": 5.35,
-     "area_below_0_8mm_pct": 0.02,
-     "area_below_1_2mm_pct": 0.04,
+     "min_mm": 2.82,
+     "p5_mm": 4.94,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.01,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.47,
+     "area_pct": 1.6,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -260,7 +260,7 @@
      "dims_mm": [
       14.0,
       14.0,
-      34.5
+      32.0
      ],
      "fits_as_placed": true
     }
@@ -269,11 +269,11 @@
     "bbox_mm": [
      14.0,
      14.0,
-     34.5
+     32.0
     ],
-    "volume_mm3": 2876.9,
-    "surface_mm2": 1526.3,
-    "mass_g": 3.7,
+    "volume_mm3": 2523.9,
+    "surface_mm2": 1401.4,
+    "mass_g": 3.2,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

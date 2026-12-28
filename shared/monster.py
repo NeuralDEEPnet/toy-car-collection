@@ -9,7 +9,7 @@ Anything that leans outward has to climb at least as fast as it goes out: `UP` i
 """
 import math
 import numpy as np
-from garage import ARCH_GAP, Car, GIANT, GIANT_R, M, SCALE, arch, box, cprism, ext_y, m3, opening, poly, shift, surface  # noqa: F401
+from garage import ARCH_GAP, Car, GIANT, GIANT_R, M, SCALE, STEER, arch, box, cprism, ext_y, m3, opening, poly, shift, surface, tyre_sweep  # noqa: F401
 
 WB = 27.0             # half the wheelbase
 ZB = 11.0             # underside of the frame above the floor
@@ -88,7 +88,7 @@ def frame(end=42.0, hw=12.0, top=17.0):
     return M.hull_points([(sx * x, sy * (hw - in_), z) for x, z, in_ in side for sx in (1, -1) for sy in (1, -1)])
 
 
-def shocks(z=29.0, x=10.2, y0=13.2, y1=20.8):
+def shocks(z=29.0, x=8.4, y0=13.2, y1=20.8):
     """Four coil-overs beside the tyres, standing on the bed and leaning out to the body."""
     out = None
     for sx in (1, -1):
@@ -142,7 +142,7 @@ class Truck:
         k = 1 / SCALE
         up = lambda man: man.scale([k, k, k])
         c = Car(s.name, s.length * k, GIANT['track'] * k, ZB * k, [(WB * k, GIANT_R), (-WB * k, GIANT_R)])
-        c.big = GIANT
+        c.big, c.steer = GIANT, STEER
         c.base = up(s.base)
         for group, axis, shapes, sign, d in s.windows:
             c.engrave(group, axis, [[(u * k, v * k) for u, v in pts] for pts in shapes], sign, d * k)
@@ -157,9 +157,15 @@ class Truck:
         for man, _ in s.parts:
             whole += man
         for (x, R) in c.axles if s.round_arches else []:
-            rc = R + ARCH_GAP
-            shade = ext_y(shift(arch(rc), x, R), 14.0, 40.0) - ext_y(shift(opening(rc, 'round'), x, R), 13.0, 41.0)
-            face = sym(shade ^ (whole - whole.translate([0, -ARCH_FACE, 0])) ^ box(-200, 200, 21, 40, R + 4, 200))
+            rc = R + (c.steer['arch'] if c.steer else ARCH_GAP)       # a wider arch where the wheels turn
+            well = ext_y(shift(arch(rc), x, R), 14.0, 40.0) if not c.steer else box(x - rc, x + rc, 14, 40, R, R + 2 * rc)
+            shade = well - ext_y(shift(opening(rc, 'round'), x, R), 13.0, 41.0)
+            skin = whole - whole.translate([0, -ARCH_FACE, 0])
+            if c.steer:                               # the swept well reaches higher, so the top of the fender gets its skin back too
+                skin += whole - whole.translate([0, 0, -ARCH_FACE])
+            face = sym(shade ^ skin ^ box(-200, 200, 18 if c.steer else 21, 40, R + 4, 200))
+            if c.steer:                               # leave the tyres room to turn
+                face -= tyre_sweep(R, c.big, 1 if x > 0 else -1, c.steer).translate([x, 0, R])
             for piece in face.decompose():
                 if piece.volume() > 1.0:
                     c.body += piece

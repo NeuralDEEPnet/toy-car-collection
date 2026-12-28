@@ -16,7 +16,7 @@ import functools, importlib.util, json, os, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'shared'))
 from garage import *  # noqa: E402,F401,F403
-from garage import MARK_D, AXLE_R, SNAP, clip_estimate, save, wheelset, WHEEL_STYLES  # noqa: E402
+from garage import MARK_D, AXLE_R, SNAP, clip_estimate, steer_clip_estimate, save, wheelset, WHEEL_STYLES  # noqa: E402
 
 OUT = os.path.join(ROOT, 'build')
 CARS = sorted(d for d in os.listdir(os.path.join(ROOT, 'cars')) if not d.startswith('_') and os.path.isdir(os.path.join(ROOT, 'cars', d, 'src')))
@@ -115,7 +115,7 @@ def main():
     for name in CARS:
         c = load(name).build()
         n, zb = c.name, c.zb
-        r = dict(L=round(c.L, 2), W=round(c.W, 2), zb=round(zb, 3), mount=[round(v, 2) for v in c.mount] if c.mount else None, axles=[], parts={}, files={})
+        r = dict(track_car=not c.big, long=c.long, steer=c.steer, L=round(c.L, 2), W=round(c.W, 2), zb=round(zb, 3), mount=[round(v, 2) for v in c.mount] if c.mount else None, axles=[], parts={}, files={})
         mk = makers_mark(c.mark_x, 0).bounding_box()              # where the engraved mark sits, for the print check
         r['mark'] = dict(x=[round(mk[0], 2), round(mk[3], 2)], y=[round(mk[1], 2), round(mk[4], 2)], depth=MARK_D)
         # print-orientation STLs: the body on its underside, each wheelset standing on one wheel
@@ -157,7 +157,7 @@ def main():
             clash += (placed ^ c.body).volume()
             gaps.append(round(placed.min_gap(c.body, 3.0), 3))
             snaps.append(dict(x=round(ws['x'], 2), clip_length_mm=round(ws['clip'], 1), throat_mm=round(2 * (AXLE_R - SNAP), 2), axle_mm=2 * AXLE_R,
-                              roof_over_clip_mm=round(ws['pocket'], 1), pla=clip_estimate(ws['clip'], 3100.0), petg=clip_estimate(ws['clip'], 1700.0),
+                              roof_over_clip_mm=round(ws['pocket'], 1), pla=(steer_clip_estimate if c.steer else clip_estimate)(ws['clip'], 3100.0), petg=(steer_clip_estimate if c.steer else clip_estimate)(ws['clip'], 1700.0),
                               loose_wheelset_fits_small_parts_cylinder=bool(fits_small_parts_cylinder(ws['R'], ws['len']))))
         bb = c.body.bounding_box()
         r.update(clash_mm3=round(clash, 4), min_gap_mm=gaps, snap=snaps,

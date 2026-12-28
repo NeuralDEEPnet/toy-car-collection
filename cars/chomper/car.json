@@ -6,7 +6,7 @@
   "summary": "Dinosaur monster truck on 24 mm wheels: a jaw full of blunt teeth, two big eyes, claw stripes and a row of back plates.",
   "dimensions_mm": {
     "length": 82.2,
-    "width": 53.0,
+    "width": 56.0,
     "height": 45.4
   },
   "wheels": {
@@ -54,19 +54,20 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 82,
-      "body_g": 22.7,
-      "wheelsets_min": 94,
-      "wheelsets_g": 19.3,
-      "car_min": 176,
-      "car_g": 42.0,
+      "body_min": 93,
+      "body_g": 22.5,
+      "wheelsets_min": 97,
+      "wheelsets_g": 19.6,
+      "car_min": 190,
+      "car_g": 42.1,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
-    "verdict": "pass",
-    "date": "2026-12-27",
-    "evidence": "print-check/evidence.json"
+    "verdict": "review",
+    "date": "2026-12-28",
+    "evidence": "print-check/evidence.json",
+    "note": "It reads `review` because a little over 0.5% of the surface is within 0.8 mm of another face. Those spots are the thin edges round the wheel arches and lamps, not walls. Feel them on the first print and sand any that are sharp. No layer starts in mid-air."
   },
   "physical_test": {
     "printed": false,

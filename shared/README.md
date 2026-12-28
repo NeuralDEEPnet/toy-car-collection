@@ -22,7 +22,7 @@ Everything the cars have in common lives here, defined once. A car never carries
 
 A car is three prints: one **body** and two **wheelsets**. There is no baseplate, no screw and no glue.
 
-**The scale.** The cars are the size of common die-cast cars: 70 to 75 mm long and 34 to 37 mm wide, on wheels of 13 to 19 mm. Every car file, 3DJ shell and add-on is drawn at a master size of about 100 mm, and `SCALE` in `garage.py` (0.72) takes it to the printed size. Only the styling shrinks. The axle, the bearing, the clip, the clearances, the wall over a clip and the roof socket are cut in at their own real millimetres, so a different `SCALE` changes how big the cars look and nothing about how they fit. `wheel_radius()` turns a wheel drawn at master size into a printed wheel of a whole number of millimetres across. A car is still at least 66 mm long, so the car itself does not fit the small parts cylinder. A wheelset and an add-on now do: see the rules below.
+**The scale.** The cars are the size of common die-cast cars: 70 to 77 mm long and 32 mm wide, on wheels of 13 to 17 mm, so they run in standard track (see [track fit](../docs/track-fit.md)). Every car file, 3DJ shell and add-on is drawn at a master size of about 100 mm, and `SCALE` in `garage.py` (0.72) takes it to the printed size. Only the styling shrinks. The axle, the bearing, the clip, the clearances, the wall over a clip and the roof socket are cut in at their own real millimetres, so a different `SCALE` changes how big the cars look and nothing about how they fit. `wheel_radius()` turns a wheel drawn at master size into a printed wheel of a whole number of millimetres across. A car is still at least 66 mm long, so the car itself does not fit the small parts cylinder. A wheelset and an add-on now do: see the rules below.
 
 **The wheelset** is one print, a 7 mm axle with a wheel fused on each end. Each wheel's back is a cone that blends into the axle over a short fillet, so the joint has no notch. The first cars, at about 100 mm, had 6 mm axles that broke at the wheel. Bending stress there goes with the lever arm over the cube of the diameter: at this size the arm is 0.72 times as long and the axle is 7 mm, so the same push on a wheel loads the joint about 0.45 times as hard as it did on those cars. That is a calculation, not a test. 7 mm is as thick as the axle can be under the lowest bonnets. The saddles also reach 1 mm into the wheel wells, so the axle is held closer to its wheels: by calculation that lowers the stress at the joint by another 10 to 15%.
 
@@ -33,9 +33,11 @@ A car is three prints: one **body** and two **wheelsets**. There is no baseplate
 
 **Grip.** Each tyre carries arrow grooves, 1.5 mm wide at the surface and 0.55 mm deep, with walls leaning 40° so they print standing without supports and leave no sharp edge. Expect them to help on carpet, cloth and rough floors. On a smooth table, grip depends on the plastic, not the tread. Both wheels of a wheelset carry the same arrows, so they point the same way; which way that is depends on which way round the wheelset is snapped in.
 
-**The big wheelset.** Monster trucks use `MONSTER` in `garage.py`: 24 mm wheels, 8 mm tyres, deeper arrows (1.0 mm deep, 2.4 mm wide, every 6 mm) and 53 mm over the wheel faces. The axle, bearing, clip, side stop and every clearance are the family values, so it snaps in the same way. It stands the wheels further out than a car's because a bigger wheel needs a longer back cone to print standing up, and the clip needs axle between the two cones: the clips are 11.6 mm long, a little shorter than a car's. A loose big wheelset is too long and too wide for the small parts cylinder. A pull on a bigger wheel levers the axle harder, so expect a monster truck wheelset to come out more easily than the calculated straight pull suggests. **Untested.**
+**The big wheelset.** Monster trucks use `MONSTER` in `garage.py`: 24 mm wheels, 8 mm tyres, deeper arrows (1.0 mm deep, 2.4 mm wide, every 6 mm) and 56 mm over the wheel faces. The axle, bearing, clip, side stop and every clearance are the family values, so it snaps in the same way. It stands the wheels further out than a car's because a bigger wheel needs a longer back cone to print standing up, and the clip needs axle between the two cones: the clips are 11.6 mm long, a little shorter than a car's. A loose big wheelset is too long and too wide for the small parts cylinder. A pull on a bigger wheel levers the axle harder, so expect a monster truck wheelset to come out more easily than the calculated straight pull suggests. **Untested.**
 
-**The giant wheelset.** Emberwing, Ironhorn and Big Block use `GIANT` in `garage.py`: 30 mm wheels, 11.5 mm tyres with deep paddles (1.7 mm deep, 3.6 mm wide, every 8.6 mm) and 67 mm over the wheel faces. The axle, bearing, clip, side stop and every clearance are the family values, and the clips are 11.7 mm long, as on the big wheelset. The trucks stand on the lifted frame in [`monster.py`](monster.py), 11 mm off the floor, with sculpting tools that work in printed millimetres. A wheelset stands 67 mm tall on the bed and is too big for the small parts cylinder. **Untested.**
+**The giant wheelset.** Emberwing, Ironhorn and Big Block use `GIANT` in `garage.py`: 30 mm wheels, 11.5 mm tyres with deep paddles (1.7 mm deep, 3.6 mm wide, every 8.6 mm) and 70 mm over the wheel faces. The axle, bearing, clip, side stop and every clearance are the family values, and the clips are 11.7 mm long, as on the big wheelset. The trucks stand on the lifted frame in [`monster.py`](monster.py), 11 mm off the floor, with sculpting tools that work in printed millimetres. A wheelset stands 70 mm tall on the bed and is too big for the small parts cylinder. **Untested.**
+
+**Steering.** The five monster trucks set `c.steer = STEER`: their bearings let both axles turn when the truck is pressed on one side. See [steering trucks](../docs/steering.md).
 
 **The bearing** is cut into the underside of the body, so the wheelset goes in from below.
 
@@ -58,7 +60,7 @@ A car is three prints: one **body** and two **wheelsets**. There is no baseplate
 | Side stop ring (`STOP_R`, `STOP_L`, `STOP_H`) | 4.45 mm radius; the axle swells 0.25 mm into it over 0.6 mm | **untested** |
 | Seam groove (`SEAM_D`) | V, 0.45 mm deep | **untested** |
 | Tread (`TREAD_D`, `TREAD_W`, `TREAD_FLANK`, `TREAD_PITCH`, `TREAD_SWEEP`) | grooves 0.55 mm deep and 1.5 mm wide, walls 40°, one every 3.4 mm, arms 35° from the axle | CAD value |
-| Tread width (`TREAD`) | 5.8 mm | CAD value |
+| Tread width (`TREAD`) | 4.6 mm | CAD value |
 | Wheel face outside the body side (`STICK`) | 1.4 mm | CAD value |
 | Wheel back cone (`CONE`) | 1.15 mm run per mm of radius, steeper than 45° so wheelsets print standing without supports | CAD value |
 | Cone to axle fillet (`FILLET_R`, `FILLET_L`) | 0.6 mm of radius over 1.2 mm of length | CAD value |
@@ -66,28 +68,28 @@ A car is three prints: one **body** and two **wheelsets**. There is no baseplate
 | Clip crown (`RING_TOP`) | 1.8 mm thick: the spring | **untested** |
 | Clip legs (`RING_SIDE`) | 4.0 mm thick | CAD value |
 | Clip roof (`CLIP_VAULT`, `CLIP_LIFT`) | 6.4 mm flat bridge, 0.2 mm above the saddles' roofs so the saddles carry the load | **untested** |
-| Saddles and slits (`SADDLE_L`, `SLIT`) | 2.6 mm saddle beside each wheel, 0.8 mm slit | CAD value |
+| Saddles and slits (`SADDLE_L`, `SLIT`) | 2.2 mm saddle beside each wheel, 0.8 mm slit | CAD value |
 | First-layer relief on each slit (`BED_RELIEF`) | a 0.3 mm chamfer, so a squashed first layer cannot bridge it | **untested** |
 | Rib (`WEB_W`, `RIB_FILLET`) | 1.6 mm wide with 0.5 mm fillets onto the crown | CAD value |
 | Air round the clip (`RELIEF`) | 0.8 mm | **untested** |
 | Body over a clip's pocket (`POCKET_ROOF`) | at least 1.2 mm, which is six layers | **untested** |
 | Body side that carries an arch opening (`SKIN`) | 1.6 mm | CAD value |
 | Roof peg and socket (`POST_L`, `POST_W`, `POST_H`, `SOCKET_GAP`, `SOCKET_RIB`) | peg 8 × 5 × 2.6 mm in a socket 0.2 mm larger per side with 0.3 mm crush ribs | **untested** |
-| Printed wheel diameters in use | 13, 14, 16 and 19 mm | CAD value |
+| Printed wheel diameters in use | 13, 14, 16 and 17 mm | CAD value |
 
 ### What the clip is calculated to do
 
-`clip_estimate()` in `garage.py` treats half a clip as a curved beam and gives these figures. They are calculations with data-sheet stiffness for printed test bars (PLA about 3.1 GPa, PETG about 1.7 GPa), not measurements. The clips are between 6.1 mm and 11.6 mm long, depending on the car's width and wheel size, and a longer clip holds harder. The shortest are Hexa's, between its big wheels.
+`clip_estimate()` in `garage.py` treats half a clip as a curved beam and gives these figures. They are calculations with data-sheet stiffness for printed test bars (PLA about 3.1 GPa, PETG about 1.7 GPa), not measurements. The clips are between 6.3 mm and 11.9 mm long, depending on the car's width and wheel size, and a longer clip holds harder. The shortest are Hexa's, between its big wheels.
 
 | | PLA | PETG |
 | --- | --- | --- |
-| Straight pull that takes a seated axle out | 19 to 36 N | 10 to 20 N |
+| Straight pull that takes a seated axle out | 19 to 40 N | 10 to 22 N |
 | Bending strain in the crown while the axle passes | 1.5% (the data sheet's yield is about 2.9%) | 1.5% (yield about 5.1%) |
 | Stress that pulls layers apart, in the shoulders | about 10 MPa | about 6 MPa (layer adhesion on the data sheet: about 18 MPa) |
 
 Two things follow, and both need the snap coupon to settle them.
 
-- A pull on one wheel levers the axle against the far saddle, so it comes out at roughly a third to a half of the straight pull: somewhere between 6 and 18 N in PLA. An adult can take a wheelset out to swap it. A child can too, more easily in PETG than in PLA. The wheelset stays one piece and pushes back in, but at this size it is a **small part**: 34 to 37 mm long, it fits the small parts cylinder (`scripts/build.py` checks every one and records it). That is why the cars are for children of three and over.
+- A pull on one wheel levers the axle against the far saddle, so it comes out at roughly a third to a half of the straight pull: somewhere between 6 and 18 N in PLA. An adult can take a wheelset out to swap it. A child can too, more easily in PETG than in PLA. The wheelset stays one piece and pushes back in, but at this size it is a **small part**: about 32 mm long, it fits the small parts cylinder (`scripts/build.py` checks every one and records it). That is why the cars are for children of three and over.
 - **Glue lock.** If a print should never come apart, put a drop of thick glue into the slot on each side of a clip after the wheelset is in. The clip can then no longer open. Keep the glue out of the bore. Do this for any car a child under three could get hold of, and leave the roof add-ons off it. The glued joint is untested too.
 
 Wheel arches: cars with a low bonnet can set `c.arch_roof = 'basket'`: the cavity roof follows the arc to 43°, then 47° shoulders and a short flat bridge at the tyre radius plus `ARCH_GAP` (about 7 mm wide on a 14 mm wheel), and the visible opening follows that same outline. `arch_roof` also takes one name per axle, such as `('basket', 'pointed')`, for a car with a low bonnet and a tall rear haunch. With `c.arch_skin = True` the opening of a basket arch is drawn as its own outline (`c.arch`) in a face skin 0.7 mm thick (`ARCH_FACE`) instead of following the basket, so a low car can still have squared or fully round openings. The default `pointed` roof reaches 10.3 mm above the axle of a 14 mm wheel, so it needs a bonnet about 19 mm above the ground.

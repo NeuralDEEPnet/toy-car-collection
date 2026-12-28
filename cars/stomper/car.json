@@ -6,7 +6,7 @@
   "summary": "Monster pickup on 24 mm wheels: a tall cab, a roll bar with roof lamps, twin stacks, a bull bar and coil springs in relief along the sides.",
   "dimensions_mm": {
     "length": 83.5,
-    "width": 53.0,
+    "width": 56.0,
     "height": 44.6
   },
   "wheels": {
@@ -54,19 +54,20 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 87,
-      "body_g": 24.2,
-      "wheelsets_min": 101,
-      "wheelsets_g": 19.9,
-      "car_min": 188,
+      "body_min": 98,
+      "body_g": 23.9,
+      "wheelsets_min": 104,
+      "wheelsets_g": 20.2,
+      "car_min": 203,
       "car_g": 44.1,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
-    "verdict": "pass",
-    "date": "2026-12-27",
-    "evidence": "print-check/evidence.json"
+    "verdict": "review",
+    "date": "2026-12-28",
+    "evidence": "print-check/evidence.json",
+    "note": "It reads `review` because a little over 0.5% of the surface is within 0.8 mm of another face. Those spots are the thin edges round the wheel arches and lamps, not walls. Feel them on the first print and sand any that are sharp. No layer starts in mid-air."
   },
   "physical_test": {
     "printed": false,

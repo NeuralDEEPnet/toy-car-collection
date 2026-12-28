@@ -1,0 +1,120 @@
+{
+ "limits": {
+  "width_mm": 32.0,
+  "length_mm": 80.0
+ },
+ "cars": {
+  "apex": {
+   "width_mm": 32.0,
+   "length_mm": 73.9,
+   "height_mm": 35.3,
+   "min_loop_radius_mm": 89,
+   "min_crest_radius_mm": 51,
+   "long": false
+  },
+  "boxer": {
+   "width_mm": 32.0,
+   "length_mm": 73.8,
+   "height_mm": 26.4,
+   "min_loop_radius_mm": 89,
+   "min_crest_radius_mm": 53,
+   "long": false
+  },
+  "comet": {
+   "width_mm": 32.0,
+   "length_mm": 71.2,
+   "height_mm": 27.1,
+   "min_loop_radius_mm": 89,
+   "min_crest_radius_mm": 58,
+   "long": false
+  },
+  "dart": {
+   "width_mm": 32.0,
+   "length_mm": 71.7,
+   "height_mm": 25.5,
+   "min_loop_radius_mm": 89,
+   "min_crest_radius_mm": 55,
+   "long": false
+  },
+  "hexa": {
+   "width_mm": 32.0,
+   "length_mm": 75.2,
+   "height_mm": 35.0,
+   "min_loop_radius_mm": 82,
+   "min_crest_radius_mm": 37,
+   "long": false
+  },
+  "kaido": {
+   "width_mm": 32.0,
+   "length_mm": 76.1,
+   "height_mm": 31.0,
+   "min_loop_radius_mm": 89,
+   "min_crest_radius_mm": 53,
+   "long": false
+  },
+  "longhaul": {
+   "width_mm": 32.0,
+   "length_mm": 121.8,
+   "height_mm": 44.6,
+   "min_loop_radius_mm": 255,
+   "min_crest_radius_mm": 255,
+   "long": true
+  },
+  "mesa": {
+   "width_mm": 32.0,
+   "length_mm": 74.5,
+   "height_mm": 29.5,
+   "min_loop_radius_mm": 89,
+   "min_crest_radius_mm": 58,
+   "long": false
+  },
+  "origami": {
+   "width_mm": 32.0,
+   "length_mm": 70.5,
+   "height_mm": 21.2,
+   "min_loop_radius_mm": 89,
+   "min_crest_radius_mm": 55,
+   "long": false
+  },
+  "pebble": {
+   "width_mm": 32.0,
+   "length_mm": 72.1,
+   "height_mm": 36.9,
+   "min_loop_radius_mm": 89,
+   "min_crest_radius_mm": 51,
+   "long": false
+  },
+  "pod": {
+   "width_mm": 32.0,
+   "length_mm": 70.1,
+   "height_mm": 34.1,
+   "min_loop_radius_mm": 89,
+   "min_crest_radius_mm": 55,
+   "long": false
+  },
+  "touge": {
+   "width_mm": 32.0,
+   "length_mm": 73.3,
+   "height_mm": 24.6,
+   "min_loop_radius_mm": 89,
+   "min_crest_radius_mm": 58,
+   "long": false
+  },
+  "vektor": {
+   "width_mm": 32.0,
+   "length_mm": 72.1,
+   "height_mm": 28.1,
+   "min_loop_radius_mm": 89,
+   "min_crest_radius_mm": 62,
+   "long": false
+  },
+  "wangan": {
+   "width_mm": 32.0,
+   "length_mm": 73.4,
+   "height_mm": 22.8,
+   "min_loop_radius_mm": 89,
+   "min_crest_radius_mm": 56,
+   "long": false
+  }
+ }
+}

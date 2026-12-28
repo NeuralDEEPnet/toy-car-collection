@@ -49,8 +49,11 @@ Some cars also come with an open cabin ([`../shared/cabin.py`](../shared/cabin.p
 - Keep the first layer away from fusing a print-in-place wheel to the body: chamfer the bottom edge of the wheel and of the arch.
 - All four wheels touch the ground together, and the body clears the floor.
 
-- **Monster trucks use the big wheelset** (`MONSTER` in [`../shared/garage.py`](../shared/garage.py)): 24 mm wheels, 8 mm tyres and 53 mm over the wheel faces, on the same axle, bearing, clip and clearances as every other car. A loose big wheelset is too large for the small parts cylinder.
-- **The giant-wheel trucks** (`GIANT` in the same file) go further: 30 mm wheels, 11.5 mm tyres with deep paddles and 67 mm over the wheel faces. They stand on the lifted frame in [`../shared/monster.py`](../shared/monster.py) with 11 mm of air under it. Horns, teeth, fangs and wing fingers stay at least 3 mm thick where they stand free and end blunt.
+- **Monster trucks use the big wheelset** (`MONSTER` in [`../shared/garage.py`](../shared/garage.py)): 24 mm wheels, 8 mm tyres and 56 mm over the wheel faces, on the same axle, bearing, clip and clearances as every other car. A loose big wheelset is too large for the small parts cylinder.
+- **The giant-wheel trucks** (`GIANT` in the same file) go further: 30 mm wheels, 11.5 mm tyres with deep paddles and 70 mm over the wheel faces. They stand on the lifted frame in [`../shared/monster.py`](../shared/monster.py) with 11 mm of air under it. Horns, teeth, fangs and wing fingers stay at least 3 mm thick where they stand free and end blunt.
+
+- **Normal cars fit track.** No normal car is wider than 32 mm, mirrors included, or longer than 80 mm, and its nose and tail clear a loop. The build does this and `scripts/track_fit.py` checks it. See [track fit](track-fit.md).
+- **Monster trucks steer.** Press one side and they turn that way. See [steering trucks](steering.md).
 
 ## Printability
 

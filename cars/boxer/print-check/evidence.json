@@ -7,45 +7,45 @@
   "snap": [
    {
     "x": 21.6,
-    "clip_length_mm": 10.2,
+    "clip_length_mm": 10.9,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
     "roof_over_clip_mm": 7.5,
     "pla": {
-     "stiffness_n_per_mm": 88.8,
+     "stiffness_n_per_mm": 95.1,
      "peak_stress_mpa": 46.8,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 10.2,
-     "pull_out_n": 31.5
+     "pull_out_n": 33.7
     },
     "petg": {
-     "stiffness_n_per_mm": 48.7,
+     "stiffness_n_per_mm": 52.1,
      "peak_stress_mpa": 25.7,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 5.6,
-     "pull_out_n": 17.3
+     "pull_out_n": 18.5
     },
     "loose_wheelset_fits_small_parts_cylinder": true
    },
    {
     "x": -18.0,
-    "clip_length_mm": 9.0,
+    "clip_length_mm": 9.7,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
     "roof_over_clip_mm": 13.5,
     "pla": {
-     "stiffness_n_per_mm": 78.7,
+     "stiffness_n_per_mm": 85.0,
      "peak_stress_mpa": 46.8,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 10.2,
-     "pull_out_n": 27.9
+     "pull_out_n": 30.1
     },
     "petg": {
-     "stiffness_n_per_mm": 43.2,
+     "stiffness_n_per_mm": 46.6,
      "peak_stress_mpa": 25.7,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 5.6,
-     "pull_out_n": 15.3
+     "pull_out_n": 16.5
     },
     "loose_wheelset_fits_small_parts_cylinder": true
    }
@@ -55,15 +55,15 @@
   "boxer-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T04:43:36+00:00",
+   "generatedAt": "2026-12-28T22:24:12+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "boxer-body.stl",
      "format": "STL",
-     "bytes": 601784,
-     "sha256": "ba595938fd93ed9a2c12b2576ac22bfa2a74324eebad0bc8267450f64cab33f7",
+     "bytes": 597984,
+     "sha256": "24b0f9eba274cc3429f24bd13523c06c225d74d3cd5612f55c2bc584e23920c5",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -84,17 +84,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 1.39,
+     "min_mm": 1.36,
      "p5_mm": 1.8,
-     "area_below_0_8mm_pct": 0.33,
-     "area_below_1_2mm_pct": 0.76,
+     "area_below_0_8mm_pct": 0.42,
+     "area_below_1_2mm_pct": 0.82,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 4.49,
+     "area_pct": 4.55,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -106,8 +106,8 @@
       250
      ],
      "dims_mm": [
-      74.4,
-      33.3,
+      73.8,
+      30.8,
       22.5
      ],
      "fits_as_placed": true
@@ -115,13 +115,13 @@
    },
    "totals": {
     "bbox_mm": [
-     74.4,
-     33.3,
+     73.8,
+     30.8,
      22.5
     ],
-    "volume_mm3": 27030.6,
-    "surface_mm2": 10422.7,
-    "mass_g": 34.3,
+    "volume_mm3": 24467.2,
+    "surface_mm2": 9893.1,
+    "mass_g": 31.1,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,15 +131,15 @@
   "boxer-wheelset-13mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T04:43:53+00:00",
+   "generatedAt": "2026-12-28T22:24:27+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "boxer-wheelset-13mm.stl",
      "format": "STL",
-     "bytes": 457484,
-     "sha256": "661acaddc2595dcd2ede5480beee5cf53c2cf1eabf37525365e9a3648a7e83ef",
+     "bytes": 447684,
+     "sha256": "b2fa8ac989ffa095b1309b068d73652a661fa080f5c3c4437ea670c34e1cefa1",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -160,17 +160,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 3.34,
-     "p5_mm": 5.18,
-     "area_below_0_8mm_pct": 0.01,
-     "area_below_1_2mm_pct": 0.02,
+     "min_mm": 3.25,
+     "p5_mm": 4.9,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.01,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.51,
+     "area_pct": 1.64,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -184,7 +184,7 @@
      "dims_mm": [
       13.0,
       13.0,
-      34.5
+      32.0
      ],
      "fits_as_placed": true
     }
@@ -193,11 +193,11 @@
     "bbox_mm": [
      13.0,
      13.0,
-     34.5
+     32.0
     ],
-    "volume_mm3": 2532.8,
-    "surface_mm2": 1405.3,
-    "mass_g": 3.2,
+    "volume_mm3": 2229.3,
+    "surface_mm2": 1289.5,
+    "mass_g": 2.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -207,15 +207,15 @@
   "boxer-wheelset-14mm": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-26T04:44:11+00:00",
+   "generatedAt": "2026-12-28T22:24:49+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "boxer-wheelset-14mm.stl",
      "format": "STL",
-     "bytes": 470684,
-     "sha256": "dbf5f0193e11fd085a380ebca3be144d56cfc9afb9ca31045e8847e8bcc4ea06",
+     "bytes": 461484,
+     "sha256": "fc5654ea65fa1aa1cb4018bfedf49a6d81edba8d0a3aca7b50660c8536caa5a0",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -236,17 +236,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 3.55,
-     "p5_mm": 5.49,
+     "min_mm": 3.49,
+     "p5_mm": 5.14,
      "area_below_0_8mm_pct": 0.01,
-     "area_below_1_2mm_pct": 0.03,
+     "area_below_1_2mm_pct": 0.01,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.42,
+     "area_pct": 1.55,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -260,7 +260,7 @@
      "dims_mm": [
       14.0,
       14.0,
-      34.5
+      32.0
      ],
      "fits_as_placed": true
     }
@@ -269,11 +269,11 @@
     "bbox_mm": [
      14.0,
      14.0,
-     34.5
+     32.0
     ],
-    "volume_mm3": 2872.5,
-    "surface_mm2": 1518.5,
-    "mass_g": 3.6,
+    "volume_mm3": 2519.5,
+    "surface_mm2": 1393.7,
+    "mass_g": 3.2,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

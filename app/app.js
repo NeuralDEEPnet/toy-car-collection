@@ -16,7 +16,7 @@ const FINISH = { gloss: [0.22, 0.05, 1], satin: [0.45, 0.0, 0.5], metal: [0.3, 0
 const KEY = 'pocket-garage-v2';
 
 // ---- state (remembered per viewer; survives a republish through claude.hot) ----
-let state = { car: CARS[0].id, colors: {}, addon: {}, wheel: {}, finish: 'satin', scale: 100, two: false, swap: {}, flip: {}, explode: false, drive: false, spin: false, see: {} };
+let state = { car: CARS[0].id, colors: {}, addon: {}, wheel: {}, finish: 'satin', scale: 100, two: false, swap: {}, flip: {}, explode: false, drive: false, spin: false, see: {}, track: false, steer: false };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const hot = window.claude && window.claude.hot;
@@ -90,7 +90,8 @@ function renderPage() {
   document.querySelectorAll('[data-addon]').forEach(b => b.setAttribute('aria-pressed', b.dataset.addon === (ad ? ad.id : '')));
   $('addonbox').hidden = !c.mount;                 // a fully sculpted truck has no roof socket
   $('addnote').textContent = ad ? '· ' + ad.summary : '· pushes into the roof socket';
-  [['explode', 'b-explode'], ['drive', 'b-drive'], ['spin', 'b-spin']].forEach(([k, id]) => $(id).setAttribute('aria-pressed', !!state[k]));
+  [['explode', 'b-explode'], ['drive', 'b-drive'], ['spin', 'b-spin'], ['track', 'b-track'], ['steer', 'b-steer']].forEach(([k, id]) => $(id).setAttribute('aria-pressed', !!state[k]));
+  $('b-track').hidden = !c.track; $('b-steer').hidden = !c.steer;
   $('scale').value = state.scale;
   $('scalev').textContent = state.scale + '%';
   const gap = c.gap * s;
@@ -109,11 +110,16 @@ function renderPage() {
       ? [grams.toFixed(0) + ' g', 'of filament and about ' + Math.floor(mins / 60) + ' h ' + String(mins % 60).padStart(2, '0') + ' min of printing (slicer estimate, Prusa MINI, PLA)']
       : [vol.toFixed(0) + ' cm³', 'solid volume, about ' + (vol * 1.27).toFixed(0) + ' g in PETG at 100% infill'],
   ].map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  const tr = c.track;
+  $('fitnote').innerHTML = tr ? (state.scale === 100
+      ? `<b>Track size.</b> ${tr.width_mm.toFixed(0)} mm at its widest, for standard orange die-cast track. ` + (tr.long ? 'Too long for loops and tight bends: keep it on straights.' : `Clears a loop of ${tr.min_loop_radius_mm} mm radius or more, with no roof add-on.`)
+      : '<b>Off track size.</b> Print at 100% to fit standard orange die-cast track.')
+    : c.steer ? '<b>Press to steer.</b> Push down on one side and both axles turn, so it carves that way. Let go and it runs straight.' : '';
   $('partsh').textContent = c.name + ': parts and print check';
   const label = f => f.includes('body') ? (open ? 'See-through body' : 'Body') : 'Wheelset' + (/_r(\d+)/.test(f) ? ' ' + 2 * RegExp.$1 + ' mm' : '');
   const list = open ? [...c.open.parts, ...c.parts.filter(p => !p.file.includes('body'))] : c.parts;
   $('parts').tBodies[0].innerHTML = list.map(p => `<tr><td><b>${label(p.file)}</b></td><td class="n">× ${p.qty}</td><td class="n">${p.dims.map(d => d.toFixed(1)).join(' × ')}</td>` +
-    `<td class="n">${p.wall.toFixed(2)} mm</td><td class="n">${p.overhang.toFixed(2)}%</td><td><span class="ok">${p.verdict === 'pass' ? 'Pass' : p.verdict === 'review' ? 'Review: bridges' : esc(p.verdict)}</span></td>` +
+    `<td class="n">${p.wall.toFixed(2)} mm</td><td class="n">${p.overhang.toFixed(2)}%</td><td><span class="ok">${p.verdict === 'pass' ? 'Pass' : p.verdict === 'review' ? (open && p.file.includes('open') ? 'Review: bridges' : 'Review: thin edges') : esc(p.verdict)}</span></td>` +
     `<td><button class="dl" data-file="${esc(pickFile(c, p.file))}">STL${pickFile(c, p.file) === p.file ? ', ' + (p.bytes / 1024).toFixed(0) + ' KB' : ', ' + esc(wname(ws))}</button></td></tr>`).join('') +
     (open ? '' : `<tr><td><b>All parts on one plate</b></td><td class="n">× 1</td><td colspan="4">Body and both wheelsets arranged for one print</td><td><button class="dl" data-file="${esc(c.plate.file)}">STL, ${(c.plate.bytes / 1024).toFixed(0)} KB</button></td></tr>`) +
     (two ? `<tr><td><b>Body in two colours</b></td><td class="n">× 1</td><td colspan="4">PrusaSlicer project with the filament change at ${h.toFixed(1)} mm built in, at ${state.scale}% scale</td><td><button class="dl" data-two="body">3MF</button></td></tr>` +
@@ -155,7 +161,8 @@ function initThree() {
   const floor = new THREE.Mesh(new THREE.CircleGeometry(400, 48), new THREE.ShadowMaterial({ opacity: 0.28 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);   // CAD is z-up
-  three = { renderer, scene, cam, ctl, root, cache: {}, cur: null, v: 0, dist: 0, ex: 0, last: 0, dirty: true, fx: buildFx(root) };
+  three = { renderer, scene, cam, ctl, root, cache: {}, cur: null, v: 0, dist: 0, ex: 0, turn: 0, last: 0, dirty: true, fx: buildFx(root), track: buildTrack(), floor };
+  root.add(three.track);
   ctl.addEventListener('change', () => { three.dirty = true; });
   const sizeWatch = new ResizeObserver(() => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -320,12 +327,13 @@ async function loadCar(c) {
     body.add(open);
   }
   c.axles.forEach(a => {
-    const piv = new THREE.Group(); piv.position.set(a.x, 0, a.R); piv.userData.R = a.R; piv.userData.axle = a;
+    const piv = new THREE.Group(); piv.position.set(a.x, 0, a.R); piv.userData.R = a.R; piv.userData.axle = a; piv.rotation.order = 'ZYX';      // turn with the axle first, then roll
     wheels.push(piv); g.add(piv);
   });
-  g.add(body);
-  const add = new THREE.Group(); if (c.mount) add.position.set(c.mount[0], 0, c.mount[1]); g.add(add);
-  const m = (T.cache[c.id] = { g, body, shell, open, wheels, add, wheel: null });
+  const lean = new THREE.Group(); lean.position.z = c.axles[0].R; lean.add(body); g.add(lean);      // the body tips over its axles
+  body.position.z = -lean.position.z;
+  const add = new THREE.Group(); if (c.mount) add.position.set(c.mount[0], 0, c.mount[1]); lean.add(add);
+  const m = (T.cache[c.id] = { g, lean, body, shell, open, wheels, add, wheel: null });
   await setWheels(c, m, wheelStyle(c), P);
   return m;
 }
@@ -521,13 +529,33 @@ function pose() {
   const T = three; if (!T || !T.cur) return;
   const m = T.cur, e = T.ex, s = state.scale / 100;
   m.g.scale.setScalar(s);
-  m.body.position.z = 17 * e;                    // the body lifts off its two wheelsets
+  const low = m.lean.position.z;
+  m.body.position.z = 17 * e - low;                    // the body lifts off its two wheelsets
   const c = car(), open = seeing(c);
   m.shell.visible = !open;
   if (m.open) m.open.visible = open;
-  if (c.mount) m.add.position.z = c.mount[1] + 22 * e;
+  if (c.mount) m.add.position.z = c.mount[1] + 22 * e - low;
   m.wheels.forEach(w => { w.position.z = w.userData.R; w.rotation.y = T.dist / (w.userData.R * s); });   // no slipping on the road
+  const turn = c.steer ? T.turn : 0;             // -1 to 1: the left side pressed down is 1
+  m.lean.rotation.x = -turn * (c.steer ? c.steer.lean : 0) * Math.PI / 180;
+  m.wheels.forEach(w => { w.rotation.z = turn * (w.userData.axle.x > 0 ? 1 : -1) * (c.steer ? c.steer.turn : 0) * Math.PI / 180; });
+  const onTrack = !!(state.track && c.track);
+  T.track.visible = onTrack; T.floor.position.y = onTrack ? -2.4 : 0; T.fx.road.visible = !onTrack;
+  T.track.userData.joints.position.x = -(T.dist % 90);
   T.dirty = true;
+}
+
+function buildTrack() {                          // a stretch of die-cast track: a flat channel, 33 mm between its walls
+  const g = new THREE.Group(), L = 300, In = 16.5, Out = 19.5, H = 8;
+  const p = [[-Out, -2.4], [Out, -2.4], [Out, H], [In, H], [In, 0], [-In, 0], [-In, H], [-Out, H]];
+  const shape = new THREE.Shape(p.map(([y, z]) => new THREE.Vector2(y, z)));
+  const mat = new THREE.MeshStandardMaterial({ color: linear('#ff7a1a'), roughness: 0.42 });
+  const rail = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: L, bevelEnabled: false }), mat);
+  rail.rotation.set(Math.PI / 2, Math.PI / 2, 0); rail.position.x = -L / 2; rail.receiveShadow = rail.castShadow = true;
+  const joints = new THREE.Group(), dark = new THREE.MeshStandardMaterial({ color: linear('#b9480a'), roughness: 0.6 });
+  for (let i = 0; i < 4; i++) { const j = new THREE.Mesh(new THREE.BoxGeometry(0.9, 2 * In, 0.12), dark); j.position.set(-L / 2 + 20 + 90 * i, 0, 0.03); joints.add(j); }
+  g.add(rail, joints); g.userData.joints = joints; g.visible = false;
+  return g;
 }
 
 function frame(now) {
@@ -536,6 +564,8 @@ function frame(now) {
   let moving = false;
   if (Math.abs(T.ex - target) > 0.002) { T.ex += (target - T.ex) * (reduce ? 1 : Math.min(1, dt * 7)); moving = true; } else T.ex = target;
   if (moveFx(dt)) moving = true;
+  if (state.steer && car().steer) { T.sway = (T.sway || 0) + dt; T.turn = reduce ? 1 : Math.sin(T.sway * 1.7); moving = true; }      // pressed left, then right
+  else if (Math.abs(T.turn) > 0.004) { T.turn *= 1 - Math.min(1, dt * 7); moving = true; } else if (T.turn) { T.turn = 0; moving = true; }
   T.ctl.autoRotate = !!state.spin;
   if (moving) pose();
   T.ctl.update();
@@ -551,7 +581,7 @@ $('slots').addEventListener('input', e => { if (e.target.type === 'color') setCo
 $('wheels').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; (state.wheel = state.wheel || {})[state.car] = b.dataset.wheel; save(); renderPage(); showWheels(); });
 $('addons').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; (state.addon = state.addon || {})[state.car] = b.dataset.addon; save(); renderPage(); showAddon(); });
 document.querySelectorAll('[data-finish]').forEach(b => b.addEventListener('click', () => { state.finish = b.dataset.finish; save(); renderPage(); paint(); }));
-[['explode', 'b-explode'], ['drive', 'b-drive'], ['spin', 'b-spin']].forEach(([k, id]) => $(id).addEventListener('click', () => { state[k] = !state[k]; save(); renderPage(); if (three) three.dirty = true; }));
+[['explode', 'b-explode'], ['drive', 'b-drive'], ['spin', 'b-spin'], ['track', 'b-track'], ['steer', 'b-steer']].forEach(([k, id]) => $(id).addEventListener('click', () => { state[k] = !state[k]; save(); renderPage(); if (three) { pose(); three.dirty = true; } }));
 [['b-solid', false], ['b-see', true]].forEach(([id, v]) => $(id).addEventListener('click', () => { (state.see = state.see || {})[state.car] = v; save(); renderPage(); paint(); pose(); }));
 $('scale').addEventListener('input', e => { state.scale = +e.target.value; save(); renderPage(); paint(); pose(); });
 [['b-full', false], ['b-two', true]].forEach(([id, v]) => $(id).addEventListener('click', () => { state.two = v; save(); renderPage(); paint(); }));
@@ -592,7 +622,7 @@ $('parts').addEventListener('click', async e => {
   finally { b.disabled = false; }
 });
 
-if (reduce) { state.drive = false; state.spin = false; }
+if (reduce) { state.steer = false; state.drive = false; state.spin = false; }
 renderPage();
 initThree();
 }

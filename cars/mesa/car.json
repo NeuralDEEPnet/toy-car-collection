@@ -5,8 +5,8 @@
   "status": "print-checked",
   "summary": "Cyberpunk pickup: a faceted cab, a power dome with a lit intake, a bull bar with an orange tow hook, camera mirrors, and an open load bed with sail panels, bed rails, a toolbox and a spare wheel.",
   "dimensions_mm": {
-    "length": 74.7,
-    "width": 34.7,
+    "length": 74.5,
+    "width": 32.0,
     "height": 29.5
   },
   "wheels": {
@@ -54,18 +54,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 71,
-      "body_g": 19.2,
-      "wheelsets_min": 41,
-      "wheelsets_g": 6.1,
-      "car_min": 113,
-      "car_g": 25.3,
+      "body_min": 78,
+      "body_g": 18.1,
+      "wheelsets_min": 37,
+      "wheelsets_g": 5.5,
+      "car_min": 115,
+      "car_g": 23.6,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-26",
+    "date": "2026-12-28",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -158,5 +158,15 @@
     ],
     "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
   },
-  "default_wheel": "hex"
+  "default_wheel": "hex",
+  "track": {
+    "fits": "track, launcher and booster width",
+    "width_mm": 32.0,
+    "length_mm": 74.5,
+    "height_mm": 29.5,
+    "min_loop_radius_mm": 89,
+    "min_crest_radius_mm": 58,
+    "long": false,
+    "tested_on_track": false
+  }
 }

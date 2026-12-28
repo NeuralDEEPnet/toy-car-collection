@@ -4,6 +4,7 @@ from garage import *  # noqa: F401,F403
 
 def build():
     c = Car('longhaul', 168, 46, 5.4, [(61, 10), (-36, 10), (-63, 10)])
+    c.long = True
     s = shell('longhaul')
     c.base = s['base'] + s['cab']
     c.top = s['freight']

@@ -5,8 +5,8 @@
   "status": "print-checked",
   "summary": "Extreme street tuner: a long low wedge nose with a shovel splitter, box flares, twin tail stacks leaning back, side flashes and a tall tower wing with pointed openings. A raised two-tone bonnet panel with vents, louvres over the rear screen, wipers, intercooler bars, round fog lamps and eight-spoke wheels.",
   "dimensions_mm": {
-    "length": 82.8,
-    "width": 37.4,
+    "length": 76.1,
+    "width": 32.0,
     "height": 31.0
   },
   "wheels": {
@@ -54,18 +54,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 75,
-      "body_g": 19.5,
-      "wheelsets_min": 38,
-      "wheelsets_g": 5.7,
-      "car_min": 114,
-      "car_g": 25.2,
+      "body_min": 73,
+      "body_g": 16.2,
+      "wheelsets_min": 32,
+      "wheelsets_g": 4.9,
+      "car_min": 106,
+      "car_g": 21.1,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -130,5 +130,15 @@
   "body_shell": {
     "source": "src/kaido-shell.3dj.js",
     "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from this script as STL parts in src/shell/. No STEP export yet."
+  },
+  "track": {
+    "fits": "track, launcher and booster width",
+    "width_mm": 32.0,
+    "length_mm": 76.1,
+    "height_mm": 31.0,
+    "min_loop_radius_mm": 89,
+    "min_crest_radius_mm": 53,
+    "long": false,
+    "tested_on_track": false
   }
 }

@@ -6,7 +6,7 @@
   "summary": "Cyberpunk microbus: a faceted one-box body with a visor windscreen, a three-pane glass band, a roof scanner pod between roof rails, a sliding-door rail, light strips along the sills, tall overriders with fog lamps and dark armour cladding.",
   "dimensions_mm": {
     "length": 72.1,
-    "width": 34.7,
+    "width": 32.0,
     "height": 36.9
   },
   "wheels": {
@@ -54,18 +54,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 73,
-      "body_g": 20.8,
-      "wheelsets_min": 38,
-      "wheelsets_g": 6.0,
-      "car_min": 111,
-      "car_g": 26.8,
+      "body_min": 80,
+      "body_g": 19.7,
+      "wheelsets_min": 34,
+      "wheelsets_g": 5.4,
+      "car_min": 114,
+      "car_g": 25.1,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -170,12 +170,22 @@
     "note": "Three prints, like the standard car: this body in place of the body, and the two wheelsets. Not test-printed.",
     "print_check": {
       "verdict": "review",
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "note": "The window tops are flat, like the black windows they replace, so they print as bridges anchored at both ends. It reads review until a test print shows they are clean."
     },
     "sliced": {
-      "body_min": 111,
-      "body_g": 28.9
+      "body_min": 117,
+      "body_g": 27.3
     }
+  },
+  "track": {
+    "fits": "track, launcher and booster width",
+    "width_mm": 32.0,
+    "length_mm": 72.1,
+    "height_mm": 36.9,
+    "min_loop_radius_mm": 89,
+    "min_crest_radius_mm": 51,
+    "long": false,
+    "tested_on_track": false
   }
 }

@@ -38,9 +38,18 @@ BEARING_GAP = 0.35    # radial clearance axle <-> bearing
 ARCH_GAP = 0.8        # radial clearance tyre <-> arch
 SIDE_GAP = 0.9        # axial clearance wheel <-> body
 CONE = 1.15           # wheel back-cone run per mm of radius (steeper than 45 deg, prints unsupported)
-TREAD = 5.8           # width of a tyre
+TREAD = 4.6           # width of a tyre
 STICK = 1.4           # each wheel face stands this far outside the body side
 FILLET_R, FILLET_L = 0.6, 1.2     # the cone blends into the axle over this radius and length, so the joint has no notch
+
+# ---- die-cast track fit ----
+# Every normal car runs in the common orange die-cast track. Racing leagues give 32.5 to 33 mm as the widest car that track
+# takes (docs/track-fit.md). A car drawn wider, or longer, is narrowed or shortened to these limits when it is built.
+TRACK_W = 32.0        # widest point of a finished car: mirrors, flares and wheel faces
+TRACK_L = 80.0        # longest car; a car with `long = True` keeps its length and is for straights and wide curves
+
+LOOP_R = 95.0         # tightest loop, as the radius of its running surface, that a car clears with only its wheels touching
+LOOP_RAKE = 48.0      # degrees from the bed: how the chin and the tail lean up to clear it, steep enough to print without supports
 
 # ---- spin: where a wheelset touches its bearing ----
 END_STOP = 1.0        # each saddle runs this far into the wheel well, so the axle is held closer to its wheels
@@ -59,12 +68,26 @@ TREAD_SWEEP = 35.0    # degrees each arm leans from the axle's direction. Under 
 # ---- big wheels: the monster truck wheelset ----
 # Same axle, bearing, clip, thrust stop and every clearance as the family wheelset. A wheel twice the size needs a longer
 # back cone to print standing up, so the wheels stand further out to leave the spring clip enough axle between them.
-MONSTER = dict(track=53.0,        # overall width over the two wheel faces
+MONSTER = dict(track=56.0,        # overall width over the two wheel faces
                tyre=8.0,          # width of a tyre
                tread_d=1.0, tread_w=2.4, tread_pitch=6.0)      # deeper, wider arrows, further apart
 # Giant wheels: tyres a third as long as the truck, as on a real monster truck. Drawn with radius GIANT_R at master size.
-GIANT = dict(track=67.0, tyre=11.5, tread_d=1.7, tread_w=3.6, tread_pitch=8.6)
+GIANT = dict(track=70.0, tyre=11.5, tread_d=1.7, tread_w=3.6, tread_pitch=8.6)
 GIANT_R = 15.0 / SCALE            # 30 mm wheels in print
+
+# ---- lean to steer: press one side of a giant truck and both axles turn into the curve ----
+# At rest the body stands on a flat seat in the middle of each axle, so it is level and rolls straight. Pressed on one
+# side it tips over the end of that seat; the rising end of the axle runs up a ramp in its saddle, and the ramps of the
+# front and rear axles face each other, so the wheels on the pressed side move closer together and the truck turns that way.
+STEER = dict(roll=9.0,            # degrees the body leans at full lock
+             yaw=11.0,            # degrees each axle turns at full lock
+             seat=2.5,            # half length of the flat seat: longer is steadier at rest, shorter steers more easily
+             saddle=4.0,          # length of the saddles: they carry the ramps, and the turning wheels need air beside them
+             roof=6.4,            # height of the wheel wells above the tyres: just over a tyre at full lock
+             arch=5.2,            # radial clearance tyre <-> visible arch
+             crown=1.4)           # thickness of the clip's crown beside the seat. Over the seat it is thicker (see steer_bearing)
+STEER_GAP = 0.28                  # radial clearance of a steering axle: tighter than BEARING_GAP, so the wheels stay straight at rest
+STEER_STEPS = 9                   # positions, from full lock to full lock, the space is swept through
 
 # ---- snap-in bearing: a spring clip between two fixed saddles, all part of the body ----
 SNAP = 0.4            # the clip's throat is this much narrower than the axle on each side (untested)
@@ -72,7 +95,7 @@ RING_TOP = 1.8        # the clip's flat crown. It is the spring, and it bends al
 RING_SIDE = 4.0       # clip wall at its sides and legs, which stay stiff: bending there would pull the layers apart
 CLIP_VAULT = 80.0     # inside the clip the bore's shoulders are this steep, which makes the flat crown longer
 CLIP_LIFT = 0.2       # the clip's roof stands this far above the saddles' roofs, so the saddles carry the car, not the spring
-SADDLE_L = 2.6        # length of the fixed saddle at each end of the axle, beside the wheel (END_STOP of it stands in the wheel well)
+SADDLE_L = 2.2        # length of the fixed saddle at each end of the axle, beside the wheel (END_STOP of it stands in the wheel well)
 SLIT = 0.8            # gap that frees the clip from each saddle
 WEB_W = 1.6           # the rib that carries the clip and ties the two saddles together
 RIB_FILLET = 0.5      # radius where the rib meets the crown
@@ -527,6 +550,32 @@ def wheel_cavity(R, W, xa, za, info, roof='pointed'):
     return out
 
 
+def loop_rake(solid, axles, zb, gap=0.3, edge=1.8):
+    """What to cut from under the nose and the tail so a car runs through a loop of LOOP_R: a loop's surface climbs towards
+    both ends of the car, so the underside turns up from the point where it would touch. Where a low
+    nose would end in a knife edge, the tip is cut back until it is `edge` thick."""
+    xf, xr = max(x for x, _ in axles), min(x for x, _ in axles)
+    mid, half, z = (xf + xr) / 2, (xf - xr) / 2, zb - gap
+    u = math.sqrt(half * half + 2 * z * math.sqrt(LOOP_R ** 2 - half * half) - z * z)
+    rise = 40.0 * math.tan(math.radians(LOOP_RAKE))
+    lean = math.tan(math.radians(LOOP_RAKE))
+    out = None
+    for sg in (1, -1):
+        tip = u + 40.0
+        for d in np.arange(0.4, 40.0, 0.2):
+            try:
+                high = top_at(solid, mid + sg * (u + d), 0.0)
+            except ValueError:                        # past the end of the car
+                break
+            if high - zb - d * lean < edge:
+                tip = u + d
+                break
+        side = [(u, zb), (tip, zb + (tip - u) * lean), (tip, 200), (u + 60, 200), (u + 60, zb - 1), (u, zb - 1)]
+        cut = ext_y([(mid + sg * a, b) for a, b in side], -100, 100)
+        out = cut if out is None else out + cut
+    return out
+
+
 # ---------------- snap-in bearing ----------------
 def bore(throat=None, rim=None, gap=BEARING_GAP, vault=None, lift=0.0):
     """The axle's bearing in side view (x, z) round (0, 0): a flat roof the axle rides on, shoulders at `vault`
@@ -566,10 +615,11 @@ def _clip():
     return crown, xo, rb + RING_SIDE - xo
 
 
-def clip_outline():
+def clip_outline(top=0.0):
     """Outside of the spring clip in side view round (0, 0): a flat crown RING_TOP thick over the bore's flat roof,
     rounded down into legs RING_SIDE thick that stand on the bed. Returns the outline and the height of its crown."""
     crown, xo, rc = _clip()
+    crown += top                                      # a steering clip stands a little higher (see steer_bearing)
     right = [(xo + rc, -60)] + [(xo + rc * math.cos(t), crown - rc + rc * math.sin(t)) for t in np.linspace(0, math.pi / 2, 16)]
     return right + [(-x, z) for x, z in reversed(right)], crown
 
@@ -668,7 +718,76 @@ def bearing(body, xa, za, zb, ye, snap=SNAP):
     return cut, 2 * yc, top
 
 
-def clip_estimate(length, E=3100.0, mu=0.3, snap=SNAP):
+def steer_pose(man, t, sign, k=STEER):
+    """A solid drawn round the axle's centre (axle along y), moved to where the wheelset stands relative to the body when
+    the body leans by the fraction t of full lock; t > 0 is the left side pressed down. `sign` is 1 for a front axle and
+    -1 for a rear one. The body tips over the end of its seat, so the axle keeps its height there."""
+    y = math.copysign(k['seat'], t)
+    return man.translate([0, -y, 0]).rotate([k['roll'] * t, 0, 0]).translate([0, y, 0]).rotate([0, 0, sign * k['yaw'] * t])
+
+
+def steer_sweep(man, sign, k=STEER):
+    """Everything a solid passes through from full lock to full lock."""
+    return M.batch_boolean([steer_pose(man, t, sign, k) for t in np.linspace(-1, 1, STEER_STEPS)], m3.OpType.Add)
+
+
+def tyre_sweep(R, big, sign, k=STEER):
+    """The room both tyres of a steering axle pass through, round the axle's centre, with a little air."""
+    y = big['track'] / 2 - big['tyre'] - 2.0
+    tyre = M.cylinder(big['tyre'] + 3.0, R + 0.5, R + 0.5, 96).rotate([-90, 0, 0]).translate([0, y, 0])
+    return steer_sweep(tyre + tyre.mirror([0, 1, 0]), sign, k)
+
+
+def steer_bearing(body, xa, za, zb, ye, k=STEER, snap=SNAP):
+    """The snap-in bearing of an axle that steers (see STEER): the same saddles, clip, slits and pocket as bearing(), with
+    a bore swept through every position of the axle. Returns the space to cut, the clip's length, and its pocket's height.
+
+    The roof of the bore is flat over the seat and climbs from there to both ends, so the axle can only rise at one end
+    by turning. The clip's throat is as tight as everywhere else, but sits as far down as the axle's lower end comes."""
+    sign = 1 if xa > 0 else -1
+    yc = ye - k['saddle'] - SLIT
+    rise = math.radians(k['roll']) * (yc - k['seat'])                 # the roof at the clip's ends is this much higher than its seat
+    top = rise + k['crown'] - RING_TOP - CLIP_LIFT
+    outline, crown = clip_outline(top)
+    fat = poly(outline).offset(RELIEF, m3.JoinType.Round, 2.0, 24)
+    xt, zt, r = _pocket_roof()
+    pocket = fat + poly([(-xt, zt + top), (xt, zt + top), (0.0, zt + top + xt * r)])
+    roof = zt + top + xt * r
+    solid_to = min(pocket_ceiling(body, xa, za, -yc - SLIT, yc + SLIT)[1])
+    if solid_to < roof:
+        raise ValueError(f'the body is too low over the steering axle at x={xa}: {solid_to:.1f} mm for a pocket of {roof:.1f} mm')
+    ring = poly(outline)
+    w, f = WEB_W / 2, RIB_FILLET
+    arc = [(w + f - f * math.cos(t), crown + f - f * math.sin(t)) for t in np.linspace(0, math.pi / 2, 6)]
+    side = [(w, 80.0)] + arc + [(w + f, crown - 0.4), (0.0, crown - 0.4), (0.0, 80.0)]
+    rib = _ext((poly(side) + poly([(-x, z) for x, z in reversed(side)])).translate([xa, za]), 'y', -300, 300)
+    plain = box(xa - w, xa + w, -300, 300, za + crown - 0.4, 300)
+    at = lambda man: man.translate([xa, 0, za])
+    rb = AXLE_R + STEER_GAP
+    circle = CS.circle(rb / math.cos(math.pi / 48), 48)
+    ringed = poly([p for p in bore(gap=STEER_GAP) if p[1] > -rb * 0.2]) + circle      # flat roof above, closed below
+    swept_ring = steer_sweep(_ext(ringed, 'y', -30, 30), sign, k)
+    # the saddles' bore has a round roof: under a flat one the axle could rise without turning
+    round_open = circle + CS.square([2 * rb, 60]).translate([-rb, -60])
+    swept_open = steer_sweep(_ext(round_open, 'y', -30, 30), sign, k)
+    slab = lambda a, c: box(-60, 60, a, c, -60, 60)
+    h, rim = AXLE_R - snap, za - zb
+    lead = 0.45
+    throat = ext_y([(h, 0.0), (h, -rim + lead), (h + 0.8 * lead, -rim), (h + 0.8 * lead, -60), (-h - 0.8 * lead, -60), (-h - 0.8 * lead, -rim), (-h, -rim + lead), (-h, 0.0)], -yc - 0.01, yc + 0.01)
+    air = _ext((pocket - ring).translate([xa, za]), 'y', -yc, yc) - rib
+    cut = air + at(swept_ring ^ slab(-yc - 0.01, yc + 0.01)) + at(throat)
+    for sg in (1, -1):
+        y0, y1 = (yc, ye + 1) if sg > 0 else (-ye - 1, -yc)
+        cut += at(swept_open ^ slab(y0, y1))
+        s0, s1 = (yc, yc + SLIT) if sg > 0 else (-yc - SLIT, -yc)
+        cut += _ext(pocket.translate([xa, za]), 'y', s0, s1) - plain
+        xw = AXLE_R + BEARING_GAP + RING_SIDE
+        cut += M.hull_points([(x, y, z) for x in (xa - xw, xa + xw)
+                              for y, z in ((s0 - BED_RELIEF, zb - 0.01), (s1 + BED_RELIEF, zb - 0.01), (s0, zb + BED_RELIEF), (s1, zb + BED_RELIEF))])
+    return cut, 2 * yc, roof
+
+
+def clip_estimate(length, E=3100.0, mu=0.3, snap=SNAP, crown=RING_TOP):
     """Beam-theory figures for one spring clip of the given length: a calculation, not a measurement.
 
     Half of the clip is a curved beam from the rib to the throat, loaded sideways at the throat by the axle going
@@ -681,7 +800,8 @@ def clip_estimate(length, E=3100.0, mu=0.3, snap=SNAP):
     dt = math.sqrt(rb * rb - h * h)                   # the throat is this far below the axle centre
     inner = np.array(clip_bore(snap)[:17])            # right half: roof corner, shoulder, circle, throat
     inner = np.vstack([[WEB_W / 2 + RIB_FILLET / 2, inner[0][1]], inner])      # the rib and its fillet hold the crown
-    outer = np.array([(0.0, clip_outline()[1])] + clip_outline()[0][:17][::-1])
+    skin, high = clip_outline(crown - RING_TOP)
+    outer = np.array([(0.0, high)] + skin[:17][::-1])
     seg = np.diff(inner, axis=0)
     cum = np.concatenate([[0], np.cumsum(np.hypot(seg[:, 0], seg[:, 1]))])
     u = np.linspace(0, cum[-1], 1500)
@@ -706,6 +826,18 @@ def clip_estimate(length, E=3100.0, mu=0.3, snap=SNAP):
     grip = ((AXLE_R * np.sin(th) - h) / np.tan(th - math.atan(mu))).max()
     return dict(stiffness_n_per_mm=round(float(k), 1), peak_stress_mpa=round(float(sig.max()), 1), peak_strain_pct=round(float(sig.max() / E * 100), 2),
                 across_layers_mpa=round(float((sig * tz ** 2).max()), 1), pull_out_n=round(float(2 * k * grip), 1))
+
+
+def steer_clip_estimate(length, E=3100.0, k=STEER):
+    """clip_estimate() for a steering clip, whose crown is thickest over the seat and thins towards both ends: slices of
+    the clip that open together, so their forces add up and the thickest slice has the highest strain."""
+    yc, r = length / 2, math.radians(k['roll'])
+    edge = np.linspace(0, yc, 13)
+    mid = (edge[1:] + edge[:-1]) / 2
+    thick = [k['crown'] + BEARING_GAP - STEER_GAP + r * (yc - max(y, k['seat'])) for y in mid]
+    parts = [clip_estimate(2 * (b - a), E, crown=t) for a, b, t in zip(edge[:-1], edge[1:], thick)]
+    out = {key: max(p[key] for p in parts) for key in ('peak_stress_mpa', 'peak_strain_pct', 'across_layers_mpa')}
+    return dict(stiffness_n_per_mm=round(sum(p['stiffness_n_per_mm'] for p in parts), 1), **out, pull_out_n=round(sum(p['pull_out_n'] for p in parts), 1))
 
 
 # ---------------- engraving / inlays ----------------
@@ -858,6 +990,8 @@ class Car:
         s.arch_skin = False          # True with a 'basket' roof: the body side still shows the opening of s.arch, and the basket hides behind the skin
         s.mount = None               # (x, roof z) of the add-on socket
         s.big = None                 # MONSTER for the big wheelset, else the family wheelset
+        s.long = False               # True for a car longer than TRACK_L on purpose
+        s.steer = None               # STEER for a truck that steers when it is pressed on one side
         s.trim = None                # bumpers, from the 3DJ shell: joined to the body, coloured like the hubs in the showcase
         s.clad = None                # lower cladding band, from the 3DJ shell: rockers, chin and rear valance in one piece
         s.clad_trim = False          # True: the cladding and the arch flares take the bumper colour, like an off-roader's
@@ -894,22 +1028,31 @@ class Car:
         wheel gets its printed radius. Fit values are not touched: they are cut in at their real size by build()."""
         if s.printed:
             return
-        k = SCALE
-        sc = lambda man: None if man is None else man.scale([k, k, k])
+        k = kx = ky = SCALE
+        if not s.big:                                                    # narrow it until its widest solid or its wheel faces fit the track
+            solids = [m for m in [s.base, s.top, s.trim, s.clad, *s.adds, *[d for d, _ in s.details]] if m is not None]
+            boxes = [m.bounding_box() for m in solids]
+            half = max(max(abs(b[1]), abs(b[4])) for b in boxes)
+            ky = min(k, TRACK_W / 2 / half, (TRACK_W - 2 * max(STICK, LIP_H)) / s.W)
+            if not s.long:
+                kx = min(k, TRACK_L / (max(b[3] for b in boxes) - min(b[0] for b in boxes)))
+        s.k = (kx, ky, k)
+        flat = {'x': (ky, k), 'y': (kx, k), 'z': (kx, ky)}               # scale of a point list drawn in the view along each axis
+        sc = lambda man: None if man is None else man.scale([kx, ky, k])
         s.base, s.top, s.trim, s.clad = sc(s.base), sc(s.top), sc(s.trim), sc(s.clad)
         s.adds, s.cuts = [sc(a) for a in s.adds], [sc(a) for a in s.cuts]
-        s.L, s.W, s.zb, s.lip_in = s.L * k, s.W * k, s.zb * k, s.lip_in * k
-        s.axles = [(x * k, wheel_radius(R)) for x, R in s.axles]
+        s.L, s.W, s.zb, s.lip_in = s.L * kx, s.W * ky, s.zb * k, s.lip_in * k
+        s.axles = [(x * kx, wheel_radius(R)) for x, R in s.axles]
         if s.mount:
-            s.mount = (s.mount[0] * k, s.mount[1] * k)
+            s.mount = (s.mount[0] * kx, s.mount[1] * k)
         for g in INLAYS:                                                 # side and end views are point lists; plan shapes are solids
-            setattr(s, g, [(axis, sc(shapes) if axis == 'z' else [[(u * k, v * k) for u, v in pts] for pts in shapes], sign, d * k, over)
+            setattr(s, g, [(axis, sc(shapes) if axis == 'z' else [[(u * flat[axis][0], v * flat[axis][1]) for u, v in pts] for pts in shapes], sign, d * k, over)
                            for axis, shapes, sign, d, over in getattr(s, g)])
         printed = {id(man): sc(man) for man, _ in s.details}
         for g in INLAYS:
             setattr(s, g, [(*e[:4], None if e[4] is None else printed[id(e[4])]) for e in getattr(s, g)])
         s.details = [(printed[id(man)], colour) for man, colour in s.details]
-        s.blocks = [(colour, axis, [[(u * k, v * k) for u, v in pts] for pts in shapes], sign, h * k, None if over is None else printed[id(over)])
+        s.blocks = [(colour, axis, [[(u * flat[axis][0], v * flat[axis][1]) for u, v in pts] for pts in shapes], sign, h * k, None if over is None else printed[id(over)])
                     for colour, axis, shapes, sign, h, over in s.blocks]
         s.printed = True
 
@@ -930,7 +1073,7 @@ class Car:
         foot = solid.slice(zb + 0.02)                # where the body meets the bed: a tucked rocker stands inboard of W/2
         roofs = [s.arch_roof] * len(s.axles) if isinstance(s.arch_roof, str) else list(s.arch_roof)
         for (xa, R), roof in zip(s.axles, roofs):
-            rc = R + ARCH_GAP
+            rc = R + (s.steer['arch'] if s.steer else ARCH_GAP)
             hole = poly(shift(arch_basket(rc) if roof == 'basket' and not s.arch_skin else opening(rc, s.arch), xa, R))
             ring = hole.offset(LIP_W, m3.JoinType.Round if s.arch == 'round' else m3.JoinType.Miter, 2.0, 32) - hole
             fill = poly(shift(arch(rc, roof), xa, R)) - hole          # closes the cavity down to the visible opening
@@ -954,6 +1097,8 @@ class Car:
                 if s.arch_skin or roof != 'basket':   # the top of the opening is an overhang as deep as its skin: keep only the face of it
                     t = LIP_H + ARCH_FACE
                     f -= reach.translate([0, -t if y1 > 0 else t, 0])
+                if s.steer:                           # leave the turning tyres their room
+                    f -= tyre_sweep(R, s.big, 1 if xa > 0 else -1, s.steer).translate([xa, 0, R])
                 skin_fill = f if skin_fill is None else skin_fill + f
         if s.trim is not None:                       # a flare stops at a bumper instead of climbing over or under it
             for bar in s.trim.decompose():
@@ -972,8 +1117,13 @@ class Car:
         for (xa, R), roof in zip(s.axles, roofs):
             ws, info = wheelset(R, W, wheel_style, big=s.big)
             c = wheel_cavity(R, W, xa, R, info, roof)
+            if s.steer:
+                c = steer_sweep(c.translate([-xa, 0, -R]), 1 if xa > 0 else -1, s.steer).translate([xa, 0, R])
+                c ^= box(-300, 300, -300, 300, -300, 2 * R + s.steer['roof'])
             cav = c if cav is None else cav + c
             sets.append(dict(mesh=ws, x=xa, R=R, len=2 * info['yo'], ye=info['ye']))
+        if not s.big and not s.long:
+            cav += loop_rake(solid, s.axles, zb)
         # inlays and raised blocks first (on the uncut skin), then the details on top of them, then the functional cuts
         inl = {}
         body = solid
@@ -1054,7 +1204,7 @@ class Car:
         # snap-in bearings: the bore, the slits and the air round each clip. The body stays solid everywhere else:
         # the slicer hollows it (see docs/print-settings.md), which costs less filament than a modelled inner wall.
         for (xa, R), ws in zip(s.axles, sets):
-            cut, ws['clip'], ws['pocket'] = bearing(body, xa, R, zb, ws['ye'])
+            cut, ws['clip'], ws['pocket'] = steer_bearing(body, xa, R, zb, ws['ye'], s.steer) if s.steer else bearing(body, xa, R, zb, ws['ye'])
             body -= cut
         s.mark_x = sum(x for x, _ in s.axles) / len(s.axles)
         body -= makers_mark(s.mark_x, zb)

@@ -5,8 +5,8 @@
   "status": "print-checked",
   "summary": "Eighties three-door hatch in panda two-tone: pop-up lamp pods on a flat wedge nose, a long sloping hatch glass, black bumpers and sills, door mirrors, raised lamps, a tail spoiler, a front lip and twin tail pipes. Slatted louvres over the hatch glass, a pair of wipers, round driving lamps and six-spoke wheels.",
   "dimensions_mm": {
-    "length": 74.7,
-    "width": 35.1,
+    "length": 73.3,
+    "width": 32.0,
     "height": 24.6
   },
   "wheels": {
@@ -54,18 +54,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 61,
-      "body_g": 16.6,
-      "wheelsets_min": 36,
-      "wheelsets_g": 5.4,
-      "car_min": 97,
-      "car_g": 22.0,
+      "body_min": 63,
+      "body_g": 15.2,
+      "wheelsets_min": 32,
+      "wheelsets_g": 4.8,
+      "car_min": 95,
+      "car_g": 20.0,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -172,12 +172,22 @@
     "note": "Three prints, like the standard car: this body in place of the body, and the two wheelsets. Not test-printed.",
     "print_check": {
       "verdict": "review",
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "note": "The window tops are flat, like the black windows they replace, so they print as bridges anchored at both ends. It reads review until a test print shows they are clean."
     },
     "sliced": {
-      "body_min": 73,
-      "body_g": 18.6
+      "body_min": 75,
+      "body_g": 17.1
     }
+  },
+  "track": {
+    "fits": "track, launcher and booster width",
+    "width_mm": 32.0,
+    "length_mm": 73.3,
+    "height_mm": 24.6,
+    "min_loop_radius_mm": 89,
+    "min_crest_radius_mm": 58,
+    "long": false,
+    "tested_on_track": false
   }
 }

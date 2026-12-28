@@ -5,7 +5,7 @@ from garage import *  # noqa: F401,F403
 
 
 def build():
-    c = Car('hexa', 96, 48, 8.4, [(28, 13), (-28, 13)])
+    c = Car('hexa', 96, 48, 8.4, [(28, 11.8), (-28, 11.8)])
     s = shell('hexa')                                    # body, cabin, roof pod, door armour, cladding and bumpers: hexa-shell.3dj.js, built in 3DJ
     c.base, c.top, c.trim, c.clad = s['base'], s['top'] + s['pod'] + s['plates'], s['bumper'], s['cladding']
     c.clad_trim = True                                   # rover: cladding and flares in the bumper colour

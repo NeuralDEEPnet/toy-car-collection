@@ -5,8 +5,8 @@
   "status": "print-checked",
   "summary": "Cyberpunk endurance racer: a raked wedge on staggered wheels, a canopy cabin with a spine behind it, a V of light across the nose, swept twin fins, shoulder intakes, wheel louvres and a jet exhaust under the tail light blade.",
   "dimensions_mm": {
-    "length": 74.6,
-    "width": 35.9,
+    "length": 72.1,
+    "width": 32.0,
     "height": 28.1
   },
   "wheels": {
@@ -61,18 +61,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 68,
-      "body_g": 18.1,
-      "wheelsets_min": 44,
-      "wheelsets_g": 6.7,
-      "car_min": 113,
-      "car_g": 24.8,
+      "body_min": 72,
+      "body_g": 16.3,
+      "wheelsets_min": 38,
+      "wheelsets_g": 5.9,
+      "car_min": 111,
+      "car_g": 22.2,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-26",
+    "date": "2026-12-28",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -159,5 +159,15 @@
     ],
     "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
   },
-  "default_wheel": "hex"
+  "default_wheel": "hex",
+  "track": {
+    "fits": "track, launcher and booster width",
+    "width_mm": 32.0,
+    "length_mm": 72.1,
+    "height_mm": 28.1,
+    "min_loop_radius_mm": 89,
+    "min_crest_radius_mm": 62,
+    "long": false,
+    "tested_on_track": false
+  }
 }

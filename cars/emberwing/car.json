@@ -6,7 +6,7 @@
   "summary": "Dragon monster truck on 30 mm wheels: a roaring mouth full of fire, swept horns, folded wings, scaled flanks, spine plates and a spade tail.",
   "dimensions_mm": {
     "length": 101.0,
-    "width": 67.0,
+    "width": 70.0,
     "height": 69.0
   },
   "wheels": {
@@ -54,20 +54,20 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 177,
-      "body_g": 39.1,
-      "wheelsets_min": 175,
-      "wheelsets_g": 37.5,
+      "body_min": 174,
+      "body_g": 38.7,
+      "wheelsets_min": 177,
+      "wheelsets_g": 37.8,
       "car_min": 352,
-      "car_g": 76.6,
-      "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print.",
-      "print_profile": "0.20mm STRUCTURAL @MINIIS 0.4 with shared/print-profiles"
+      "car_g": 76.5,
+      "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
-    "verdict": "pass",
+    "verdict": "review",
     "date": "2026-12-28",
-    "evidence": "print-check/evidence.json"
+    "evidence": "print-check/evidence.json",
+    "note": "It reads `review` because a little over 0.5% of the surface is within 0.8 mm of another face. Those spots are the thin edges round the wheel arches and lamps, not walls. Feel them on the first print and sand any that are sharp. No layer starts in mid-air. The overhang area is 5.1%, just over the 5% gate, under the wings and wheel wells."
   },
   "physical_test": {
     "printed": false,

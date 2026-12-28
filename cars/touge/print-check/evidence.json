@@ -7,45 +7,45 @@
   "snap": [
    {
     "x": 21.96,
-    "clip_length_mm": 10.2,
+    "clip_length_mm": 10.5,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
     "roof_over_clip_mm": 8.0,
     "pla": {
-     "stiffness_n_per_mm": 88.8,
+     "stiffness_n_per_mm": 92.1,
      "peak_stress_mpa": 46.8,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 10.2,
-     "pull_out_n": 31.5
+     "pull_out_n": 32.6
     },
     "petg": {
-     "stiffness_n_per_mm": 48.7,
+     "stiffness_n_per_mm": 50.5,
      "peak_stress_mpa": 25.7,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 5.6,
-     "pull_out_n": 17.3
+     "pull_out_n": 17.9
     },
     "loose_wheelset_fits_small_parts_cylinder": true
    },
    {
     "x": -19.8,
-    "clip_length_mm": 10.2,
+    "clip_length_mm": 10.5,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
     "roof_over_clip_mm": 13.5,
     "pla": {
-     "stiffness_n_per_mm": 88.8,
+     "stiffness_n_per_mm": 92.1,
      "peak_stress_mpa": 46.8,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 10.2,
-     "pull_out_n": 31.5
+     "pull_out_n": 32.6
     },
     "petg": {
-     "stiffness_n_per_mm": 48.7,
+     "stiffness_n_per_mm": 50.5,
      "peak_stress_mpa": 25.7,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 5.6,
-     "pull_out_n": 17.3
+     "pull_out_n": 17.9
     },
     "loose_wheelset_fits_small_parts_cylinder": true
    }
@@ -82,15 +82,15 @@
   "touge-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-27T02:59:18+00:00",
+   "generatedAt": "2026-12-28T22:30:25+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "touge-body.stl",
      "format": "STL",
-     "bytes": 348984,
-     "sha256": "6f9c9aedaf723e26a36b6fdfad2a4d3b57788d62ac5bdbc1de6f3106406027d5",
+     "bytes": 335584,
+     "sha256": "7ef9a0dedcbe08e0eaff273c1c085be9a4a0f02c3aac1c8599c9f4f186268185",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -113,15 +113,15 @@
      "status": "ok",
      "min_mm": 1.41,
      "p5_mm": 1.8,
-     "area_below_0_8mm_pct": 0.31,
-     "area_below_1_2mm_pct": 0.6,
+     "area_below_0_8mm_pct": 0.34,
+     "area_below_1_2mm_pct": 0.63,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 4.45,
+     "area_pct": 4.38,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -133,8 +133,8 @@
       250
      ],
      "dims_mm": [
-      74.7,
-      35.1,
+      73.3,
+      32.0,
       20.7
      ],
      "fits_as_placed": true
@@ -142,13 +142,13 @@
    },
    "totals": {
     "bbox_mm": [
-     74.7,
-     35.1,
+     73.3,
+     32.0,
      20.7
     ],
-    "volume_mm3": 29249.4,
-    "surface_mm2": 11190.7,
-    "mass_g": 37.1,
+    "volume_mm3": 26248.6,
+    "surface_mm2": 10481.7,
+    "mass_g": 33.3,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -158,15 +158,15 @@
   "touge-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-27T02:59:39+00:00",
+   "generatedAt": "2026-12-28T22:30:40+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "touge-wheelset.stl",
      "format": "STL",
-     "bytes": 451884,
-     "sha256": "c9eb852dbf4462f6ef65b683b9a0f68d136b2e38e184ccf9aa629b487177527a",
+     "bytes": 442084,
+     "sha256": "5625e8c63229699f6876f1beccbf3c0a83fdce79c6ec62fc4aeb24585efcab5e",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -187,17 +187,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 2.6,
-     "p5_mm": 4.74,
-     "area_below_0_8mm_pct": 0.01,
-     "area_below_1_2mm_pct": 0.01,
+     "min_mm": 2.48,
+     "p5_mm": 4.61,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.0,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.92,
+     "area_pct": 2.1,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -211,7 +211,7 @@
      "dims_mm": [
       13.0,
       13.0,
-      34.5
+      31.7
      ],
      "fits_as_placed": true
     }
@@ -220,11 +220,11 @@
     "bbox_mm": [
      13.0,
      13.0,
-     34.5
+     31.7
     ],
-    "volume_mm3": 2517.4,
-    "surface_mm2": 1417.0,
-    "mass_g": 3.2,
+    "volume_mm3": 2200.6,
+    "surface_mm2": 1293.5,
+    "mass_g": 2.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -234,15 +234,15 @@
   "touge-body-open": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-27T02:59:44+00:00",
+   "generatedAt": "2026-12-28T22:30:44+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "touge-body-open.stl",
      "format": "STL",
-     "bytes": 470984,
-     "sha256": "c3291b6fa5ed8148e60fcb9dc9a270e11250f38ade0fb742d910d196558b596d",
+     "bytes": 447984,
+     "sha256": "4f4b174083c003dc72cf845332f238a126d39aa51926c4b936825c2c32e608cd",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -263,17 +263,17 @@
     },
     "wall": {
      "status": "review",
-     "min_mm": 0.62,
-     "p5_mm": 1.6,
-     "area_below_0_8mm_pct": 1.33,
-     "area_below_1_2mm_pct": 3.05,
+     "min_mm": 0.79,
+     "p5_mm": 1.53,
+     "area_below_0_8mm_pct": 1.02,
+     "area_below_1_2mm_pct": 2.88,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
-     "status": "review",
-     "area_pct": 5.07,
+     "status": "ok",
+     "area_pct": 4.94,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -285,8 +285,8 @@
       250
      ],
      "dims_mm": [
-      74.7,
-      35.1,
+      73.3,
+      32.0,
       20.7
      ],
      "fits_as_placed": true
@@ -294,19 +294,18 @@
    },
    "totals": {
     "bbox_mm": [
-     74.7,
-     35.1,
+     73.3,
+     32.0,
      20.7
     ],
-    "volume_mm3": 28005.0,
-    "surface_mm2": 12764.2,
-    "mass_g": 35.6,
+    "volume_mm3": 25062.7,
+    "surface_mm2": 11923.5,
+    "mass_g": 31.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
    "warnings": [
-    "wall: review",
-    "overhang: review"
+    "wall: review"
    ],
    "verdict": "review"
   }

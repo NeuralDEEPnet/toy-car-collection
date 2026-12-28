@@ -7,7 +7,7 @@ Seventies rear-engined coupe: round lamps standing proud on raised wings, one ro
 | | |
 | --- | --- |
 | Style | retro rear-engined coupe |
-| Size | 74.4 × 34.5 × 26.4 mm, the size of a common die-cast car |
+| Size | 73.8 × 32.0 × 26.4 mm, the size of a common die-cast car |
 | Wheels | 13 mm and 14 mm petal by default, one-piece wheelsets that snap into the body, from [`shared/`](../../shared/). Every face in `WHEEL_STYLES` fits |
 | Parts | 3 printed pieces: the body and two wheelsets. No screw, no glue. Nothing prints in place |
 | Ages | 3 and over: a loose wheelset and the roof add-ons are small parts |
@@ -19,7 +19,7 @@ Seventies rear-engined coupe: round lamps standing proud on raised wings, one ro
 - Wheelsets: standing on one wheel, 4 walls and 40% infill, with small areas filled solid, so the 7 mm axle prints solid.
 - Windows and dark intakes are recesses about 0.5 mm deep with sloped edges, and lamps and light bars stand proud of the body, so both are easy to paint or to print as a filament swap. Glass, trim and lamps are three separate groups, so each can take its own colour.
 
-Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 1 h 01 min and 15.4 g, both wheelsets together about 38 min and 5.8 g. These are slicer estimates, not timed prints.
+Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 1 h 05 min and 14.6 g, both wheelsets together about 0 h 34 min and 5.2 g. These are slicer estimates, not timed prints.
 
 Assembly: turn the body over, lay a wheelset across its bearing and push the axle down with both thumbs until it clicks past the clip. Do the same with the other one. That is the whole car: no baseplate, no screw, no glue.
 
@@ -31,11 +31,13 @@ Verdict **pass** on 2026-12-26, every part. Evidence is in [`print-check/`](prin
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 74.4 × 33.3 × 22.5 | 1.39 mm | 4.49% | pass |
-| wheelset-13mm | 1 | 13.0 × 13.0 × 34.5 | 3.34 mm | 1.51% | pass |
-| wheelset-14mm | 1 | 14.0 × 14.0 × 34.5 | 3.55 mm | 1.42% | pass |
+| body | 1 | 73.8 × 30.8 × 22.5 | 1.36 mm | 4.55% | pass |
+| wheelset-13mm | 1 | 13.0 × 13.0 × 32.0 | 3.25 mm | 1.64% | pass |
+| wheelset-14mm | 1 | 14.0 × 14.0 × 32.0 | 3.49 mm | 1.55% | pass |
 
-CAD assembly: 0.35 mm of clearance round the 7 mm axle, 0.32 mm minimum gap anywhere between wheelset and body, 0.0 mm³ interference. Each clip is calculated to hold its axle against a straight pull of about 28 to 32 N in PLA and about 15 to 17 N in PETG. A pull on one wheel levers the axle, so expect a third to a half of that. The clearance and the snap are **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
+**Track.** 32 mm at its widest, to run in standard orange die-cast track. By CAD it clears a loop of 89 mm radius without a roof add-on. Not tried on a track at this size yet. See [track fit](../../docs/track-fit.md).
+
+CAD assembly: 0.35 mm of clearance round the 7 mm axle, 0.32 mm minimum gap anywhere between wheelset and body, 0.0 mm³ interference. Each clip is calculated to hold its axle against a straight pull of about 30 N in PLA and 16 N in PETG. A pull on one wheel levers the axle, so expect a third to a half of that. The clearance and the snap are **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 
 ## Notes
 

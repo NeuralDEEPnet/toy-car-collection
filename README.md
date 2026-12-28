@@ -2,7 +2,7 @@
 
 3D-printable toy cars in low-poly retro and cyber styles, built to play like die-cast toys and sized like them: about 74 mm long (the giant-wheel trucks are about 100 mm and the long truck is 122 mm). Most cars are three prints: a body and two one-piece wheelsets that snap in from below. No baseplate, no screw, no glue. Wheels spin freely, bodies survive being dropped, and no wheel can come off its axle. For children of three and over: at this size a wheelset that is pulled out is a small part.
 
-Nineteen vehicles and twelve push-on add-on parts are modelled, and every one of them passes the digital print check. Four cars are retro tributes to the shapes of well-known classics, seven are cyberpunk takes on everyday kinds of car, two are extreme street tuners, five are monster trucks and one is a long truck. Origami passes the overhang gate, and Wangan GT the wall gate, with little to spare, so watch their first prints. Nothing has been logged as test-printed at this size, so the wheel clearances and the snap fit are still CAD values. Print the two coupons in [`shared/test-prints/`](shared/test-prints/) first: together they take about half an hour.
+Nineteen vehicles and twelve push-on add-on parts are modelled, and every one has been through the digital print check. Thirteen pass; Apex and the five monster trucks read `review` for thin edges, explained on their pages. Four cars are retro tributes to the shapes of well-known classics, seven are cyberpunk takes on everyday kinds of car, two are extreme street tuners, five are monster trucks and one is a long truck. Origami passes the overhang gate, and Wangan GT the wall gate, with little to spare, so watch their first prints. Nothing has been logged as test-printed at this size, so the wheel clearances and the snap fit are still CAD values. Print the two coupons in [`shared/test-prints/`](shared/test-prints/) first: together they take about half an hour.
 
 ## See inside
 
@@ -23,8 +23,10 @@ Touge, Pebble and Pod also come in a see-through version: the same car with its 
 
 Every car in the collection follows the same rules, so they look and play like one set.
 
-- **Shared scale.** Cars share one scale, one wheel size range, and one axle system, all defined once in [`shared/`](shared/). The cars are drawn at a master size of about 100 mm and built at 0.72 of it, which makes them 70 to 75 mm long, the size of a common die-cast car. Only the styling shrinks: the axle, the bearing and the snap are cut in at their own real sizes.
+- **Shared scale.** Cars share one scale, one wheel size range, and one axle system, all defined once in [`shared/`](shared/). The cars are drawn at a master size of about 100 mm and built at 0.72 of it, which makes them 70 to 77 mm long, the size of a common die-cast car. Only the styling shrinks: the axle, the bearing and the snap are cut in at their own real sizes.
 - **Wheels that snap in and spin.** A wheelset is one print: a 7 mm axle with a wheel fused on each end, with arrow grooves in the tyres. It clicks into a spring clip that is part of the body, and flat stops keep it from dragging sideways. Clearances and the snap must be proven on a test print before a car relies on them.
+- **Made for track.** Every normal car is 32 mm wide at most, for standard orange die-cast track, and shaped to clear loops. See [`docs/track-fit.md`](docs/track-fit.md).
+- **Trucks that steer.** Press a monster truck on one side and both axles turn. See [`docs/steering.md`](docs/steering.md).
 - **Hollow from the slicer.** Bodies are solid in CAD and printed with lightning infill, which is what saves time and filament. The profiles are in [`shared/print-profiles/`](shared/print-profiles/).
 - **Kid-safe by design.** No sharp edges, sturdy walls, and no wheel that can come off its axle. At die-cast size a whole wheelset and every roof add-on is a small part, so the cars are for children of three and over, and a wheelset can be glued in for good. See [`docs/design-rules.md`](docs/design-rules.md).
 - **Print checked.** A car is not done until it passes the print check and has STL/3MF exports and print settings. See [`docs/print-check.md`](docs/print-check.md).
@@ -83,7 +85,7 @@ The full walkthrough is in [`cars/README.md`](cars/README.md).
 
 These are hobby prints, not certified toys. The design rules aim for kid-safe parts, but nothing here has been tested against EN 71, ASTM F963, or any other toy safety standard. Print quality varies between printers and materials, so inspect every print before handing it to a child, and check it again from time to time.
 
-**Not for children under three.** The cars are the size of common die-cast cars. A wheelset that is pulled out of its snap, and every roof add-on, fits the small parts cylinder that toy standards use for choking hazards. The snap is calculated to hold against a straight pull of 19 to 36 N in PLA, and a pull on one wheel takes less, so a determined child can get a wheelset out. Where that matters, glue the wheelsets in as described in [`shared/`](shared/) and leave the add-ons off.
+**Not for children under three.** The cars are the size of common die-cast cars. A wheelset that is pulled out of its snap, and every roof add-on, fits the small parts cylinder that toy standards use for choking hazards. The snap is calculated to hold against a straight pull of 19 to 40 N in PLA, and a pull on one wheel takes less, so a determined child can get a wheelset out. Where that matters, glue the wheelsets in as described in [`shared/`](shared/) and leave the add-ons off.
 
 ## License
 

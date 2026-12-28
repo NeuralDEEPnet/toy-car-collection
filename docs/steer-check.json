@@ -1,0 +1,162 @@
+{
+ "design": {
+  "roll": 9.0,
+  "yaw": 11.0,
+  "seat": 2.5,
+  "saddle": 4.0,
+  "roof": 6.4,
+  "crown": 1.4
+ },
+ "cars": {
+  "bigblock": [
+   {
+    "axle_x": 27.0,
+    "sweep_overlap_mm3": 0.0,
+    "turn_deg_at_lean": {
+     "0": [
+      -3,
+      3
+     ],
+     "5": [
+      2,
+      9
+     ],
+     "9": [
+      7,
+      12
+     ]
+    }
+   },
+   {
+    "axle_x": -27.0,
+    "sweep_overlap_mm3": 0.0,
+    "turn_deg_at_lean": {
+     "9": [
+      7,
+      12
+     ]
+    }
+   }
+  ],
+  "chomper": [
+   {
+    "axle_x": 21.6,
+    "sweep_overlap_mm3": 0.0,
+    "turn_deg_at_lean": {
+     "0": [
+      -3,
+      3
+     ],
+     "5": [
+      2,
+      9
+     ],
+     "9": [
+      7,
+      12
+     ]
+    }
+   },
+   {
+    "axle_x": -21.6,
+    "sweep_overlap_mm3": 0.0,
+    "turn_deg_at_lean": {
+     "9": [
+      7,
+      12
+     ]
+    }
+   }
+  ],
+  "emberwing": [
+   {
+    "axle_x": 27.0,
+    "sweep_overlap_mm3": 0.0,
+    "turn_deg_at_lean": {
+     "0": [
+      -3,
+      3
+     ],
+     "5": [
+      2,
+      9
+     ],
+     "9": [
+      7,
+      12
+     ]
+    }
+   },
+   {
+    "axle_x": -27.0,
+    "sweep_overlap_mm3": 0.0,
+    "turn_deg_at_lean": {
+     "9": [
+      7,
+      12
+     ]
+    }
+   }
+  ],
+  "ironhorn": [
+   {
+    "axle_x": 27.0,
+    "sweep_overlap_mm3": 0.0,
+    "turn_deg_at_lean": {
+     "0": [
+      -3,
+      3
+     ],
+     "5": [
+      2,
+      9
+     ],
+     "9": [
+      7,
+      12
+     ]
+    }
+   },
+   {
+    "axle_x": -27.0,
+    "sweep_overlap_mm3": 0.0,
+    "turn_deg_at_lean": {
+     "9": [
+      7,
+      12
+     ]
+    }
+   }
+  ],
+  "stomper": [
+   {
+    "axle_x": 21.6,
+    "sweep_overlap_mm3": 0.0,
+    "turn_deg_at_lean": {
+     "0": [
+      -3,
+      3
+     ],
+     "5": [
+      2,
+      9
+     ],
+     "9": [
+      7,
+      12
+     ]
+    }
+   },
+   {
+    "axle_x": -21.6,
+    "sweep_overlap_mm3": 0.0,
+    "turn_deg_at_lean": {
+     "9": [
+      7,
+      12
+     ]
+    }
+   }
+  ]
+ }
+}

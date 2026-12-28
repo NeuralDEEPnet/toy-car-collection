@@ -7,7 +7,7 @@ Cyberpunk city shuttle: a symmetric capsule with a door module that wraps over t
 | | |
 | --- | --- |
 | Style | cyberpunk city shuttle |
-| Size | 70.1 × 35.9 × 34.1 mm, the size of a common die-cast car |
+| Size | 70.1 × 32.0 × 34.1 mm, the size of a common die-cast car |
 | Wheels | 14 mm deep dish by default, one-piece wheelsets that snap into the body, from [`shared/`](../../shared/). Every face in `WHEEL_STYLES` fits |
 | Parts | 3 printed pieces: the body and two wheelsets. No screw, no glue. Nothing prints in place |
 | Ages | 3 and over: a loose wheelset and the roof add-ons are small parts |
@@ -19,7 +19,7 @@ Cyberpunk city shuttle: a symmetric capsule with a door module that wraps over t
 - Wheelsets: standing on one wheel, 4 walls and 40% infill, with small areas filled solid, so the 7 mm axle prints solid.
 - Windows and dark intakes are recesses about 0.5 mm deep with sloped edges, and lamps and light bars stand proud of the body, so both are easy to paint or to print as a filament swap. Glass, trim and lamps are three separate groups, so each can take its own colour.
 
-Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 1 h 11 min and 20.1 g, both wheelsets together about 40 min and 6.2 g. These are slicer estimates, not timed prints.
+Sliced with PrusaSlicer 2.7.2 for a Prusa MINI with input shaper (0.2 mm layers, PLA): the body takes about 1 h 17 min and 18.4 g, both wheelsets together about 0 h 35 min and 5.4 g. These are slicer estimates, not timed prints.
 
 Assembly: turn the body over, lay a wheelset across its bearing and push the axle down with both thumbs until it clicks past the clip. Do the same with the other one. That is the whole car: no baseplate, no screw, no glue.
 
@@ -37,11 +37,13 @@ Verdict **pass** on 2026-12-26, every part. Evidence is in [`print-check/`](prin
 
 | Part | Qty | Size as printed (mm) | Thinnest wall | Overhang area | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| body | 1 | 70.1 × 35.7 × 30.2 | 1.60 mm | 2.33% | pass |
-| wheelset | 2 | 14.0 × 14.0 × 35.9 | 2.85 mm | 1.44% | pass |
-| see-through body | 1 | 70.1 × 35.7 × 30.2 | 1.60 mm | 3.19% | review |
+| body | 1 | 70.1 × 31.5 × 30.2 | 1.60 mm | 2.28% | pass |
+| wheelset | 2 | 14.0 × 14.0 × 32.0 | 2.82 mm | 1.60% | pass |
+| see-through body | 1 | 70.1 × 31.5 × 30.2 | 1.60 mm | 3.11% | review |
 
-CAD assembly: 0.35 mm of clearance round the 7 mm axle, 0.32 mm minimum gap anywhere between wheelset and body, 0.0 mm³ interference. Each clip is calculated to hold its axle against a straight pull of about 32 N in PLA and about 18 N in PETG. A pull on one wheel levers the axle, so expect a third to a half of that. The clearance and the snap are **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
+**Track.** 32 mm at its widest, to run in standard orange die-cast track. By CAD it clears a loop of 89 mm radius without a roof add-on. Not tried on a track at this size yet. See [track fit](../../docs/track-fit.md).
+
+CAD assembly: 0.35 mm of clearance round the 7 mm axle, 0.32 mm minimum gap anywhere between wheelset and body, 0.0 mm³ interference. Each clip is calculated to hold its axle against a straight pull of about 30 N in PLA and 16 N in PETG. A pull on one wheel levers the axle, so expect a third to a half of that. The clearance and the snap are **untested** until a print is logged in [`shared/README.md`](../../shared/README.md).
 
 ## Notes
 

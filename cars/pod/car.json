@@ -6,7 +6,7 @@
   "summary": "Cyberpunk city shuttle: a symmetric capsule with a door module that wraps over the roof, four sensor pods on the roof corners, a ring of light on each end and dark bumpers all round.",
   "dimensions_mm": {
     "length": 70.1,
-    "width": 35.9,
+    "width": 32.0,
     "height": 34.1
   },
   "wheels": {
@@ -54,18 +54,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 70,
-      "body_g": 20.1,
-      "wheelsets_min": 40,
-      "wheelsets_g": 6.2,
-      "car_min": 111,
-      "car_g": 26.3,
+      "body_min": 77,
+      "body_g": 18.4,
+      "wheelsets_min": 35,
+      "wheelsets_g": 5.4,
+      "car_min": 112,
+      "car_g": 23.8,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -167,12 +167,22 @@
     "note": "Three prints, like the standard car: this body in place of the body, and the two wheelsets. Not test-printed.",
     "print_check": {
       "verdict": "review",
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "note": "The window tops are flat, like the black windows they replace, so they print as bridges anchored at both ends. It reads review until a test print shows they are clean."
     },
     "sliced": {
-      "body_min": 104,
-      "body_g": 27.4
+      "body_min": 109,
+      "body_g": 25.0
     }
+  },
+  "track": {
+    "fits": "track, launcher and booster width",
+    "width_mm": 32.0,
+    "length_mm": 70.1,
+    "height_mm": 34.1,
+    "min_loop_radius_mm": 89,
+    "min_crest_radius_mm": 55,
+    "long": false,
+    "tested_on_track": false
   }
 }

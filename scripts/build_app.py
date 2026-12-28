@@ -30,7 +30,7 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
         parts.append(dict(file=f, qty=p['quantity'], bytes=os.path.getsize(os.path.join(B, 'stl', f)), verdict=e['verdict'],
                           dims=e['totals']['bbox_mm'], vol=round(e['totals']['volume_mm3'] / 1000, 1), wall=g['wall']['min_mm'],
                           overhang=g['overhang']['area_pct'], watertight=g['watertight']['status'] == 'ok', sha=e['files'][0]['sha256'][:12]))
-    cars.append(dict(id=k, name=cj['name'], style=cj['style'].capitalize(), kind=cj.get('kind', 'Car'), mount=v.get('mount'), plate=dict(file=f'{k}_printplate.stl', bytes=os.path.getsize(os.path.join(B, 'stl', f'{k}_printplate.stl')), layout=v['layout']), blurb=cj['summary'],
+    cars.append(dict(id=k, name=cj['name'], style=cj['style'].capitalize(), kind=cj.get('kind', 'Car'), mount=v.get('mount'), track=cj.get('track'), steer=dict(lean=v['steer']['roll'], turn=v['steer']['yaw']) if v.get('steer') else None, plate=dict(file=f'{k}_printplate.stl', bytes=os.path.getsize(os.path.join(B, 'stl', f'{k}_printplate.stl')), layout=v['layout']), blurb=cj['summary'],
                      colors={c['part']: c['hex'] for c in cj['colours']}, L=v['bbox'][0], W=v['bbox'][1], H=v['bbox'][2], zb=v['zb'],
                      axles=v['axles'], gap=min(v['min_gap_mm']), clash=v['clash_mm3'], parts=parts, sliced=cj['print_settings'].get('sliced'),
                      view=[s for s in ('paint', 'top', 'glass', 'accent', 'lamp', 'trim') if os.path.exists(os.path.join(B, 'view', f'{k}_{s}.stl'))],

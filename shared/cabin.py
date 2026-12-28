@@ -125,6 +125,8 @@ class Cabin:
 
     def apply(s, car, body, inlays):
         """Returns the open body and sets car.inside (the interior solids)."""
+        q = car.k[1] / car.k[2]                              # a car narrowed for the track gets a cabin narrowed as much
+        drawn, s.half = s.half, s.half * q
         core = body
         for v in ((WALL, 0, 0), (-WALL, 0, 0), (0, WALL, 0), (0, -WALL, 0), (0, 0, -ROOF_T)):
             core ^= body.translate(list(v))
@@ -141,7 +143,9 @@ class Cabin:
         for g in inlays:                                     # no window glass left hanging where the window is now open
             inlays[g] -= cut
         inside = None
-        for man in [*s.interior(s), *s.axle_boxes(car), *s.ceiling_supports(), *s.socket_column(car, cut)]:
+        s.half = drawn                                       # the interior is drawn in the full width, then narrowed with the cabin
+        fitted = [man.scale([1, q, 1]) for man in [*s.interior(s), *s.axle_boxes(car), *s.ceiling_supports()]]
+        for man in [*fitted, *s.socket_column(car, cut)]:
             inside = man if inside is None else inside + man
         space = cavity + cavity.translate([0, 0, -0.2]) + cavity.translate([0, 0, 0.2])    # overlap floor and ceiling
         car.inside = inside ^ space ^ body

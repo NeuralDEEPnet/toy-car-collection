@@ -6,7 +6,7 @@
   "summary": "Fifties show pickup on 30 mm wheels: a blown V8 through the hood, eight open headers, pontoon fenders, a chrome grille, flames and a braced roll bar.",
   "dimensions_mm": {
     "length": 97.3,
-    "width": 67.0,
+    "width": 70.0,
     "height": 65.9
   },
   "wheels": {
@@ -54,20 +54,20 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 177,
-      "body_g": 39.2,
-      "wheelsets_min": 173,
-      "wheelsets_g": 37.5,
-      "car_min": 351,
-      "car_g": 76.7,
-      "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print.",
-      "print_profile": "0.20mm STRUCTURAL @MINIIS 0.4 with shared/print-profiles"
+      "body_min": 174,
+      "body_g": 38.8,
+      "wheelsets_min": 175,
+      "wheelsets_g": 37.8,
+      "car_min": 350,
+      "car_g": 76.6,
+      "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
-    "verdict": "pass",
+    "verdict": "review",
     "date": "2026-12-28",
-    "evidence": "print-check/evidence.json"
+    "evidence": "print-check/evidence.json",
+    "note": "It reads `review` because a little over 0.5% of the surface is within 0.8 mm of another face. Those spots are the thin edges round the wheel arches and lamps, not walls. Feel them on the first print and sand any that are sharp. No layer starts in mid-air."
   },
   "physical_test": {
     "printed": false,

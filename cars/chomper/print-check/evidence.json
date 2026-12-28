@@ -2,50 +2,50 @@
  "spec": "3DJ Design Evidence Pack v1",
  "note": "One evidence pack per part, inspected in print orientation. Assembly clearance was measured on the CAD assembly by scripts/build.py. The snap figures are beam-theory calculations from shared/garage.py, not measurements.",
  "assembly": {
-  "min_gap_wheelset_to_body_mm": 0.322,
+  "min_gap_wheelset_to_body_mm": 0.255,
   "interference_mm3": 0.0,
   "snap": [
    {
-    "x": 21.6,
-    "clip_length_mm": 11.6,
+    "x": 20.3,
+    "clip_length_mm": 11.8,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
-    "roof_over_clip_mm": 13.5,
+    "roof_over_clip_mm": 13.4,
     "pla": {
-     "stiffness_n_per_mm": 101.6,
-     "peak_stress_mpa": 46.8,
-     "peak_strain_pct": 1.51,
-     "across_layers_mpa": 10.2,
-     "pull_out_n": 36.0
+     "stiffness_n_per_mm": 111.8,
+     "peak_stress_mpa": 49.2,
+     "peak_strain_pct": 1.59,
+     "across_layers_mpa": 11.8,
+     "pull_out_n": 39.4
     },
     "petg": {
-     "stiffness_n_per_mm": 55.7,
-     "peak_stress_mpa": 25.7,
-     "peak_strain_pct": 1.51,
-     "across_layers_mpa": 5.6,
-     "pull_out_n": 19.8
+     "stiffness_n_per_mm": 61.3,
+     "peak_stress_mpa": 27.0,
+     "peak_strain_pct": 1.59,
+     "across_layers_mpa": 6.4,
+     "pull_out_n": 21.9
     },
     "loose_wheelset_fits_small_parts_cylinder": false
    },
    {
-    "x": -21.6,
-    "clip_length_mm": 11.6,
+    "x": -20.59,
+    "clip_length_mm": 11.8,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
-    "roof_over_clip_mm": 13.5,
+    "roof_over_clip_mm": 13.4,
     "pla": {
-     "stiffness_n_per_mm": 101.6,
-     "peak_stress_mpa": 46.8,
-     "peak_strain_pct": 1.51,
-     "across_layers_mpa": 10.2,
-     "pull_out_n": 36.0
+     "stiffness_n_per_mm": 111.8,
+     "peak_stress_mpa": 49.2,
+     "peak_strain_pct": 1.59,
+     "across_layers_mpa": 11.8,
+     "pull_out_n": 39.4
     },
     "petg": {
-     "stiffness_n_per_mm": 55.7,
-     "peak_stress_mpa": 25.7,
-     "peak_strain_pct": 1.51,
-     "across_layers_mpa": 5.6,
-     "pull_out_n": 19.8
+     "stiffness_n_per_mm": 61.3,
+     "peak_stress_mpa": 27.0,
+     "peak_strain_pct": 1.59,
+     "across_layers_mpa": 6.4,
+     "pull_out_n": 21.9
     },
     "loose_wheelset_fits_small_parts_cylinder": false
    }
@@ -55,15 +55,15 @@
   "chomper-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-27T00:17:57+00:00",
+   "generatedAt": "2026-12-28T22:24:25+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "chomper-body.stl",
      "format": "STL",
-     "bytes": 373984,
-     "sha256": "3b766b17e238b76bd603ba1214832585990135e3196d67c9e0ad7ea71619906e",
+     "bytes": 504784,
+     "sha256": "e997e4065991a5227f1f8df0198d7d70074cacd8b0a9e6a06b11ce57ee298057",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -83,18 +83,18 @@
      "rule": "every edge shared by exactly 2 triangles, one shell"
     },
     "wall": {
-     "status": "ok",
-     "min_mm": 1.57,
-     "p5_mm": 1.86,
-     "area_below_0_8mm_pct": 0.47,
-     "area_below_1_2mm_pct": 0.75,
+     "status": "review",
+     "min_mm": 0.76,
+     "p5_mm": 1.63,
+     "area_below_0_8mm_pct": 1.04,
+     "area_below_1_2mm_pct": 1.7,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 2.69,
+     "area_pct": 3.31,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -107,7 +107,7 @@
      ],
      "dims_mm": [
       82.2,
-      34.8,
+      36.3,
       36.9
      ],
      "fits_as_placed": true
@@ -116,22 +116,24 @@
    "totals": {
     "bbox_mm": [
      82.2,
-     34.8,
+     36.3,
      36.9
     ],
-    "volume_mm3": 59830.7,
-    "surface_mm2": 15095.9,
-    "mass_g": 76.0,
+    "volume_mm3": 56813.4,
+    "surface_mm2": 14881.9,
+    "mass_g": 72.2,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
-   "warnings": [],
-   "verdict": "pass"
+   "warnings": [
+    "wall: review"
+   ],
+   "verdict": "review"
   },
   "chomper-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-27T00:18:25+00:00",
+   "generatedAt": "2026-12-28T22:24:51+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
@@ -139,7 +141,7 @@
      "name": "chomper-wheelset.stl",
      "format": "STL",
      "bytes": 462684,
-     "sha256": "41efb43e4a5aee9821d5eb610f8393ab6a99e3382f3dda93b1c020f78ba6ec14",
+     "sha256": "f0761adc6b6818f83e72284d2e5b2ab5401899615f20287444853dc656243a06",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -160,7 +162,7 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 4.99,
+     "min_mm": 4.89,
      "p5_mm": 7.0,
      "area_below_0_8mm_pct": 0.0,
      "area_below_1_2mm_pct": 0.0,
@@ -170,7 +172,7 @@
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 0.83,
+     "area_pct": 0.81,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -184,7 +186,7 @@
      "dims_mm": [
       24.0,
       24.0,
-      53.0
+      56.0
      ],
      "fits_as_placed": true
     }
@@ -193,11 +195,11 @@
     "bbox_mm": [
      24.0,
      24.0,
-     53.0
+     56.0
     ],
-    "volume_mm3": 11110.6,
-    "surface_mm2": 3740.4,
-    "mass_g": 14.1,
+    "volume_mm3": 11225.4,
+    "surface_mm2": 3807.4,
+    "mass_g": 14.3,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

@@ -5,8 +5,8 @@
   "status": "print-checked",
   "summary": "Cyberpunk muscle fastback: a chisel nose with a cyan light bar, a deep splitter, a bonnet scoop, camera mirrors, light strips along the sills, side pipes, stepped louvres down the rear glass, a magenta tail light bar and twin lit thrusters.",
   "dimensions_mm": {
-    "length": 74.3,
-    "width": 35.7,
+    "length": 71.2,
+    "width": 32.0,
     "height": 27.1
   },
   "wheels": {
@@ -54,18 +54,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 66,
-      "body_g": 17.7,
-      "wheelsets_min": 38,
-      "wheelsets_g": 6.0,
-      "car_min": 104,
-      "car_g": 23.7,
+      "body_min": 68,
+      "body_g": 16.1,
+      "wheelsets_min": 33,
+      "wheelsets_g": 5.3,
+      "car_min": 102,
+      "car_g": 21.4,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-26",
+    "date": "2026-12-28",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -152,5 +152,15 @@
     ],
     "note": "A wheelset pulled out of its snap and every roof add-on fit the small parts cylinder. Not for children under three. See docs/design-rules.md."
   },
-  "default_wheel": "turbo"
+  "default_wheel": "turbo",
+  "track": {
+    "fits": "track, launcher and booster width",
+    "width_mm": 32.0,
+    "length_mm": 71.2,
+    "height_mm": 27.1,
+    "min_loop_radius_mm": 89,
+    "min_crest_radius_mm": 58,
+    "long": false,
+    "tested_on_track": false
+  }
 }

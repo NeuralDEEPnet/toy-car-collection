@@ -3,8 +3,8 @@ from garage import *  # noqa: F401,F403
 
 
 def build():
-    c = Car('chomper', 112, 46, 11.8, [(30, 16.7), (-30, 16.7)])
-    c.big = MONSTER
+    c = Car('chomper', 112, 46, 11.8, [(28.2, 16.7), (-28.6, 16.7)])
+    c.big, c.steer = MONSTER, STEER
     s = shell('chomper')
     c.base = s['base'] + s['hump']
     c.engrave('glass', 'y', [[(17.0, 50.0), (11.0, 55.6), (-2.0, 55.6), (-2.0, 50.0)], [(-5.0, 50.0), (-5.0, 55.6), (-16.0, 55.6), (-23.0, 50.0)]])

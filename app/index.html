@@ -82,7 +82,7 @@ li{margin-bottom:8px;max-width:64ch}
 <body>
 <header class="band" style="padding-bottom:0"><div class="in">
   <h1>Pocket Garage</h1>
-  <p>Nineteen printable toy vehicles at die-cast size: retro classics, cyber cars, street tuners, five monster trucks, one of them a dragon, and a long truck. Each is a body and one-piece wheelsets that snap in from below and spin freely. No baseplate, no screw, no glue. Pick one, paint it, choose its wheels, add a roof part, pull it apart.</p>
+  <p>Nineteen printable toy vehicles at die-cast size: retro classics, cyber cars and street tuners drawn to run on standard orange track, five monster trucks that steer when you press on one side, and a long truck. Each is a body and one-piece wheelsets that snap in from below and spin freely. No baseplate, no screw, no glue. Pick one, paint it, choose its wheels, add a roof part, pull it apart.</p>
 </div></header>
 
 <section class="band" style="padding-top:0"><div class="in">
@@ -95,6 +95,8 @@ li{margin-bottom:8px;max-width:64ch}
         <button id="b-explode" aria-pressed="false">Explode</button>
         <button id="b-drive" aria-pressed="false">Drive</button>
         <button id="b-spin" aria-pressed="false">Turntable</button>
+        <button id="b-track" aria-pressed="false" hidden>On track</button>
+        <button id="b-steer" aria-pressed="false" hidden>Press to steer</button>
       </div>
       <div id="load">Loading 3D viewer</div>
     </div>
@@ -148,6 +150,7 @@ li{margin-bottom:8px;max-width:64ch}
     </div>
   </div>
   <div class="figs" id="figs"></div>
+  <p id="fitnote" style="margin:14px 0 0;max-width:72ch"></p>
 </div></section>
 
 <section class="band paper"><div class="in two">
@@ -155,8 +158,10 @@ li{margin-bottom:8px;max-width:64ch}
     <h2>Wheels that snap in and spin: a spring clip in the body holds each axle</h2>
     <p>Each wheelset is one print: a 7 mm axle with a wheel fused on each end. On a car this small, a push on a wheel loads it less than half as hard as the 6 mm axles that broke on the big cars, and the wheel runs into it through a fillet instead of a corner. Push it into the underside of the body and it clicks past a spring clip that is printed as part of the body. Beside each wheel the axle rides on a flat-roofed saddle, with 0.35 mm of air all round.</p>
     <p>A flat stop on each side keeps the wheelset from dragging on its sloped backs, and a narrow groove along the axle gives the printer's seam somewhere to hide. Arrow grooves in the tyres are there to bite on carpet and rough floors.</p>
+    <p><b>Made for track.</b> Every car is 32 mm at its widest, mirrors included, and its nose and tail lean up so only the wheels touch in a loop. The long truck fits the width but keeps to the straights.</p>
+    <p><b>Press to steer.</b> A monster truck stands on a flat seat in the middle of each axle, so it is level and rolls straight. Press on one side and it tips over the end of that seat. A ramp beside each wheel then turns the axles towards each other, 7 to 12 degrees each, and the truck carves round. The spring clips hold as hard as before.</p>
     <p>The wheel backs are cones steeper than 45°, so the wheelset prints standing on one wheel with no supports and nothing to clean out of the bearing.</p>
-    <p class="note">Clearances were measured on the CAD assembly for every car: 0.32 mm minimum gap between wheelset and body, zero interference. The snap is a calculated design and has not been test-printed yet: print the snap coupon from the repository first.</p>
+    <p class="note">Clearances were measured on the CAD assembly for every car: at least 0.32 mm between wheelset and body, 0.25 mm on the trucks that steer, and zero interference. Earlier prints of these cars snap together. The track size, the loop angles and the steering are new and have not been test-printed yet, so print one car and one truck first.</p>
   </div>
   <svg viewBox="0 0 540 357" role="img" aria-label="Cross-section of the snap-in bearing: the axle sits in a spring clip that is part of the body. The clip hangs from a rib inside a pocket of air, and its throat is narrower than the axle.">
     <rect x="20" y="6" width="500" height="292.7" fill="#8e2f2c"/>

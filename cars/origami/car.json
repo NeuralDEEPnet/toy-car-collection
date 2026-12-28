@@ -5,8 +5,8 @@
   "status": "print-checked",
   "summary": "Seventies wedge supercar: one line from the nose to the roof, squared wheel arches, pop-up lamp lids, raised intakes behind the doors, engine-deck slats, a chin spoiler, a wide flat tail with amber lamps and four tail pipes.",
   "dimensions_mm": {
-    "length": 74.3,
-    "width": 34.5,
+    "length": 70.5,
+    "width": 32.0,
     "height": 21.2
   },
   "wheels": {
@@ -61,18 +61,18 @@
       "slicer": "PrusaSlicer 2.7.2",
       "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
       "filament_profile": "Prusament PLA @MINIIS",
-      "body_min": 56,
-      "body_g": 14.3,
-      "wheelsets_min": 37,
-      "wheelsets_g": 5.7,
-      "car_min": 94,
-      "car_g": 20.0,
+      "body_min": 58,
+      "body_g": 13.1,
+      "wheelsets_min": 33,
+      "wheelsets_g": 5.2,
+      "car_min": 92,
+      "car_g": 18.3,
       "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print."
     }
   },
   "print_check": {
     "verdict": "pass",
-    "date": "2026-12-26",
+    "date": "2026-12-28",
     "evidence": "print-check/evidence.json"
   },
   "physical_test": {
@@ -149,5 +149,15 @@
     ],
     "parameters": {},
     "note": "Body solids modelled in 3DJ CAD (B-Rep) and exported from the same script as STL parts and STEP. src/origami.py adds the wheel arches, axle bearings, roof socket, windows, lamps and light bars from shared/garage.py."
+  },
+  "track": {
+    "fits": "track, launcher and booster width",
+    "width_mm": 32.0,
+    "length_mm": 70.5,
+    "height_mm": 21.2,
+    "min_loop_radius_mm": 89,
+    "min_crest_radius_mm": 55,
+    "long": false,
+    "tested_on_track": false
   }
 }

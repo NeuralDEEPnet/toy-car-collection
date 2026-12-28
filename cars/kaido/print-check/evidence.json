@@ -6,46 +6,46 @@
   "interference_mm3": 0.0,
   "snap": [
    {
-    "x": 20.88,
-    "clip_length_mm": 13.0,
+    "x": 20.17,
+    "clip_length_mm": 10.9,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
     "roof_over_clip_mm": 9.8,
     "pla": {
-     "stiffness_n_per_mm": 114.0,
+     "stiffness_n_per_mm": 95.1,
      "peak_stress_mpa": 46.8,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 10.2,
-     "pull_out_n": 40.4
+     "pull_out_n": 33.7
     },
     "petg": {
-     "stiffness_n_per_mm": 62.5,
+     "stiffness_n_per_mm": 52.1,
      "peak_stress_mpa": 25.7,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 5.6,
-     "pull_out_n": 22.1
+     "pull_out_n": 18.5
     },
     "loose_wheelset_fits_small_parts_cylinder": true
    },
    {
-    "x": -20.16,
-    "clip_length_mm": 13.0,
+    "x": -19.48,
+    "clip_length_mm": 10.9,
     "throat_mm": 6.2,
     "axle_mm": 7.0,
     "roof_over_clip_mm": 11.3,
     "pla": {
-     "stiffness_n_per_mm": 114.0,
+     "stiffness_n_per_mm": 95.1,
      "peak_stress_mpa": 46.8,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 10.2,
-     "pull_out_n": 40.4
+     "pull_out_n": 33.7
     },
     "petg": {
-     "stiffness_n_per_mm": 62.5,
+     "stiffness_n_per_mm": 52.1,
      "peak_stress_mpa": 25.7,
      "peak_strain_pct": 1.51,
      "across_layers_mpa": 5.6,
-     "pull_out_n": 22.1
+     "pull_out_n": 18.5
     },
     "loose_wheelset_fits_small_parts_cylinder": true
    }
@@ -55,15 +55,15 @@
   "kaido-body": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-27T02:59:49+00:00",
+   "generatedAt": "2026-12-28T22:26:06+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
    "files": [
     {
      "name": "kaido-body.stl",
      "format": "STL",
-     "bytes": 434184,
-     "sha256": "ae84fc0baeaed440d904dc453269acb119c571d4962cd65764f46c1816da57de",
+     "bytes": 417084,
+     "sha256": "fe1b6ac0c8a036595de01be20d1ed233d07652855444a64cf685fb3c721b513d",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -85,16 +85,16 @@
     "wall": {
      "status": "ok",
      "min_mm": 1.26,
-     "p5_mm": 1.8,
-     "area_below_0_8mm_pct": 0.49,
-     "area_below_1_2mm_pct": 0.96,
+     "p5_mm": 1.67,
+     "area_below_0_8mm_pct": 0.5,
+     "area_below_1_2mm_pct": 0.94,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 4.39,
+     "area_pct": 4.41,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -106,8 +106,8 @@
       250
      ],
      "dims_mm": [
-      82.8,
-      36.3,
+      76.1,
+      30.9,
       27.1
      ],
      "fits_as_placed": true
@@ -115,13 +115,13 @@
    },
    "totals": {
     "bbox_mm": [
-     82.8,
-     36.3,
+     76.1,
+     30.9,
      27.1
     ],
-    "volume_mm3": 31765.8,
-    "surface_mm2": 13600.3,
-    "mass_g": 40.3,
+    "volume_mm3": 25128.9,
+    "surface_mm2": 11542.9,
+    "mass_g": 31.9,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },
@@ -131,15 +131,15 @@
   "kaido-wheelset": {
    "spec": "3DJ Design Evidence Pack v1",
    "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
-   "generatedAt": "2026-12-27T03:00:09+00:00",
+   "generatedAt": "2026-12-28T22:26:26+00:00",
    "provenance": "asset-inspection",
    "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
    "files": [
     {
      "name": "kaido-wheelset.stl",
      "format": "STL",
-     "bytes": 455084,
-     "sha256": "1240b9899a8e6b6d421d46e916ebe93a88fac71fc5790f9313c386f17e02dae4",
+     "bytes": 445284,
+     "sha256": "bf31bd05e38b29d31cae35c9edf15d829fd783b514b851624104576fb8e2ef11",
      "source": "file",
      "read_as": {
       "units": "mm",
@@ -160,17 +160,17 @@
     },
     "wall": {
      "status": "ok",
-     "min_mm": 2.6,
-     "p5_mm": 4.82,
-     "area_below_0_8mm_pct": 0.01,
-     "area_below_1_2mm_pct": 0.02,
+     "min_mm": 2.61,
+     "p5_mm": 4.67,
+     "area_below_0_8mm_pct": 0.0,
+     "area_below_1_2mm_pct": 0.01,
      "nozzle_safe_mm": 0.8,
      "recommended_mm": 1.6,
      "note": "area-weighted ray samples; min_mm is the 1st percentile"
     },
     "overhang": {
      "status": "ok",
-     "area_pct": 1.63,
+     "area_pct": 1.86,
      "limit_deg": 45,
      "layers_starting_in_air": 0
     },
@@ -184,7 +184,7 @@
      "dims_mm": [
       13.0,
       13.0,
-      37.4
+      32.0
      ],
      "fits_as_placed": true
     }
@@ -193,11 +193,11 @@
     "bbox_mm": [
      13.0,
      13.0,
-     37.4
+     32.0
     ],
-    "volume_mm3": 2631.3,
-    "surface_mm2": 1484.0,
-    "mass_g": 3.3,
+    "volume_mm3": 2217.6,
+    "surface_mm2": 1304.0,
+    "mass_g": 2.8,
     "mass_material": "PETG",
     "density_g_cm3": 1.27
    },

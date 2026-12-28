@@ -26,7 +26,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } c
 if (hot && hot.snapshot) hot.snapshot(() => state);
 const car = () => CARS.find(c => c.id === state.car);
 const seeing = (c = car()) => !!(c.open && (state.see || {})[c.id]);   // the see-through version of a car
-const addon = () => ADDONS.find(a => a.id === (state.addon || {})[state.car]);
+const addon = () => car().mount && ADDONS.find(a => a.id === (state.addon || {})[state.car]);
 const wheelStyle = (c = car()) => { const w = (state.wheel || {})[c.id]; return c.wheel_files && c.wheel_files[w] ? w : c.wheel_style; };
 const wheelFile = (c, a, st) => { const i = c.axles.indexOf(a); return st === c.wheel_style ? a.file : c.wheel_files[st][i]; };
 const col = slot => (state.colors[state.car] || {})[slot] || car().colors[slot] || (slot === 'inside' ? SWATCH.inside[0] : undefined);
@@ -88,6 +88,7 @@ function renderPage() {
   $('wheelnote').textContent = ws === c.wheel_style ? '· this car\'s own face' : '· same fit, different face';
   const ad = addon();
   document.querySelectorAll('[data-addon]').forEach(b => b.setAttribute('aria-pressed', b.dataset.addon === (ad ? ad.id : '')));
+  $('addonbox').hidden = !c.mount;                 // a fully sculpted truck has no roof socket
   $('addnote').textContent = ad ? '· ' + ad.summary : '· pushes into the roof socket';
   [['explode', 'b-explode'], ['drive', 'b-drive'], ['spin', 'b-spin']].forEach(([k, id]) => $(id).setAttribute('aria-pressed', !!state[k]));
   $('scale').value = state.scale;
@@ -323,7 +324,7 @@ async function loadCar(c) {
     wheels.push(piv); g.add(piv);
   });
   g.add(body);
-  const add = new THREE.Group(); add.position.set(c.mount[0], 0, c.mount[1]); g.add(add);
+  const add = new THREE.Group(); if (c.mount) add.position.set(c.mount[0], 0, c.mount[1]); g.add(add);
   const m = (T.cache[c.id] = { g, body, shell, open, wheels, add, wheel: null });
   await setWheels(c, m, wheelStyle(c), P);
   return m;
@@ -401,7 +402,7 @@ function paint() {
     m.roughness = shell ? rough : s === 'glass' ? 0.08 : s === 'tire' ? 0.9 : s === 'accent' || s === 'lamp' ? 0.3 : 0.45;
     m.metalness = shell ? metal : s === 'hub' ? 0.6 : s === 'trim' ? (c.colors.trim ? 0.1 : 0.6) : s === 'glass' ? 0.4 : 0;
     m.envMapIntensity = shell ? env : 1;
-    const glow = (s === 'accent' || s === 'lamp') && neon(c);      // light bars and tail lamps glow on the cyberpunk cars
+    const glow = (s === 'accent' || s === 'lamp') && (neon(c) || (s === 'lamp' && c.style === 'Monster'));      // light bars and tail lamps glow on the cyberpunk cars
     const lit = s === 'addonlit' && adc.glow;                                                // lamps on an add-on glow on every car
     m.emissive.set(glow ? col(s) || col('accent') : lit ? named(adc.lit) : '#000000').convertSRGBToLinear(); m.emissiveIntensity = glow || lit ? 0.55 : 0;
   });
@@ -509,7 +510,7 @@ async function showCar() {
     if (T.cur) T.root.remove(T.cur.g);
     T.cur = m; T.root.add(m.g);
     T.ctl.target.set(0, c.H * 0.45, 0);
-    const fit = Math.max(1, c.L / 76, c.H / 34);         // long trucks and tall monsters: look from further away
+    const fit = Math.min(1.6, Math.max(1, c.L / 76, c.H / 34));         // long trucks and tall monsters: look from further away
     T.cam.position.sub(T.ctl.target).multiplyScalar(fit / (T.fit || 1)).add(T.ctl.target); T.fit = fit;
     $('load').textContent = '';
     paint(); pose(); showAddon(); showWheels();
@@ -524,7 +525,7 @@ function pose() {
   const c = car(), open = seeing(c);
   m.shell.visible = !open;
   if (m.open) m.open.visible = open;
-  m.add.position.z = c.mount[1] + 22 * e;
+  if (c.mount) m.add.position.z = c.mount[1] + 22 * e;
   m.wheels.forEach(w => { w.position.z = w.userData.R; w.rotation.y = T.dist / (w.userData.R * s); });   // no slipping on the road
   T.dirty = true;
 }

@@ -1,8 +1,8 @@
 # Toy Car Collection
 
-3D-printable toy cars in low-poly retro and cyber styles, built to play like die-cast toys and sized like them: about 74 mm long (the long truck is 122 mm). Most cars are three prints: a body and two one-piece wheelsets that snap in from below. No baseplate, no screw, no glue. Wheels spin freely, bodies survive being dropped, and no wheel can come off its axle. For children of three and over: at this size a wheelset that is pulled out is a small part.
+3D-printable toy cars in low-poly retro and cyber styles, built to play like die-cast toys and sized like them: about 74 mm long (the giant-wheel trucks are about 100 mm and the long truck is 122 mm). Most cars are three prints: a body and two one-piece wheelsets that snap in from below. No baseplate, no screw, no glue. Wheels spin freely, bodies survive being dropped, and no wheel can come off its axle. For children of three and over: at this size a wheelset that is pulled out is a small part.
 
-Sixteen vehicles and twelve push-on add-on parts are modelled, and every one of them passes the digital print check. Four cars are retro tributes to the shapes of well-known classics, seven are cyberpunk takes on everyday kinds of car, two are extreme street tuners, two are monster trucks and one is a long truck. Origami passes the overhang gate, and Wangan GT the wall gate, with little to spare, so watch their first prints. Nothing has been logged as test-printed at this size, so the wheel clearances and the snap fit are still CAD values. Print the two coupons in [`shared/test-prints/`](shared/test-prints/) first: together they take about half an hour.
+Nineteen vehicles and twelve push-on add-on parts are modelled, and every one of them passes the digital print check. Four cars are retro tributes to the shapes of well-known classics, seven are cyberpunk takes on everyday kinds of car, two are extreme street tuners, five are monster trucks and one is a long truck. Origami passes the overhang gate, and Wangan GT the wall gate, with little to spare, so watch their first prints. Nothing has been logged as test-printed at this size, so the wheel clearances and the snap fit are still CAD values. Print the two coupons in [`shared/test-prints/`](shared/test-prints/) first: together they take about half an hour.
 
 ## See inside
 
@@ -49,6 +49,9 @@ Every car in the collection follows the same rules, so they look and play like o
 | [Apex](cars/apex/) | time-attack tuner hatch | `print-checked` |
 | [Stomper](cars/stomper/) | monster pickup, big wheels | `print-checked` |
 | [Chomper](cars/chomper/) | dinosaur monster truck, big wheels | `print-checked` |
+| [Emberwing](cars/emberwing/) | dragon monster truck, giant wheels | `print-checked` |
+| [Ironhorn](cars/ironhorn/) | armoured rhino monster truck, giant wheels | `print-checked` |
+| [Big Block](cars/bigblock/) | fifties show truck, blown V8, giant wheels | `print-checked` |
 | [Long Haul](cars/longhaul/) | long-nose big rig, three wheelsets | `print-checked` |
 
 Status is one of `concept`, `modelled`, `print-checked`, or `printed`. The meaning of each is in [`docs/print-check.md`](docs/print-check.md).
@@ -57,7 +60,7 @@ Status is one of `concept`, `modelled`, `print-checked`, or `printed`. The meani
 
 ![Every add-on on a car](shared/addons/renders/addons-on-cars.png)
 
-Twelve parts push into the one roof socket every car carries: a cargo box, a roof deck, rally lights, a surfboard, a scout drone, jet boosters, a radar disc, a battery cooler, a light bar, a race wing, a spare wheel and a kayak. Every one is checked on every roof in CAD. See [`shared/addons/`](shared/addons/).
+Twelve parts push into the one roof socket every car carries, except the three giant-wheel trucks, whose tops are sculpted: a cargo box, a roof deck, rally lights, a surfboard, a scout drone, jet boosters, a radar disc, a battery cooler, a light bar, a race wing, a spare wheel and a kayak. Every one is checked on every roof in CAD. See [`shared/addons/`](shared/addons/).
 
 ## Adding a car
 

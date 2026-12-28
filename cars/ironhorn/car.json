@@ -1,0 +1,127 @@
+{
+  "name": "Ironhorn",
+  "slug": "ironhorn",
+  "style": "monster",
+  "status": "print-checked",
+  "summary": "Armoured rhino monster truck on 30 mm wheels: two horns, bolted armour bands, a visor cab with a light bar, studs, stacks and a bull bar.",
+  "dimensions_mm": {
+    "length": 102.3,
+    "width": 67.0,
+    "height": 65.2
+  },
+  "wheels": {
+    "wheel": "30 mm dish (any face from shared/garage.py WHEEL_STYLES fits), giant wheelset (GIANT in shared/garage.py)",
+    "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
+  },
+  "axles": [
+    {
+      "x_mm": 27.0,
+      "wheel_radius_mm": 15.0,
+      "wheelset_length_mm": 67.0
+    },
+    {
+      "x_mm": -27.0,
+      "wheel_radius_mm": 15.0,
+      "wheelset_length_mm": 67.0
+    }
+  ],
+  "parts": [
+    {
+      "name": "body",
+      "file": "exports/ironhorn-body.stl",
+      "file_3mf": "exports/ironhorn-body.3mf",
+      "print_in_place": false,
+      "quantity": 1
+    },
+    {
+      "name": "wheelset",
+      "file": "exports/ironhorn-wheelset.stl",
+      "file_3mf": "exports/ironhorn-wheelset.3mf",
+      "print_in_place": false,
+      "quantity": 2
+    }
+  ],
+  "print_settings": {
+    "material": "PETG or PLA",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "infill_percent": 15,
+    "infill_pattern": "lightning",
+    "supports": false,
+    "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
+    "sliced": {
+      "slicer": "PrusaSlicer 2.7.2",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+      "filament_profile": "Prusament PLA @MINIIS",
+      "body_min": 138,
+      "body_g": 31.9,
+      "wheelsets_min": 164,
+      "wheelsets_g": 36.3,
+      "car_min": 303,
+      "car_g": 68.2,
+      "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print.",
+      "print_profile": "0.20mm STRUCTURAL @MINIIS 0.4 with shared/print-profiles"
+    }
+  },
+  "print_check": {
+    "verdict": "pass",
+    "date": "2026-12-28",
+    "evidence": "print-check/evidence.json"
+  },
+  "physical_test": {
+    "printed": false,
+    "wheels_spin": null,
+    "notes": "Not printed yet. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
+  },
+  "colours": [
+    {
+      "part": "paint",
+      "hex": "#69737d"
+    },
+    {
+      "part": "top",
+      "hex": "#2b3036"
+    },
+    {
+      "part": "accent",
+      "hex": "#f3e6c4"
+    },
+    {
+      "part": "lamp",
+      "hex": "#ff3b2f"
+    },
+    {
+      "part": "glass",
+      "hex": "#11161b"
+    },
+    {
+      "part": "hub",
+      "hex": "#f2b632"
+    },
+    {
+      "part": "tire",
+      "hex": "#1a1a1c"
+    },
+    {
+      "part": "trim",
+      "hex": "#f2b632"
+    }
+  ],
+  "kind": "Rhino truck",
+  "default_wheel": "dish",
+  "scale": {
+    "printed_over_master": 0.72,
+    "note": "Sculpted directly in printed millimetres with shared/monster.py. Every size in this file is the printed size."
+  },
+  "ages": {
+    "from_years": 3,
+    "small_parts": [],
+    "note": "A loose wheelset is too big for the small parts cylinder, and there is no roof socket, so no add-on. Not for children under three. See docs/design-rules.md."
+  },
+  "print_plate": "exports/ironhorn-printplate.stl",
+  "body_shell": {
+    "source": "src/ironhorn.py",
+    "note": "Sculpted in print size with shared/monster.py on the giant-wheel frame. Meshes only: no STEP export."
+  }
+}

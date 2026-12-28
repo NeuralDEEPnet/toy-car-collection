@@ -61,7 +61,7 @@ for cj_path in sorted(glob.glob(os.path.join(ROOT, 'cars', '*', 'car.json'))):
         wp = {f'wheels/{f}': base64.b64encode(open(os.path.join(B, 'wheels', f), 'rb').read()).decode() for f in sorted(set(files))}
         with open(os.path.join(ROOT, 'app', 'models', 'wheels', f'{k}-{st}.json'), 'w') as fh:
             fh.write('{\n' + ',\n'.join(json.dumps(x) + ': ' + json.dumps(y) for x, y in wp.items()) + '\n}\n')
-ORDER = ['touge', 'boxer', 'wangan', 'origami', 'comet', 'pebble', 'mesa', 'dart', 'vektor', 'hexa', 'pod', 'kaido', 'apex', 'stomper', 'chomper', 'longhaul']
+ORDER = ['touge', 'boxer', 'wangan', 'origami', 'comet', 'pebble', 'mesa', 'dart', 'vektor', 'hexa', 'pod', 'kaido', 'apex', 'emberwing', 'ironhorn', 'bigblock', 'stomper', 'chomper', 'longhaul']
 cars.sort(key=lambda c: ORDER.index(c['id']) if c['id'] in ORDER else 99)
 # add-on catalogue: its own data and its own mesh pack, so it can be gated separately later
 cat = json.load(open(os.path.join(ROOT, 'shared', 'addons', 'addons.json')))['addons']

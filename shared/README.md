@@ -35,6 +35,8 @@ A car is three prints: one **body** and two **wheelsets**. There is no baseplate
 
 **The big wheelset.** Monster trucks use `MONSTER` in `garage.py`: 24 mm wheels, 8 mm tyres, deeper arrows (1.0 mm deep, 2.4 mm wide, every 6 mm) and 53 mm over the wheel faces. The axle, bearing, clip, side stop and every clearance are the family values, so it snaps in the same way. It stands the wheels further out than a car's because a bigger wheel needs a longer back cone to print standing up, and the clip needs axle between the two cones: the clips are 11.6 mm long, a little shorter than a car's. A loose big wheelset is too long and too wide for the small parts cylinder. A pull on a bigger wheel levers the axle harder, so expect a monster truck wheelset to come out more easily than the calculated straight pull suggests. **Untested.**
 
+**The giant wheelset.** Emberwing, Ironhorn and Big Block use `GIANT` in `garage.py`: 30 mm wheels, 11.5 mm tyres with deep paddles (1.7 mm deep, 3.6 mm wide, every 8.6 mm) and 67 mm over the wheel faces. The axle, bearing, clip, side stop and every clearance are the family values, and the clips are 11.7 mm long, as on the big wheelset. The trucks stand on the lifted frame in [`monster.py`](monster.py), 11 mm off the floor, with sculpting tools that work in printed millimetres. A wheelset stands 67 mm tall on the bed and is too big for the small parts cylinder. **Untested.**
+
 **The bearing** is cut into the underside of the body, so the wheelset goes in from below.
 
 - Beside each wheel sits a fixed **saddle**: an open bore with a short flat roof. The axle rides on that roof along one line, which keeps the friction low. The saddles carry the car, and their outer ends are the side stops.

@@ -62,6 +62,9 @@ TREAD_SWEEP = 35.0    # degrees each arm leans from the axle's direction. Under 
 MONSTER = dict(track=53.0,        # overall width over the two wheel faces
                tyre=8.0,          # width of a tyre
                tread_d=1.0, tread_w=2.4, tread_pitch=6.0)      # deeper, wider arrows, further apart
+# Giant wheels: tyres a third as long as the truck, as on a real monster truck. Drawn with radius GIANT_R at master size.
+GIANT = dict(track=67.0, tyre=11.5, tread_d=1.7, tread_w=3.6, tread_pitch=8.6)
+GIANT_R = 15.0 / SCALE            # 30 mm wheels in print
 
 # ---- snap-in bearing: a spring clip between two fixed saddles, all part of the body ----
 SNAP = 0.4            # the clip's throat is this much narrower than the axle on each side (untested)

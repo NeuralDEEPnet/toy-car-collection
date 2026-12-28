@@ -1,0 +1,208 @@
+{
+ "spec": "3DJ Design Evidence Pack v1",
+ "note": "One evidence pack per part, inspected in print orientation. Assembly clearance was measured on the CAD assembly by scripts/build.py. The snap figures are beam-theory calculations from shared/garage.py, not measurements.",
+ "assembly": {
+  "min_gap_wheelset_to_body_mm": 0.322,
+  "interference_mm3": 0.0,
+  "snap": [
+   {
+    "x": 27.0,
+    "clip_length_mm": 11.7,
+    "throat_mm": 6.2,
+    "axle_mm": 7.0,
+    "roof_over_clip_mm": 13.5,
+    "pla": {
+     "stiffness_n_per_mm": 102.5,
+     "peak_stress_mpa": 46.8,
+     "peak_strain_pct": 1.51,
+     "across_layers_mpa": 10.2,
+     "pull_out_n": 36.3
+    },
+    "petg": {
+     "stiffness_n_per_mm": 56.2,
+     "peak_stress_mpa": 25.7,
+     "peak_strain_pct": 1.51,
+     "across_layers_mpa": 5.6,
+     "pull_out_n": 19.9
+    },
+    "loose_wheelset_fits_small_parts_cylinder": false
+   },
+   {
+    "x": -27.0,
+    "clip_length_mm": 11.7,
+    "throat_mm": 6.2,
+    "axle_mm": 7.0,
+    "roof_over_clip_mm": 13.5,
+    "pla": {
+     "stiffness_n_per_mm": 102.5,
+     "peak_stress_mpa": 46.8,
+     "peak_strain_pct": 1.51,
+     "across_layers_mpa": 10.2,
+     "pull_out_n": 36.3
+    },
+    "petg": {
+     "stiffness_n_per_mm": 56.2,
+     "peak_stress_mpa": 25.7,
+     "peak_strain_pct": 1.51,
+     "across_layers_mpa": 5.6,
+     "pull_out_n": 19.9
+    },
+    "loose_wheelset_fits_small_parts_cylinder": false
+   }
+  ]
+ },
+ "parts": {
+  "ironhorn-body": {
+   "spec": "3DJ Design Evidence Pack v1",
+   "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
+   "generatedAt": "2026-12-28T00:26:53+00:00",
+   "provenance": "asset-inspection",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print. The 0.4 mm deep maker's mark in the underside is left out of the wall and overhang figures.",
+   "files": [
+    {
+     "name": "ironhorn-body.stl",
+     "format": "STL",
+     "bytes": 421584,
+     "sha256": "8de51e702498598312b0f580072a3cd672c756bf374d05e2a2a387009c81e04b",
+     "source": "file",
+     "read_as": {
+      "units": "mm",
+      "up": "z"
+     }
+    }
+   ],
+   "units": "mm",
+   "orientation": "Z-up, as placed in the file",
+   "scope": "whole model",
+   "gates": {
+    "watertight": {
+     "status": "ok",
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "shells": 1,
+     "rule": "every edge shared by exactly 2 triangles, one shell"
+    },
+    "wall": {
+     "status": "ok",
+     "min_mm": 1.6,
+     "p5_mm": 2.58,
+     "area_below_0_8mm_pct": 0.4,
+     "area_below_1_2mm_pct": 0.59,
+     "nozzle_safe_mm": 0.8,
+     "recommended_mm": 1.6,
+     "note": "area-weighted ray samples; min_mm is the 1st percentile"
+    },
+    "overhang": {
+     "status": "ok",
+     "area_pct": 3.3,
+     "limit_deg": 45,
+     "layers_starting_in_air": 0
+    },
+    "bed": {
+     "status": "ok",
+     "envelope_mm": [
+      220,
+      220,
+      250
+     ],
+     "dims_mm": [
+      102.3,
+      49.1,
+      54.2
+     ],
+     "fits_as_placed": true
+    }
+   },
+   "totals": {
+    "bbox_mm": [
+     102.3,
+     49.1,
+     54.2
+    ],
+    "volume_mm3": 106856.1,
+    "surface_mm2": 20026.8,
+    "mass_g": 135.7,
+    "mass_material": "PETG",
+    "density_g_cm3": 1.27
+   },
+   "warnings": [],
+   "verdict": "pass"
+  },
+  "ironhorn-wheelset": {
+   "spec": "3DJ Design Evidence Pack v1",
+   "generator": "toy-car-collection scripts/print_check.py 1.1 (python, trimesh)",
+   "generatedAt": "2026-12-28T00:27:17+00:00",
+   "provenance": "asset-inspection",
+   "note": "Measured from the mesh file in print orientation. A digital pass does not replace slicing and a test print.",
+   "files": [
+    {
+     "name": "ironhorn-wheelset.stl",
+     "format": "STL",
+     "bytes": 482684,
+     "sha256": "ed8f0cf0ac11ed3d4bf8f03780ec5a86738b4827d36afd249dcd21c1e49f423b",
+     "source": "file",
+     "read_as": {
+      "units": "mm",
+      "up": "z"
+     }
+    }
+   ],
+   "units": "mm",
+   "orientation": "Z-up, as placed in the file",
+   "scope": "whole model",
+   "gates": {
+    "watertight": {
+     "status": "ok",
+     "open_edges": 0,
+     "nonmanifold_edges": 0,
+     "shells": 1,
+     "rule": "every edge shared by exactly 2 triangles, one shell"
+    },
+    "wall": {
+     "status": "ok",
+     "min_mm": 5.19,
+     "p5_mm": 7.0,
+     "area_below_0_8mm_pct": 0.01,
+     "area_below_1_2mm_pct": 0.01,
+     "nozzle_safe_mm": 0.8,
+     "recommended_mm": 1.6,
+     "note": "area-weighted ray samples; min_mm is the 1st percentile"
+    },
+    "overhang": {
+     "status": "ok",
+     "area_pct": 1.03,
+     "limit_deg": 45,
+     "layers_starting_in_air": 0
+    },
+    "bed": {
+     "status": "ok",
+     "envelope_mm": [
+      220,
+      220,
+      250
+     ],
+     "dims_mm": [
+      30.0,
+      30.0,
+      67.0
+     ],
+     "fits_as_placed": true
+    }
+   },
+   "totals": {
+    "bbox_mm": [
+     30.0,
+     30.0,
+     67.0
+    ],
+    "volume_mm3": 23050.7,
+    "surface_mm2": 6082.7,
+    "mass_g": 29.3,
+    "mass_material": "PETG",
+    "density_g_cm3": 1.27
+   },
+   "warnings": [],
+   "verdict": "pass"
+  }
+ }
+}

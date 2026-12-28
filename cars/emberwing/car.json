@@ -1,0 +1,127 @@
+{
+  "name": "Emberwing",
+  "slug": "emberwing",
+  "style": "monster",
+  "status": "print-checked",
+  "summary": "Dragon monster truck on 30 mm wheels: a roaring mouth full of fire, swept horns, folded wings, scaled flanks, spine plates and a spade tail.",
+  "dimensions_mm": {
+    "length": 101.0,
+    "width": 67.0,
+    "height": 69.0
+  },
+  "wheels": {
+    "wheel": "30 mm hex (any face from shared/garage.py WHEEL_STYLES fits), giant wheelset (GIANT in shared/garage.py)",
+    "axle": "one-piece wheelset on a 7 mm axle that snaps into the body from below (shared/garage.py)"
+  },
+  "axles": [
+    {
+      "x_mm": 27.0,
+      "wheel_radius_mm": 15.0,
+      "wheelset_length_mm": 67.0
+    },
+    {
+      "x_mm": -27.0,
+      "wheel_radius_mm": 15.0,
+      "wheelset_length_mm": 67.0
+    }
+  ],
+  "parts": [
+    {
+      "name": "body",
+      "file": "exports/emberwing-body.stl",
+      "file_3mf": "exports/emberwing-body.3mf",
+      "print_in_place": false,
+      "quantity": 1
+    },
+    {
+      "name": "wheelset",
+      "file": "exports/emberwing-wheelset.stl",
+      "file_3mf": "exports/emberwing-wheelset.3mf",
+      "print_in_place": false,
+      "quantity": 2
+    }
+  ],
+  "print_settings": {
+    "material": "PETG or PLA",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "infill_percent": 15,
+    "infill_pattern": "lightning",
+    "supports": false,
+    "notes": "Body flat on its underside with lightning infill, which leaves it hollow under a 3-wall skin (profile in shared/print-profiles/). Wheelsets stand on one wheel with 4 walls and 40% gyroid infill, with small areas filled solid, so the axle prints solid.",
+    "sliced": {
+      "slicer": "PrusaSlicer 2.7.2",
+      "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+      "filament_profile": "Prusament PLA @MINIIS",
+      "body_min": 177,
+      "body_g": 39.1,
+      "wheelsets_min": 175,
+      "wheelsets_g": 37.5,
+      "car_min": 352,
+      "car_g": 76.6,
+      "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print.",
+      "print_profile": "0.20mm STRUCTURAL @MINIIS 0.4 with shared/print-profiles"
+    }
+  },
+  "print_check": {
+    "verdict": "pass",
+    "date": "2026-12-28",
+    "evidence": "print-check/evidence.json"
+  },
+  "physical_test": {
+    "printed": false,
+    "wheels_spin": null,
+    "notes": "Not printed yet. The 7 mm axle, its 0.35 mm bearing clearance and the 0.4 mm snap are untested CAD values."
+  },
+  "colours": [
+    {
+      "part": "paint",
+      "hex": "#8f1d24"
+    },
+    {
+      "part": "top",
+      "hex": "#2a1416"
+    },
+    {
+      "part": "accent",
+      "hex": "#f1dfb4"
+    },
+    {
+      "part": "lamp",
+      "hex": "#ff8a1c"
+    },
+    {
+      "part": "glass",
+      "hex": "#14181c"
+    },
+    {
+      "part": "hub",
+      "hex": "#d9a441"
+    },
+    {
+      "part": "tire",
+      "hex": "#1a1a1c"
+    },
+    {
+      "part": "trim",
+      "hex": "#c89335"
+    }
+  ],
+  "kind": "Dragon truck",
+  "default_wheel": "hex",
+  "scale": {
+    "printed_over_master": 0.72,
+    "note": "Sculpted directly in printed millimetres with shared/monster.py. Every size in this file is the printed size."
+  },
+  "ages": {
+    "from_years": 3,
+    "small_parts": [],
+    "note": "A loose wheelset is too big for the small parts cylinder, and there is no roof socket, so no add-on. Not for children under three. See docs/design-rules.md."
+  },
+  "print_plate": "exports/emberwing-printplate.stl",
+  "body_shell": {
+    "source": "src/emberwing.py",
+    "note": "Sculpted in print size with shared/monster.py on the giant-wheel frame. Meshes only: no STEP export."
+  }
+}

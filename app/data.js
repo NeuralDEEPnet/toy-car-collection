@@ -2240,6 +2240,474 @@ window.GARAGE = [
   }
  },
  {
+  "id": "emberwing",
+  "name": "Emberwing",
+  "style": "Monster",
+  "kind": "Dragon truck",
+  "mount": null,
+  "plate": {
+   "file": "emberwing_printplate.stl",
+   "bytes": 1424584,
+   "layout": [
+    [
+     "emberwing_body.stl",
+     0,
+     0
+    ],
+    [
+     "emberwing_wheelset.stl",
+     -35.5,
+     -54.5
+    ],
+    [
+     "emberwing_wheelset.stl",
+     10.5,
+     -54.5
+    ]
+   ]
+  },
+  "blurb": "Dragon monster truck on 30 mm wheels: a roaring mouth full of fire, swept horns, folded wings, scaled flanks, spine plates and a spade tail.",
+  "colors": {
+   "paint": "#8f1d24",
+   "top": "#2a1416",
+   "accent": "#f1dfb4",
+   "lamp": "#ff8a1c",
+   "glass": "#14181c",
+   "hub": "#d9a441",
+   "tire": "#1a1a1c",
+   "trim": "#c89335"
+  },
+  "L": 101.0,
+  "W": 67.0,
+  "H": 69.0,
+  "zb": 11.0,
+  "axles": [
+   {
+    "x": 27.0,
+    "R": 15.0,
+    "len": 67.0,
+    "file": "emberwing_wheelset.stl"
+   },
+   {
+    "x": -27.0,
+    "R": 15.0,
+    "len": 67.0,
+    "file": "emberwing_wheelset.stl"
+   }
+  ],
+  "gap": 0.322,
+  "clash": 0.0,
+  "parts": [
+   {
+    "file": "emberwing_body.stl",
+    "qty": 1,
+    "bytes": 541784,
+    "verdict": "pass",
+    "dims": [
+     101.0,
+     63.7,
+     58.0
+    ],
+    "vol": 103.5,
+    "wall": 1.6,
+    "overhang": 4.61,
+    "watertight": true,
+    "sha": "b17152d99f89"
+   },
+   {
+    "file": "emberwing_wheelset.stl",
+    "qty": 2,
+    "bytes": 441484,
+    "verdict": "pass",
+    "dims": [
+     30.0,
+     30.0,
+     67.0
+    ],
+    "vol": 22.5,
+    "wall": 2.7,
+    "overhang": 0.32,
+    "watertight": true,
+    "sha": "bc948f64b4ba"
+   }
+  ],
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "filament_profile": "Prusament PLA @MINIIS",
+   "body_min": 177,
+   "body_g": 39.1,
+   "wheelsets_min": 175,
+   "wheelsets_g": 37.5,
+   "car_min": 352,
+   "car_g": 76.6,
+   "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print.",
+   "print_profile": "0.20mm STRUCTURAL @MINIIS 0.4 with shared/print-profiles"
+  },
+  "view": [
+   "paint",
+   "top",
+   "glass",
+   "accent",
+   "lamp",
+   "trim"
+  ],
+  "swap": {
+   "z": 4.6,
+   "dark_below": true,
+   "match": 0.823,
+   "dark_share": 0.245,
+   "h": 58.0
+  },
+  "wheel_style": "hex",
+  "wheel_files": {
+   "spoke": [
+    "emberwing_wheelset_spoke.stl",
+    "emberwing_wheelset_spoke.stl"
+   ],
+   "hex": [
+    "emberwing_wheelset_hex.stl",
+    "emberwing_wheelset_hex.stl"
+   ],
+   "mesh": [
+    "emberwing_wheelset_mesh.stl",
+    "emberwing_wheelset_mesh.stl"
+   ],
+   "turbo": [
+    "emberwing_wheelset_turbo.stl",
+    "emberwing_wheelset_turbo.stl"
+   ],
+   "dish": [
+    "emberwing_wheelset_dish.stl",
+    "emberwing_wheelset_dish.stl"
+   ],
+   "petal": [
+    "emberwing_wheelset_petal.stl",
+    "emberwing_wheelset_petal.stl"
+   ],
+   "six": [
+    "emberwing_wheelset_six.stl",
+    "emberwing_wheelset_six.stl"
+   ],
+   "eight": [
+    "emberwing_wheelset_eight.stl",
+    "emberwing_wheelset_eight.stl"
+   ]
+  }
+ },
+ {
+  "id": "ironhorn",
+  "name": "Ironhorn",
+  "style": "Monster",
+  "kind": "Rhino truck",
+  "mount": null,
+  "plate": {
+   "file": "ironhorn_printplate.stl",
+   "bytes": 1386784,
+   "layout": [
+    [
+     "ironhorn_body.stl",
+     0,
+     0
+    ],
+    [
+     "ironhorn_wheelset.stl",
+     -35.0,
+     -54.5
+    ],
+    [
+     "ironhorn_wheelset.stl",
+     11.0,
+     -54.5
+    ]
+   ]
+  },
+  "blurb": "Armoured rhino monster truck on 30 mm wheels: two horns, bolted armour bands, a visor cab with a light bar, studs, stacks and a bull bar.",
+  "colors": {
+   "paint": "#69737d",
+   "top": "#2b3036",
+   "accent": "#f3e6c4",
+   "lamp": "#ff3b2f",
+   "glass": "#11161b",
+   "hub": "#f2b632",
+   "tire": "#1a1a1c",
+   "trim": "#f2b632"
+  },
+  "L": 102.3,
+  "W": 67.0,
+  "H": 65.2,
+  "zb": 11.0,
+  "axles": [
+   {
+    "x": 27.0,
+    "R": 15.0,
+    "len": 67.0,
+    "file": "ironhorn_wheelset.stl"
+   },
+   {
+    "x": -27.0,
+    "R": 15.0,
+    "len": 67.0,
+    "file": "ironhorn_wheelset.stl"
+   }
+  ],
+  "gap": 0.322,
+  "clash": 0.0,
+  "parts": [
+   {
+    "file": "ironhorn_body.stl",
+    "qty": 1,
+    "bytes": 421584,
+    "verdict": "pass",
+    "dims": [
+     102.3,
+     49.1,
+     54.2
+    ],
+    "vol": 106.9,
+    "wall": 1.6,
+    "overhang": 3.3,
+    "watertight": true,
+    "sha": "8de51e702498"
+   },
+   {
+    "file": "ironhorn_wheelset.stl",
+    "qty": 2,
+    "bytes": 482684,
+    "verdict": "pass",
+    "dims": [
+     30.0,
+     30.0,
+     67.0
+    ],
+    "vol": 23.1,
+    "wall": 5.19,
+    "overhang": 1.03,
+    "watertight": true,
+    "sha": "ed8f0cf0ac11"
+   }
+  ],
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "filament_profile": "Prusament PLA @MINIIS",
+   "body_min": 138,
+   "body_g": 31.9,
+   "wheelsets_min": 164,
+   "wheelsets_g": 36.3,
+   "car_min": 303,
+   "car_g": 68.2,
+   "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print.",
+   "print_profile": "0.20mm STRUCTURAL @MINIIS 0.4 with shared/print-profiles"
+  },
+  "view": [
+   "paint",
+   "top",
+   "glass",
+   "accent",
+   "lamp",
+   "trim"
+  ],
+  "swap": {
+   "z": 41.8,
+   "dark_below": false,
+   "match": 0.696,
+   "dark_share": 0.399,
+   "h": 54.21
+  },
+  "wheel_style": "dish",
+  "wheel_files": {
+   "spoke": [
+    "ironhorn_wheelset_spoke.stl",
+    "ironhorn_wheelset_spoke.stl"
+   ],
+   "hex": [
+    "ironhorn_wheelset_hex.stl",
+    "ironhorn_wheelset_hex.stl"
+   ],
+   "mesh": [
+    "ironhorn_wheelset_mesh.stl",
+    "ironhorn_wheelset_mesh.stl"
+   ],
+   "turbo": [
+    "ironhorn_wheelset_turbo.stl",
+    "ironhorn_wheelset_turbo.stl"
+   ],
+   "dish": [
+    "ironhorn_wheelset_dish.stl",
+    "ironhorn_wheelset_dish.stl"
+   ],
+   "petal": [
+    "ironhorn_wheelset_petal.stl",
+    "ironhorn_wheelset_petal.stl"
+   ],
+   "six": [
+    "ironhorn_wheelset_six.stl",
+    "ironhorn_wheelset_six.stl"
+   ],
+   "eight": [
+    "ironhorn_wheelset_eight.stl",
+    "ironhorn_wheelset_eight.stl"
+   ]
+  }
+ },
+ {
+  "id": "bigblock",
+  "name": "Big Block",
+  "style": "Monster",
+  "kind": "Show truck",
+  "mount": null,
+  "plate": {
+   "file": "bigblock_printplate.stl",
+   "bytes": 1402284,
+   "layout": [
+    [
+     "bigblock_body.stl",
+     0,
+     0
+    ],
+    [
+     "bigblock_wheelset.stl",
+     -34.0,
+     -54.5
+    ],
+    [
+     "bigblock_wheelset.stl",
+     12.0,
+     -54.5
+    ]
+   ]
+  },
+  "blurb": "Fifties show pickup on 30 mm wheels: a blown V8 through the hood, eight open headers, pontoon fenders, a chrome grille, flames and a braced roll bar.",
+  "colors": {
+   "paint": "#3a2a78",
+   "top": "#23232a",
+   "accent": "#ff8a1c",
+   "lamp": "#ffe9a8",
+   "glass": "#14181c",
+   "hub": "#d5d9df",
+   "tire": "#1a1a1c",
+   "trim": "#c4cad2"
+  },
+  "L": 97.3,
+  "W": 67.0,
+  "H": 65.9,
+  "zb": 11.0,
+  "axles": [
+   {
+    "x": 27.0,
+    "R": 15.0,
+    "len": 67.0,
+    "file": "bigblock_wheelset.stl"
+   },
+   {
+    "x": -27.0,
+    "R": 15.0,
+    "len": 67.0,
+    "file": "bigblock_wheelset.stl"
+   }
+  ],
+  "gap": 0.322,
+  "clash": 0.0,
+  "parts": [
+   {
+    "file": "bigblock_body.stl",
+    "qty": 1,
+    "bytes": 499084,
+    "verdict": "pass",
+    "dims": [
+     97.3,
+     49.0,
+     54.9
+    ],
+    "vol": 105.4,
+    "wall": 1.5,
+    "overhang": 3.79,
+    "watertight": true,
+    "sha": "0a3ae2ee35c2"
+   },
+   {
+    "file": "bigblock_wheelset.stl",
+    "qty": 2,
+    "bytes": 451684,
+    "verdict": "pass",
+    "dims": [
+     30.0,
+     30.0,
+     67.0
+    ],
+    "vol": 22.4,
+    "wall": 3.6,
+    "overhang": 0.32,
+    "watertight": true,
+    "sha": "3e78d996b9df"
+   }
+  ],
+  "sliced": {
+   "slicer": "PrusaSlicer 2.7.2",
+   "printer_profile": "Original Prusa MINI & MINI+ Input Shaper",
+   "filament_profile": "Prusament PLA @MINIIS",
+   "body_min": 177,
+   "body_g": 39.2,
+   "wheelsets_min": 173,
+   "wheelsets_g": 37.5,
+   "car_min": 351,
+   "car_g": 76.7,
+   "note": "Slicer estimate for two print jobs: the body, then both wheelsets together. Not a timed print.",
+   "print_profile": "0.20mm STRUCTURAL @MINIIS 0.4 with shared/print-profiles"
+  },
+  "view": [
+   "paint",
+   "top",
+   "glass",
+   "accent",
+   "lamp",
+   "trim"
+  ],
+  "swap": {
+   "z": 18.6,
+   "dark_below": true,
+   "match": 0.742,
+   "dark_share": 0.366,
+   "h": 54.86
+  },
+  "wheel_style": "spoke",
+  "wheel_files": {
+   "spoke": [
+    "bigblock_wheelset_spoke.stl",
+    "bigblock_wheelset_spoke.stl"
+   ],
+   "hex": [
+    "bigblock_wheelset_hex.stl",
+    "bigblock_wheelset_hex.stl"
+   ],
+   "mesh": [
+    "bigblock_wheelset_mesh.stl",
+    "bigblock_wheelset_mesh.stl"
+   ],
+   "turbo": [
+    "bigblock_wheelset_turbo.stl",
+    "bigblock_wheelset_turbo.stl"
+   ],
+   "dish": [
+    "bigblock_wheelset_dish.stl",
+    "bigblock_wheelset_dish.stl"
+   ],
+   "petal": [
+    "bigblock_wheelset_petal.stl",
+    "bigblock_wheelset_petal.stl"
+   ],
+   "six": [
+    "bigblock_wheelset_six.stl",
+    "bigblock_wheelset_six.stl"
+   ],
+   "eight": [
+    "bigblock_wheelset_eight.stl",
+    "bigblock_wheelset_eight.stl"
+   ]
+  }
+ },
+ {
   "id": "stomper",
   "name": "Stomper",
   "style": "Monster",

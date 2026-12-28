@@ -50,6 +50,7 @@ Some cars also come with an open cabin ([`../shared/cabin.py`](../shared/cabin.p
 - All four wheels touch the ground together, and the body clears the floor.
 
 - **Monster trucks use the big wheelset** (`MONSTER` in [`../shared/garage.py`](../shared/garage.py)): 24 mm wheels, 8 mm tyres and 53 mm over the wheel faces, on the same axle, bearing, clip and clearances as every other car. A loose big wheelset is too large for the small parts cylinder.
+- **The giant-wheel trucks** (`GIANT` in the same file) go further: 30 mm wheels, 11.5 mm tyres with deep paddles and 67 mm over the wheel faces. They stand on the lifted frame in [`../shared/monster.py`](../shared/monster.py) with 11 mm of air under it. Horns, teeth, fangs and wing fingers stay at least 3 mm thick where they stand free and end blunt.
 
 ## Printability
 

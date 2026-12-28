@@ -579,7 +579,7 @@ $('parts').addEventListener('click', async e => {
       const s = state.scale / 100, h = swapAt(c), pos = f => stl(P['stl/' + f]);
       const made = kind === 'body'
         ? threeMF(c.name + ' body, two colours', [{ name: c.name + ' body', pos: pos(c.id + (seeing(c) ? '_body_open.stl' : '_body.stl')), x: 0, y: 0 }], s, { z: h + LAYER, colour: col(darkBelow(c) ? 'paint' : 'top') })
-        : threeMF(c.name + ' wheelsets', c.axles.map((a, i) => ({ name: c.name + ' wheelset ' + (i + 1), pos: pos(pickFile(c, a.file)), x: (i - (c.axles.length - 1) / 2) * 32 * s, y: 0 })), s);
+        : threeMF(c.name + ' wheelsets', c.axles.map((a, i) => ({ name: c.name + ' wheelset ' + (i + 1), pos: pos(pickFile(c, a.file)), x: (i - (c.axles.length - 1) / 2) * Math.max(32, 2 * a.R + 9) * s, y: 0 })), s);
       await dl.save({ filename: file, data: new Blob([made], { type: 'model/3mf' }) });
       msg.textContent = 'Saved ' + file + (kind === 'body' ? '. Open it in PrusaSlicer with File, Open Project: the filament change is already on the layer slider.' : '');
       return;
